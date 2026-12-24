@@ -1,10 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { SITE } from '../../src/config/site.ts'
+import { surveillerErreurs } from './outils.ts'
 
 test('le site s’ouvre avec son nom et reste hors des moteurs de recherche', async ({ page }) => {
-  const erreurs: string[] = []
-  page.on('pageerror', (e) => erreurs.push(e.message))
-  page.on('console', (m) => m.type() === 'error' && erreurs.push(m.text()))
+  const erreurs = surveillerErreurs(page)
 
   await page.goto('./')
 
