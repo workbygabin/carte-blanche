@@ -6,6 +6,7 @@ import type { GeometryCollection, Topology } from 'topojson-specification'
 import { describe, expect, it } from 'vitest'
 import insee from './sources/insee-pays-2026.json' with { type: 'json' }
 import { AFFICHES_SEULEMENT, TOUS_LES_PAYS } from './perimetre.ts'
+import { TERRITOIRES } from './territoires.ts'
 
 type Surface = Polygon | MultiPolygon
 
@@ -57,6 +58,12 @@ describe('carte du monde', () => {
   it('dessine aussi les territoires affichés mais jamais interrogés', () => {
     const codes = { XK: 'XKX', TW: 'TWN', EH: 'ESH' }
     for (const code of AFFICHES_SEULEMENT) expect(parCode.has(codes[code])).toBe(true)
+  })
+
+  it('sait nommer tout ce qu’elle dessine', () => {
+    const duJeu = new Set(TOUS_LES_PAYS.map((code) => a3.get(code)))
+    const autres = [...parCode.keys()].filter((code) => !duJeu.has(code)).sort()
+    expect(autres).toEqual(Object.keys(TERRITOIRES).sort())
   })
 
   it('ne dessine aucun pays deux fois', () => {
