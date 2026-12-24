@@ -1,0 +1,1609 @@
+[
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/afghanistan/presentation-de-l-afghanistan",
+  "titre": "Afghanistan",
+  "capitales": [
+   "Capitale : Kaboul (2,4 millions d’habitants)."
+  ],
+  "maj": "21 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/afrique-du-sud/presentation-de-l-afrique-du-sud",
+  "titre": "Afrique du Sud",
+  "capitales": [
+   "Capitale : Administrative : Pretoria"
+  ],
+  "maj": "21 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/albanie/presentation-de-l-albanie",
+  "titre": "Albanie",
+  "capitales": [
+   "Capitale : Tirana"
+  ],
+  "maj": "02 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/algerie/presentation-de-l-algerie",
+  "titre": "Algérie",
+  "capitales": [
+   "Capitale : Alger (4,4 millions d’habitants pour le Grand Alger)"
+  ],
+  "maj": "21 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/allemagne/presentation-de-l-allemagne",
+  "titre": "Allemagne",
+  "capitales": [
+   "Capitale : Berlin"
+  ],
+  "maj": "06 mai 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/andorre/presentation-d-andorre",
+  "titre": "Andorre",
+  "capitales": [
+   "Capitale : Andorre-la-Vieille"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/angola/presentation-de-l-angola",
+  "titre": "Angola",
+  "capitales": [
+   "Capitale : Luanda"
+  ],
+  "maj": "11 mai 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/antarctique/presentation-de-l-antarctique",
+  "titre": "Antarctique",
+  "capitales": [],
+  "maj": "19 mars 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/antigua-et-barbuda/presentation-d-antigua-et-barbuda",
+  "titre": "Antigua-et-Barbuda",
+  "capitales": [
+   "Capitale : Saint John’s"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/arabie-saoudite/presentation-de-l-arabie-saoudite",
+  "titre": "Arabie saoudite",
+  "capitales": [
+   "Capitale : Riyad"
+  ],
+  "maj": "21 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/arctique/presentation-de-l-arctique",
+  "titre": "Arctique",
+  "capitales": [],
+  "maj": "21 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/argentine/presentation-de-l-argentine",
+  "titre": "Argentine",
+  "capitales": [
+   "Capitale : Buenos Aires (3 millions d’habitants, 13 millions avec la grande banlieue)"
+  ],
+  "maj": "27 avril 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/armenie/presentation-de-l-armenie",
+  "titre": "Arménie",
+  "capitales": [
+   "Capitale : Erevan"
+  ],
+  "maj": "11 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/australie/presentation-de-l-australie",
+  "titre": "Australie",
+  "capitales": [
+   "Capitale : Canberra"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/autriche/presentation-de-l-autriche",
+  "titre": "Autriche",
+  "capitales": [
+   "Capitale : Vienne"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/azerbaidjan/presentation-de-l-azerbaidjan",
+  "titre": "Azerbaïdjan",
+  "capitales": [
+   "Capitale : Bakou"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/bahamas/presentation-des-bahamas",
+  "titre": "Bahamas",
+  "capitales": [
+   "Capitale : Nassau"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/bahrein/presentation-du-bahrein",
+  "titre": "Bahreïn",
+  "capitales": [
+   "Capitale : Manama"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/bangladesh/presentation-du-bangladesh",
+  "titre": "Bangladesh",
+  "capitales": [
+   "Capitale : Dacca (environ 14 M hab.)"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/barbade/presentation-de-la-barbade",
+  "titre": "Barbade",
+  "capitales": [
+   "Capitale : Bridgetown"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/belgique/presentation-de-la-belgique",
+  "titre": "Belgique",
+  "capitales": [
+   "Capitale : Bruxelles (198 000 hab.; la région Bruxelles Capitale : 1 219 970 hab.)"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/belize/presentation-du-belize",
+  "titre": "Belize",
+  "capitales": [
+   "Capitale : Belmopan"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/benin/presentation-du-benin",
+  "titre": "Bénin",
+  "capitales": [
+   "Capitale officielle : Porto-Novo"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/bhoutan/presentation-du-bhoutan",
+  "titre": "Bhoutan",
+  "capitales": [
+   "Capitale : Thimphou"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/bielorussie/presentation-de-la-bielorussie",
+  "titre": "Biélorussie",
+  "capitales": [
+   "Capitale : Minsk"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/birmanie/presentation-de-la-birmanie",
+  "titre": "Birmanie",
+  "capitales": [
+   "Capitale : Nay Pyi Taw (1,2 M d’habitants)"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/bolivie/presentation-de-la-bolivie",
+  "titre": "Bolivie",
+  "capitales": [
+   "Capitales : La Paz : capitale administrative (siège des pouvoirs exécutif et législatif) ; Sucre : capitale constitutionnelle"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/bosnie-herzegovine/presentation-de-la-bosnie-herzegovine",
+  "titre": "Bosnie-Herzégovine",
+  "capitales": [
+   "Capitale : Sarajevo"
+  ],
+  "maj": "02 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/botswana/presentation-du-botswana",
+  "titre": "Botswana",
+  "capitales": [
+   "Capitale : Gaborone"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/bresil/presentation-du-bresil",
+  "titre": "Brésil",
+  "capitales": [
+   "Capitale : Brasilia"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/brunei/presentation-du-brunei",
+  "titre": "Brunei",
+  "capitales": [
+   "Capitale : Bandar Seri Begawan (140 000 habitants)"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/bulgarie/presentation-de-la-bulgarie",
+  "titre": "Bulgarie",
+  "capitales": [
+   "Capitale : Sofia"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/burkina-faso/presentation-du-burkina-faso",
+  "titre": "Burkina Faso",
+  "capitales": [
+   "Capitale : Ouagadougou"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/burundi/presentation-du-burundi",
+  "titre": "Burundi",
+  "capitales": [
+   "Capitale : Gitega (depuis le 21 décembre 2018)"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/cambodge/presentation-du-cambodge",
+  "titre": "Cambodge",
+  "capitales": [
+   "Capitale : Phnom Penh (2,3 millions d’habitants)"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/cameroun/presentation-du-cameroun",
+  "titre": "Cameroun",
+  "capitales": [
+   "Capitale : Yaoundé"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/canada/presentation-du-canada",
+  "titre": "Canada",
+  "capitales": [
+   "Capitale fédérale : Ottawa"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/canada/presentation-du-quebec",
+  "titre": "Canada",
+  "capitales": [
+   "Capitale : Québec"
+  ],
+  "maj": "03 juin 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/cap-vert/presentation-du-cap-vert",
+  "titre": "Cap-Vert",
+  "capitales": [
+   "Capitale : Praia"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/chili/presentation-du-chili",
+  "titre": "Chili",
+  "capitales": [
+   "Capitale : Santiago du Chili"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/chine/presentation-de-hong-kong",
+  "titre": "Chine",
+  "capitales": [],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/chine/presentation-de-la-chine",
+  "titre": "Chine",
+  "capitales": [
+   "Capitale : Pékin"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/chine/presentation-de-macao",
+  "titre": "Chine",
+  "capitales": [],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/chypre/presentation-de-chypre",
+  "titre": "Chypre",
+  "capitales": [
+   "Capitale : Nicosie (310 350 habitants)"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/colombie/presentation-de-la-colombie",
+  "titre": "Colombie",
+  "capitales": [
+   "Capitale : Bogota (7,1 M, recensement national 2018)"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/comores/presentation-des-comores",
+  "titre": "Comores",
+  "capitales": [
+   "Capitale : Moroni"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/congo/presentation-du-congo",
+  "titre": "Congo",
+  "capitales": [
+   "Capitale : Brazzaville"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/coree-du-nord/presentation-de-la-coree-du-nord",
+  "titre": "Corée du Nord",
+  "capitales": [
+   "Capitale : Pyongyang"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/coree-du-sud/presentation-de-la-coree-du-sud",
+  "titre": "Corée du Sud",
+  "capitales": [
+   "Capitale : Séoul"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/costa-rica/presentation-du-costa-rica",
+  "titre": "Costa Rica",
+  "capitales": [
+   "Capitale : San Jose"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/cote-d-ivoire/presentation-de-la-cote-d-ivoire",
+  "titre": "Côte d’Ivoire",
+  "capitales": [
+   "Capitale : Yamoussoukro"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/croatie/presentation-de-la-croatie",
+  "titre": "Croatie",
+  "capitales": [
+   "Capitale : Zagreb"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/cuba/presentation-de-cuba",
+  "titre": "Cuba",
+  "capitales": [
+   "Capitale : La Havane"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/danemark/presentation-du-danemark",
+  "titre": "Danemark",
+  "capitales": [
+   "Capitale : Copenhague (1,4 M hab.)"
+  ],
+  "maj": "22 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/djibouti/presentation-de-djibouti",
+  "titre": "Djibouti",
+  "capitales": [
+   "Capitale : Djibouti"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/dominique/presentation-de-la-dominique",
+  "titre": "Dominique",
+  "capitales": [
+   "Capitale : Roseau"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/egypte/presentation-de-l-egypte",
+  "titre": "Égypte",
+  "capitales": [
+   "Capitale : Le Caire (22,6 millions d’habitants)"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/emirats-arabes-unis/presentation-des-emirats-arabes-unis",
+  "titre": "Émirats arabes unis",
+  "capitales": [
+   "Capitale : Abou Dabi (capitale fédérale)"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/equateur/presentation-de-l-equateur",
+  "titre": "Équateur",
+  "capitales": [
+   "Capitale : Quito (1,7 M d’habitants –recensement 2023)"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/erythree/presentation-de-l-erythree",
+  "titre": "Erythrée",
+  "capitales": [
+   "Capitale : Asmara"
+  ],
+  "maj": "09 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/espagne/presentation-de-l-espagne",
+  "titre": "Espagne",
+  "capitales": [
+   "Capitale : Madrid (3,422 millions d’habitants)"
+  ],
+  "maj": "01 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/estonie/presentation-de-l-estonie",
+  "titre": "Estonie",
+  "capitales": [
+   "Capitale : Tallinn"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/eswatini/presentation-de-l-eswatini",
+  "titre": "Eswatini",
+  "capitales": [
+   "Capitale : Mbabané"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/etats-federes-de-micronesie/presentation-des-etats-federes-de-micronesie",
+  "titre": "États fédérés de Micronésie",
+  "capitales": [
+   "Capitale : Palikir"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/etats-unis/presentation-des-etats-unis",
+  "titre": "États-Unis",
+  "capitales": [
+   "Capitale : Washington, D.C. (0,7 million d’habitants en 2025)"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/ethiopie/presentation-de-l-ethiopie",
+  "titre": "Éthiopie",
+  "capitales": [
+   "Capitale : Addis Abeba"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/finlande/presentation-de-la-finlande",
+  "titre": "Finlande",
+  "capitales": [
+   "Capitale : Helsinki"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/gabon/presentation-du-gabon",
+  "titre": "Gabon",
+  "capitales": [
+   "Capitale : Libreville"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/gambie/presentation-de-la-gambie",
+  "titre": "Gambie",
+  "capitales": [
+   "Capitale : Banjul"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/georgie/presentation-de-la-georgie",
+  "titre": "Géorgie",
+  "capitales": [
+   "Capitale : Tbilissi (1,25 million d’habitants)"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/ghana/presentation-du-ghana",
+  "titre": "Ghana",
+  "capitales": [
+   "Capitale : Accra"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/presentation-de-la-grece",
+  "titre": "Grèce",
+  "capitales": [
+   "Capitale : Athènes"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grenade/presentation-de-la-grenade",
+  "titre": "Grenade",
+  "capitales": [
+   "Capitale : Saint-Georges (33 700 hab.)"
+  ],
+  "maj": "15 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/guatemala/presentation-du-guatemala",
+  "titre": "Guatemala",
+  "capitales": [
+   "Capitale : Ciudad de Guatemala"
+  ],
+  "maj": "27 novembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/guinee-bissao/presentation-de-la-guinee-bissao",
+  "titre": "Guinée-Bissao",
+  "capitales": [
+   "Capitale : Bissao"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/guinee-equatoriale/presentation-de-la-guinee-equatoriale",
+  "titre": "Guinée équatoriale",
+  "capitales": [
+   "Capitale : Ciudad de la Paz"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/guinee/presentation-de-la-guinee",
+  "titre": "Guinée",
+  "capitales": [
+   "Capitale : Conakry"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/guyana/presentation-du-guyana",
+  "titre": "Guyana",
+  "capitales": [
+   "Capitale : Georgetown (235 000 habitants – World Population Review, 2025)"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/haiti/presentation-d-haiti",
+  "titre": "Haïti",
+  "capitales": [
+   "Capitale : Port-au-Prince"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/honduras/presentation-du-honduras",
+  "titre": "Honduras",
+  "capitales": [
+   "Capitale : Tegucigalpa"
+  ],
+  "maj": "27 novembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/hongrie/presentation-de-la-hongrie",
+  "titre": "Hongrie",
+  "capitales": [
+   "Capitale : Budapest"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/iles-cook/presentation-des-iles-cook",
+  "titre": "Iles Cook",
+  "capitales": [
+   "Capitale : Avarua sur l’île de Rarotonga"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/iles-fidji/presentation-des-iles-fidji",
+  "titre": "Iles Fidji",
+  "capitales": [
+   "Capitale : Suva"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/iles-marshall/presentation-des-iles-marshall",
+  "titre": "Iles Marshall",
+  "capitales": [
+   "Capitale : Majuro.",
+   "Capitale : Majuro."
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/iles-salomon/presentation-des-iles-salomon",
+  "titre": "Iles Salomon",
+  "capitales": [
+   "Capitale : Honiara"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/inde/presentation-de-l-inde",
+  "titre": "Inde",
+  "capitales": [
+   "Capitale : New Delhi."
+  ],
+  "maj": "26 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/indonesie/presentation-de-l-indonesie",
+  "titre": "Indonésie",
+  "capitales": [
+   "Capitale : Jakarta (35 millions d’habitants)"
+  ],
+  "maj": "26 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/irak/presentation-de-l-irak",
+  "titre": "Irak",
+  "capitales": [
+   "Capitale : Bagdad"
+  ],
+  "maj": "26 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/presentation-de-l-iran",
+  "titre": "Iran",
+  "capitales": [
+   "Capitale : Téhéran"
+  ],
+  "maj": "26 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/irlande/presentation-de-l-irlande",
+  "titre": "Irlande",
+  "capitales": [
+   "Capitale : Dublin"
+  ],
+  "maj": "26 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/islande/presentation-de-l-islande",
+  "titre": "Islande",
+  "capitales": [
+   "Capitale : Reykjavík"
+  ],
+  "maj": "26 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/israelpalestine/presentation-d-israel",
+  "titre": "Israël/Palestine",
+  "capitales": [
+   "Capitale : l’État d’Israël a fixé sa capitale à Jérusalem en dépit de l’absence d’accord international sur le statut de cette ville."
+  ],
+  "maj": "26 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/israelpalestine/presentation-de-la-palestine",
+  "titre": "Israël/Palestine",
+  "capitales": [
+   "Capitale administrative : Ramallah. La France considère que Jérusalem doit devenir la capitale d’Israël et de la Palestine, dans le cadre d’un accord de paix. En attendant, la France ne reconnaît aucune souveraineté sur Jérusalem."
+  ],
+  "maj": "26 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/italie/presentation-de-l-italie",
+  "titre": "Italie",
+  "capitales": [
+   "Capitale : Rome (2 745 000 habitants en 2025)"
+  ],
+  "maj": "06 novembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/jamaique/presentation-de-la-jamaique",
+  "titre": "Jamaïque",
+  "capitales": [
+   "Capitale : Kingston, 937 700 habitants"
+  ],
+  "maj": "26 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/japon/presentation-du-japon",
+  "titre": "Japon",
+  "capitales": [
+   "Capitale : Tokyo"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/jordanie/presentation-de-la-jordanie",
+  "titre": "Jordanie",
+  "capitales": [
+   "Capitale : Amman"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kazakhstan/presentation-du-kazakhstan",
+  "titre": "Kazakhstan",
+  "capitales": [
+   "Capitale : Astana (1,5M habitants)"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kenya/presentation-du-kenya",
+  "titre": "Kenya",
+  "capitales": [
+   "Capitale : Nairobi"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kirghizstan/presentation-du-kirghizstan",
+  "titre": "Kirghizstan",
+  "capitales": [
+   "Capitale : Bichkek"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kiribati/presentation-de-kiribati",
+  "titre": "Kiribati",
+  "capitales": [
+   "Capitale : Tarawa"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/kosovo/presentation-du-kosovo",
+  "titre": "Kosovo",
+  "capitales": [
+   "Capitale : Pristina (216 900 habitants)"
+  ],
+  "maj": "02 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/koweit/presentation-du-koweit",
+  "titre": "Koweït",
+  "capitales": [
+   "Capitale : Koweït (Kuwait-City)"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/laos/presentation-du-laos",
+  "titre": "Laos",
+  "capitales": [
+   "Capitale : Vientiane (756 000 habitants)"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/lesotho/presentation-du-lesotho",
+  "titre": "Lésotho",
+  "capitales": [
+   "Capitale : Maseru"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/lettonie/presentation-de-la-lettonie",
+  "titre": "Lettonie",
+  "capitales": [
+   "Capitale : Riga"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/liban/presentation-du-liban",
+  "titre": "Liban",
+  "capitales": [
+   "Capitale : Beyrouth"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/liberia/presentation-du-liberia",
+  "titre": "Libéria",
+  "capitales": [
+   "Capitale : Monrovia"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/libye/presentation-de-la-libye",
+  "titre": "Libye",
+  "capitales": [
+   "Capitale : Tripoli"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/liechtenstein/presentation-du-liechtenstein",
+  "titre": "Liechtenstein",
+  "capitales": [
+   "Capitale : Vaduz"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/lituanie/presentation-de-la-lituanie",
+  "titre": "Lituanie",
+  "capitales": [
+   "Capitale : Vilnius"
+  ],
+  "maj": "27 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/luxembourg/presentation-du-luxembourg",
+  "titre": "Luxembourg",
+  "capitales": [
+   "Capitale : Luxembourg (136 000 hab.)"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/macedoine-du-nord/presentation-de-la-macedoine-du-nord",
+  "titre": "Macédoine du Nord",
+  "capitales": [
+   "Capitale : Skopje"
+  ],
+  "maj": "02 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/madagascar/presentation-de-madagascar",
+  "titre": "Madagascar",
+  "capitales": [
+   "Capitale : Tananarive"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/malaisie/presentation-de-la-malaisie",
+  "titre": "Malaisie",
+  "capitales": [
+   "Capitale : Kuala Lumpur (capitale administrative : Putrajaya)"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/malawi/presentation-du-malawi",
+  "titre": "Malawi",
+  "capitales": [
+   "Capitale : Lilongwe"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/maldives/presentation-des-maldives",
+  "titre": "Maldives",
+  "capitales": [
+   "Capitale : Malé."
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/mali/presentation-du-mali",
+  "titre": "Mali",
+  "capitales": [
+   "Capitale : Bamako (2 529 300 habitants)"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/malte/presentation-de-malte",
+  "titre": "Malte",
+  "capitales": [
+   "Capitale : La Valette"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/maroc/presentation-du-maroc",
+  "titre": "Maroc",
+  "capitales": [
+   "Capitale : Rabat"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/maurice/presentation-de-maurice",
+  "titre": "Maurice",
+  "capitales": [
+   "Capitale : Port-Louis"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/mauritanie/presentation-de-la-mauritanie",
+  "titre": "Mauritanie",
+  "capitales": [
+   "Capitale : Nouakchott"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/mexique/presentation-du-mexique",
+  "titre": "Mexique",
+  "capitales": [
+   "Capitale : Mexico"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/moldavie/presentation-de-la-moldavie",
+  "titre": "Moldavie",
+  "capitales": [
+   "Capitale : Chisinau (près de 820 000 habitants en 2017)"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/monaco/presentation-de-monaco",
+  "titre": "Monaco",
+  "capitales": [
+   "Capitale : Monaco (cité-État)"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/mongolie/presentation-de-la-mongolie",
+  "titre": "Mongolie",
+  "capitales": [
+   "Capitale : Oulan-Bator"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/montenegro/presentation-du-montenegro",
+  "titre": "Monténégro",
+  "capitales": [
+   "Capitale : Podgorica (environ 177 000 habitants)"
+  ],
+  "maj": "02 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/mozambique/presentation-du-mozambique",
+  "titre": "Mozambique",
+  "capitales": [
+   "Capitale : Maputo"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/namibie/presentation-de-la-namibie",
+  "titre": "Namibie",
+  "capitales": [
+   "Capitale : Windhoek"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/nauru/presentation-de-nauru",
+  "titre": "Nauru",
+  "capitales": [
+   "Capitale : Yaren"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/nepal/presentation-du-nepal",
+  "titre": "Népal",
+  "capitales": [
+   "Capitale : Katmandou"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/nicaragua/presentation-du-nicaragua",
+  "titre": "Nicaragua",
+  "capitales": [
+   "Capitale : Managua"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/niger/presentation-du-niger",
+  "titre": "Niger",
+  "capitales": [
+   "Capitale : Niamey"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/nigeria/presentation-du-nigeria",
+  "titre": "Nigéria",
+  "capitales": [
+   "Capitale : Abuja"
+  ],
+  "maj": "17 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/niue/presentation-de-niue",
+  "titre": "Niue",
+  "capitales": [
+   "Capitale : Alofi"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/norvege/presentation-de-la-norvege",
+  "titre": "Norvège",
+  "capitales": [
+   "Capitale : Oslo"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/nouvelle-zelande/presentation-de-la-nouvelle-zelande",
+  "titre": "Nouvelle-Zélande",
+  "capitales": [
+   "Capitale : Wellington"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/oman/presentation-d-oman",
+  "titre": "Oman",
+  "capitales": [
+   "Capitale : Mascate"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/ouganda/presentation-de-l-ouganda",
+  "titre": "Ouganda",
+  "capitales": [
+   "Capitale : Kampala"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/ouzbekistan/presentation-de-l-ouzbekistan",
+  "titre": "Ouzbékistan",
+  "capitales": [
+   "Capitale : Tachkent"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/pakistan/presentation-du-pakistan",
+  "titre": "Pakistan",
+  "capitales": [
+   "Capitale : Islamabad"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/palaos/presentation-des-palaos",
+  "titre": "Palaos",
+  "capitales": [
+   "Capitale : Melekeok"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/panama/presentation-du-panama",
+  "titre": "Panama",
+  "capitales": [
+   "Capitale : Panama"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/papouasie-nouvelle-guinee/presentation-de-la-papouasie-nouvelle-guinee",
+  "titre": "Papouasie-Nouvelle-Guinée",
+  "capitales": [
+   "Capitale : Port Moresby"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/paraguay/presentation-du-paraguay",
+  "titre": "Paraguay",
+  "capitales": [
+   "Capitale : Assomption (464 180 habitants)"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/pays-bas/presentation-des-pays-bas",
+  "titre": "Pays-Bas",
+  "capitales": [
+   "Capitale : Amsterdam (le gouvernement et les administrations centrales siègent à La Haye)"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/perou/presentation-du-perou",
+  "titre": "Pérou",
+  "capitales": [
+   "Capitale : Lima"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/philippines/presentation-des-philippines",
+  "titre": "Philippines",
+  "capitales": [
+   "Capitale : Manille (14,9 millions d’habitants, 2024)"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/pologne/presentation-de-la-pologne",
+  "titre": "Pologne",
+  "capitales": [
+   "Capitale : Varsovie (1,8 million d’hab.)"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/portugal/presentation-du-portugal",
+  "titre": "Portugal",
+  "capitales": [
+   "Capitale : Lisbonne"
+  ],
+  "maj": "18 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/qatar/presentation-du-qatar",
+  "titre": "Qatar",
+  "capitales": [
+   "Capitale : Doha"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/republique-centrafricaine/presentation-de-la-republique-centrafricaine",
+  "titre": "République centrafricaine",
+  "capitales": [
+   "Capitale : Bangui (889 000 habitants)"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/republique-democratique-du-congo/presentation-de-la-republique-democratique-du-congo",
+  "titre": "République démocratique du Congo",
+  "capitales": [
+   "Capitale : Kinshasa"
+  ],
+  "maj": "18 novembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/republique-dominicaine/presentation-de-la-republique-dominicaine",
+  "titre": "République dominicaine",
+  "capitales": [
+   "Capitale : Saint-Domingue (agglomération de 4,2 millions d’habitants)"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/republique-tcheque/presentation-de-la-republique-tcheque",
+  "titre": "République tchèque",
+  "capitales": [
+   "Capitale : Prague"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/roumanie/presentation-de-la-roumanie",
+  "titre": "Roumanie",
+  "capitales": [
+   "Capitale : Bucarest"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/royaume-uni/presentation-du-royaume-uni",
+  "titre": "Royaume-Uni",
+  "capitales": [
+   "Capitale : Londres"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/russie/presentation-de-la-russie",
+  "titre": "Russie",
+  "capitales": [
+   "Capitale : Moscou (12,4 millions d’habitants)"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/rwanda/presentation-du-rwanda",
+  "titre": "Rwanda",
+  "capitales": [
+   "Capitale : Kigali"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/saint-christophe-et-nieves/presentation-de-saint-christophe-et-nieves",
+  "titre": "Saint-Christophe-et-Niévès",
+  "capitales": [
+   "Capitale : Basseterre"
+  ],
+  "maj": "15 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/saint-marin/presentation-de-saint-marin",
+  "titre": "Saint-Marin",
+  "capitales": [
+   "Capitale : Saint-Marin"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/saint-vincent-et-les-grenadines/presentation-de-saint-vincent-et-les-grenadines",
+  "titre": "Saint-Vincent-et-les-Grenadines",
+  "capitales": [
+   "Capitale : Kingstown"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/sainte-lucie/presentation-de-sainte-lucie",
+  "titre": "Sainte-Lucie",
+  "capitales": [
+   "Capitale : Castries"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/salvador/presentation-du-salvador",
+  "titre": "Salvador",
+  "capitales": [
+   "Capitale : San Salvador"
+  ],
+  "maj": "27 novembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/samoa/presentation-de-samoa",
+  "titre": "Samoa",
+  "capitales": [
+   "Capitale : Apia (île d’Upolu, 41 611 habitants en 2021) ; îles principales : Upolu et Savai’i"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/sao-tome-et-principe/presentation-de-sao-tome-et-principe",
+  "titre": "Sao Tomé-et-Principe",
+  "capitales": [
+   "Capitale : Sao Tomé"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/senegal/presentation-du-senegal",
+  "titre": "Sénégal",
+  "capitales": [
+   "Capitale : Dakar"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/serbie/presentation-de-la-republique-de-serbie",
+  "titre": "Serbie",
+  "capitales": [
+   "Capitale : Belgrade"
+  ],
+  "maj": "02 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/seychelles/presentation-des-seychelles",
+  "titre": "Seychelles",
+  "capitales": [
+   "Capitale : Victoria"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/sierra-leone/presentation-de-la-sierra-leone",
+  "titre": "Sierra Leone",
+  "capitales": [
+   "Capitale : Freetown"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/singapour/presentation-de-singapour",
+  "titre": "Singapour",
+  "capitales": [
+   "Capitale : Singapour"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/slovaquie/presentation-de-la-slovaquie",
+  "titre": "Slovaquie",
+  "capitales": [
+   "Capitale : Bratislava (426 000 hab.)"
+  ],
+  "maj": "14 décembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/slovenie/presentation-de-la-slovenie",
+  "titre": "Slovénie",
+  "capitales": [
+   "Capitale : Ljubljana"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/somalie/presentation-de-la-somalie",
+  "titre": "Somalie",
+  "capitales": [
+   "Capitale : Mogadiscio"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/soudan-du-sud/presentation-du-soudan-du-sud",
+  "titre": "Soudan du Sud",
+  "capitales": [
+   "Capitale : Djouba"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/soudan/presentation-du-soudan",
+  "titre": "Soudan",
+  "capitales": [
+   "Capitale : Khartoum"
+  ],
+  "maj": "29 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/sri-lanka/presentation-du-sri-lanka",
+  "titre": "Sri Lanka",
+  "capitales": [
+   "Capitale : Sri Jayewardenepura (Kotte), la capitale administrative, est située dans la banlieue de Colombo."
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/suede/presentation-de-la-suede",
+  "titre": "Suède",
+  "capitales": [
+   "Capitale : Stockholm"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/suisse/presentation-de-la-suisse",
+  "titre": "Suisse",
+  "capitales": [
+   "Capitale : Berne (133 900 hab.)"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/suriname/presentation-du-suriname",
+  "titre": "Suriname",
+  "capitales": [
+   "Capitale : Paramaribo"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/syrie/presentation-de-la-syrie",
+  "titre": "Syrie",
+  "capitales": [
+   "Capitale : Damas"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/tadjikistan/presentation-du-tadjikistan",
+  "titre": "Tadjikistan",
+  "capitales": [
+   "Capitale : Douchanbé"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/tanzanie/presentation-de-la-tanzanie",
+  "titre": "Tanzanie",
+  "capitales": [
+   "Capitale : Dodoma (capitale officielle, siège du Parlement)"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/tchad/presentation-du-tchad",
+  "titre": "Tchad",
+  "capitales": [
+   "Capitale : N’Djamena"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/thailande/presentation-de-la-thailande",
+  "titre": "Thaïlande",
+  "capitales": [
+   "Capitale : Bangkok"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/timor-oriental/presentation-du-timor-oriental",
+  "titre": "Timor oriental",
+  "capitales": [
+   "Capitale : Dili"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/togo/presentation-du-togo",
+  "titre": "Togo",
+  "capitales": [
+   "Capitale : Lomé"
+  ],
+  "maj": "18 novembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/tonga/presentation-du-royaume-des-tonga",
+  "titre": "Tonga",
+  "capitales": [
+   "Capitale : Nuku’Alofa"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/trinite-et-tobago/presentation-de-trinite-et-tobago",
+  "titre": "Trinité-et-Tobago",
+  "capitales": [
+   "Capitale : Port-d’Espagne (43 396 habitants). L’agglomération en compte environ 400.000"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/tunisie/presentation-de-la-tunisie",
+  "titre": "Tunisie",
+  "capitales": [],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turkmenistan/presentation-du-turkmenistan",
+  "titre": "Turkménistan",
+  "capitales": [
+   "Capitale : Achgabat"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/presentation-de-la-turquie",
+  "titre": "Turquie",
+  "capitales": [
+   "Capitale : Ankara"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/tuvalu/presentation-des-tuvalu",
+  "titre": "Tuvalu",
+  "capitales": [
+   "Capitale : Funafuti"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/ukraine/presentation-de-l-ukraine",
+  "titre": "Ukraine",
+  "capitales": [
+   "Capitale : Kyïv."
+  ],
+  "maj": "18 novembre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/uruguay/presentation-de-l-uruguay",
+  "titre": "Uruguay",
+  "capitales": [
+   "Capitale : Montevideo (1,745 M hab.)"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/vanuatu/presentation-du-vanuatu",
+  "titre": "Vanuatu",
+  "capitales": [
+   "Capitale : Port-Vila"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/vatican-saint-siege/presentation-du-vatican",
+  "titre": "Vatican (Saint-Siège)",
+  "capitales": [
+   "Capitale : Cité du Vatican"
+  ],
+  "maj": "30 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/venezuela/presentation-du-venezuela",
+  "titre": "Vénézuéla",
+  "capitales": [
+   "Capitale : Caracas"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/vietnam/presentation-du-vietnam",
+  "titre": "Vietnam",
+  "capitales": [
+   "Capitale : Hanoï (8 718 000 habitants en 2024)"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/yemen/presentation-du-yemen",
+  "titre": "Yémen",
+  "capitales": [
+   "Capitale : Sanaa (occupée par les Houthis depuis 2015) / Capitale provisoire : Aden"
+  ],
+  "maj": "28 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/zambie/presentation-de-la-zambie",
+  "titre": "Zambie",
+  "capitales": [
+   "Capitale : Lusaka"
+  ],
+  "maj": "23 octobre 2026"
+ },
+ {
+  "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/zimbabwe/presentation-du-zimbabwe",
+  "titre": "Zimbabwé",
+  "capitales": [
+   "Capitale : Hararé"
+  ],
+  "maj": "22 octobre 2026"
+ }
+]

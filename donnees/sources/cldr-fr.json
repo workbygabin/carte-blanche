@@ -1,0 +1,1018 @@
+{
+ "version": "49.1.0",
+ "pays": {
+  "AD": {
+   "nom": "Andorre",
+   "region": "039"
+  },
+  "AE": {
+   "nom": "Émirats arabes unis",
+   "region": "145"
+  },
+  "AF": {
+   "nom": "Afghanistan",
+   "region": "034"
+  },
+  "AG": {
+   "nom": "Antigua-et-Barbuda",
+   "region": "029"
+  },
+  "AI": {
+   "nom": "Anguilla",
+   "region": "029"
+  },
+  "AL": {
+   "nom": "Albanie",
+   "region": "039"
+  },
+  "AM": {
+   "nom": "Arménie",
+   "region": "145"
+  },
+  "AO": {
+   "nom": "Angola",
+   "region": "017"
+  },
+  "AR": {
+   "nom": "Argentine",
+   "region": "005"
+  },
+  "AS": {
+   "nom": "Samoa américaines",
+   "region": "061"
+  },
+  "AT": {
+   "nom": "Autriche",
+   "region": "155"
+  },
+  "AU": {
+   "nom": "Australie",
+   "region": "053"
+  },
+  "AW": {
+   "nom": "Aruba",
+   "region": "029"
+  },
+  "AX": {
+   "nom": "Îles Åland",
+   "region": "154"
+  },
+  "AZ": {
+   "nom": "Azerbaïdjan",
+   "region": "145"
+  },
+  "BA": {
+   "nom": "Bosnie-Herzégovine",
+   "region": "039"
+  },
+  "BB": {
+   "nom": "Barbade",
+   "region": "029"
+  },
+  "BD": {
+   "nom": "Bangladesh",
+   "region": "034"
+  },
+  "BE": {
+   "nom": "Belgique",
+   "region": "155"
+  },
+  "BF": {
+   "nom": "Burkina Faso",
+   "region": "011"
+  },
+  "BG": {
+   "nom": "Bulgarie",
+   "region": "151"
+  },
+  "BH": {
+   "nom": "Bahreïn",
+   "region": "145"
+  },
+  "BI": {
+   "nom": "Burundi",
+   "region": "014"
+  },
+  "BJ": {
+   "nom": "Bénin",
+   "region": "011"
+  },
+  "BL": {
+   "nom": "Saint-Barthélemy",
+   "region": "029"
+  },
+  "BM": {
+   "nom": "Bermudes",
+   "region": "021"
+  },
+  "BN": {
+   "nom": "Brunei",
+   "region": "035"
+  },
+  "BO": {
+   "nom": "Bolivie",
+   "region": "005"
+  },
+  "BQ": {
+   "nom": "Pays-Bas caribéens",
+   "region": "029"
+  },
+  "BR": {
+   "nom": "Brésil",
+   "region": "005"
+  },
+  "BS": {
+   "nom": "Bahamas",
+   "region": "029"
+  },
+  "BT": {
+   "nom": "Bhoutan",
+   "region": "034"
+  },
+  "BV": {
+   "nom": "Île Bouvet",
+   "region": "005"
+  },
+  "BW": {
+   "nom": "Botswana",
+   "region": "018"
+  },
+  "BY": {
+   "nom": "Biélorussie",
+   "region": "151"
+  },
+  "BZ": {
+   "nom": "Belize",
+   "region": "013"
+  },
+  "CA": {
+   "nom": "Canada",
+   "region": "021"
+  },
+  "CC": {
+   "nom": "Îles Cocos",
+   "region": "053"
+  },
+  "CD": {
+   "nom": "Congo-Kinshasa",
+   "region": "017"
+  },
+  "CF": {
+   "nom": "République centrafricaine",
+   "region": "017"
+  },
+  "CG": {
+   "nom": "Congo-Brazzaville",
+   "region": "017"
+  },
+  "CH": {
+   "nom": "Suisse",
+   "region": "155"
+  },
+  "CI": {
+   "nom": "Côte d’Ivoire",
+   "region": "011"
+  },
+  "CK": {
+   "nom": "Îles Cook",
+   "region": "061"
+  },
+  "CL": {
+   "nom": "Chili",
+   "region": "005"
+  },
+  "CM": {
+   "nom": "Cameroun",
+   "region": "017"
+  },
+  "CN": {
+   "nom": "Chine",
+   "region": "030"
+  },
+  "CO": {
+   "nom": "Colombie",
+   "region": "005"
+  },
+  "CQ": {
+   "nom": "Sercq",
+   "region": "154"
+  },
+  "CR": {
+   "nom": "Costa Rica",
+   "region": "013"
+  },
+  "CU": {
+   "nom": "Cuba",
+   "region": "029"
+  },
+  "CV": {
+   "nom": "Cap-Vert",
+   "region": "011"
+  },
+  "CW": {
+   "nom": "Curaçao",
+   "region": "029"
+  },
+  "CX": {
+   "nom": "Île Christmas",
+   "region": "053"
+  },
+  "CY": {
+   "nom": "Chypre",
+   "region": "145"
+  },
+  "CZ": {
+   "nom": "Tchéquie",
+   "region": "151"
+  },
+  "DE": {
+   "nom": "Allemagne",
+   "region": "155"
+  },
+  "DJ": {
+   "nom": "Djibouti",
+   "region": "014"
+  },
+  "DK": {
+   "nom": "Danemark",
+   "region": "154"
+  },
+  "DM": {
+   "nom": "Dominique",
+   "region": "029"
+  },
+  "DO": {
+   "nom": "République dominicaine",
+   "region": "029"
+  },
+  "DZ": {
+   "nom": "Algérie",
+   "region": "015"
+  },
+  "EA": {
+   "nom": "Ceuta et Melilla",
+   "region": "015"
+  },
+  "EC": {
+   "nom": "Équateur",
+   "region": "005"
+  },
+  "EE": {
+   "nom": "Estonie",
+   "region": "154"
+  },
+  "EG": {
+   "nom": "Égypte",
+   "region": "015"
+  },
+  "EH": {
+   "nom": "Sahara occidental",
+   "region": "015"
+  },
+  "ER": {
+   "nom": "Érythrée",
+   "region": "014"
+  },
+  "ES": {
+   "nom": "Espagne",
+   "region": "039"
+  },
+  "ET": {
+   "nom": "Éthiopie",
+   "region": "014"
+  },
+  "FI": {
+   "nom": "Finlande",
+   "region": "154"
+  },
+  "FJ": {
+   "nom": "Fidji",
+   "region": "054"
+  },
+  "FK": {
+   "nom": "Îles Malouines",
+   "region": "005"
+  },
+  "FM": {
+   "nom": "Micronésie",
+   "region": "057"
+  },
+  "FO": {
+   "nom": "Îles Féroé",
+   "region": "154"
+  },
+  "FR": {
+   "nom": "France",
+   "region": "155"
+  },
+  "GA": {
+   "nom": "Gabon",
+   "region": "017"
+  },
+  "GB": {
+   "nom": "Royaume-Uni",
+   "court": "R.-U.",
+   "region": "154"
+  },
+  "GD": {
+   "nom": "Grenade",
+   "region": "029"
+  },
+  "GE": {
+   "nom": "Géorgie",
+   "region": "145"
+  },
+  "GF": {
+   "nom": "Guyane française",
+   "region": "005"
+  },
+  "GG": {
+   "nom": "Guernesey",
+   "region": "154"
+  },
+  "GH": {
+   "nom": "Ghana",
+   "region": "011"
+  },
+  "GI": {
+   "nom": "Gibraltar",
+   "region": "039"
+  },
+  "GL": {
+   "nom": "Groenland",
+   "region": "021"
+  },
+  "GM": {
+   "nom": "Gambie",
+   "region": "011"
+  },
+  "GN": {
+   "nom": "Guinée",
+   "region": "011"
+  },
+  "GP": {
+   "nom": "Guadeloupe",
+   "region": "029"
+  },
+  "GQ": {
+   "nom": "Guinée équatoriale",
+   "region": "017"
+  },
+  "GR": {
+   "nom": "Grèce",
+   "region": "039"
+  },
+  "GS": {
+   "nom": "Géorgie du Sud-et-les Îles Sandwich du Sud",
+   "region": "005"
+  },
+  "GT": {
+   "nom": "Guatemala",
+   "region": "013"
+  },
+  "GU": {
+   "nom": "Guam",
+   "region": "057"
+  },
+  "GW": {
+   "nom": "Guinée-Bissau",
+   "region": "011"
+  },
+  "GY": {
+   "nom": "Guyana",
+   "region": "005"
+  },
+  "HK": {
+   "nom": "R.A.S. chinoise de Hong Kong",
+   "court": "Hong Kong",
+   "region": "030"
+  },
+  "HM": {
+   "nom": "Îles Heard-et-MacDonald",
+   "region": "053"
+  },
+  "HN": {
+   "nom": "Honduras",
+   "region": "013"
+  },
+  "HR": {
+   "nom": "Croatie",
+   "region": "039"
+  },
+  "HT": {
+   "nom": "Haïti",
+   "region": "029"
+  },
+  "HU": {
+   "nom": "Hongrie",
+   "region": "151"
+  },
+  "IC": {
+   "nom": "Îles Canaries",
+   "region": "015"
+  },
+  "ID": {
+   "nom": "Indonésie",
+   "region": "035"
+  },
+  "IE": {
+   "nom": "Irlande",
+   "region": "154"
+  },
+  "IL": {
+   "nom": "Israël",
+   "region": "145"
+  },
+  "IM": {
+   "nom": "Île de Man",
+   "region": "154"
+  },
+  "IN": {
+   "nom": "Inde",
+   "region": "034"
+  },
+  "IO": {
+   "nom": "Territoire britannique de l’océan Indien",
+   "region": "014"
+  },
+  "IQ": {
+   "nom": "Irak",
+   "region": "145"
+  },
+  "IR": {
+   "nom": "Iran",
+   "region": "034"
+  },
+  "IS": {
+   "nom": "Islande",
+   "region": "154"
+  },
+  "IT": {
+   "nom": "Italie",
+   "region": "039"
+  },
+  "JE": {
+   "nom": "Jersey",
+   "region": "154"
+  },
+  "JM": {
+   "nom": "Jamaïque",
+   "region": "029"
+  },
+  "JO": {
+   "nom": "Jordanie",
+   "region": "145"
+  },
+  "JP": {
+   "nom": "Japon",
+   "region": "030"
+  },
+  "KE": {
+   "nom": "Kenya",
+   "region": "014"
+  },
+  "KG": {
+   "nom": "Kirghizstan",
+   "region": "143"
+  },
+  "KH": {
+   "nom": "Cambodge",
+   "region": "035"
+  },
+  "KI": {
+   "nom": "Kiribati",
+   "region": "057"
+  },
+  "KM": {
+   "nom": "Comores",
+   "region": "014"
+  },
+  "KN": {
+   "nom": "Saint-Christophe-et-Niévès",
+   "region": "029"
+  },
+  "KP": {
+   "nom": "Corée du Nord",
+   "region": "030"
+  },
+  "KR": {
+   "nom": "Corée du Sud",
+   "region": "030"
+  },
+  "KW": {
+   "nom": "Koweït",
+   "region": "145"
+  },
+  "KY": {
+   "nom": "Îles Caïmans",
+   "region": "029"
+  },
+  "KZ": {
+   "nom": "Kazakhstan",
+   "region": "143"
+  },
+  "LA": {
+   "nom": "Laos",
+   "region": "035"
+  },
+  "LB": {
+   "nom": "Liban",
+   "region": "145"
+  },
+  "LC": {
+   "nom": "Sainte-Lucie",
+   "region": "029"
+  },
+  "LI": {
+   "nom": "Liechtenstein",
+   "region": "155"
+  },
+  "LK": {
+   "nom": "Sri Lanka",
+   "region": "034"
+  },
+  "LR": {
+   "nom": "Liberia",
+   "region": "011"
+  },
+  "LS": {
+   "nom": "Lesotho",
+   "region": "018"
+  },
+  "LT": {
+   "nom": "Lituanie",
+   "region": "154"
+  },
+  "LU": {
+   "nom": "Luxembourg",
+   "region": "155"
+  },
+  "LV": {
+   "nom": "Lettonie",
+   "region": "154"
+  },
+  "LY": {
+   "nom": "Libye",
+   "region": "015"
+  },
+  "MA": {
+   "nom": "Maroc",
+   "region": "015"
+  },
+  "MC": {
+   "nom": "Monaco",
+   "region": "155"
+  },
+  "MD": {
+   "nom": "Moldavie",
+   "region": "151"
+  },
+  "ME": {
+   "nom": "Monténégro",
+   "region": "039"
+  },
+  "MF": {
+   "nom": "Saint-Martin",
+   "region": "029"
+  },
+  "MG": {
+   "nom": "Madagascar",
+   "region": "014"
+  },
+  "MH": {
+   "nom": "Îles Marshall",
+   "region": "057"
+  },
+  "MK": {
+   "nom": "Macédoine du Nord",
+   "region": "039"
+  },
+  "ML": {
+   "nom": "Mali",
+   "region": "011"
+  },
+  "MM": {
+   "nom": "Myanmar (Birmanie)",
+   "region": "035"
+  },
+  "MN": {
+   "nom": "Mongolie",
+   "region": "030"
+  },
+  "MO": {
+   "nom": "R.A.S. chinoise de Macao",
+   "court": "Macao",
+   "region": "030"
+  },
+  "MP": {
+   "nom": "Îles Mariannes du Nord",
+   "region": "057"
+  },
+  "MQ": {
+   "nom": "Martinique",
+   "region": "029"
+  },
+  "MR": {
+   "nom": "Mauritanie",
+   "region": "011"
+  },
+  "MS": {
+   "nom": "Montserrat",
+   "region": "029"
+  },
+  "MT": {
+   "nom": "Malte",
+   "region": "039"
+  },
+  "MU": {
+   "nom": "Maurice",
+   "region": "014"
+  },
+  "MV": {
+   "nom": "Maldives",
+   "region": "034"
+  },
+  "MW": {
+   "nom": "Malawi",
+   "region": "014"
+  },
+  "MX": {
+   "nom": "Mexique",
+   "region": "013"
+  },
+  "MY": {
+   "nom": "Malaisie",
+   "region": "035"
+  },
+  "MZ": {
+   "nom": "Mozambique",
+   "region": "014"
+  },
+  "NA": {
+   "nom": "Namibie",
+   "region": "018"
+  },
+  "NC": {
+   "nom": "Nouvelle-Calédonie",
+   "region": "054"
+  },
+  "NE": {
+   "nom": "Niger",
+   "region": "011"
+  },
+  "NF": {
+   "nom": "Île Norfolk",
+   "region": "053"
+  },
+  "NG": {
+   "nom": "Nigeria",
+   "region": "011"
+  },
+  "NI": {
+   "nom": "Nicaragua",
+   "region": "013"
+  },
+  "NL": {
+   "nom": "Pays-Bas",
+   "region": "155"
+  },
+  "NO": {
+   "nom": "Norvège",
+   "region": "154"
+  },
+  "NP": {
+   "nom": "Népal",
+   "region": "034"
+  },
+  "NR": {
+   "nom": "Nauru",
+   "region": "057"
+  },
+  "NU": {
+   "nom": "Niue",
+   "region": "061"
+  },
+  "NZ": {
+   "nom": "Nouvelle-Zélande",
+   "region": "053"
+  },
+  "OM": {
+   "nom": "Oman",
+   "region": "145"
+  },
+  "PA": {
+   "nom": "Panama",
+   "region": "013"
+  },
+  "PE": {
+   "nom": "Pérou",
+   "region": "005"
+  },
+  "PF": {
+   "nom": "Polynésie française",
+   "region": "061"
+  },
+  "PG": {
+   "nom": "Papouasie-Nouvelle-Guinée",
+   "region": "054"
+  },
+  "PH": {
+   "nom": "Philippines",
+   "region": "035"
+  },
+  "PK": {
+   "nom": "Pakistan",
+   "region": "034"
+  },
+  "PL": {
+   "nom": "Pologne",
+   "region": "151"
+  },
+  "PM": {
+   "nom": "Saint-Pierre-et-Miquelon",
+   "region": "021"
+  },
+  "PN": {
+   "nom": "Îles Pitcairn",
+   "region": "061"
+  },
+  "PR": {
+   "nom": "Porto Rico",
+   "region": "029"
+  },
+  "PS": {
+   "nom": "Territoires palestiniens",
+   "court": "Palestine",
+   "region": "145"
+  },
+  "PT": {
+   "nom": "Portugal",
+   "region": "039"
+  },
+  "PW": {
+   "nom": "Palaos",
+   "region": "057"
+  },
+  "PY": {
+   "nom": "Paraguay",
+   "region": "005"
+  },
+  "QA": {
+   "nom": "Qatar",
+   "region": "145"
+  },
+  "RE": {
+   "nom": "La Réunion",
+   "region": "014"
+  },
+  "RO": {
+   "nom": "Roumanie",
+   "region": "151"
+  },
+  "RS": {
+   "nom": "Serbie",
+   "region": "039"
+  },
+  "RU": {
+   "nom": "Russie",
+   "region": "151"
+  },
+  "RW": {
+   "nom": "Rwanda",
+   "region": "014"
+  },
+  "SA": {
+   "nom": "Arabie saoudite",
+   "region": "145"
+  },
+  "SB": {
+   "nom": "Îles Salomon",
+   "region": "054"
+  },
+  "SC": {
+   "nom": "Seychelles",
+   "region": "014"
+  },
+  "SD": {
+   "nom": "Soudan",
+   "region": "015"
+  },
+  "SE": {
+   "nom": "Suède",
+   "region": "154"
+  },
+  "SG": {
+   "nom": "Singapour",
+   "region": "035"
+  },
+  "SH": {
+   "nom": "Sainte-Hélène",
+   "region": "011"
+  },
+  "SI": {
+   "nom": "Slovénie",
+   "region": "039"
+  },
+  "SJ": {
+   "nom": "Svalbard et Jan Mayen",
+   "region": "154"
+  },
+  "SK": {
+   "nom": "Slovaquie",
+   "region": "151"
+  },
+  "SL": {
+   "nom": "Sierra Leone",
+   "region": "011"
+  },
+  "SM": {
+   "nom": "Saint-Marin",
+   "region": "039"
+  },
+  "SN": {
+   "nom": "Sénégal",
+   "region": "011"
+  },
+  "SO": {
+   "nom": "Somalie",
+   "region": "014"
+  },
+  "SR": {
+   "nom": "Suriname",
+   "region": "005"
+  },
+  "SS": {
+   "nom": "Soudan du Sud",
+   "region": "014"
+  },
+  "ST": {
+   "nom": "Sao Tomé-et-Principe",
+   "region": "017"
+  },
+  "SV": {
+   "nom": "Salvador",
+   "region": "013"
+  },
+  "SX": {
+   "nom": "Saint-Martin (partie néerlandaise)",
+   "region": "029"
+  },
+  "SY": {
+   "nom": "Syrie",
+   "region": "145"
+  },
+  "SZ": {
+   "nom": "Eswatini",
+   "region": "018"
+  },
+  "TC": {
+   "nom": "Îles Turques-et-Caïques",
+   "region": "029"
+  },
+  "TD": {
+   "nom": "Tchad",
+   "region": "017"
+  },
+  "TF": {
+   "nom": "Terres australes françaises",
+   "region": "014"
+  },
+  "TG": {
+   "nom": "Togo",
+   "region": "011"
+  },
+  "TH": {
+   "nom": "Thaïlande",
+   "region": "035"
+  },
+  "TJ": {
+   "nom": "Tadjikistan",
+   "region": "143"
+  },
+  "TK": {
+   "nom": "Tokelau",
+   "region": "061"
+  },
+  "TL": {
+   "nom": "Timor oriental",
+   "region": "035"
+  },
+  "TM": {
+   "nom": "Turkménistan",
+   "region": "143"
+  },
+  "TN": {
+   "nom": "Tunisie",
+   "region": "015"
+  },
+  "TO": {
+   "nom": "Tonga",
+   "region": "061"
+  },
+  "TR": {
+   "nom": "Turquie",
+   "region": "145"
+  },
+  "TT": {
+   "nom": "Trinité-et-Tobago",
+   "region": "029"
+  },
+  "TV": {
+   "nom": "Tuvalu",
+   "region": "061"
+  },
+  "TW": {
+   "nom": "Taïwan",
+   "region": "030"
+  },
+  "TZ": {
+   "nom": "Tanzanie",
+   "region": "014"
+  },
+  "UA": {
+   "nom": "Ukraine",
+   "region": "151"
+  },
+  "UG": {
+   "nom": "Ouganda",
+   "region": "014"
+  },
+  "UM": {
+   "nom": "Îles mineures éloignées des États-Unis",
+   "region": "057"
+  },
+  "US": {
+   "nom": "États-Unis",
+   "court": "É.-U.",
+   "region": "021"
+  },
+  "UY": {
+   "nom": "Uruguay",
+   "region": "005"
+  },
+  "UZ": {
+   "nom": "Ouzbékistan",
+   "region": "143"
+  },
+  "VA": {
+   "nom": "État de la Cité du Vatican",
+   "region": "039"
+  },
+  "VC": {
+   "nom": "Saint-Vincent-et-les Grenadines",
+   "region": "029"
+  },
+  "VE": {
+   "nom": "Venezuela",
+   "region": "005"
+  },
+  "VG": {
+   "nom": "Îles Vierges britanniques",
+   "region": "029"
+  },
+  "VI": {
+   "nom": "Îles Vierges des États-Unis",
+   "region": "029"
+  },
+  "VN": {
+   "nom": "Viêt Nam",
+   "region": "035"
+  },
+  "VU": {
+   "nom": "Vanuatu",
+   "region": "054"
+  },
+  "WF": {
+   "nom": "Wallis-et-Futuna",
+   "region": "061"
+  },
+  "WS": {
+   "nom": "Samoa",
+   "region": "061"
+  },
+  "XK": {
+   "nom": "Kosovo",
+   "region": "039"
+  },
+  "YE": {
+   "nom": "Yémen",
+   "region": "145"
+  },
+  "YT": {
+   "nom": "Mayotte",
+   "region": "014"
+  },
+  "ZA": {
+   "nom": "Afrique du Sud",
+   "region": "018"
+  },
+  "ZM": {
+   "nom": "Zambie",
+   "region": "014"
+  },
+  "ZW": {
+   "nom": "Zimbabwe",
+   "region": "014"
+  }
+ }
+}

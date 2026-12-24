@@ -12,11 +12,13 @@
     "preview": "vite preview",
     "types": "tsc -b",
     "test": "vitest run",
+    "donnees": "node scripts/donnees/verifier.ts",
     "test:e2e": "playwright test",
     "controle": "node scripts/controle-prive.ts --tout",
     "controle:installer": "git config core.hooksPath .githooks"
   },
   "dependencies": {
+    "@fontsource-variable/gabarito": "5.3.1",
     "d3-geo": "3.1.2",
     "d3-selection": "3.0.1",
     "d3-zoom": "3.0.1",

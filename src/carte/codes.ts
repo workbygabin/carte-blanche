@@ -1,0 +1,30 @@
+/** Code à deux lettres du jeu → code à trois lettres du fond de carte (source : Insee). */
+const CODES: Record<string, string> = {
+  DZ: 'DZA', AO: 'AGO', BJ: 'BEN', BW: 'BWA', BF: 'BFA', BI: 'BDI', CM: 'CMR', CV: 'CPV',
+  CF: 'CAF', KM: 'COM', CG: 'COG', CI: 'CIV', DJ: 'DJI', EG: 'EGY', ER: 'ERI', SZ: 'SWZ',
+  ET: 'ETH', GA: 'GAB', GM: 'GMB', GH: 'GHA', GN: 'GIN', GW: 'GNB', GQ: 'GNQ', KE: 'KEN',
+  LS: 'LSO', LR: 'LBR', LY: 'LBY', MG: 'MDG', MW: 'MWI', ML: 'MLI', MA: 'MAR', MU: 'MUS',
+  MR: 'MRT', MZ: 'MOZ', NA: 'NAM', NE: 'NER', NG: 'NGA', UG: 'UGA', CD: 'COD', RW: 'RWA',
+  ST: 'STP', SN: 'SEN', SC: 'SYC', SL: 'SLE', SO: 'SOM', SD: 'SDN', SS: 'SSD', TZ: 'TZA',
+  TD: 'TCD', TG: 'TGO', TN: 'TUN', ZA: 'ZAF', ZM: 'ZMB', ZW: 'ZWE', AG: 'ATG', BS: 'BHS',
+  BB: 'BRB', BZ: 'BLZ', CA: 'CAN', CR: 'CRI', CU: 'CUB', DM: 'DMA', US: 'USA', GD: 'GRD',
+  GT: 'GTM', HT: 'HTI', HN: 'HND', JM: 'JAM', MX: 'MEX', NI: 'NIC', PA: 'PAN', DO: 'DOM',
+  KN: 'KNA', LC: 'LCA', VC: 'VCT', SV: 'SLV', TT: 'TTO', AR: 'ARG', BO: 'BOL', BR: 'BRA',
+  CL: 'CHL', CO: 'COL', EC: 'ECU', GY: 'GUY', PY: 'PRY', PE: 'PER', SR: 'SUR', UY: 'URY',
+  VE: 'VEN', AF: 'AFG', SA: 'SAU', AM: 'ARM', AZ: 'AZE', BH: 'BHR', BD: 'BGD', BT: 'BTN',
+  MM: 'MMR', BN: 'BRN', KH: 'KHM', CN: 'CHN', CY: 'CYP', KP: 'PRK', KR: 'KOR', AE: 'ARE',
+  GE: 'GEO', IN: 'IND', ID: 'IDN', IQ: 'IRQ', IR: 'IRN', IL: 'ISR', JP: 'JPN', JO: 'JOR',
+  KZ: 'KAZ', KG: 'KGZ', KW: 'KWT', LA: 'LAO', LB: 'LBN', MY: 'MYS', MV: 'MDV', MN: 'MNG',
+  NP: 'NPL', OM: 'OMN', UZ: 'UZB', PK: 'PAK', PS: 'PSE', PH: 'PHL', QA: 'QAT', SG: 'SGP',
+  LK: 'LKA', SY: 'SYR', TJ: 'TJK', TH: 'THA', TL: 'TLS', TM: 'TKM', TR: 'TUR', VN: 'VNM',
+  YE: 'YEM', AL: 'ALB', DE: 'DEU', AD: 'AND', AT: 'AUT', BE: 'BEL', BY: 'BLR', BA: 'BIH',
+  BG: 'BGR', HR: 'HRV', DK: 'DNK', ES: 'ESP', EE: 'EST', FI: 'FIN', FR: 'FRA', GR: 'GRC',
+  HU: 'HUN', IE: 'IRL', IS: 'ISL', IT: 'ITA', LV: 'LVA', LI: 'LIE', LT: 'LTU', LU: 'LUX',
+  MK: 'MKD', MT: 'MLT', MD: 'MDA', MC: 'MCO', ME: 'MNE', NO: 'NOR', NL: 'NLD', PL: 'POL',
+  PT: 'PRT', RO: 'ROU', GB: 'GBR', RU: 'RUS', SM: 'SMR', RS: 'SRB', SK: 'SVK', SI: 'SVN',
+  SE: 'SWE', CH: 'CHE', CZ: 'CZE', UA: 'UKR', VA: 'VAT', AU: 'AUS', FJ: 'FJI', KI: 'KIR',
+  MH: 'MHL', FM: 'FSM', NR: 'NRU', NZ: 'NZL', PW: 'PLW', PG: 'PNG', SB: 'SLB', WS: 'WSM',
+  TO: 'TON', TV: 'TUV', VU: 'VUT',
+}
+
+export default CODES

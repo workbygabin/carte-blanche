@@ -20,5 +20,5 @@
     "skipLibCheck": true
   },
   "include": ["src", "donnees"],
-  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "donnees/**/*.test.ts"]
 }

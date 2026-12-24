@@ -1,0 +1,1473 @@
+{
+ "AD": {
+  "pays": "Andorre",
+  "capitales": [
+   "Andorre-la-Vieille"
+  ]
+ },
+ "AE": {
+  "pays": "Émirats arabes unis",
+  "capitales": [
+   "Abou Dabi"
+  ]
+ },
+ "AF": {
+  "pays": "Afghanistan",
+  "capitales": [
+   "Kaboul"
+  ]
+ },
+ "AG": {
+  "pays": "Antigua-et-Barbuda",
+  "capitales": [
+   "Saint John's"
+  ]
+ },
+ "AI": {
+  "pays": "Anguilla",
+  "capitales": [
+   "The Valley"
+  ]
+ },
+ "AL": {
+  "pays": "Albanie",
+  "capitales": [
+   "Tirana"
+  ]
+ },
+ "AM": {
+  "pays": "Arménie",
+  "capitales": [
+   "Erevan"
+  ]
+ },
+ "AN": {
+  "pays": "Antilles néerlandaises",
+  "capitales": [
+   "Willemstad"
+  ]
+ },
+ "AO": {
+  "pays": "Angola",
+  "capitales": [
+   "Luanda"
+  ]
+ },
+ "AR": {
+  "pays": "Argentine",
+  "capitales": [
+   "Buenos Aires"
+  ]
+ },
+ "AS": {
+  "pays": "Samoa américaines",
+  "capitales": [
+   "Pago Pago"
+  ]
+ },
+ "AT": {
+  "pays": "Autriche",
+  "capitales": [
+   "Vienne"
+  ]
+ },
+ "AU": {
+  "pays": "Australie",
+  "capitales": [
+   "Canberra *"
+  ]
+ },
+ "AW": {
+  "pays": "Aruba",
+  "capitales": [
+   "Oranjestad"
+  ]
+ },
+ "AX": {
+  "pays": "Åland",
+  "capitales": [
+   "Mariehamn"
+  ]
+ },
+ "AZ": {
+  "pays": "Azerbaïdjan",
+  "capitales": [
+   "Bakou"
+  ]
+ },
+ "BA": {
+  "pays": "Bosnie-Herzégovine",
+  "capitales": [
+   "Sarajevo"
+  ]
+ },
+ "BB": {
+  "pays": "Barbade",
+  "capitales": [
+   "Bridgetown"
+  ]
+ },
+ "BD": {
+  "pays": "Bangladesh",
+  "capitales": [
+   "Dacca"
+  ]
+ },
+ "BE": {
+  "pays": "Belgique",
+  "capitales": [
+   "Bruxelles"
+  ]
+ },
+ "BF": {
+  "pays": "Burkina Faso",
+  "capitales": [
+   "Ouagadougou"
+  ]
+ },
+ "BG": {
+  "pays": "Bulgarie",
+  "capitales": [
+   "Sofia"
+  ]
+ },
+ "BH": {
+  "pays": "Bahreïn",
+  "capitales": [
+   "Manama"
+  ]
+ },
+ "BI": {
+  "pays": "Burundi",
+  "capitales": [
+   "Gitega *"
+  ]
+ },
+ "BJ": {
+  "pays": "Bénin",
+  "capitales": [
+   "Porto-Novo *",
+   "Cotonou"
+  ]
+ },
+ "BL": {
+  "pays": "Saint-Barthélemy",
+  "capitales": [
+   "Gustavia"
+  ]
+ },
+ "BM": {
+  "pays": "Bermudes",
+  "capitales": [
+   "Hamilton"
+  ]
+ },
+ "BN": {
+  "pays": "Brunei",
+  "capitales": [
+   "Bandar Seri Begawan"
+  ]
+ },
+ "BO": {
+  "pays": "Bolivie",
+  "capitales": [
+   "Sucre",
+   "La Paz"
+  ]
+ },
+ "BR": {
+  "pays": "Brésil",
+  "capitales": [
+   "Brasilia *"
+  ]
+ },
+ "BS": {
+  "pays": "Bahamas",
+  "capitales": [
+   "Nassau"
+  ]
+ },
+ "BT": {
+  "pays": "Bhoutan",
+  "capitales": [
+   "Thimphou"
+  ]
+ },
+ "BW": {
+  "pays": "Botswana",
+  "capitales": [
+   "Gaborone"
+  ]
+ },
+ "BY": {
+  "pays": "Biélorussie",
+  "capitales": [
+   "Minsk"
+  ]
+ },
+ "BZ": {
+  "pays": "Belize",
+  "capitales": [
+   "Belmopan"
+  ]
+ },
+ "CA": {
+  "pays": "Canada",
+  "capitales": [
+   "Ottawa"
+  ]
+ },
+ "CC": {
+  "pays": "îles Cocos",
+  "capitales": [
+   "West Island"
+  ]
+ },
+ "CD": {
+  "pays": "République démocratique du Congo",
+  "capitales": [
+   "Kinshasa"
+  ]
+ },
+ "CF": {
+  "pays": "République centrafricaine",
+  "capitales": [
+   "Bangui"
+  ]
+ },
+ "CG": {
+  "pays": "République du Congo",
+  "capitales": [
+   "Brazzaville"
+  ]
+ },
+ "CH": {
+  "pays": "Suisse",
+  "capitales": [
+   "Berne *"
+  ]
+ },
+ "CI": {
+  "pays": "Côte d'Ivoire",
+  "capitales": [
+   "Yamoussoukro *"
+  ]
+ },
+ "CK": {
+  "pays": "Îles Cook",
+  "capitales": [
+   "Avarua"
+  ]
+ },
+ "CL": {
+  "pays": "Chili",
+  "capitales": [
+   "Santiago"
+  ]
+ },
+ "CM": {
+  "pays": "Cameroun",
+  "capitales": [
+   "Yaoundé"
+  ]
+ },
+ "CN": {
+  "pays": "République populaire de Chine",
+  "capitales": [
+   "Pékin"
+  ]
+ },
+ "CO": {
+  "pays": "Colombie",
+  "capitales": [
+   "Bogota"
+  ]
+ },
+ "CR": {
+  "pays": "Costa Rica",
+  "capitales": [
+   "San José"
+  ]
+ },
+ "CU": {
+  "pays": "Cuba",
+  "capitales": [
+   "La Havane"
+  ]
+ },
+ "CV": {
+  "pays": "Cap-Vert",
+  "capitales": [
+   "Praia"
+  ]
+ },
+ "CW": {
+  "pays": "Curaçao",
+  "capitales": [
+   "Willemstad"
+  ]
+ },
+ "CX": {
+  "pays": "île Christmas",
+  "capitales": [
+   "Flying Fish Cove"
+  ]
+ },
+ "CY": {
+  "pays": "Chypre",
+  "capitales": [
+   "Nicosie"
+  ]
+ },
+ "CZ": {
+  "pays": "Tchéquie",
+  "capitales": [
+   "Prague"
+  ]
+ },
+ "DD": {
+  "pays": "République démocratique allemande",
+  "capitales": [
+   "Berlin-Est"
+  ]
+ },
+ "DE": {
+  "pays": "Allemagne",
+  "capitales": [
+   "Berlin",
+   "Berlin *"
+  ]
+ },
+ "DJ": {
+  "pays": "Djibouti",
+  "capitales": [
+   "Djibouti"
+  ]
+ },
+ "DK": {
+  "pays": "Danemark",
+  "capitales": [
+   "Copenhague"
+  ]
+ },
+ "DM": {
+  "pays": "Dominique",
+  "capitales": [
+   "Roseau"
+  ]
+ },
+ "DO": {
+  "pays": "République dominicaine",
+  "capitales": [
+   "Saint-Domingue"
+  ]
+ },
+ "DZ": {
+  "pays": "Algérie",
+  "capitales": [
+   "Alger"
+  ]
+ },
+ "EC": {
+  "pays": "Équateur",
+  "capitales": [
+   "Quito"
+  ]
+ },
+ "EE": {
+  "pays": "Estonie",
+  "capitales": [
+   "Tallinn"
+  ]
+ },
+ "EG": {
+  "pays": "Égypte",
+  "capitales": [
+   "Le Caire *"
+  ]
+ },
+ "ER": {
+  "pays": "Érythrée",
+  "capitales": [
+   "Asmara"
+  ]
+ },
+ "ES": {
+  "pays": "Espagne",
+  "capitales": [
+   "Madrid *"
+  ]
+ },
+ "ET": {
+  "pays": "Éthiopie",
+  "capitales": [
+   "Addis-Abeba"
+  ]
+ },
+ "FI": {
+  "pays": "Finlande",
+  "capitales": [
+   "Helsinki *"
+  ]
+ },
+ "FJ": {
+  "pays": "Fidji",
+  "capitales": [
+   "Suva"
+  ]
+ },
+ "FK": {
+  "pays": "îles Malouines",
+  "capitales": [
+   "Port Stanley"
+  ]
+ },
+ "FM": {
+  "pays": "États fédérés de Micronésie",
+  "capitales": [
+   "Palikir *"
+  ]
+ },
+ "FO": {
+  "pays": "îles Féroé",
+  "capitales": [
+   "Tórshavn"
+  ]
+ },
+ "FR": {
+  "pays": "France",
+  "capitales": [
+   "Paris *"
+  ]
+ },
+ "GA": {
+  "pays": "Gabon",
+  "capitales": [
+   "Libreville"
+  ]
+ },
+ "GB": {
+  "pays": "Royaume-Uni",
+  "capitales": [
+   "Londres"
+  ]
+ },
+ "GD": {
+  "pays": "Grenade",
+  "capitales": [
+   "Saint-Georges"
+  ]
+ },
+ "GE": {
+  "pays": "Géorgie",
+  "capitales": [
+   "Tbilissi *"
+  ]
+ },
+ "GF": {
+  "pays": "Guyane",
+  "capitales": [
+   "Cayenne"
+  ]
+ },
+ "GG": {
+  "pays": "Guernesey",
+  "capitales": [
+   "Saint-Pierre-Port"
+  ]
+ },
+ "GH": {
+  "pays": "Ghana",
+  "capitales": [
+   "Accra"
+  ]
+ },
+ "GI": {
+  "pays": "Gibraltar",
+  "capitales": [
+   "Gibraltar"
+  ]
+ },
+ "GL": {
+  "pays": "Groenland",
+  "capitales": [
+   "Nuuk"
+  ]
+ },
+ "GM": {
+  "pays": "Gambie",
+  "capitales": [
+   "Banjul"
+  ]
+ },
+ "GN": {
+  "pays": "Guinée",
+  "capitales": [
+   "Conakry"
+  ]
+ },
+ "GP": {
+  "pays": "Guadeloupe",
+  "capitales": [
+   "Basse-Terre"
+  ]
+ },
+ "GQ": {
+  "pays": "Guinée équatoriale",
+  "capitales": [
+   "Ciudad de la Paz *"
+  ]
+ },
+ "GR": {
+  "pays": "Grèce",
+  "capitales": [
+   "Athènes",
+   "Athènes *"
+  ]
+ },
+ "GS": {
+  "pays": "Géorgie du Sud-et-les Îles Sandwich du Sud",
+  "capitales": [
+   "Grytviken",
+   "King Edward Point *"
+  ]
+ },
+ "GT": {
+  "pays": "Guatemala",
+  "capitales": [
+   "Guatemala"
+  ]
+ },
+ "GU": {
+  "pays": "Guam",
+  "capitales": [
+   "Hagåtña"
+  ]
+ },
+ "GW": {
+  "pays": "Guinée-Bissau",
+  "capitales": [
+   "Bissau"
+  ]
+ },
+ "GY": {
+  "pays": "Guyana",
+  "capitales": [
+   "Georgetown"
+  ]
+ },
+ "HN": {
+  "pays": "Honduras",
+  "capitales": [
+   "Tegucigalpa"
+  ]
+ },
+ "HR": {
+  "pays": "Croatie",
+  "capitales": [
+   "Zagreb"
+  ]
+ },
+ "HT": {
+  "pays": "Haïti",
+  "capitales": [
+   "Port-au-Prince"
+  ]
+ },
+ "HU": {
+  "pays": "Hongrie",
+  "capitales": [
+   "Budapest"
+  ]
+ },
+ "ID": {
+  "pays": "Indonésie",
+  "capitales": [
+   "Jakarta *"
+  ]
+ },
+ "IE": {
+  "pays": "Irlande",
+  "capitales": [
+   "Dublin"
+  ]
+ },
+ "IL": {
+  "pays": "Israël",
+  "capitales": [
+   "Jérusalem"
+  ]
+ },
+ "IM": {
+  "pays": "Île de Man",
+  "capitales": [
+   "Douglas"
+  ]
+ },
+ "IN": {
+  "pays": "Inde",
+  "capitales": [
+   "New Delhi"
+  ]
+ },
+ "IQ": {
+  "pays": "Irak",
+  "capitales": [
+   "Bagdad"
+  ]
+ },
+ "IR": {
+  "pays": "Iran",
+  "capitales": [
+   "Téhéran"
+  ]
+ },
+ "IS": {
+  "pays": "Islande",
+  "capitales": [
+   "Reykjavik"
+  ]
+ },
+ "IT": {
+  "pays": "Italie",
+  "capitales": [
+   "Rome *"
+  ]
+ },
+ "JE": {
+  "pays": "Jersey",
+  "capitales": [
+   "Saint-Hélier"
+  ]
+ },
+ "JM": {
+  "pays": "Jamaïque",
+  "capitales": [
+   "Kingston"
+  ]
+ },
+ "JO": {
+  "pays": "Jordanie",
+  "capitales": [
+   "Amman"
+  ]
+ },
+ "JP": {
+  "pays": "Japon",
+  "capitales": [
+   "Tokyo *"
+  ]
+ },
+ "KE": {
+  "pays": "Kenya",
+  "capitales": [
+   "Nairobi"
+  ]
+ },
+ "KG": {
+  "pays": "Kirghizistan",
+  "capitales": [
+   "Bichkek"
+  ]
+ },
+ "KH": {
+  "pays": "Cambodge",
+  "capitales": [
+   "Phnom Penh"
+  ]
+ },
+ "KI": {
+  "pays": "Kiribati",
+  "capitales": [
+   "Tarawa-Sud"
+  ]
+ },
+ "KM": {
+  "pays": "Comores",
+  "capitales": [
+   "Moroni"
+  ]
+ },
+ "KN": {
+  "pays": "Saint-Christophe-et-Niévès",
+  "capitales": [
+   "Basseterre"
+  ]
+ },
+ "KP": {
+  "pays": "Corée du Nord",
+  "capitales": [
+   "Pyongyang"
+  ]
+ },
+ "KR": {
+  "pays": "Corée du Sud",
+  "capitales": [
+   "Séoul"
+  ]
+ },
+ "KW": {
+  "pays": "Koweït",
+  "capitales": [
+   "Koweït"
+  ]
+ },
+ "KY": {
+  "pays": "îles Caïmans",
+  "capitales": [
+   "George Town"
+  ]
+ },
+ "KZ": {
+  "pays": "Kazakhstan",
+  "capitales": [
+   "Astana *"
+  ]
+ },
+ "LA": {
+  "pays": "Laos",
+  "capitales": [
+   "Vientiane"
+  ]
+ },
+ "LB": {
+  "pays": "Liban",
+  "capitales": [
+   "Beyrouth"
+  ]
+ },
+ "LC": {
+  "pays": "Sainte-Lucie",
+  "capitales": [
+   "Castries"
+  ]
+ },
+ "LI": {
+  "pays": "Liechtenstein",
+  "capitales": [
+   "Vaduz"
+  ]
+ },
+ "LK": {
+  "pays": "Sri Lanka",
+  "capitales": [
+   "Colombo",
+   "Sri Jayawardenapura"
+  ]
+ },
+ "LR": {
+  "pays": "Liberia",
+  "capitales": [
+   "Monrovia"
+  ]
+ },
+ "LS": {
+  "pays": "Lesotho",
+  "capitales": [
+   "Maseru"
+  ]
+ },
+ "LT": {
+  "pays": "Lituanie",
+  "capitales": [
+   "Vilnius *"
+  ]
+ },
+ "LU": {
+  "pays": "Luxembourg",
+  "capitales": [
+   "Luxembourg"
+  ]
+ },
+ "LV": {
+  "pays": "Lettonie",
+  "capitales": [
+   "Riga"
+  ]
+ },
+ "LY": {
+  "pays": "Libye",
+  "capitales": [
+   "Tripoli"
+  ]
+ },
+ "MA": {
+  "pays": "Maroc",
+  "capitales": [
+   "Rabat"
+  ]
+ },
+ "MC": {
+  "pays": "Monaco",
+  "capitales": [
+   "Monaco"
+  ]
+ },
+ "MD": {
+  "pays": "Moldavie",
+  "capitales": [
+   "Chișinău"
+  ]
+ },
+ "ME": {
+  "pays": "Monténégro",
+  "capitales": [
+   "Podgorica"
+  ]
+ },
+ "MF": {
+  "pays": "Saint-Martin",
+  "capitales": [
+   "Marigot"
+  ]
+ },
+ "MG": {
+  "pays": "Madagascar",
+  "capitales": [
+   "Antananarivo"
+  ]
+ },
+ "MH": {
+  "pays": "Îles Marshall",
+  "capitales": [
+   "Majuro"
+  ]
+ },
+ "MK": {
+  "pays": "Macédoine du Nord",
+  "capitales": [
+   "Skopje"
+  ]
+ },
+ "ML": {
+  "pays": "Mali",
+  "capitales": [
+   "Bamako"
+  ]
+ },
+ "MM": {
+  "pays": "Birmanie",
+  "capitales": [
+   "Naypyidaw *"
+  ]
+ },
+ "MN": {
+  "pays": "Mongolie",
+  "capitales": [
+   "Oulan-Bator"
+  ]
+ },
+ "MP": {
+  "pays": "îles Mariannes du Nord",
+  "capitales": [
+   "Saïpan"
+  ]
+ },
+ "MQ": {
+  "pays": "Martinique",
+  "capitales": [
+   "Fort-de-France"
+  ]
+ },
+ "MR": {
+  "pays": "Mauritanie",
+  "capitales": [
+   "Nouakchott"
+  ]
+ },
+ "MS": {
+  "pays": "Montserrat",
+  "capitales": [
+   "Brades",
+   "Plymouth"
+  ]
+ },
+ "MT": {
+  "pays": "Malte",
+  "capitales": [
+   "La Valette"
+  ]
+ },
+ "MU": {
+  "pays": "Maurice",
+  "capitales": [
+   "Port-Louis"
+  ]
+ },
+ "MV": {
+  "pays": "Maldives",
+  "capitales": [
+   "Malé"
+  ]
+ },
+ "MW": {
+  "pays": "Malawi",
+  "capitales": [
+   "Lilongwe *"
+  ]
+ },
+ "MX": {
+  "pays": "Mexique",
+  "capitales": [
+   "Mexico"
+  ]
+ },
+ "MY": {
+  "pays": "Malaisie",
+  "capitales": [
+   "Putrajaya",
+   "Kuala Lumpur *"
+  ]
+ },
+ "MZ": {
+  "pays": "Mozambique",
+  "capitales": [
+   "Maputo"
+  ]
+ },
+ "NA": {
+  "pays": "Namibie",
+  "capitales": [
+   "Windhoek"
+  ]
+ },
+ "NC": {
+  "pays": "Nouvelle-Calédonie",
+  "capitales": [
+   "Nouméa"
+  ]
+ },
+ "NE": {
+  "pays": "Niger",
+  "capitales": [
+   "Niamey"
+  ]
+ },
+ "NF": {
+  "pays": "île Norfolk",
+  "capitales": [
+   "Kingston"
+  ]
+ },
+ "NG": {
+  "pays": "Nigeria",
+  "capitales": [
+   "Abuja *"
+  ]
+ },
+ "NI": {
+  "pays": "Nicaragua",
+  "capitales": [
+   "Managua"
+  ]
+ },
+ "NL": {
+  "pays": "Royaume des Pays-Bas",
+  "capitales": [
+   "Amsterdam"
+  ]
+ },
+ "NP": {
+  "pays": "Népal",
+  "capitales": [
+   "Katmandou"
+  ]
+ },
+ "NR": {
+  "pays": "Nauru",
+  "capitales": [
+   "Yaren"
+  ]
+ },
+ "NU": {
+  "pays": "Niue",
+  "capitales": [
+   "Alofi"
+  ]
+ },
+ "NZ": {
+  "pays": "Nouvelle-Zélande",
+  "capitales": [
+   "Wellington *"
+  ]
+ },
+ "OM": {
+  "pays": "Oman",
+  "capitales": [
+   "Mascate"
+  ]
+ },
+ "PA": {
+  "pays": "Panama",
+  "capitales": [
+   "Panama"
+  ]
+ },
+ "PC": {
+  "pays": "territoire sous tutelle des îles du Pacifique",
+  "capitales": [
+   "Saïpan"
+  ]
+ },
+ "PE": {
+  "pays": "Pérou",
+  "capitales": [
+   "Lima"
+  ]
+ },
+ "PF": {
+  "pays": "Polynésie française",
+  "capitales": [
+   "Papeete"
+  ]
+ },
+ "PG": {
+  "pays": "Papouasie-Nouvelle-Guinée",
+  "capitales": [
+   "Port Moresby"
+  ]
+ },
+ "PH": {
+  "pays": "Philippines",
+  "capitales": [
+   "Manille"
+  ]
+ },
+ "PK": {
+  "pays": "Pakistan",
+  "capitales": [
+   "Islamabad *"
+  ]
+ },
+ "PL": {
+  "pays": "Pologne",
+  "capitales": [
+   "Varsovie *"
+  ]
+ },
+ "PM": {
+  "pays": "Saint-Pierre-et-Miquelon",
+  "capitales": [
+   "Saint-Pierre"
+  ]
+ },
+ "PN": {
+  "pays": "îles Pitcairn",
+  "capitales": [
+   "Adamstown"
+  ]
+ },
+ "PR": {
+  "pays": "Porto Rico",
+  "capitales": [
+   "San Juan"
+  ]
+ },
+ "PS": {
+  "pays": "État de Palestine",
+  "capitales": [
+   "Jérusalem-Est",
+   "Ramallah"
+  ]
+ },
+ "PT": {
+  "pays": "Portugal",
+  "capitales": [
+   "Lisbonne *"
+  ]
+ },
+ "PW": {
+  "pays": "Palaos",
+  "capitales": [
+   "Ngerulmud *"
+  ]
+ },
+ "PY": {
+  "pays": "Paraguay",
+  "capitales": [
+   "Asuncion"
+  ]
+ },
+ "QA": {
+  "pays": "Qatar",
+  "capitales": [
+   "Doha"
+  ]
+ },
+ "RE": {
+  "pays": "La Réunion",
+  "capitales": [
+   "Saint-Denis"
+  ]
+ },
+ "RO": {
+  "pays": "Roumanie",
+  "capitales": [
+   "Bucarest"
+  ]
+ },
+ "RS": {
+  "pays": "Serbie",
+  "capitales": [
+   "Belgrade"
+  ]
+ },
+ "RU": {
+  "pays": "Russie",
+  "capitales": [
+   "Moscou"
+  ]
+ },
+ "RW": {
+  "pays": "Rwanda",
+  "capitales": [
+   "Kigali"
+  ]
+ },
+ "SA": {
+  "pays": "Arabie saoudite",
+  "capitales": [
+   "Riyad *"
+  ]
+ },
+ "SB": {
+  "pays": "Îles Salomon",
+  "capitales": [
+   "Honiara"
+  ]
+ },
+ "SC": {
+  "pays": "Seychelles",
+  "capitales": [
+   "Victoria"
+  ]
+ },
+ "SD": {
+  "pays": "Soudan",
+  "capitales": [
+   "Khartoum"
+  ]
+ },
+ "SE": {
+  "pays": "Suède",
+  "capitales": [
+   "Stockholm"
+  ]
+ },
+ "SG": {
+  "pays": "Singapour",
+  "capitales": [
+   "Singapour"
+  ]
+ },
+ "SH": {
+  "pays": "Sainte-Hélène, Ascension et Tristan da Cunha",
+  "capitales": [
+   "Jamestown"
+  ]
+ },
+ "SI": {
+  "pays": "Slovénie",
+  "capitales": [
+   "Ljubljana"
+  ]
+ },
+ "SK": {
+  "pays": "Slovaquie",
+  "capitales": [
+   "Bratislava"
+  ]
+ },
+ "SL": {
+  "pays": "Sierra Leone",
+  "capitales": [
+   "Freetown"
+  ]
+ },
+ "SM": {
+  "pays": "Saint-Marin",
+  "capitales": [
+   "Saint-Marin"
+  ]
+ },
+ "SN": {
+  "pays": "Sénégal",
+  "capitales": [
+   "Dakar"
+  ]
+ },
+ "SO": {
+  "pays": "Somalie",
+  "capitales": [
+   "Mogadiscio"
+  ]
+ },
+ "SR": {
+  "pays": "Suriname",
+  "capitales": [
+   "Paramaribo"
+  ]
+ },
+ "SS": {
+  "pays": "Soudan du Sud",
+  "capitales": [
+   "Djouba"
+  ]
+ },
+ "ST": {
+  "pays": "Sao Tomé-et-Principe",
+  "capitales": [
+   "São Tomé"
+  ]
+ },
+ "SV": {
+  "pays": "Salvador",
+  "capitales": [
+   "San Salvador"
+  ]
+ },
+ "SX": {
+  "pays": "Saint-Martin",
+  "capitales": [
+   "Philipsburg"
+  ]
+ },
+ "SY": {
+  "pays": "Syrie",
+  "capitales": [
+   "Damas"
+  ]
+ },
+ "SZ": {
+  "pays": "Eswatini",
+  "capitales": [
+   "Mbabane",
+   "Lobamba"
+  ]
+ },
+ "TA": {
+  "pays": "Île Tristan da Cunha",
+  "capitales": [
+   "Edinburgh of the Seven Seas"
+  ]
+ },
+ "TC": {
+  "pays": "Îles Turques et Caïques",
+  "capitales": [
+   "Cockburn Town"
+  ]
+ },
+ "TD": {
+  "pays": "Tchad",
+  "capitales": [
+   "N'Djaména"
+  ]
+ },
+ "TF": {
+  "pays": "Terres australes et antarctiques françaises",
+  "capitales": [
+   "Port-aux-Français"
+  ]
+ },
+ "TG": {
+  "pays": "Togo",
+  "capitales": [
+   "Lomé"
+  ]
+ },
+ "TH": {
+  "pays": "Thaïlande",
+  "capitales": [
+   "Bangkok"
+  ]
+ },
+ "TJ": {
+  "pays": "Tadjikistan",
+  "capitales": [
+   "Douchanbé"
+  ]
+ },
+ "TL": {
+  "pays": "Timor oriental",
+  "capitales": [
+   "Dili"
+  ]
+ },
+ "TM": {
+  "pays": "Turkménistan",
+  "capitales": [
+   "Achgabat"
+  ]
+ },
+ "TN": {
+  "pays": "Tunisie",
+  "capitales": [
+   "Tunis"
+  ]
+ },
+ "TO": {
+  "pays": "Tonga",
+  "capitales": [
+   "Nukuʻalofa"
+  ]
+ },
+ "TR": {
+  "pays": "Turquie",
+  "capitales": [
+   "Ankara"
+  ]
+ },
+ "TT": {
+  "pays": "Trinité-et-Tobago",
+  "capitales": [
+   "Port-d'Espagne"
+  ]
+ },
+ "TV": {
+  "pays": "Tuvalu",
+  "capitales": [
+   "Funafuti"
+  ]
+ },
+ "TW": {
+  "pays": "Taïwan",
+  "capitales": [
+   "Taipei *"
+  ]
+ },
+ "TZ": {
+  "pays": "Tanzanie",
+  "capitales": [
+   "Dodoma *"
+  ]
+ },
+ "UA": {
+  "pays": "Ukraine",
+  "capitales": [
+   "Kiev"
+  ]
+ },
+ "UG": {
+  "pays": "Ouganda",
+  "capitales": [
+   "Kampala"
+  ]
+ },
+ "US": {
+  "pays": "États-Unis",
+  "capitales": [
+   "Washington *"
+  ]
+ },
+ "UY": {
+  "pays": "Uruguay",
+  "capitales": [
+   "Montevideo"
+  ]
+ },
+ "UZ": {
+  "pays": "Ouzbékistan",
+  "capitales": [
+   "Tachkent"
+  ]
+ },
+ "VA": {
+  "pays": "Vatican",
+  "capitales": [
+   "Vatican"
+  ]
+ },
+ "VC": {
+  "pays": "Saint-Vincent-et-les-Grenadines",
+  "capitales": [
+   "Kingstown"
+  ]
+ },
+ "VE": {
+  "pays": "Venezuela",
+  "capitales": [
+   "Caracas"
+  ]
+ },
+ "VG": {
+  "pays": "îles Vierges britanniques",
+  "capitales": [
+   "Road Town"
+  ]
+ },
+ "VI": {
+  "pays": "îles Vierges des États-Unis",
+  "capitales": [
+   "Charlotte-Amélie"
+  ]
+ },
+ "VN": {
+  "pays": "Vietnam",
+  "capitales": [
+   "Hanoï"
+  ]
+ },
+ "VU": {
+  "pays": "Vanuatu",
+  "capitales": [
+   "Port-Vila"
+  ]
+ },
+ "WF": {
+  "pays": "Wallis-et-Futuna",
+  "capitales": [
+   "Mata Utu"
+  ]
+ },
+ "WS": {
+  "pays": "Samoa",
+  "capitales": [
+   "Apia"
+  ]
+ },
+ "XK": {
+  "pays": "Kosovo",
+  "capitales": [
+   "Pristina"
+  ]
+ },
+ "YE": {
+  "pays": "Yémen",
+  "capitales": [
+   "Sanaa",
+   "Aden"
+  ]
+ },
+ "YT": {
+  "pays": "Mayotte",
+  "capitales": [
+   "Mamoudzou"
+  ]
+ },
+ "YU": {
+  "pays": "Yougoslavie",
+  "capitales": [
+   "Belgrade"
+  ]
+ },
+ "ZA": {
+  "pays": "Afrique du Sud",
+  "capitales": [
+   "Le Cap",
+   "Pretoria",
+   "Bloemfontein"
+  ]
+ },
+ "ZM": {
+  "pays": "Zambie",
+  "capitales": [
+   "Lusaka"
+  ]
+ },
+ "ZW": {
+  "pays": "Zimbabwe",
+  "capitales": [
+   "Harare"
+  ]
+ }
+}

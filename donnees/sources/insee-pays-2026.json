@@ -1,0 +1,1562 @@
+[
+ {
+  "code": "AD",
+  "a3": "AND",
+  "cog": "99130",
+  "actuel": "1",
+  "nom": "Andorre",
+  "long": "Principauté d’Andorre"
+ },
+ {
+  "code": "AE",
+  "a3": "ARE",
+  "cog": "99247",
+  "actuel": "1",
+  "nom": "Émirats arabes unis",
+  "long": "Émirats arabes unis"
+ },
+ {
+  "code": "AF",
+  "a3": "AFG",
+  "cog": "99212",
+  "actuel": "1",
+  "nom": "Afghanistan",
+  "long": "République islamique d’Afghanistan"
+ },
+ {
+  "code": "AG",
+  "a3": "ATG",
+  "cog": "99441",
+  "actuel": "1",
+  "nom": "Antigua-et-Barbuda",
+  "long": "Antigua-et-Barbuda"
+ },
+ {
+  "code": "AL",
+  "a3": "ALB",
+  "cog": "99125",
+  "actuel": "1",
+  "nom": "Albanie",
+  "long": "République d’Albanie"
+ },
+ {
+  "code": "AM",
+  "a3": "ARM",
+  "cog": "99252",
+  "actuel": "1",
+  "nom": "Arménie",
+  "long": "République d’Arménie"
+ },
+ {
+  "code": "AO",
+  "a3": "AGO",
+  "cog": "99395",
+  "actuel": "1",
+  "nom": "Angola",
+  "long": "République d’Angola"
+ },
+ {
+  "code": "AR",
+  "a3": "ARG",
+  "cog": "99415",
+  "actuel": "1",
+  "nom": "Argentine",
+  "long": "République argentine"
+ },
+ {
+  "code": "AT",
+  "a3": "AUT",
+  "cog": "99110",
+  "actuel": "1",
+  "nom": "Autriche",
+  "long": "République d’Autriche"
+ },
+ {
+  "code": "AU",
+  "a3": "AUS",
+  "cog": "99501",
+  "actuel": "1",
+  "nom": "Australie",
+  "long": "Commonwealth d’Australie"
+ },
+ {
+  "code": "AZ",
+  "a3": "AZE",
+  "cog": "99253",
+  "actuel": "1",
+  "nom": "Azerbaïdjan",
+  "long": "République d’Azerbaïdjan"
+ },
+ {
+  "code": "BA",
+  "a3": "BIH",
+  "cog": "99118",
+  "actuel": "1",
+  "nom": "Bosnie-Herzégovine",
+  "long": "Bosnie-Herzégovine"
+ },
+ {
+  "code": "BB",
+  "a3": "BRB",
+  "cog": "99434",
+  "actuel": "1",
+  "nom": "Barbade",
+  "long": "Barbade"
+ },
+ {
+  "code": "BD",
+  "a3": "BGD",
+  "cog": "99246",
+  "actuel": "1",
+  "nom": "Bangladesh",
+  "long": "République populaire du Bangladesh"
+ },
+ {
+  "code": "BE",
+  "a3": "BEL",
+  "cog": "99131",
+  "actuel": "1",
+  "nom": "Belgique",
+  "long": "Royaume de Belgique"
+ },
+ {
+  "code": "BF",
+  "a3": "BFA",
+  "cog": "99331",
+  "actuel": "1",
+  "nom": "Burkina",
+  "long": "Burkina Faso"
+ },
+ {
+  "code": "BG",
+  "a3": "BGR",
+  "cog": "99111",
+  "actuel": "1",
+  "nom": "Bulgarie",
+  "long": "République de Bulgarie"
+ },
+ {
+  "code": "BH",
+  "a3": "BHR",
+  "cog": "99249",
+  "actuel": "1",
+  "nom": "Bahreïn",
+  "long": "Royaume de Bahreïn"
+ },
+ {
+  "code": "BI",
+  "a3": "BDI",
+  "cog": "99321",
+  "actuel": "1",
+  "nom": "Burundi",
+  "long": "République du Burundi"
+ },
+ {
+  "code": "BJ",
+  "a3": "BEN",
+  "cog": "99327",
+  "actuel": "1",
+  "nom": "Bénin",
+  "long": "République du Bénin"
+ },
+ {
+  "code": "BN",
+  "a3": "BRN",
+  "cog": "99225",
+  "actuel": "1",
+  "nom": "Brunei",
+  "long": "Brunei Darussalam"
+ },
+ {
+  "code": "BO",
+  "a3": "BOL",
+  "cog": "99418",
+  "actuel": "1",
+  "nom": "Bolivie",
+  "long": "État plurinational de Bolivie"
+ },
+ {
+  "code": "BR",
+  "a3": "BRA",
+  "cog": "99416",
+  "actuel": "1",
+  "nom": "Brésil",
+  "long": "République fédérative du Brésil"
+ },
+ {
+  "code": "BS",
+  "a3": "BHS",
+  "cog": "99436",
+  "actuel": "1",
+  "nom": "Bahamas",
+  "long": "Commonwealth des Bahamas"
+ },
+ {
+  "code": "BT",
+  "a3": "BTN",
+  "cog": "99214",
+  "actuel": "1",
+  "nom": "Bhoutan",
+  "long": "Royaume du Bhoutan"
+ },
+ {
+  "code": "BW",
+  "a3": "BWA",
+  "cog": "99347",
+  "actuel": "1",
+  "nom": "Botswana",
+  "long": "République du Botswana"
+ },
+ {
+  "code": "BY",
+  "a3": "BLR",
+  "cog": "99148",
+  "actuel": "1",
+  "nom": "Biélorussie",
+  "long": "République de Biélorussie"
+ },
+ {
+  "code": "BZ",
+  "a3": "BLZ",
+  "cog": "99429",
+  "actuel": "1",
+  "nom": "Bélize",
+  "long": "Bélize"
+ },
+ {
+  "code": "CA",
+  "a3": "CAN",
+  "cog": "99401",
+  "actuel": "1",
+  "nom": "Canada",
+  "long": "Canada"
+ },
+ {
+  "code": "CD",
+  "a3": "COD",
+  "cog": "99312",
+  "actuel": "1",
+  "nom": "République démocratique du Congo",
+  "long": "République démocratique du Congo"
+ },
+ {
+  "code": "CF",
+  "a3": "CAF",
+  "cog": "99323",
+  "actuel": "1",
+  "nom": "Centrafrique",
+  "long": "République centrafricaine"
+ },
+ {
+  "code": "CG",
+  "a3": "COG",
+  "cog": "99324",
+  "actuel": "1",
+  "nom": "Congo",
+  "long": "République du Congo"
+ },
+ {
+  "code": "CH",
+  "a3": "CHE",
+  "cog": "99140",
+  "actuel": "1",
+  "nom": "Suisse",
+  "long": "Confédération suisse"
+ },
+ {
+  "code": "CI",
+  "a3": "CIV",
+  "cog": "99326",
+  "actuel": "1",
+  "nom": "Côte d’Ivoire",
+  "long": "République de Côte d’Ivoire"
+ },
+ {
+  "code": "CL",
+  "a3": "CHL",
+  "cog": "99417",
+  "actuel": "1",
+  "nom": "Chili",
+  "long": "République du Chili"
+ },
+ {
+  "code": "CM",
+  "a3": "CMR",
+  "cog": "99322",
+  "actuel": "1",
+  "nom": "Cameroun",
+  "long": "République du Cameroun"
+ },
+ {
+  "code": "CN",
+  "a3": "CHN",
+  "cog": "99216",
+  "actuel": "1",
+  "nom": "Chine",
+  "long": "République populaire de Chine"
+ },
+ {
+  "code": "CO",
+  "a3": "COL",
+  "cog": "99419",
+  "actuel": "1",
+  "nom": "Colombie",
+  "long": "République de Colombie"
+ },
+ {
+  "code": "CR",
+  "a3": "CRI",
+  "cog": "99406",
+  "actuel": "1",
+  "nom": "Costa Rica",
+  "long": "République du Costa Rica"
+ },
+ {
+  "code": "CU",
+  "a3": "CUB",
+  "cog": "99407",
+  "actuel": "1",
+  "nom": "Cuba",
+  "long": "République de Cuba"
+ },
+ {
+  "code": "CV",
+  "a3": "CPV",
+  "cog": "99396",
+  "actuel": "1",
+  "nom": "Cap-Vert",
+  "long": "République du Cap-Vert"
+ },
+ {
+  "code": "CY",
+  "a3": "CYP",
+  "cog": "99254",
+  "actuel": "1",
+  "nom": "Chypre",
+  "long": "République de Chypre"
+ },
+ {
+  "code": "CZ",
+  "a3": "CZE",
+  "cog": "99116",
+  "actuel": "1",
+  "nom": "Tchéquie",
+  "long": "République tchèque"
+ },
+ {
+  "code": "DE",
+  "a3": "DEU",
+  "cog": "99109",
+  "actuel": "1",
+  "nom": "Allemagne",
+  "long": "République fédérale d’Allemagne"
+ },
+ {
+  "code": "DJ",
+  "a3": "DJI",
+  "cog": "99399",
+  "actuel": "1",
+  "nom": "Djibouti",
+  "long": "République de Djibouti"
+ },
+ {
+  "code": "DK",
+  "a3": "DNK",
+  "cog": "99101",
+  "actuel": "1",
+  "nom": "Danemark",
+  "long": "Royaume du Danemark"
+ },
+ {
+  "code": "DM",
+  "a3": "DMA",
+  "cog": "99438",
+  "actuel": "1",
+  "nom": "Dominique",
+  "long": "Commonwealth de Dominique"
+ },
+ {
+  "code": "DO",
+  "a3": "DOM",
+  "cog": "99408",
+  "actuel": "1",
+  "nom": "République dominicaine",
+  "long": "République dominicaine"
+ },
+ {
+  "code": "DZ",
+  "a3": "DZA",
+  "cog": "99352",
+  "actuel": "1",
+  "nom": "Algérie",
+  "long": "République algérienne démocratique et populaire"
+ },
+ {
+  "code": "EC",
+  "a3": "ECU",
+  "cog": "99420",
+  "actuel": "1",
+  "nom": "Équateur",
+  "long": "République d’Équateur"
+ },
+ {
+  "code": "EE",
+  "a3": "EST",
+  "cog": "99106",
+  "actuel": "1",
+  "nom": "Estonie",
+  "long": "République d’Estonie"
+ },
+ {
+  "code": "EG",
+  "a3": "EGY",
+  "cog": "99301",
+  "actuel": "1",
+  "nom": "Égypte",
+  "long": "République arabe d’Égypte"
+ },
+ {
+  "code": "ER",
+  "a3": "ERI",
+  "cog": "99317",
+  "actuel": "1",
+  "nom": "Érythrée",
+  "long": "État d’Érythrée"
+ },
+ {
+  "code": "ES",
+  "a3": "ESP",
+  "cog": "99134",
+  "actuel": "1",
+  "nom": "Espagne",
+  "long": "Royaume d’Espagne"
+ },
+ {
+  "code": "ET",
+  "a3": "ETH",
+  "cog": "99315",
+  "actuel": "1",
+  "nom": "Éthiopie",
+  "long": "République démocratique fédérale d’Éthiopie"
+ },
+ {
+  "code": "FI",
+  "a3": "FIN",
+  "cog": "99105",
+  "actuel": "1",
+  "nom": "Finlande",
+  "long": "République de Finlande"
+ },
+ {
+  "code": "FJ",
+  "a3": "FJI",
+  "cog": "99508",
+  "actuel": "1",
+  "nom": "Fidji",
+  "long": "République des Fidji"
+ },
+ {
+  "code": "FM",
+  "a3": "FSM",
+  "cog": "99516",
+  "actuel": "1",
+  "nom": "Micronésie",
+  "long": "États fédérés de Micronésie"
+ },
+ {
+  "code": "FR",
+  "a3": "FRA",
+  "cog": "99100",
+  "actuel": "1",
+  "nom": "France",
+  "long": "République française"
+ },
+ {
+  "code": "GA",
+  "a3": "GAB",
+  "cog": "99328",
+  "actuel": "1",
+  "nom": "Gabon",
+  "long": "République gabonaise"
+ },
+ {
+  "code": "GB",
+  "a3": "GBR",
+  "cog": "99132",
+  "actuel": "1",
+  "nom": "Royaume-Uni",
+  "long": "Royaume-Uni de Grande-Bretagne et d’Irlande du Nord"
+ },
+ {
+  "code": "GD",
+  "a3": "GRD",
+  "cog": "99435",
+  "actuel": "1",
+  "nom": "Grenade",
+  "long": "Grenade"
+ },
+ {
+  "code": "GE",
+  "a3": "GEO",
+  "cog": "99255",
+  "actuel": "1",
+  "nom": "Géorgie",
+  "long": "Géorgie"
+ },
+ {
+  "code": "GH",
+  "a3": "GHA",
+  "cog": "99329",
+  "actuel": "1",
+  "nom": "Ghana",
+  "long": "République du Ghana"
+ },
+ {
+  "code": "GM",
+  "a3": "GMB",
+  "cog": "99304",
+  "actuel": "1",
+  "nom": "Gambie",
+  "long": "République de Gambie"
+ },
+ {
+  "code": "GN",
+  "a3": "GIN",
+  "cog": "99330",
+  "actuel": "1",
+  "nom": "Guinée",
+  "long": "République de Guinée"
+ },
+ {
+  "code": "GQ",
+  "a3": "GNQ",
+  "cog": "99314",
+  "actuel": "1",
+  "nom": "Guinée équatoriale",
+  "long": "République de Guinée équatoriale"
+ },
+ {
+  "code": "GR",
+  "a3": "GRC",
+  "cog": "99126",
+  "actuel": "1",
+  "nom": "Grèce",
+  "long": "République hellénique"
+ },
+ {
+  "code": "GT",
+  "a3": "GTM",
+  "cog": "99409",
+  "actuel": "1",
+  "nom": "Guatémala",
+  "long": "République du Guatémala"
+ },
+ {
+  "code": "GW",
+  "a3": "GNB",
+  "cog": "99392",
+  "actuel": "1",
+  "nom": "Guinée-Bissao",
+  "long": "République de Guinée-Bissao"
+ },
+ {
+  "code": "GY",
+  "a3": "GUY",
+  "cog": "99428",
+  "actuel": "1",
+  "nom": "Guyana",
+  "long": "République coopérative du Guyana"
+ },
+ {
+  "code": "HN",
+  "a3": "HND",
+  "cog": "99411",
+  "actuel": "1",
+  "nom": "Honduras",
+  "long": "République du Honduras"
+ },
+ {
+  "code": "HR",
+  "a3": "HRV",
+  "cog": "99119",
+  "actuel": "1",
+  "nom": "Croatie",
+  "long": "République de Croatie"
+ },
+ {
+  "code": "HT",
+  "a3": "HTI",
+  "cog": "99410",
+  "actuel": "1",
+  "nom": "Haïti",
+  "long": "République d’Haïti"
+ },
+ {
+  "code": "HU",
+  "a3": "HUN",
+  "cog": "99112",
+  "actuel": "1",
+  "nom": "Hongrie",
+  "long": "Hongrie"
+ },
+ {
+  "code": "ID",
+  "a3": "IDN",
+  "cog": "99231",
+  "actuel": "1",
+  "nom": "Indonésie",
+  "long": "République d’Indonésie"
+ },
+ {
+  "code": "IE",
+  "a3": "IRL",
+  "cog": "99136",
+  "actuel": "1",
+  "nom": "Irlande",
+  "long": "Irlande"
+ },
+ {
+  "code": "IL",
+  "a3": "ISR",
+  "cog": "99207",
+  "actuel": "1",
+  "nom": "Israël",
+  "long": "État d’Israël"
+ },
+ {
+  "code": "IN",
+  "a3": "IND",
+  "cog": "99223",
+  "actuel": "1",
+  "nom": "Inde",
+  "long": "République de l’Inde"
+ },
+ {
+  "code": "IQ",
+  "a3": "IRQ",
+  "cog": "99203",
+  "actuel": "1",
+  "nom": "Irak",
+  "long": "République d’Irak"
+ },
+ {
+  "code": "IR",
+  "a3": "IRN",
+  "cog": "99204",
+  "actuel": "1",
+  "nom": "Iran",
+  "long": "République islamique d’Iran"
+ },
+ {
+  "code": "IS",
+  "a3": "ISL",
+  "cog": "99102",
+  "actuel": "1",
+  "nom": "Islande",
+  "long": "Islande"
+ },
+ {
+  "code": "IT",
+  "a3": "ITA",
+  "cog": "99127",
+  "actuel": "1",
+  "nom": "Italie",
+  "long": "République italienne"
+ },
+ {
+  "code": "JM",
+  "a3": "JAM",
+  "cog": "99426",
+  "actuel": "1",
+  "nom": "Jamaïque",
+  "long": "Jamaïque"
+ },
+ {
+  "code": "JO",
+  "a3": "JOR",
+  "cog": "99222",
+  "actuel": "1",
+  "nom": "Jordanie",
+  "long": "Royaume hachémite de Jordanie"
+ },
+ {
+  "code": "JP",
+  "a3": "JPN",
+  "cog": "99217",
+  "actuel": "1",
+  "nom": "Japon",
+  "long": "Japon"
+ },
+ {
+  "code": "KE",
+  "a3": "KEN",
+  "cog": "99332",
+  "actuel": "1",
+  "nom": "Kenya",
+  "long": "République du Kenya"
+ },
+ {
+  "code": "KG",
+  "a3": "KGZ",
+  "cog": "99257",
+  "actuel": "1",
+  "nom": "Kirghizstan",
+  "long": "République kirghize"
+ },
+ {
+  "code": "KH",
+  "a3": "KHM",
+  "cog": "99234",
+  "actuel": "1",
+  "nom": "Cambodge",
+  "long": "Royaume du Cambodge"
+ },
+ {
+  "code": "KI",
+  "a3": "KIR",
+  "cog": "99513",
+  "actuel": "1",
+  "nom": "Kiribati",
+  "long": "République des Kiribati"
+ },
+ {
+  "code": "KM",
+  "a3": "COM",
+  "cog": "99397",
+  "actuel": "1",
+  "nom": "Comores",
+  "long": "Union des Comores"
+ },
+ {
+  "code": "KN",
+  "a3": "KNA",
+  "cog": "99442",
+  "actuel": "1",
+  "nom": "Saint-Christophe-et-Niévès",
+  "long": "Fédération de Saint-Christophe-et-Niévès"
+ },
+ {
+  "code": "KP",
+  "a3": "PRK",
+  "cog": "99238",
+  "actuel": "1",
+  "nom": "Corée du Nord",
+  "long": "République populaire démocratique de Corée"
+ },
+ {
+  "code": "KR",
+  "a3": "KOR",
+  "cog": "99239",
+  "actuel": "1",
+  "nom": "Corée du Sud",
+  "long": "République de Corée"
+ },
+ {
+  "code": "KW",
+  "a3": "KWT",
+  "cog": "99240",
+  "actuel": "1",
+  "nom": "Koweït",
+  "long": "État du Koweït"
+ },
+ {
+  "code": "KZ",
+  "a3": "KAZ",
+  "cog": "99256",
+  "actuel": "1",
+  "nom": "Kazakhstan",
+  "long": "République du Kazakhstan"
+ },
+ {
+  "code": "LA",
+  "a3": "LAO",
+  "cog": "99241",
+  "actuel": "1",
+  "nom": "Laos",
+  "long": "République démocratique populaire lao"
+ },
+ {
+  "code": "LB",
+  "a3": "LBN",
+  "cog": "99205",
+  "actuel": "1",
+  "nom": "Liban",
+  "long": "République libanaise"
+ },
+ {
+  "code": "LC",
+  "a3": "LCA",
+  "cog": "99439",
+  "actuel": "1",
+  "nom": "Sainte-Lucie",
+  "long": "Sainte-Lucie"
+ },
+ {
+  "code": "LI",
+  "a3": "LIE",
+  "cog": "99113",
+  "actuel": "1",
+  "nom": "Liechtenstein",
+  "long": "Principauté du Liechtenstein"
+ },
+ {
+  "code": "LK",
+  "a3": "LKA",
+  "cog": "99235",
+  "actuel": "1",
+  "nom": "Sri Lanka",
+  "long": "République démocratique socialiste du Sri Lanka"
+ },
+ {
+  "code": "LR",
+  "a3": "LBR",
+  "cog": "99302",
+  "actuel": "1",
+  "nom": "Libéria",
+  "long": "République du Libéria"
+ },
+ {
+  "code": "LS",
+  "a3": "LSO",
+  "cog": "99348",
+  "actuel": "1",
+  "nom": "Lesotho",
+  "long": "Royaume du Lesotho"
+ },
+ {
+  "code": "LT",
+  "a3": "LTU",
+  "cog": "99108",
+  "actuel": "1",
+  "nom": "Lituanie",
+  "long": "République de Lituanie"
+ },
+ {
+  "code": "LU",
+  "a3": "LUX",
+  "cog": "99137",
+  "actuel": "1",
+  "nom": "Luxembourg",
+  "long": "Grand-Duché du Luxembourg"
+ },
+ {
+  "code": "LV",
+  "a3": "LVA",
+  "cog": "99107",
+  "actuel": "1",
+  "nom": "Lettonie",
+  "long": "République de Lettonie"
+ },
+ {
+  "code": "LY",
+  "a3": "LBY",
+  "cog": "99316",
+  "actuel": "1",
+  "nom": "Libye",
+  "long": "État de Libye"
+ },
+ {
+  "code": "MA",
+  "a3": "MAR",
+  "cog": "99350",
+  "actuel": "1",
+  "nom": "Maroc",
+  "long": "Royaume du Maroc"
+ },
+ {
+  "code": "MC",
+  "a3": "MCO",
+  "cog": "99138",
+  "actuel": "1",
+  "nom": "Monaco",
+  "long": "Principauté de Monaco"
+ },
+ {
+  "code": "MD",
+  "a3": "MDA",
+  "cog": "99151",
+  "actuel": "1",
+  "nom": "Moldavie",
+  "long": "République de Moldavie"
+ },
+ {
+  "code": "ME",
+  "a3": "MNE",
+  "cog": "99120",
+  "actuel": "1",
+  "nom": "Monténégro",
+  "long": "Monténégro"
+ },
+ {
+  "code": "MG",
+  "a3": "MDG",
+  "cog": "99333",
+  "actuel": "1",
+  "nom": "Madagascar",
+  "long": "République de Madagascar"
+ },
+ {
+  "code": "MH",
+  "a3": "MHL",
+  "cog": "99515",
+  "actuel": "1",
+  "nom": "Marshall",
+  "long": "République des îles Marshall"
+ },
+ {
+  "code": "MK",
+  "a3": "MKD",
+  "cog": "99156",
+  "actuel": "1",
+  "nom": "Macédoine du Nord",
+  "long": "République de Macédoine du Nord"
+ },
+ {
+  "code": "ML",
+  "a3": "MLI",
+  "cog": "99335",
+  "actuel": "1",
+  "nom": "Mali",
+  "long": "République du Mali"
+ },
+ {
+  "code": "MM",
+  "a3": "MMR",
+  "cog": "99224",
+  "actuel": "1",
+  "nom": "Birmanie",
+  "long": "République de l’Union de Birmanie"
+ },
+ {
+  "code": "MN",
+  "a3": "MNG",
+  "cog": "99242",
+  "actuel": "1",
+  "nom": "Mongolie",
+  "long": "Mongolie"
+ },
+ {
+  "code": "MR",
+  "a3": "MRT",
+  "cog": "99336",
+  "actuel": "1",
+  "nom": "Mauritanie",
+  "long": "République islamique de Mauritanie"
+ },
+ {
+  "code": "MT",
+  "a3": "MLT",
+  "cog": "99144",
+  "actuel": "1",
+  "nom": "Malte",
+  "long": "République de Malte"
+ },
+ {
+  "code": "MU",
+  "a3": "MUS",
+  "cog": "99390",
+  "actuel": "1",
+  "nom": "Maurice",
+  "long": "République de Maurice"
+ },
+ {
+  "code": "MV",
+  "a3": "MDV",
+  "cog": "99229",
+  "actuel": "1",
+  "nom": "Maldives",
+  "long": "République des Maldives"
+ },
+ {
+  "code": "MW",
+  "a3": "MWI",
+  "cog": "99334",
+  "actuel": "1",
+  "nom": "Malawi",
+  "long": "République du Malawi"
+ },
+ {
+  "code": "MX",
+  "a3": "MEX",
+  "cog": "99405",
+  "actuel": "1",
+  "nom": "Mexique",
+  "long": "États-Unis du Mexique"
+ },
+ {
+  "code": "MY",
+  "a3": "MYS",
+  "cog": "99227",
+  "actuel": "1",
+  "nom": "Malaisie",
+  "long": "Malaisie"
+ },
+ {
+  "code": "MZ",
+  "a3": "MOZ",
+  "cog": "99393",
+  "actuel": "1",
+  "nom": "Mozambique",
+  "long": "République du Mozambique"
+ },
+ {
+  "code": "NA",
+  "a3": "NAM",
+  "cog": "99311",
+  "actuel": "1",
+  "nom": "Namibie",
+  "long": "République de Namibie"
+ },
+ {
+  "code": "NE",
+  "a3": "NER",
+  "cog": "99337",
+  "actuel": "1",
+  "nom": "Niger",
+  "long": "République du Niger"
+ },
+ {
+  "code": "NG",
+  "a3": "NGA",
+  "cog": "99338",
+  "actuel": "1",
+  "nom": "Nigéria",
+  "long": "République fédérale du Nigéria"
+ },
+ {
+  "code": "NI",
+  "a3": "NIC",
+  "cog": "99412",
+  "actuel": "1",
+  "nom": "Nicaragua",
+  "long": "République du Nicaragua"
+ },
+ {
+  "code": "NL",
+  "a3": "NLD",
+  "cog": "99135",
+  "actuel": "1",
+  "nom": "Pays-Bas",
+  "long": "Royaume des Pays-Bas"
+ },
+ {
+  "code": "NO",
+  "a3": "NOR",
+  "cog": "99103",
+  "actuel": "1",
+  "nom": "Norvège",
+  "long": "Royaume de Norvège"
+ },
+ {
+  "code": "NP",
+  "a3": "NPL",
+  "cog": "99215",
+  "actuel": "1",
+  "nom": "Népal",
+  "long": "Népal"
+ },
+ {
+  "code": "NR",
+  "a3": "NRU",
+  "cog": "99507",
+  "actuel": "1",
+  "nom": "Nauru",
+  "long": "République de Nauru"
+ },
+ {
+  "code": "NZ",
+  "a3": "NZL",
+  "cog": "99502",
+  "actuel": "1",
+  "nom": "Nouvelle-Zélande",
+  "long": "Nouvelle-Zélande"
+ },
+ {
+  "code": "OM",
+  "a3": "OMN",
+  "cog": "99250",
+  "actuel": "1",
+  "nom": "Oman",
+  "long": "Sultanat d’Oman"
+ },
+ {
+  "code": "PA",
+  "a3": "PAN",
+  "cog": "99413",
+  "actuel": "1",
+  "nom": "Panama",
+  "long": "République du Panama"
+ },
+ {
+  "code": "PE",
+  "a3": "PER",
+  "cog": "99422",
+  "actuel": "1",
+  "nom": "Pérou",
+  "long": "République du Pérou"
+ },
+ {
+  "code": "PG",
+  "a3": "PNG",
+  "cog": "99510",
+  "actuel": "1",
+  "nom": "Papouasie-Nouvelle-Guinée",
+  "long": "État indépendant de Papouasie-Nouvelle-Guinée"
+ },
+ {
+  "code": "PH",
+  "a3": "PHL",
+  "cog": "99220",
+  "actuel": "1",
+  "nom": "Philippines",
+  "long": "République des Philippines"
+ },
+ {
+  "code": "PK",
+  "a3": "PAK",
+  "cog": "99213",
+  "actuel": "1",
+  "nom": "Pakistan",
+  "long": "République islamique du Pakistan"
+ },
+ {
+  "code": "PL",
+  "a3": "POL",
+  "cog": "99122",
+  "actuel": "1",
+  "nom": "Pologne",
+  "long": "République de Pologne"
+ },
+ {
+  "code": "PS",
+  "a3": "PSE",
+  "cog": "99261",
+  "actuel": "1",
+  "nom": "Palestine",
+  "long": "État de Palestine"
+ },
+ {
+  "code": "PT",
+  "a3": "PRT",
+  "cog": "99139",
+  "actuel": "1",
+  "nom": "Portugal",
+  "long": "République portugaise"
+ },
+ {
+  "code": "PW",
+  "a3": "PLW",
+  "cog": "99517",
+  "actuel": "1",
+  "nom": "Palaos",
+  "long": "République des Palaos"
+ },
+ {
+  "code": "PY",
+  "a3": "PRY",
+  "cog": "99421",
+  "actuel": "1",
+  "nom": "Paraguay",
+  "long": "République du Paraguay"
+ },
+ {
+  "code": "QA",
+  "a3": "QAT",
+  "cog": "99248",
+  "actuel": "1",
+  "nom": "Qatar",
+  "long": "État du Qatar"
+ },
+ {
+  "code": "RO",
+  "a3": "ROU",
+  "cog": "99114",
+  "actuel": "1",
+  "nom": "Roumanie",
+  "long": "Roumanie"
+ },
+ {
+  "code": "RS",
+  "a3": "SRB",
+  "cog": "99121",
+  "actuel": "1",
+  "nom": "Serbie",
+  "long": "République de Serbie"
+ },
+ {
+  "code": "RU",
+  "a3": "RUS",
+  "cog": "99123",
+  "actuel": "1",
+  "nom": "Russie",
+  "long": "Fédération de Russie"
+ },
+ {
+  "code": "RW",
+  "a3": "RWA",
+  "cog": "99340",
+  "actuel": "1",
+  "nom": "Rwanda",
+  "long": "République du Rwanda"
+ },
+ {
+  "code": "SA",
+  "a3": "SAU",
+  "cog": "99201",
+  "actuel": "1",
+  "nom": "Arabie saoudite",
+  "long": "Royaume d’Arabie saoudite"
+ },
+ {
+  "code": "SB",
+  "a3": "SLB",
+  "cog": "99512",
+  "actuel": "1",
+  "nom": "Salomon",
+  "long": "Îles Salomon"
+ },
+ {
+  "code": "SC",
+  "a3": "SYC",
+  "cog": "99398",
+  "actuel": "1",
+  "nom": "Seychelles",
+  "long": "République des Seychelles"
+ },
+ {
+  "code": "SD",
+  "a3": "SDN",
+  "cog": "99343",
+  "actuel": "1",
+  "nom": "Soudan",
+  "long": "République du Soudan"
+ },
+ {
+  "code": "SE",
+  "a3": "SWE",
+  "cog": "99104",
+  "actuel": "1",
+  "nom": "Suède",
+  "long": "Royaume de Suède"
+ },
+ {
+  "code": "SG",
+  "a3": "SGP",
+  "cog": "99226",
+  "actuel": "1",
+  "nom": "Singapour",
+  "long": "République de Singapour"
+ },
+ {
+  "code": "SI",
+  "a3": "SVN",
+  "cog": "99145",
+  "actuel": "1",
+  "nom": "Slovénie",
+  "long": "République de Slovénie"
+ },
+ {
+  "code": "SK",
+  "a3": "SVK",
+  "cog": "99117",
+  "actuel": "1",
+  "nom": "Slovaquie",
+  "long": "République slovaque"
+ },
+ {
+  "code": "SL",
+  "a3": "SLE",
+  "cog": "99342",
+  "actuel": "1",
+  "nom": "Sierra Leone",
+  "long": "République de Sierra Leone"
+ },
+ {
+  "code": "SM",
+  "a3": "SMR",
+  "cog": "99128",
+  "actuel": "1",
+  "nom": "Saint-Marin",
+  "long": "République de Saint-Marin"
+ },
+ {
+  "code": "SN",
+  "a3": "SEN",
+  "cog": "99341",
+  "actuel": "1",
+  "nom": "Sénégal",
+  "long": "République du Sénégal"
+ },
+ {
+  "code": "SO",
+  "a3": "SOM",
+  "cog": "99318",
+  "actuel": "1",
+  "nom": "Somalie",
+  "long": "République fédérale de Somalie"
+ },
+ {
+  "code": "SR",
+  "a3": "SUR",
+  "cog": "99437",
+  "actuel": "1",
+  "nom": "Suriname",
+  "long": "République du Suriname"
+ },
+ {
+  "code": "SS",
+  "a3": "SSD",
+  "cog": "99349",
+  "actuel": "1",
+  "nom": "Soudan du Sud",
+  "long": "République du Soudan du Sud"
+ },
+ {
+  "code": "ST",
+  "a3": "STP",
+  "cog": "99394",
+  "actuel": "1",
+  "nom": "Sao Tomé-et-Principe",
+  "long": "République démocratique de Sao Tomé-et-Principe"
+ },
+ {
+  "code": "SV",
+  "a3": "SLV",
+  "cog": "99414",
+  "actuel": "1",
+  "nom": "Salvador",
+  "long": "République du Salvador"
+ },
+ {
+  "code": "SY",
+  "a3": "SYR",
+  "cog": "99206",
+  "actuel": "1",
+  "nom": "Syrie",
+  "long": "République arabe syrienne"
+ },
+ {
+  "code": "SZ",
+  "a3": "SWZ",
+  "cog": "99391",
+  "actuel": "1",
+  "nom": "Swaziland",
+  "long": "Royaume du Swaziland"
+ },
+ {
+  "code": "TD",
+  "a3": "TCD",
+  "cog": "99344",
+  "actuel": "1",
+  "nom": "Tchad",
+  "long": "République du Tchad"
+ },
+ {
+  "code": "TG",
+  "a3": "TGO",
+  "cog": "99345",
+  "actuel": "1",
+  "nom": "Togo",
+  "long": "République togolaise"
+ },
+ {
+  "code": "TH",
+  "a3": "THA",
+  "cog": "99219",
+  "actuel": "1",
+  "nom": "Thaïlande",
+  "long": "Royaume de Thaïlande"
+ },
+ {
+  "code": "TJ",
+  "a3": "TJK",
+  "cog": "99259",
+  "actuel": "1",
+  "nom": "Tadjikistan",
+  "long": "République du Tadjikistan"
+ },
+ {
+  "code": "TL",
+  "a3": "TLS",
+  "cog": "99262",
+  "actuel": "1",
+  "nom": "Timor oriental",
+  "long": "République démocratique du Timor oriental"
+ },
+ {
+  "code": "TM",
+  "a3": "TKM",
+  "cog": "99260",
+  "actuel": "1",
+  "nom": "Turkménistan",
+  "long": "Turkménistan"
+ },
+ {
+  "code": "TN",
+  "a3": "TUN",
+  "cog": "99351",
+  "actuel": "1",
+  "nom": "Tunisie",
+  "long": "République tunisienne"
+ },
+ {
+  "code": "TO",
+  "a3": "TON",
+  "cog": "99509",
+  "actuel": "1",
+  "nom": "Tonga",
+  "long": "Royaume des Tonga"
+ },
+ {
+  "code": "TR",
+  "a3": "TUR",
+  "cog": "99208",
+  "actuel": "1",
+  "nom": "Turquie",
+  "long": "République de Turquie"
+ },
+ {
+  "code": "TT",
+  "a3": "TTO",
+  "cog": "99433",
+  "actuel": "1",
+  "nom": "Trinité-et-Tobago",
+  "long": "République de Trinité-et-Tobago"
+ },
+ {
+  "code": "TV",
+  "a3": "TUV",
+  "cog": "99511",
+  "actuel": "1",
+  "nom": "Tuvalu",
+  "long": "Tuvalu"
+ },
+ {
+  "code": "TZ",
+  "a3": "TZA",
+  "cog": "99309",
+  "actuel": "1",
+  "nom": "Tanzanie",
+  "long": "République unie de Tanzanie"
+ },
+ {
+  "code": "UA",
+  "a3": "UKR",
+  "cog": "99155",
+  "actuel": "1",
+  "nom": "Ukraine",
+  "long": "Ukraine"
+ },
+ {
+  "code": "UG",
+  "a3": "UGA",
+  "cog": "99339",
+  "actuel": "1",
+  "nom": "Ouganda",
+  "long": "République d’Ouganda"
+ },
+ {
+  "code": "US",
+  "a3": "USA",
+  "cog": "99404",
+  "actuel": "1",
+  "nom": "États-Unis",
+  "long": "États-Unis d’Amérique"
+ },
+ {
+  "code": "UY",
+  "a3": "URY",
+  "cog": "99423",
+  "actuel": "1",
+  "nom": "Uruguay",
+  "long": "République orientale de l’Uruguay"
+ },
+ {
+  "code": "UZ",
+  "a3": "UZB",
+  "cog": "99258",
+  "actuel": "1",
+  "nom": "Ouzbékistan",
+  "long": "République d’Ouzbékistan"
+ },
+ {
+  "code": "VA",
+  "a3": "VAT",
+  "cog": "99129",
+  "actuel": "1",
+  "nom": "Vatican",
+  "long": "Saint-Siège ou Vatican"
+ },
+ {
+  "code": "VC",
+  "a3": "VCT",
+  "cog": "99440",
+  "actuel": "1",
+  "nom": "Saint-Vincent-et-les-Grenadines",
+  "long": "Saint-Vincent-et-les-Grenadines"
+ },
+ {
+  "code": "VE",
+  "a3": "VEN",
+  "cog": "99424",
+  "actuel": "1",
+  "nom": "Vénézuéla",
+  "long": "République bolivarienne du Vénézuéla"
+ },
+ {
+  "code": "VN",
+  "a3": "VNM",
+  "cog": "99243",
+  "actuel": "1",
+  "nom": "Vietnam",
+  "long": "République socialiste du Vietnam"
+ },
+ {
+  "code": "VU",
+  "a3": "VUT",
+  "cog": "99514",
+  "actuel": "1",
+  "nom": "Vanuatu",
+  "long": "République du Vanuatu"
+ },
+ {
+  "code": "WS",
+  "a3": "WSM",
+  "cog": "99506",
+  "actuel": "1",
+  "nom": "Samoa",
+  "long": "État indépendant des Samoa"
+ },
+ {
+  "code": "YE",
+  "a3": "YEM",
+  "cog": "99251",
+  "actuel": "1",
+  "nom": "Yémen",
+  "long": "République du Yémen"
+ },
+ {
+  "code": "ZA",
+  "a3": "ZAF",
+  "cog": "99303",
+  "actuel": "1",
+  "nom": "Afrique du Sud",
+  "long": "République d’Afrique du Sud"
+ },
+ {
+  "code": "ZM",
+  "a3": "ZMB",
+  "cog": "99346",
+  "actuel": "1",
+  "nom": "Zambie",
+  "long": "République de Zambie"
+ },
+ {
+  "code": "ZW",
+  "a3": "ZWE",
+  "cog": "99310",
+  "actuel": "1",
+  "nom": "Zimbabwe",
+  "long": "République du Zimbabwe"
+ }
+]
