@@ -46,7 +46,7 @@ describe('outils', () => {
 describe('critères du brief', () => {
   it.each([
     ['Bresil', 'BR'], ['BRÉSIL', 'BR'], ['le brésil', 'BR'], ['USA', 'US'], ['RDC', 'CD'], ['etats unis', 'US'], ['Pays bas', 'NL'],
-  ])('accepte %s (%s)', (saisie, code) => expect(corriger(saisie, { nature: 'pays', code })).toEqual({ type: 'juste', faute: false }))
+  ])('accepte %s (%s)', (saisie, code) => expect(corriger(saisie, { nature: 'pays', code })).toEqual({ type: 'juste', nom: paysDeCode(code).nom, faute: false }))
 
   it.each([
     ['Nigeria', 'NE'], ['Niger', 'NG'], ['Iran', 'IQ'], ['Irak', 'IR'], ['Slovaquie', 'SI'], ['Slovénie', 'SK'],
@@ -63,7 +63,7 @@ describe('toutes les paires', () => {
   it('chaque nom de pays est accepté pour lui, et refusé pour les 194 autres', { timeout: 60_000 }, () => {
     for (const p of PAYS)
       for (const nom of formesPays(p.code)) {
-        expect(corriger(nom, { nature: 'pays', code: p.code }), nom).toEqual({ type: 'juste', faute: false })
+        expect(corriger(nom, { nature: 'pays', code: p.code }), nom).toEqual({ type: 'juste', nom: p.nom, faute: false })
         for (const autre of PAYS) if (autre !== p) expect(verdict(nom, 'pays', autre.code), `${nom} pour ${autre.nom}`).toBe('faux')
       }
   })
@@ -71,7 +71,8 @@ describe('toutes les paires', () => {
   it('chaque capitale est acceptée pour son pays, et refusée pour les autres', { timeout: 60_000 }, () => {
     for (const p of avecCapitale)
       for (const nom of formesCapitales(p.code)) {
-        expect(corriger(nom, { nature: 'capitale', code: p.code }), nom).toEqual({ type: 'juste', faute: false })
+        const usuel = p.capitales.find((c) => [c.nom, ...(c.variantes ?? [])].includes(nom))!.nom
+        expect(corriger(nom, { nature: 'capitale', code: p.code }), nom).toEqual({ type: 'juste', nom: usuel, faute: false })
         for (const autre of avecCapitale) if (autre !== p) expect(verdict(nom, 'capitale', autre.code), `${nom} pour ${autre.nom}`).toBe('faux')
       }
   })
@@ -162,6 +163,13 @@ YE sana, YE sanna, ZW hararre, TG lommé, TD n'djamena, TD ndjamena, TD jamena, 
 const lire = (texte: string) => texte.trim().split(/,\s*/).map((l) => [l.slice(0, 2), l.slice(3).trim()] as const)
 
 describe('fautes réalistes', () => {
+  it('rend le nom bien écrit', () => {
+    expect(corriger('kirgistan', { nature: 'pays', code: 'KG' })).toEqual({ type: 'juste', nom: 'Kirghizstan', faute: true })
+    expect(corriger('usa', { nature: 'pays', code: 'US' })).toEqual({ type: 'juste', nom: 'États-Unis', faute: false })
+    expect(corriger('pretorria', { nature: 'capitale', code: 'ZA' })).toEqual({ type: 'juste', nom: 'Pretoria', faute: true })
+    expect(corriger('Beijing', { nature: 'capitale', code: 'CN' })).toEqual({ type: 'juste', nom: 'Pékin', faute: false })
+  })
+
   it.each([
     ['pays', FAUTES_PAYS],
     ['capitale', FAUTES_CAPITALES],
@@ -225,8 +233,8 @@ describe('pièges', () => {
   it('ne pénalise pas une confusion entre deux drapeaux presque identiques', () => {
     for (const { codes, difference } of JUMEAUX)
       for (const [code, jumeau] of [codes, [...codes].reverse()]) {
-        expect(corrigerDrapeau(paysDeCode(code!).nom, code!)).toEqual({ type: 'juste', faute: false })
-        expect(corrigerDrapeau(paysDeCode(jumeau!).nom, code!)).toEqual({ type: 'neutre', message: difference })
+        expect(corrigerDrapeau(paysDeCode(code!).nom, code!)).toMatchObject({ type: 'juste', faute: false })
+        expect(corrigerDrapeau(paysDeCode(jumeau!).nom, code!)).toEqual({ type: 'neutre', confusion: jumeau, message: difference })
       }
     expect(corrigerDrapeau('roumani', 'TD').type).toBe('neutre')
     expect(corrigerDrapeau('Belgique', 'TD').type).toBe('faux')

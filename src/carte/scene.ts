@@ -1,0 +1,124 @@
+/** Une zone prête à jouer : chaque pays dessiné, son repère, et ce qui se trouve sous un point. */
+import { type GeoProjection, geoBounds, geoContains, geoPath } from 'd3-geo'
+import { ANCRES } from '../../donnees/ancres.ts'
+import { PAYS } from '../../donnees/pays.ts'
+import { continentDe } from '../../donnees/perimetre.ts'
+import { TERRITOIRES } from '../../donnees/territoires.ts'
+import a3 from './codes.ts'
+import type { Fond, Forme } from './fond.ts'
+import { kmParPixel, projectionDeZone } from './projections.ts'
+import { type Zone, ZONES } from './zones.ts'
+
+export type Point = [number, number]
+
+/** Un pays ou un territoire. Les positions sont en pixels, sur la carte sans zoom. */
+export interface Lieu {
+  a3: string
+  nom: string
+  /** Absent pour un territoire. */
+  code?: string
+  /** Vrai si c'est une réponse possible dans cette zone. */
+  interroge: boolean
+  /** Où le montrer : un point, ou plusieurs pour un archipel dispersé. */
+  points: Point[]
+  /** Diamètre du plus grand cercle qui tient dedans. */
+  epaisseur: number
+  trace: string
+}
+
+export interface Scene {
+  largeur: number
+  hauteur: number
+  /** Échelle de la carte sans zoom. */
+  km: number
+  lieux: Lieu[]
+  /** Frontières contestées, en pointillé. */
+  pointilles: string
+  parCode: Map<string, Lieu>
+  /** Le pays ou le territoire dessiné en ce point. */
+  lieuEn: (point: Point) => Lieu | undefined
+  /** Longitude et latitude d'un point. */
+  geographie: (point: Point) => Point | undefined
+}
+
+const codes = new Map(Object.entries(a3).map(([code, c]) => [c, code]))
+const noms = new Map(PAYS.map((p) => [p.code, p.nom]))
+
+/** Trouve la forme qui contient un point, sans parcourir toute la carte. */
+function chercheur(formes: Forme[]) {
+  const cadres = formes.map((forme) => ({ forme, bornes: geoBounds(forme) }))
+  return ([lon, lat]: Point) =>
+    cadres.find(({ forme, bornes: [[ouest, sud], [est, nord]] }) => {
+      if (lat < sud || lat > nord) return false
+      // Un pays à cheval sur 180° a son bord ouest à droite de son bord est.
+      const dedans = ouest <= est ? lon >= ouest && lon <= est : lon >= ouest || lon <= est
+      return dedans && geoContains(forme, [lon, lat])
+    })?.forme
+}
+const chercheurs = new WeakMap<Fond, ReturnType<typeof chercheur>>()
+
+export function construireScene(fond: Fond, projection: GeoProjection, largeur: number, hauteur: number, zone: Zone): Scene {
+  const chemin = geoPath(projection).digits(2)
+  const km = kmParPixel(projection)
+  let chercher = chercheurs.get(fond)
+  if (!chercher) chercheurs.set(fond, (chercher = chercheur(fond.pays)))
+
+  const parForme = new Map<Forme, Lieu>()
+  for (const forme of fond.pays) {
+    const trace = chemin(forme)
+    if (!trace) continue
+    const code = codes.get(forme.properties.a3)
+    const ancre = code ? ANCRES[code] : undefined
+    parForme.set(forme, {
+      a3: forme.properties.a3,
+      nom: (code && noms.get(code)) ?? TERRITOIRES[forme.properties.a3] ?? '',
+      ...(code ? { code } : {}),
+      interroge: code !== undefined && (zone === 'monde' || continentDe(code) === zone),
+      points: (ancre?.lieux ?? []).flatMap((l) => {
+        const p = projection(l)
+        return p && p[0] >= 0 && p[0] <= largeur && p[1] >= 0 && p[1] <= hauteur ? [p] : []
+      }),
+      epaisseur: (ancre?.epaisseur ?? 0) / km,
+      trace,
+    })
+  }
+  const lieux = [...parForme.values()]
+  const geographie = (point: Point) => projection.invert?.(point) ?? undefined
+  return {
+    largeur,
+    hauteur,
+    km,
+    lieux,
+    pointilles: chemin(fond.pointilles) ?? '',
+    parCode: new Map(lieux.flatMap((l) => (l.code ? [[l.code, l]] : []))),
+    geographie,
+    lieuEn(point) {
+      const position = geographie(point)
+      const forme = position && chercher(position)
+      return forme && parForme.get(forme)
+    },
+  }
+}
+
+/** Les dernières cartes dessinées : passer d'une question à l'autre ne les recalcule pas. */
+const gardees = new Map<string, Scene>()
+
+export function sceneDeZone(fond: Fond, zone: Zone, largeur: number, hauteur: number): Scene {
+  const nom = `${zone} ${largeur}×${hauteur}`
+  let scene = gardees.get(nom)
+  if (!scene) {
+    const projection = projectionDeZone(zone, largeur, hauteur, 8)
+    if (zone !== 'monde') projection.clipExtent([[-4, -4], [largeur + 4, hauteur + 4]])
+    scene = construireScene(fond, projection, largeur, hauteur, zone)
+    if (gardees.size > 2) gardees.delete(gardees.keys().next().value!)
+    gardees.set(nom, scene)
+  }
+  return scene
+}
+
+/** Pourquoi un lieu touché n'est pas une réponse possible. */
+export function horsJeu({ code, nom, interroge }: Lieu): string | undefined {
+  if (interroge) return undefined
+  const continent = code && continentDe(code)
+  return continent ? `${nom} : c’est dans la zone ${ZONES[continent].nom}.` : `${nom} : jamais demandé dans ce jeu.`
+}

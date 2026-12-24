@@ -71,10 +71,6 @@
   text-decoration-color: var(--trait);
 }
 
-.lien:hover {
-  text-decoration-color: currentcolor;
-}
-
 .bouton-rond {
   display: grid;
   place-items: center;
@@ -86,10 +82,6 @@
   border-radius: 14px;
   background: none;
   color: var(--encre-douce);
-}
-
-.bouton-rond:hover {
-  background: var(--principal-pale);
 }
 
 .icone {
@@ -126,6 +118,12 @@
 .facettes .faux {
   fill: var(--surface);
   stroke: var(--revoir-fonce);
+}
+
+/* Ni gagné, ni perdu : le contour d'une question faite, sans couleur de réussite ni d'erreur. */
+.facettes .neutre {
+  fill: var(--surface);
+  stroke: #8478d8;
 }
 
 .facettes .encours {
@@ -211,6 +209,22 @@
   opacity: 1;
 }
 
+/* Un mot sous un champ : une précision, ou ce qu'il faut corriger. */
+.aide {
+  color: var(--encre-douce);
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.aide:not(:empty) {
+  margin: 4px 0 2px;
+}
+
+.aide--alerte {
+  color: var(--revoir-encre);
+  font-weight: 700;
+}
+
 /* --- Cartes --- */
 .carte {
   display: block;
@@ -250,4 +264,15 @@
   stroke-linejoin: round;
   paint-order: stroke;
   text-anchor: middle;
+}
+
+/* Au doigt, un survol resterait affiché après le toucher. */
+@media (hover: hover) {
+  .lien:hover {
+    text-decoration-color: currentcolor;
+  }
+
+  .bouton-rond:hover {
+    background: var(--principal-pale);
+  }
 }

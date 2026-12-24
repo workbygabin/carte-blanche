@@ -1,3 +1,4 @@
+import { melanger } from './hasard.ts'
 import { type Notion, situer, type Situation, type Suivis } from './suivi.ts'
 
 /** Questions par partie : de 3 à 5 minutes. */
@@ -13,16 +14,6 @@ export interface Question {
   guidee: boolean
   /** `rappel` : pour s'entraîner, sans gain ni perte. `retour` : une erreur de cette partie, reposée. */
   role: 'revision' | 'encours' | 'nouveau' | 'rappel' | 'retour'
-}
-
-/** Mélange une copie de la liste. `hasard` renvoie un nombre entre 0 et 1. */
-export function melanger<T>(liste: readonly T[], hasard: () => number): T[] {
-  const m = [...liste]
-  for (let i = m.length - 1; i > 0; i--) {
-    const j = Math.floor(hasard() * (i + 1))
-    ;[m[i], m[j]] = [m[j]!, m[i]!]
-  }
-  return m
 }
 
 /**

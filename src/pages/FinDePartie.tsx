@@ -1,51 +1,56 @@
-import { type Zone, ZONES } from '../carte/zones.ts'
-import { type Jeu, JEUX } from '../jeux/jeux.ts'
+import { useEffect, useMemo } from 'react'
+import { paysDeCode } from '../../donnees/pays.ts'
+import { aller } from '../adresse.ts'
+import { useLancer, useSite } from '../etat.tsx'
+import { derniereSelection, nomDe, partieARelancer, partieSuivante, paysEnAttente, resultatsDe, selectionDe } from '../jeux/avancee.ts'
 import { Crans, NOMS_DES_ETATS } from '../ui/Crans.tsx'
 import { Drapeau } from '../ui/Drapeau.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
 
-interface Pays {
-  code: string
-  nom: string
-}
-
-interface Props {
-  justes: number
-  total: number
-  /** Les pays qui ont gagné un cran, rangés par nouvel état. */
-  avances: Record<1 | 2 | 3, Pays[]>
-  aRevoir: Pays[]
-  demain: number
-  suite: { jeu: Jeu; zone: Zone }
-  surSuite: () => void
-  surAccueil: () => void
-}
-
-function Liste({ pays }: { pays: Pays[] }) {
+function Liste({ codes }: { codes: string[] }) {
   return (
     <ul className="pays">
-      {pays.map(({ code, nom }) => (
+      {codes.map((code) => (
         <li key={code}>
           <Drapeau code={code} />
-          {nom}
+          {paysDeCode(code).nom}
         </li>
       ))}
     </ul>
   )
 }
 
-export function FinDePartie({ justes, total, avances, aRevoir, demain, suite, surSuite, surAccueil }: Props) {
+export function FinDePartie({ id }: { id: string }) {
+  const { etat, suivis, jour } = useSite()
+  const { jouer } = useLancer()
+  const partie = etat.parties.find((p) => p.id === id)
+  const resultats = useMemo(() => partie && resultatsDe(partie, etat.parties, Date.now()), [partie, etat.parties])
+  useEffect(() => {
+    if (!partie) aller('', { remplacer: true })
+  }, [partie])
+  if (!partie || !resultats) return null
+
+  const { justes, total, avances, retenus, aRevoir } = resultats
   const nombre = avances[1].length + avances[2].length + avances[3].length
+  const demain = paysEnAttente(suivis, jour + 1).size
+  const jouee = selectionDe(partie)
+  const suite = jouee ? partieSuivante(jouee, suivis, jour) : partieARelancer(derniereSelection(etat.parties), suivis, jour)
+  const titre =
+    nombre > 0
+      ? `${nombre} pays ${nombre > 1 ? 'ont' : 'a'} avancé`
+      : retenus.length > 0
+        ? `${retenus.length} pays bien retenu${retenus.length > 1 ? 's' : ''}`
+        : 'Partie terminée'
   return (
     <div className="ecran">
       <main className="fin">
         <div className="cadre">
           <div className="bilan">
             <Mascotte humeur={avances[3].length > 0 ? 'fete' : 'contente'} />
-            <h1>{nombre} pays ont avancé</h1>
+            <h1>{titre}</h1>
             <p>
-              {justes} bonnes réponses sur {total}
+              {justes} bonne{justes > 1 ? 's' : ''} réponse{justes > 1 ? 's' : ''} sur {total}
             </p>
           </div>
           <div className="groupes">
@@ -57,9 +62,18 @@ export function FinDePartie({ justes, total, avances, aRevoir, demain, suite, su
                       {NOMS_DES_ETATS[n]}
                       <Crans crans={n} gagne />
                     </h2>
-                    <Liste pays={avances[n]} />
+                    <Liste codes={avances[n]} />
                   </section>
                 ),
+            )}
+            {retenus.length > 0 && (
+              <section className="groupe">
+                <h2>
+                  Toujours connu{retenus.length > 1 ? 's' : ''}
+                  <Crans crans={3} />
+                </h2>
+                <Liste codes={retenus} />
+              </section>
             )}
             {aRevoir.length > 0 && (
               <section className="groupe">
@@ -67,21 +81,19 @@ export function FinDePartie({ justes, total, avances, aRevoir, demain, suite, su
                   À revoir demain
                   <Icone nom="revoir" />
                 </h2>
-                <Liste pays={aRevoir} />
+                <Liste codes={aRevoir} />
               </section>
             )}
-            <p className="demain">Demain, {demain} pays pourront encore avancer.</p>
+            {demain > 0 && <p className="demain">Demain, {demain > 1 ? `${demain} pays pourront` : '1 pays pourra'} encore avancer.</p>}
           </div>
           <div className="actions">
-            <button type="button" className="bouton bouton--contour" onClick={surAccueil}>
+            <button type="button" className="bouton bouton--contour" onClick={() => aller('')}>
               Accueil
             </button>
-            <button type="button" className="bouton" onClick={surSuite}>
+            <button type="button" className="bouton" onClick={() => jouer(suite)}>
               <span>
                 Encore une partie
-                <small>
-                  {JEUX[suite.jeu].nom}, {ZONES[suite.zone].nom}
-                </small>
+                <small>{nomDe(suite)}</small>
               </span>
             </button>
           </div>

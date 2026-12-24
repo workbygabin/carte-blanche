@@ -187,8 +187,8 @@ export async function ouvrirStockage({ support = supportIndexedDB(), maintenant 
       modifier([...(seance ? clore(seance) : []), { table: 'seances', cle: joueur.id, valeur: { partie, questions } }])
     },
 
-    /** Enregistre la réponse à la question en cours. Après la dernière, la partie est close. */
-    repondre(forme: Forme, resultat: Resultat) {
+    /** Enregistre la réponse à la question en cours, et rend la partie à jour. Après la dernière, elle est close. */
+    repondre(forme: Forme, resultat: Resultat): Seance | undefined {
       if (!etat.seance) return
       const seance = repondre(etat.seance, forme, resultat, maintenant())
       const { partie } = seance
@@ -201,6 +201,7 @@ export async function ouvrirStockage({ support = supportIndexedDB(), maintenant 
         modifier(clore(seance))
         support.proteger?.().catch(() => {})
       }
+      return seance
     },
 
     /** Ferme la partie en cours sans la finir. */

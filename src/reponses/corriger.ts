@@ -16,31 +16,32 @@ export interface Cible {
 }
 
 export type Verdict =
-  /** `faute` : la réponse compte, et la bonne orthographe s'affiche. */
-  | { type: 'juste'; faute: boolean }
+  /** `nom` : le nom du pays ou de la capitale, bien écrit. `faute` : il fallait l'écrire autrement. */
+  | { type: 'juste'; nom: string; faute: boolean }
   /** Rien à corriger, par exemple « La » seul. */
   | { type: 'vide' }
   /** Une faute de trop : second essai. */
   | { type: 'presque' }
   /** Réponse incomplète : on peut réécrire, sans pénalité. */
   | { type: 'preciser'; message: string }
-  /** Ni gain ni perte. */
-  | { type: 'neutre'; message: string }
-  /** `confusion` : le pays auquel correspond la saisie. */
+  /** Ni gain ni perte. `confusion` : le pays auquel correspond la saisie. */
+  | { type: 'neutre'; confusion?: string; message: string }
   | { type: 'faux'; confusion?: string; message?: string }
 
 interface Forme extends Ecriture {
   nature: 'pays' | 'capitale' | 'ville' | 'fauxami'
   code?: string
   nom: string
+  /** « États-Unis » pour « USA ». */
+  usuel: string
 }
 
-const forme = (nature: Forme['nature'], nom: string, code?: string): Forme => ({ ...ecrire(nom), nature, nom, code })
+const forme = (nature: Forme['nature'], nom: string, code?: string, usuel = nom): Forme => ({ ...ecrire(nom), nature, nom, code, usuel })
 
 const FORMES: readonly Forme[] = [
   ...PAYS.flatMap((p) => [
-    ...[p.nom, ...(p.variantes ?? [])].map((nom) => forme('pays', nom, p.code)),
-    ...p.capitales.flatMap((c) => [c.nom, ...(c.variantes ?? [])]).map((nom) => forme('capitale', nom, p.code)),
+    ...[p.nom, ...(p.variantes ?? [])].map((nom) => forme('pays', nom, p.code, p.nom)),
+    ...p.capitales.flatMap((c) => [c.nom, ...(c.variantes ?? [])].map((nom) => forme('capitale', nom, p.code, c.nom))),
     ...[...(p.villes ?? []), ...Object.keys(p.refus ?? {}), ...Object.keys(p.neutres ?? {})].map((nom) => forme('ville', nom, p.code)),
   ]),
   ...FAUX_AMIS.map(({ nom }) => forme('fauxami', nom)),
@@ -74,7 +75,8 @@ export function corriger(texte: string, { nature, code }: Cible): Verdict {
 
   const attendues = FORMES.filter((f) => f.nature === nature && f.code === code)
   const attendue = laPlusProche(saisie, attendues)
-  if (attendue.ecart === 0) return { type: 'juste', faute: false }
+  const juste = (faute: boolean): Verdict => ({ type: 'juste', nom: attendue.forme.usuel, faute })
+  if (attendue.ecart === 0) return juste(false)
 
   if (nature === 'pays') {
     const precision = PRECISIONS.find((p) => p.pour.includes(code) && ecart(saisie, p) <= MEME_NOM)
@@ -89,7 +91,7 @@ export function corriger(texte: string, { nature, code }: Cible): Verdict {
   const autre = exacte ? { forme: exacte, ecart: 0 } : laPlusProche(saisie, autres, 4)
 
   const permis = tolerance(attendue.forme)
-  if (attendue.ecart <= permis && attendue.ecart < autre.ecart) return { type: 'juste', faute: true }
+  if (attendue.ecart <= permis && attendue.ecart < autre.ecart) return juste(true)
   // Un autre nom, écrit exactement ou à l'oreille : pas de second essai, sauf si le doute est permis.
   const sureDAutre = autre.ecart === 0 || (autre.ecart <= MEME_NOM && attendue.ecart > permis)
   if (!sureDAutre && permis > 0 && attendue.ecart <= permis + 1) return { type: 'presque' }
@@ -102,7 +104,7 @@ export function corrigerDrapeau(texte: string, code: string): Verdict {
   const verdict = corriger(texte, { nature: 'pays', code })
   const jumeau = jumeauDe(code)
   if (verdict.type === 'juste' || !jumeau || corriger(texte, { nature: 'pays', code: jumeau }).type !== 'juste') return verdict
-  return { type: 'neutre', message: differenceEntre(code, jumeau)! }
+  return { type: 'neutre', confusion: jumeau, message: differenceEntre(code, jumeau)! }
 }
 
 /** Le joueur a écrit le nom d'autre chose : on lui dit quoi, si ça l'aide. */

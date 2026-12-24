@@ -1,29 +1,32 @@
+import { useState } from 'react'
+import { aller } from '../adresse.ts'
 import { CarteMuette, Silhouette } from '../carte/CarteMuette.tsx'
-import { type Zone, ZONES } from '../carte/zones.ts'
-import { type Jeu, JEUX } from '../jeux/jeux.ts'
+import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
+import { useLancer, useSite } from '../etat.tsx'
+import { derniereSelection, nomDe, partieARelancer, paysEnAttente, selectionDe } from '../jeux/avancee.ts'
+import { JEUX, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
+import { bilan } from '../moteur/bilan.ts'
+import type { Suivis } from '../moteur/suivi.ts'
 import { Icone } from '../ui/Icone.tsx'
 import { Logo } from '../ui/Logo.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
 
-export interface ChoixDeZone {
-  zone: Zone
-  /** Nombre d'éléments qui peuvent encore gagner un cran aujourd'hui. */
-  aGagner: number
+function annoncer(suivis: Suivis, jour: number): string {
+  const attente = paysEnAttente(suivis, jour).size
+  if (attente) return `${attente} pays à faire avancer aujourd’hui`
+  const notions = toutesLesNotions()
+  if (!suivis.size) return `${notionsDe('drapeau').length} pays à découvrir`
+  return bilan(notions, suivis, jour).aGagner ? 'Tout est à jour. On explore ?' : 'Tout est fait. À demain !'
 }
 
-interface Props {
-  joueur: string
-  /** Total, tous jeux confondus. */
-  aGagner: number
-  /** Ce que lance le gros bouton : le dernier jeu et la dernière zone. */
-  suite: { jeu: Jeu; zone: Zone }
-  jeu: Jeu
-  zones: ChoixDeZone[]
-  surJeu: (jeu: Jeu) => void
-  surJouer: (jeu: Jeu, zone: Zone) => void
-}
+export function Accueil() {
+  const { etat, suivis, jour } = useSite()
+  const { jouer } = useLancer()
+  const { joueur, parties, seance, enregistre } = etat
+  const suite = partieARelancer(derniereSelection(parties), suivis, jour)
+  const [jeu, setJeu] = useState(suite.jeu)
 
-export function Accueil({ joueur, aGagner, suite, jeu, zones, surJeu, surJouer }: Props) {
+  const enCours = seance && selectionDe(seance.partie)
   return (
     <div className="ecran">
       <main className="accueil">
@@ -34,20 +37,30 @@ export function Accueil({ joueur, aGagner, suite, jeu, zones, surJeu, surJouer }
               <Icone nom="progres" />
               Progrès
             </a>
-            <a className="pastille" href="#/joueurs" aria-label={`Joueur : ${joueur}`}>
+            <a className="pastille" href="#/joueurs" aria-label={`Joueur : ${joueur?.pseudo}`}>
               <Icone nom="profil" />
+              <span className="pseudo">{joueur?.pseudo}</span>
             </a>
           </header>
           <div className="appel">
-            <h1>{aGagner} pays à faire avancer aujourd’hui</h1>
-            <button type="button" className="bouton bouton--clair" onClick={() => surJouer(suite.jeu, suite.zone)}>
-              <span>
-                Jouer
-                <small>
-                  {JEUX[suite.jeu].nom}, {ZONES[suite.zone].nom}
-                </small>
-              </span>
-            </button>
+            <h1>{seance ? 'Ta partie t’attend' : annoncer(suivis, jour)}</h1>
+            {seance ? (
+              <button type="button" className="bouton bouton--clair" onClick={() => aller('partie')}>
+                <span>
+                  Reprendre
+                  <small>
+                    {enCours ? nomDe(enCours) : 'Entraînement'}, question {seance.partie.reponses.length + 1} sur {seance.questions.length}
+                  </small>
+                </span>
+              </button>
+            ) : (
+              <button type="button" className="bouton bouton--clair" onClick={() => jouer(suite)}>
+                <span>
+                  Jouer
+                  <small>{nomDe(suite)}</small>
+                </span>
+              </button>
+            )}
           </div>
           <div className="monde">
             <CarteMuette />
@@ -55,35 +68,47 @@ export function Accueil({ joueur, aGagner, suite, jeu, zones, surJeu, surJouer }
           </div>
         </div>
 
+        {!enregistre && (
+          <p className="alerte" role="alert">
+            Ta progression ne s’enregistre pas sur cet appareil. Recharge la page. Si ça continue, quitte la navigation privée.
+          </p>
+        )}
+
         <section className="choix" aria-labelledby="titre-choix">
           <h2 id="titre-choix">Choisis ta partie</h2>
           <div className="jeux" role="group" aria-label="Jeu">
-            {(Object.keys(JEUX) as Jeu[]).map((j) => (
-              <button key={j} type="button" aria-pressed={j === jeu} onClick={() => surJeu(j)}>
+            {ORDRE_DES_JEUX.map((j) => (
+              <button key={j} type="button" aria-pressed={j === jeu} onClick={() => setJeu(j)}>
                 <Icone nom={JEUX[j].icone} />
                 {JEUX[j].nom}
               </button>
             ))}
           </div>
           <ul className="zones">
-            {zones.map(({ zone, aGagner: n }) => (
-              <li key={zone}>
-                <button type="button" className="zone" onClick={() => surJouer(jeu, zone)}>
-                  <Silhouette zone={zone} />
-                  <strong>{ZONES[zone].nom}</strong>
-                  {n > 0 ? (
-                    <span>{n} à gagner</span>
-                  ) : (
-                    <span>
-                      <Icone nom="valide" />
-                      Fini, à demain
-                    </span>
-                  )}
-                </button>
-              </li>
-            ))}
+            {ORDRE_DES_ZONES.map((zone) => {
+              const { aGagner } = bilan(notionsDe(jeu, zone), suivis, jour)
+              return (
+                <li key={zone}>
+                  <button type="button" className="zone" onClick={() => jouer({ jeu, zone })}>
+                    <Silhouette zone={zone} />
+                    <strong>{ZONES[zone].nom}</strong>
+                    {aGagner > 0 ? (
+                      <span>{aGagner} à gagner</span>
+                    ) : (
+                      <span>
+                        <Icone nom="valide" />
+                        Fini, à demain
+                      </span>
+                    )}
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         </section>
+        <footer className="pied">
+          <a href="#/credits">Crédits</a>
+        </footer>
       </main>
     </div>
   )

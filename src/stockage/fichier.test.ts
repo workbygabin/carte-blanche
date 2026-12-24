@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { hasard, midi, partie, rep } from '../moteur/outils-de-test.ts'
+import { hasard } from '../moteur/hasard.ts'
+import { midi, partie, rep } from '../moteur/outils-de-test.ts'
 import { rejouer } from '../moteur/suivi.ts'
 import { depuisFichier, nettoyerPseudo, versFichier } from './fichier.ts'
 import type { Profil } from './support.ts'

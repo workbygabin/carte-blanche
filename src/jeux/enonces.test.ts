@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'vitest'
+import { drapeauxProches, JUMEAUX } from '../../donnees/drapeaux-proches.ts'
+import { paysDeCode } from '../../donnees/pays.ts'
+import { continentDe, PAYS_INTERROGES } from '../../donnees/perimetre.ts'
+import type { Question } from '../moteur/composer.ts'
+import { bonneReponse, type Enonce, enonceDe } from './enonces.ts'
+import { type Jeu, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
+
+const q = (cle: string, guidee = false): Question => ({ cle, guidee, role: 'encours' })
+const phrase = (cle: string, graine = 'g') => enonceDe(q(cle), graine).phrase.join('')
+/** Tous les QCM possibles d'un jeu, plusieurs fois chacun. */
+const qcm = (jeu: Jeu, tirages = 8): Enonce[] =>
+  notionsDe(jeu).flatMap((n) => n.cles.flatMap((cle) => Array.from({ length: tirages }, (_, i) => enonceDe(q(cle, true), `${cle}/${i}`))))
+
+describe('catalogue', () => {
+  it('propose les 195 pays, sauf ceux dont la capitale est disputée', () => {
+    expect(notionsDe('drapeau')).toHaveLength(195)
+    expect(notionsDe('localisation')).toHaveLength(195)
+    expect(notionsDe('capitale')).toHaveLength(193)
+    const capitales = notionsDe('capitale').map((n) => lireCle(n.id).code)
+    expect(capitales).not.toContain('IL')
+    expect(capitales).not.toContain('PS')
+    expect(toutesLesNotions()).toHaveLength(583)
+  })
+
+  it('suit l’ordre de découverte, et range chaque pays dans son continent', () => {
+    expect(notionsDe('drapeau').slice(0, 3).map((n) => n.id)).toEqual(['drapeau:FR', 'drapeau:US', 'drapeau:GB'])
+    for (const zone of Object.keys(PAYS_INTERROGES) as (keyof typeof PAYS_INTERROGES)[])
+      for (const n of notionsDe('drapeau', zone)) expect(continentDe(lireCle(n.id).code)).toBe(zone)
+  })
+
+  it('demande les capitales dans les deux sens', () => {
+    expect(notionsDe('capitale')[0]).toEqual({ id: 'capitale:FR', cles: ['capitale:FR:aller', 'capitale:FR:retour'] })
+    expect(notionsDe('drapeau')[0]).toEqual({ id: 'drapeau:FR', cles: ['drapeau:FR'] })
+  })
+})
+
+describe('questions', () => {
+  it.each([
+    ['drapeau:KE', 'À quel pays appartient ce drapeau ?'],
+    ['capitale:KE:aller', 'Quelle est la capitale du Kenya ?'],
+    ['capitale:KE:retour', 'Nairobi est la capitale de quel pays ?'],
+    ['capitale:US:aller', 'Quelle est la capitale des États-Unis ?'],
+    ['capitale:HT:aller', 'Quelle est la capitale d’Haïti ?'],
+    ['capitale:BO:aller', 'Cite une capitale de la Bolivie.'],
+    ['capitale:VA:retour', 'La Cité du Vatican est la capitale de quel pays ?'],
+    ['localisation:KE', 'Où est le Kenya ?'],
+    ['localisation:CU', 'Où est Cuba ?'],
+    ['localisation:MH', 'Où sont les îles Marshall ?'],
+  ])('%s : %s', (cle, attendue) => expect(phrase(cle)).toBe(attendue))
+
+  it('fait le tour des capitales d’un pays qui en a plusieurs, sauf celles qu’on ne demande jamais', () => {
+    const questions = (code: string) => new Set(Array.from({ length: 40 }, (_, i) => phrase(`capitale:${code}:retour`, `g${i}`)))
+    expect(questions('ZA')).toEqual(
+      new Set(['Pretoria', 'Le Cap', 'Bloemfontein'].map((c) => `${c} est une des capitales de quel pays ?`)),
+    )
+    expect(questions('BI')).toEqual(new Set(['Gitega est une des capitales de quel pays ?']))
+  })
+
+  it('donne un indice pour écrire le nom d’un drapeau qui a un jumeau', () => {
+    expect(enonceDe(q('drapeau:TD'), 'g').indice).toBe('Ce pays est en Afrique.')
+    expect(enonceDe(q('drapeau:TD', true), 'g').indice).toBeUndefined()
+    expect(enonceDe(q('drapeau:KE'), 'g').indice).toBeUndefined()
+  })
+
+  it.each([
+    ['drapeau:CI', 'C’est la Côte d’Ivoire'],
+    ['drapeau:US', 'Ce sont les États-Unis'],
+    ['capitale:KE:aller', 'C’est Nairobi'],
+    ['capitale:EG:aller', 'C’est Le Caire'],
+    ['capitale:VA:aller', 'C’est la Cité du Vatican'],
+    ['capitale:BO:aller', 'Ce sont Sucre et La Paz'],
+    ['capitale:BO:retour', 'C’est la Bolivie'],
+    ['localisation:KE', 'Le Kenya est ici'],
+    ['localisation:FJ', 'Les Fidji sont ici'],
+    ['localisation:CU', 'Cuba est ici'],
+  ])('réponse à %s : %s', (cle, attendue) => expect(bonneReponse(enonceDe(q(cle), 'g'))).toBe(attendue))
+})
+
+describe('questions à choix', () => {
+  it('propose quatre réponses différentes, dont la bonne', () => {
+    for (const jeu of ['drapeau', 'capitale'] as const)
+      for (const { choix, pays, question } of qcm(jeu)) {
+        expect(choix, question.cle).toHaveLength(4)
+        expect(new Set(choix.map((c) => c.code)).size, question.cle).toBe(4)
+        expect(new Set(choix.map((c) => c.texte)).size, question.cle).toBe(4)
+        expect(choix.map((c) => c.code)).toContain(pays.code)
+      }
+  })
+
+  it('ne met jamais ensemble deux drapeaux presque identiques', () => {
+    for (const { choix, question } of qcm('drapeau', 30))
+      for (const { codes } of JUMEAUX) expect(choix.filter((c) => codes.includes(c.code)).length, question.cle).toBeLessThan(2)
+  })
+
+  it('choisit des pays du même continent ou des drapeaux ressemblants', () => {
+    for (const { choix, pays, jeu } of ORDRE_DES_JEUX.filter((j) => j !== 'localisation').flatMap((j) => qcm(j)))
+      for (const { code } of choix) {
+        const credible = continentDe(code) === continentDe(pays.code) || (jeu === 'drapeau' && drapeauxProches(pays.code).includes(code))
+        expect(credible, `${jeu} ${pays.nom} : ${paysDeCode(code).nom}`).toBe(true)
+      }
+  })
+
+  it('ne propose jamais une capitale disputée', () => {
+    for (const { choix } of qcm('capitale', 20)) for (const { code } of choix) expect(['IL', 'PS']).not.toContain(code)
+  })
+
+  it('place la bonne réponse à chaque position, et varie les autres', () => {
+    const tirages = Array.from({ length: 200 }, (_, i) => enonceDe(q('drapeau:KE', true), `partie${i}`).choix)
+    const positions = tirages.map((c) => c.findIndex((x) => x.code === 'KE'))
+    for (const p of [0, 1, 2, 3]) expect(positions.filter((x) => x === p).length).toBeGreaterThan(30)
+    expect(new Set(tirages.flat().map((c) => c.code)).size).toBeGreaterThan(8)
+  })
+
+  it('ne change pas si on recharge la page', () => {
+    expect(enonceDe(q('capitale:ZA:retour', true), 'x:3')).toEqual(enonceDe(q('capitale:ZA:retour', true), 'x:3'))
+  })
+})

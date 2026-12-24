@@ -8,7 +8,7 @@ test('le site s’ouvre avec son nom et reste hors des moteurs de recherche', as
   await page.goto('./')
 
   await expect(page).toHaveTitle(SITE.nom)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(SITE.nom)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(SITE.accroche)
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
   expect(erreurs).toEqual([])
 })

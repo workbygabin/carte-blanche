@@ -3,6 +3,9 @@ import type { MultiPoint } from 'geojson'
 import type { Forme } from './fond.ts'
 import { type Zone, ZONES } from './zones.ts'
 
+/** Kilomètres par pixel au centre de la carte. */
+export const kmParPixel = (projection: GeoProjection): number => 6371 / projection.scale()
+
 /** Points répartis sur le bord d'un rectangle de longitudes et latitudes. */
 function contour([ouest, sud, est, nord]: [number, number, number, number]): MultiPoint {
   const points: [number, number][] = []

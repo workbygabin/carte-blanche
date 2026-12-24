@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { composer, NOUVEAUX_MAX, type Question, REVISIONS_MAX, TAILLE } from './composer.ts'
+import { hasard } from './hasard.ts'
 import type { Reponse } from './journal.ts'
-import { capitale, drapeau, hasard, jour, midi, partie, rep } from './outils-de-test.ts'
+import { capitale, drapeau, jour, midi, partie, rep } from './outils-de-test.ts'
 import { appliquer, notionDe, rejouer, situer, type Suivis } from './suivi.ts'
 
 const codes = (n: number, prefixe = 'A') => Array.from({ length: n }, (_, i) => `${prefixe}${i}`)

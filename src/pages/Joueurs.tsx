@@ -1,0 +1,143 @@
+import { type ChangeEvent, useRef, useState } from 'react'
+import { aller } from '../adresse.ts'
+import { SITE } from '../config/site.ts'
+import { useSite } from '../etat.tsx'
+import type { Import } from '../stockage/stockage.ts'
+import { Icone } from '../ui/Icone.tsx'
+import { FormulaireJoueur } from './FormulaireJoueur.tsx'
+
+const parties = (n: number) => `${n} partie${n > 1 ? 's' : ''}`
+
+/** Propose le fichier : menu de partage sur téléphone, téléchargement ailleurs. */
+async function donner(texte: string) {
+  const jour = new Date().toLocaleDateString('sv-SE', { timeZone: SITE.fuseau })
+  const fichier = new File([texte], `${SITE.cleDeStockage}-${jour}.json`, { type: 'application/json' })
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [fichier] })) {
+    try {
+      return await navigator.share({ files: [fichier] })
+    } catch (e) {
+      // Le joueur a refermé le menu : rien à faire. Toute autre raison mène au téléchargement.
+      if ((e as Error).name === 'AbortError') return
+    }
+  }
+  const lien = document.createElement('a')
+  lien.href = URL.createObjectURL(fichier)
+  lien.download = fichier.name
+  lien.click()
+  setTimeout(() => URL.revokeObjectURL(lien.href), 60_000)
+}
+
+function Sauvegarde() {
+  const { stockage, etat } = useSite()
+  const [copie, setCopie] = useState<{ texte: string; contenu: Import }>()
+  const [message, setMessage] = useState<{ texte: string; erreur?: boolean }>()
+  const champ = useRef<HTMLInputElement>(null)
+
+  const lire = async (e: ChangeEvent<HTMLInputElement>) => {
+    const fichier = e.target.files?.[0]
+    // Vidé tout de suite : choisir deux fois le même fichier doit marcher.
+    e.target.value = ''
+    if (!fichier) return
+    setCopie(undefined)
+    setMessage(undefined)
+    try {
+      const texte = await fichier.text()
+      setCopie({ texte, contenu: stockage.apercu(texte) })
+    } catch (e) {
+      setMessage({ texte: (e as Error).message, erreur: true })
+    }
+  }
+  const ajouter = () => {
+    if (!copie) return
+    const { joueurs } = stockage.importer(copie.texte)
+    const total = joueurs.reduce((n, j) => n + j.parties, 0)
+    setCopie(undefined)
+    setMessage({ texte: total ? `C’est fait : ${parties(total)} en plus.` : 'C’est fait : tout était déjà là.' })
+  }
+
+  return (
+    <section>
+      <h2>Sauvegarde</h2>
+      <p>
+        La progression reste sur cet appareil. Garde une copie pour ne rien perdre, ou pour la retrouver sur un autre appareil : rien
+        ne sera écrasé.
+      </p>
+      <div className="boutons">
+        <button type="button" className="bouton bouton--contour" disabled={!etat.profils.length} onClick={() => void donner(stockage.exporter())}>
+          Garder une copie
+        </button>
+        <button type="button" className="bouton bouton--contour" onClick={() => champ.current?.click()}>
+          Ouvrir une copie
+        </button>
+        <input ref={champ} type="file" accept=".json,application/json" className="discret" tabIndex={-1} aria-label="Fichier de sauvegarde" onChange={lire} />
+      </div>
+      {copie && (
+        <div className="copie">
+          <p>Cette copie contient :</p>
+          <ul>
+            {copie.contenu.joueurs.map(({ pseudo, parties: n }) => (
+              <li key={pseudo}>
+                <strong>{pseudo}</strong> {n ? `${parties(n)} à ajouter` : 'rien de nouveau'}
+              </li>
+            ))}
+          </ul>
+          {copie.contenu.ignorees > 0 && <p>{parties(copie.contenu.ignorees)} illisible{copie.contenu.ignorees > 1 ? 's' : ''}, laissée{copie.contenu.ignorees > 1 ? 's' : ''} de côté.</p>}
+          <div className="boutons">
+            <button type="button" className="bouton" onClick={ajouter}>
+              Ajouter
+            </button>
+            <button type="button" className="lien" onClick={() => setCopie(undefined)}>
+              Annuler
+            </button>
+          </div>
+        </div>
+      )}
+      <p className={message?.erreur ? 'aide aide--alerte' : 'aide'} role="status">
+        {message?.texte}
+      </p>
+    </section>
+  )
+}
+
+/** Qui joue, et où est gardée sa progression. */
+export function Joueurs() {
+  const { stockage, etat } = useSite()
+  const { profils, joueur } = etat
+  return (
+    <div className="ecran">
+      <main className="page joueurs">
+        <a className="bouton-rond" href="#/" aria-label="Accueil">
+          <Icone nom="retour" />
+        </a>
+        <h1>{profils.length ? 'Qui joue ?' : 'Ta sauvegarde'}</h1>
+        {profils.length > 0 && (
+          <ul className="liste">
+            {profils.map(({ id, pseudo }) => (
+              <li key={id}>
+                <button
+                  type="button"
+                  aria-current={id === joueur?.id ? true : undefined}
+                  onClick={() => {
+                    stockage.choisirJoueur(id)
+                    aller('')
+                  }}
+                >
+                  <Icone nom="profil" />
+                  {pseudo}
+                  {id === joueur?.id && (
+                    <span>
+                      <Icone nom="valide" />
+                      Joue en ce moment
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {profils.length > 0 && <FormulaireJoueur question="Ajouter un joueur" bouton="Ajouter" surFait={() => aller('')} />}
+        <Sauvegarde />
+      </main>
+    </div>
+  )
+}

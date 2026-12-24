@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { hasard } from './hasard.ts'
 import type { Forme, Reponse, Resultat } from './journal.ts'
-import { capitale, drapeau, hasard, jour, midi, partie, rep } from './outils-de-test.ts'
+import { capitale, drapeau, jour, midi, partie, rep } from './outils-de-test.ts'
 import { appliquer, cransDe, INTERVALLES, type Notion, rejouer, situer, type Suivis } from './suivi.ts'
 
 const KE = drapeau('KE')

@@ -1,0 +1,129 @@
+import { useEffect, useRef, useState } from 'react'
+import { aller } from '../adresse.ts'
+import { chargerFond } from '../carte/fond.ts'
+import { useSite } from '../etat.tsx'
+import { questionCourante, type Seance } from '../moteur/seance.ts'
+import { type Crans, sensDe } from '../moteur/suivi.ts'
+import type { Verdict } from '../reponses/corriger.ts'
+import { preparerDrapeaux } from '../ui/Drapeau.tsx'
+import { useTouches } from '../ui/useTouches.ts'
+import { Barre } from './Barre.tsx'
+import { Correction } from './Correction.tsx'
+import { enonceDe } from './enonces.ts'
+import { aSavoir } from './explications.ts'
+import type { PropsQuestion } from './Intitule.tsx'
+import { lireCle } from './jeux.ts'
+import { QuestionChoix } from './QuestionChoix.tsx'
+import { QuestionEcrite } from './QuestionEcrite.tsx'
+
+/** Le temps de voir qu'une réponse est juste, sans casser le rythme. */
+const DUREE_BRAVO = 1000
+/** Un second toucher involontaire, juste après un changement d'écran, est ignoré. */
+const DOUBLE_TOUCHER = 300
+
+/** Ce qui s'affiche après une réponse. La réponse, elle, est déjà enregistrée. */
+interface Retour {
+  seance: Seance
+  verdict: Verdict
+  /** Crans avant cette réponse. */
+  avant: Crans
+}
+
+export function Partie() {
+  const { stockage, etat, suivis } = useSite()
+  const [retour, setRetour] = useState<Retour>()
+  const seance = retour?.seance ?? etat.seance
+  const id = seance?.partie.id
+  const rang = seance ? seance.partie.reponses.length - (retour ? 1 : 0) : 0
+  const question = seance?.questions[rang]
+
+  // La partie a pu se fermer ailleurs, ou à minuit.
+  const derniere = useRef(id)
+  useEffect(() => {
+    if (id) derniere.current = id
+    else {
+      const jouee = etat.parties.some((p) => p.id === derniere.current)
+      aller(jouee ? `fin/${derniere.current}` : '', { remplacer: true })
+    }
+  }, [id, etat.parties])
+
+  // Les prochaines images arrivent avant leur question, même si le réseau faiblit.
+  useEffect(() => {
+    chargerFond('detaillee').catch(() => {})
+    preparerDrapeaux((seance?.questions ?? []).slice(rang, rang + 4).map((q) => lireCle(q.cle).code))
+  }, [rang])
+
+  const etape = `${id} ${rang} ${retour ? 'retour' : 'question'}`
+  const [etapePrete, setEtapePrete] = useState('')
+  useEffect(() => {
+    const minuteur = setTimeout(() => setEtapePrete(etape), DOUBLE_TOUCHER)
+    return () => clearTimeout(minuteur)
+  }, [etape])
+  const pret = etapePrete === etape
+
+  const enonce = question && enonceDe(question, `${id}:${rang}`)
+  const verdict = retour?.verdict
+  const note = enonce && aSavoir(enonce)
+  const enchainer = verdict?.type === 'juste' && !verdict.faute && !note
+
+  const continuer = () => {
+    if (!retour) return
+    if (questionCourante(retour.seance)) setRetour(undefined)
+    else aller(`fin/${id}`, { remplacer: true })
+  }
+  useEffect(() => {
+    if (!enchainer) return
+    const minuteur = setTimeout(continuer, DUREE_BRAVO)
+    return () => clearTimeout(minuteur)
+  }, [enchainer, etape])
+  useTouches(retour ? { Enter: () => pret && continuer() } : {})
+
+  if (!seance || !enonce) return null
+
+  const repondre = (v: Verdict) => {
+    if (retour) return
+    const resultat = v.type === 'juste' || v.type === 'neutre' ? v.type : 'faux'
+    const avant = sensDe(enonce.question.cle, suivis).crans
+    const apres = stockage.repondre(enonce.forme, resultat)
+    if (apres) setRetour({ seance: apres, verdict: v, avant })
+  }
+
+  const crans = sensDe(enonce.question.cle, suivis).crans
+  const props: PropsQuestion & { surReponse: typeof repondre } = {
+    enonce,
+    rang,
+    crans,
+    pret,
+    surReponse: repondre,
+    surPasser: () => repondre({ type: 'faux' }),
+    ...(verdict?.type === 'juste'
+      ? {
+          reussite: {
+            nom: verdict.nom,
+            continuer,
+            aLire: (verdict.faute || note) && (
+              <>
+                {verdict.faute && <strong>On écrit : {verdict.nom}. </strong>}
+                {note}
+              </>
+            ),
+          },
+        }
+      : {}),
+  }
+
+  return (
+    <div className="ecran">
+      <main className="jeu">
+        <Barre seance={seance} surQuitter={() => aller('')} />
+        {verdict && verdict.type !== 'juste' ? (
+          <Correction enonce={enonce} verdict={verdict} seance={seance} pret={pret} surContinuer={continuer} />
+        ) : enonce.forme === 'ecrit' ? (
+          <QuestionEcrite {...props} />
+        ) : (
+          <QuestionChoix {...props} />
+        )}
+      </main>
+    </div>
+  )
+}

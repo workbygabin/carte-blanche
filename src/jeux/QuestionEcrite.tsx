@@ -1,62 +1,77 @@
-import { type FormEvent, type ReactNode, useId, useState } from 'react'
-import { Crans } from '../ui/Crans.tsx'
-import type { EtatFacette } from '../ui/Facettes.tsx'
-import { Barre } from './Barre.tsx'
+import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
+import { corriger, corrigerDrapeau, type Verdict } from '../reponses/corriger.ts'
+import { Drapeau } from '../ui/Drapeau.tsx'
+import { Icone } from '../ui/Icone.tsx'
+import { Intitule, type PropsQuestion, Suite } from './Intitule.tsx'
 
-interface Props {
-  etats: EtatFacette[]
-  question: string
-  /** Drapeau, ou nom du pays pour les capitales. */
-  sujet: ReactNode
-  crans: 0 | 1 | 2 | 3
-  /** Ce qu'il faut écrire : « Nom du pays », « Capitale »… */
-  attendu: string
-  surReponse: (saisie: string) => void
-  surPasser: () => void
-  surQuitter: () => void
-}
-
-export function QuestionEcrite({ etats, question, sujet, crans, attendu, surReponse, surPasser, surQuitter }: Props) {
+/**
+ * Réponse tapée au clavier. Le champ reste le même d'une question écrite à la suivante :
+ * le clavier du téléphone ne se ferme pas entre deux.
+ */
+export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surReponse: (verdict: Verdict) => void }) {
+  const { enonce, rang, pret, reussite } = props
+  const { jeu, pays, cherche, indice } = enonce
   const [saisie, setSaisie] = useState('')
-  const champ = useId()
+  const [aide, setAide] = useState<string>()
+  const [secondEssai, setSecondEssai] = useState(false)
+  const champ = useRef<HTMLInputElement>(null)
+  const id = useId()
+
+  const [rangAffiche, setRangAffiche] = useState(rang)
+  if (rang !== rangAffiche) {
+    setRangAffiche(rang)
+    setSaisie('')
+    setAide(undefined)
+    setSecondEssai(false)
+  }
+  useEffect(() => champ.current?.focus({ preventScroll: true }), [rang])
+
   const envoyer = (e: FormEvent) => {
     e.preventDefault()
-    if (saisie.trim()) surReponse(saisie)
+    if (reussite) return pret ? reussite.continuer() : undefined
+    const verdict = jeu === 'drapeau' ? corrigerDrapeau(saisie, pays.code) : corriger(saisie, { nature: cherche === 'capitale' ? 'capitale' : 'pays', code: pays.code })
+    if (verdict.type === 'vide') return
+    if (verdict.type === 'preciser') setAide(verdict.message)
+    else if (verdict.type === 'presque' && !secondEssai) {
+      setSecondEssai(true)
+      setAide('Tu y es presque ! Vérifie l’orthographe.')
+    } else {
+      setAide(undefined)
+      surReponse(verdict)
+    }
   }
+
   return (
-    <div className="ecran">
-      <main className="jeu ecrite">
-        <Barre etats={etats} surQuitter={surQuitter} />
-        <form onSubmit={envoyer} autoComplete="off">
-          <div className="sujet">
-            {sujet}
-            <div>
-              <h1>
-                <label htmlFor={champ}>{question}</label>
-              </h1>
-              <Crans crans={crans} nom />
-            </div>
-          </div>
-          <input
-            id={champ}
-            className="champ"
-            value={saisie}
-            onChange={(e) => setSaisie(e.target.value)}
-            placeholder={attendu}
-            autoCapitalize="words"
-            autoCorrect="off"
-            spellCheck={false}
-            enterKeyHint="done"
-          />
-          <button type="submit" className="bouton">
-            Valider
-          </button>
-          <button type="button" className="lien" onClick={surPasser}>
-            Je ne sais pas
-          </button>
-          <p className="astuce">Touche Entrée pour valider</p>
-        </form>
-      </main>
-    </div>
+    <form className="question question--ecrite" onSubmit={envoyer} autoComplete="off">
+      <div className={jeu === 'drapeau' ? 'sujet sujet--drapeau' : 'sujet'}>
+        {jeu === 'drapeau' && <Drapeau code={pays.code} texte="Drapeau à trouver" />}
+        <Intitule {...props} champ={id} />
+      </div>
+      <div className={reussite ? 'saisie saisie--juste' : 'saisie'}>
+        <input
+          id={id}
+          ref={champ}
+          className="champ"
+          // Après une bonne réponse, le nom bien écrit remplace la saisie.
+          value={reussite ? reussite.nom : saisie}
+          onChange={(e) => reussite || setSaisie(e.target.value)}
+          placeholder={cherche === 'capitale' ? 'Nom de la ville' : 'Nom du pays'}
+          autoCapitalize="words"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="done"
+          aria-describedby={`${id}-aide`}
+        />
+        {reussite && <Icone nom="valide" />}
+      </div>
+      <button type="submit" className="bouton">
+        {reussite?.aLire ? 'Continuer' : 'Valider'}
+      </button>
+      <p className={aide ? 'aide aide--alerte' : 'aide'} id={`${id}-aide`} role="status">
+        {!reussite && (aide ?? indice)}
+      </p>
+      <Suite {...props} />
+      {!reussite && <p className="astuce">Touche Entrée pour valider</p>}
+    </form>
   )
 }

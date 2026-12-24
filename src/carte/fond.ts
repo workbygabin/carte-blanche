@@ -1,4 +1,4 @@
-import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson'
+import type { Feature, FeatureCollection, MultiLineString, LineString, MultiPolygon, Polygon } from 'geojson'
 import { useEffect, useState } from 'react'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
@@ -11,12 +11,25 @@ export interface Fond {
   /** Pays et territoires. */
   pays: Forme[]
   parCode: Map<string, Forme>
+  /** Frontières contestées, à dessiner en pointillé. Vide sur la carte légère. */
+  pointilles: FeatureCollection<LineString | MultiLineString>
 }
 
 type Precision = 'legere' | 'detaillee'
 
 const ADRESSES: Record<Precision, string> = { legere: adresseLegere, detaillee: adresseDetaillee }
 const chargements = new Map<Precision, Promise<Fond>>()
+
+export function lireFond(topo: Topology): Fond {
+  const collection = feature(topo, topo.objects.pays as GeometryCollection<{ a3: string }>)
+  const pays = (collection as FeatureCollection<Polygon | MultiPolygon, { a3: string }>).features
+  const lignes = topo.objects.pointilles as GeometryCollection | undefined
+  return {
+    pays,
+    parCode: new Map(pays.map((p) => [p.properties.a3, p])),
+    pointilles: (lignes ? feature(topo, lignes) : { type: 'FeatureCollection', features: [] }) as Fond['pointilles'],
+  }
+}
 
 /** Charge une seule fois chaque fond de carte. */
 export function chargerFond(precision: Precision): Promise<Fond> {
@@ -27,11 +40,7 @@ export function chargerFond(precision: Precision): Promise<Fond> {
         if (!r.ok) throw new Error(`Carte introuvable (${r.status})`)
         return r.json() as Promise<Topology>
       })
-      .then((topo) => {
-        const collection = feature(topo, topo.objects.pays as GeometryCollection<{ a3: string }>)
-        const pays = (collection as FeatureCollection<Polygon | MultiPolygon, { a3: string }>).features
-        return { pays, parCode: new Map(pays.map((p) => [p.properties.a3, p])) }
-      })
+      .then(lireFond)
     // Un échec de réseau ne doit pas être gardé : le prochain essai repart de zéro.
     promesse.catch(() => chargements.delete(precision))
     chargements.set(precision, promesse)

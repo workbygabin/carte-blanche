@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { composer, type Question } from './composer.ts'
+import { hasard } from './hasard.ts'
 import type { Resultat } from './journal.ts'
-import { drapeau, hasard, jour, midi, partie } from './outils-de-test.ts'
+import { drapeau, jour, midi, partie } from './outils-de-test.ts'
 import { questionCourante, repondre, type Seance } from './seance.ts'
 import { notionDe } from './suivi.ts'
 

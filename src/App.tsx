@@ -1,18 +1,19 @@
 import { useAdresse } from './adresse.ts'
-import { SITE } from './config/site.ts'
+import { useSite } from './etat.tsx'
+import { Partie } from './jeux/Partie.tsx'
+import { Accueil } from './pages/Accueil.tsx'
+import { Bienvenue } from './pages/Bienvenue.tsx'
 import { Credits } from './pages/Credits.tsx'
+import { FinDePartie } from './pages/FinDePartie.tsx'
+import { Joueurs } from './pages/Joueurs.tsx'
 
 export function App() {
-  const [page] = useAdresse()
+  const [page, id = ''] = useAdresse()
+  const { joueur } = useSite().etat
   if (page === 'credits') return <Credits />
-  return (
-    <main className="attente">
-      <h1>{SITE.nom}</h1>
-      <p>{SITE.accroche}</p>
-      <p>Le jeu arrive bientôt.</p>
-      <p>
-        <a href="#/credits">Crédits</a>
-      </p>
-    </main>
-  )
+  if (page === 'joueurs') return <Joueurs />
+  if (!joueur) return <Bienvenue />
+  if (page === 'partie') return <Partie />
+  if (page === 'fin') return <FinDePartie id={id} />
+  return <Accueil />
 }

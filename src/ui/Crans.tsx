@@ -1,10 +1,11 @@
+import type { Crans as Nombre } from '../moteur/suivi.ts'
 import { type EtatFacette, Facettes } from './Facettes.tsx'
 
 export const NOMS_DES_ETATS = ['Nouveau', 'En cours', 'Presque', 'Connu'] as const
 
 interface Props {
   /** Nombre de crans obtenus, de 0 à 3. */
-  crans: 0 | 1 | 2 | 3
+  crans: Nombre
   /** Le dernier cran vient d'être gagné : il ressort en turquoise. */
   gagne?: boolean
   /** Affiche le nom de l'état à côté des facettes. */

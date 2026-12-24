@@ -6,17 +6,20 @@ export interface Bilan {
   parCrans: [number, number, number, number]
   /** Révisions à faire aujourd'hui. */
   aReviser: number
+  /** Notions déjà commencées qui peuvent avancer aujourd'hui, révisions comprises. */
+  enAttente: number
   /** Notions qui peuvent encore avancer aujourd'hui, nouveautés comprises. */
   aGagner: number
 }
 
 export function bilan(notions: readonly Notion[], suivis: Suivis, jour: number): Bilan {
-  const b: Bilan = { total: notions.length, parCrans: [0, 0, 0, 0], aReviser: 0, aGagner: 0 }
+  const b: Bilan = { total: notions.length, parCrans: [0, 0, 0, 0], aReviser: 0, enAttente: 0, aGagner: 0 }
   for (const n of notions) {
     const suivi = suivis.get(n.id)
     b.parCrans[cransDe(n, suivi)]++
     const { etat } = situer(n, suivi, jour)
     if (etat === 'revision') b.aReviser++
+    if (etat === 'revision' || etat === 'encours') b.enAttente++
     if (etat !== 'fini') b.aGagner++
   }
   return b

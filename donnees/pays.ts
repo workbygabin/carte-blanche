@@ -9,6 +9,8 @@ import brut from './pays.json' with { type: 'json' }
 
 export interface Capitale {
   nom: string
+  /** Pour « la Cité du Vatican ». Les autres noms n'en ont pas besoin, ou l'ont déjà : « Le Caire ». */
+  article?: 'la'
   /** Autres écritures acceptées. */
   variantes?: string[]
   /** `false` : réponse acceptée, mais on ne demande jamais « Bujumbura est la capitale de quel pays ? ». */

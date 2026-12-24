@@ -18,8 +18,8 @@ const suivis = rejouer(
 
 it('compte les états, les révisions et ce qui reste à gagner', () => {
   // A : connu. B : 2 crans. C : 1 cran. D : ratée, donc toujours nouvelle. E : jamais vue.
-  expect(bilan(notions, suivis, jour(3))).toEqual({ total: 5, parCrans: [2, 1, 1, 1], aReviser: 0, aGagner: 4 })
-  expect(bilan(notions, suivis, jour(9))).toMatchObject({ aReviser: 1, aGagner: 5 })
+  expect(bilan(notions, suivis, jour(3))).toEqual({ total: 5, parCrans: [2, 1, 1, 1], aReviser: 0, enAttente: 3, aGagner: 4 })
+  expect(bilan(notions, suivis, jour(9))).toMatchObject({ aReviser: 1, enAttente: 4, aGagner: 5 })
   expect(bilan(notions, suivis, jour(2))).toMatchObject({ aGagner: 3 })
 })
 

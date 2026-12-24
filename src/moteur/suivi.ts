@@ -50,6 +50,9 @@ export const notionDe = (cle: string): string => cle.split(':', 2).join(':')
 
 const NEUF: Sens = { crans: 0, palier: -1, echeance: Infinity, jour: -Infinity, justes: 0, rates: 0 }
 
+/** Avancée d'une clé précise : une capitale peut avancer dans un sens et pas dans l'autre. */
+export const sensDe = (cle: string, suivis: Suivis): Readonly<Sens> => suivis.get(notionDe(cle))?.sens.get(cle) ?? NEUF
+
 function programmer(sens: Sens, jour: number) {
   sens.palier = Math.min(sens.palier + 1, INTERVALLES.length - 1)
   sens.echeance = jour + INTERVALLES[sens.palier]!

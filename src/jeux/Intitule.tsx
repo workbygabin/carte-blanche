@@ -1,0 +1,72 @@
+import type { ReactNode } from 'react'
+import type { Crans as Nombre } from '../moteur/suivi.ts'
+import { Crans } from '../ui/Crans.tsx'
+import { Icone } from '../ui/Icone.tsx'
+import type { Enonce } from './enonces.ts'
+
+/** Une bonne réponse vient d'être donnée : la question reste à l'écran un instant. */
+export interface Reussite {
+  /** La réponse, bien écrite. */
+  nom: string
+  /** À lire avant de continuer : l'orthographe exacte, ou une précision sur le pays. */
+  aLire?: ReactNode
+  continuer: () => void
+}
+
+/** Ce que reçoit chaque sorte de question. */
+export interface PropsQuestion {
+  enonce: Enonce
+  /** Rang dans la partie : il change à chaque nouvelle question. */
+  rang: number
+  crans: Nombre
+  /** Faux juste après l'affichage : un double toucher ne répond pas à la question suivante. */
+  pret: boolean
+  reussite?: Reussite
+  surPasser: () => void
+}
+
+const BRAVOS = ['Exact !', 'C’est ça !', 'Bien vu !', 'Bravo !', 'Oui !']
+
+/** La question, et les crans en jeu. */
+export function Intitule({ enonce, crans, reussite, champ }: Pick<PropsQuestion, 'enonce' | 'crans' | 'reussite'> & { champ?: string }) {
+  const [avant, fort, apres] = enonce.phrase
+  const { role } = enonce.question
+  const texte = (
+    <>
+      {avant}
+      {fort && <strong>{fort}</strong>}
+      {apres}
+    </>
+  )
+  return (
+    <div className="intitule">
+      <h1>{champ ? <label htmlFor={champ}>{texte}</label> : texte}</h1>
+      <div className="enjeu">
+        {/* Un rappel ou une question reposée entraîne, sans rien faire gagner ni perdre. */}
+        {role === 'rappel' ? 'Pour t’entraîner' : role === 'retour' ? 'Deuxième chance' : <Crans crans={crans} gagne={!!reussite} nom />}
+      </div>
+    </div>
+  )
+}
+
+/** Sous les réponses : passer la question, puis féliciter. */
+export function Suite({ rang, pret, reussite, surPasser }: Pick<PropsQuestion, 'rang' | 'pret' | 'reussite' | 'surPasser'>) {
+  return (
+    <div className="suite-question">
+      <p className="bravo" role="status">
+        {reussite && (
+          <>
+            <Icone nom="valide" />
+            {BRAVOS[rang % BRAVOS.length]}
+          </>
+        )}
+      </p>
+      {reussite?.aLire && <p className="a-lire">{reussite.aLire}</p>}
+      {!reussite && (
+        <button type="button" className="lien" disabled={!pret} onClick={surPasser}>
+          Je ne sais pas
+        </button>
+      )}
+    </div>
+  )
+}
