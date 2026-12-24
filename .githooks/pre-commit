@@ -1,0 +1,3 @@
+#!/bin/sh
+# Bloque les clés, les chemins de la machine et les mots privés.
+exec node scripts/controle-prive.ts --index

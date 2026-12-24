@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node scripts/controle-prive.ts --message "$1"

@@ -1,0 +1,115 @@
+/**
+ * Empêche de publier une clé, un chemin de la machine ou un mot privé.
+ *
+ *   node scripts/controle-prive.ts --index            fichiers prêts à être commités
+ *   node scripts/controle-prive.ts --message FICHIER  message de commit
+ *   node scripts/controle-prive.ts --tout             tous les fichiers suivis par Git
+ *
+ * La liste des mots privés vit HORS du repo (`../mots-prives.txt`, ou le chemin
+ * donné par MOTS_PRIVES) : la ranger ici publierait ce qu'elle doit protéger.
+ * En ligne, où cette liste n'existe pas, seuls les motifs généraux sont cherchés.
+ */
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+
+export interface Alerte {
+  ou: string
+  quoi: string
+}
+
+const MOTIFS: { nom: string; motif: RegExp }[] = [
+  { nom: 'clé privée', motif: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
+  { nom: 'compte de service Google', motif: /"type"\s*:\s*"service_account"/ },
+  { nom: 'jeton GitHub', motif: /\b(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})/ },
+  { nom: 'clé d’API Google', motif: /\bAIza[A-Za-z0-9_-]{35}\b/ },
+  { nom: 'chemin de la machine', motif: /(\/Users\/|\/home\/(?!runner\b)|[A-Z]:\\Users\\)[A-Za-z0-9._-]+/ },
+]
+
+export function normaliser(texte: string): string {
+  return texte
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+}
+
+/** Un mot par ligne ; les lignes vides et celles qui commencent par # sont ignorées. */
+export function lireMots(contenu: string): string[] {
+  return contenu
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'))
+    .map(normaliser)
+}
+
+export function chercher(ou: string, contenu: string, mots: string[]): Alerte[] {
+  const alertes: Alerte[] = []
+  for (const { nom, motif } of MOTIFS) if (motif.test(contenu)) alertes.push({ ou, quoi: nom })
+  const texte = normaliser(`${ou}\n${contenu}`)
+  for (const mot of mots) {
+    const limite = mot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    if (new RegExp(`(?<![\\p{L}\\p{N}])${limite}(?![\\p{L}\\p{N}])`, 'u').test(texte)) {
+      // On ne répète pas le mot : ce message peut finir dans un journal public.
+      alertes.push({ ou, quoi: `mot privé n° ${mots.indexOf(mot) + 1} de la liste` })
+    }
+  }
+  return alertes
+}
+
+function git(...args: string[]): Buffer {
+  return execFileSync('git', args, { maxBuffer: 256 * 1024 * 1024 })
+}
+
+function lister(...args: string[]): string[] {
+  return git(...args)
+    .toString('utf8')
+    .split('\0')
+    .filter(Boolean)
+}
+
+function principal(options: string[]): number {
+  const racine = git('rev-parse', '--show-toplevel').toString('utf8').trim()
+  const cheminListe = process.env.MOTS_PRIVES ?? resolve(racine, '..', 'mots-prives.txt')
+  const listePresente = existsSync(cheminListe)
+  const mots = listePresente ? lireMots(readFileSync(cheminListe, 'utf8')) : []
+  const [mode, fichier] = options
+
+  if (!listePresente && mode !== '--tout') {
+    console.error(`Contrôle impossible : la liste des mots privés est absente (${cheminListe}).`)
+    return 1
+  }
+
+  // latin1 garde chaque octet : les textes cachés dans une image ou un .blend se lisent aussi.
+  const lire = (octets: Buffer) => `${octets.toString('utf8')}\n${octets.toString('latin1')}`
+  let alertes: Alerte[] = []
+  let nombre = 1
+
+  if (mode === '--message' && fichier) {
+    alertes = chercher('message de commit', readFileSync(fichier, 'utf8'), mots)
+  } else if (mode === '--index') {
+    const fichiers = lister('diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z')
+    nombre = fichiers.length
+    alertes = fichiers.flatMap((f) => chercher(f, lire(git('show', `:${f}`)), mots))
+  } else if (mode === '--tout') {
+    const fichiers = lister('ls-files', '-z').filter((f) => existsSync(resolve(racine, f)))
+    nombre = fichiers.length
+    alertes = fichiers.flatMap((f) => chercher(f, lire(readFileSync(resolve(racine, f))), mots))
+  } else {
+    console.error('Usage : --index | --message FICHIER | --tout')
+    return 1
+  }
+
+  if (alertes.length > 0) {
+    console.error('Publication bloquée :')
+    for (const a of alertes) console.error(`  - ${a.ou} : ${a.quoi}`)
+    return 1
+  }
+  const etendue = listePresente ? `${mots.length} mots privés et motifs` : 'motifs généraux seulement'
+  console.log(`Contrôle avant publication : rien à signaler (${nombre} élément(s), ${etendue}).`)
+  return 0
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.exit(principal(process.argv.slice(2)))
+}

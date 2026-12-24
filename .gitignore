@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.cache/
+*.local
+.env*
+.DS_Store
+
+# Rapports de tests : ils contiennent des chemins de la machine
+playwright-report/
+test-results/
+coverage/
+
+# Phase 2 : journaux de l'émulateur et clés, jamais dans le repo
+*-debug.log
+.firebase/
+*service-account*.json
+*firebase-adminsdk*.json
