@@ -1,0 +1,129 @@
+/* Couleurs : une principale et trois accents, chacun avec un seul rôle.
+   L'information ne passe jamais par la couleur seule : une icône ou une forme l'accompagne. */
+:root {
+  color-scheme: light;
+
+  --fond: #f7f6ff;
+  --surface: #ffffff;
+  --mer: #e6e2fe;
+  --trait: #d9d3f8;
+  --encre: #231c47;
+  --encre-douce: #5a5380;
+
+  --principal: #5546e0;
+  --principal-fonce: #382aa8;
+  --principal-pale: #ebe8ff;
+
+  --juste: #1fc7b6;
+  --juste-fonce: #0d8c7f;
+  --juste-pale: #d5f6f2;
+  --juste-encre: #05473f;
+
+  --revoir: #ff7b66;
+  --revoir-fonce: #cf4b35;
+  --revoir-pale: #ffe6e0;
+  --revoir-encre: #7d2312;
+
+  --bonus: #ffc52e;
+  --bonus-fonce: #b97f00;
+
+  --police: 'Gabarito Variable', 'Trebuchet MS', system-ui, sans-serif;
+  --rayon: 20px;
+  --marge: 16px;
+  /* Hauteur d'un écran de jeu : celle de la fenêtre, moins le clavier du téléphone. */
+  --hauteur: 100dvh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 500 1.0625rem/1.4 var(--police);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 3px;
+}
+
+/* Lu par les lecteurs d'écran, invisible à l'écran. */
+.discret {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Les écrans s'adaptent à leur propre largeur, pas à celle de la fenêtre. */
+.ecran {
+  container: ecran / inline-size;
+  position: relative;
+  min-height: var(--hauteur);
+  background: var(--fond);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

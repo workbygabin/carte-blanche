@@ -1,0 +1,767 @@
+/* ===== Accueil ===== */
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px var(--marge) 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  font-size: 1.1875rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.logo svg {
+  width: 28px;
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.16);
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pastille:hover {
+  background: rgb(255 255 255 / 0.26);
+}
+
+.accueil .affiche {
+  position: relative;
+  padding-bottom: 22px;
+  border-radius: 0 0 32px 32px;
+  background: var(--principal);
+  color: #fff;
+}
+
+.accueil .affiche :focus-visible {
+  outline-color: #fff;
+}
+
+.accueil .appel {
+  position: relative;
+  z-index: 1;
+  padding: 14px var(--marge) 0;
+}
+
+.accueil .appel h1 {
+  max-width: 13ch;
+  font-size: 2.125rem;
+}
+
+.accueil .monde {
+  position: relative;
+  margin-top: 12px;
+}
+
+.accueil .monde svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.accueil .monde path {
+  fill: #fff;
+  stroke: var(--principal);
+  stroke-width: 0.9;
+}
+
+.accueil .monde .mascotte {
+  position: absolute;
+  right: 0;
+  bottom: -26px;
+  width: 43%;
+}
+
+.accueil .appel .bouton {
+  width: 100%;
+  min-height: 66px;
+  margin-top: 16px;
+  font-size: 1.5rem;
+}
+
+.accueil .choix {
+  padding: 20px var(--marge) 28px;
+}
+
+.accueil .choix h2 {
+  font-size: 1.25rem;
+}
+
+.jeux {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 10px;
+  padding: 4px;
+  border-radius: 18px;
+  background: var(--principal-pale);
+}
+
+.jeux button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--principal-fonce);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.jeux button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--encre);
+  box-shadow: 0 2px 0 var(--trait);
+}
+
+.jeux .icone {
+  color: var(--principal);
+}
+
+.zones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+  margin-top: 14px;
+}
+
+.zone {
+  position: relative;
+  display: grid;
+  align-content: center;
+  width: 100%;
+  min-height: 68px;
+  margin-bottom: 4px;
+  padding: 8px 14px;
+  overflow: hidden;
+  border: 2px solid var(--trait);
+  border-radius: 18px;
+  background: var(--surface);
+  text-align: left;
+  box-shadow: 0 4px 0 var(--trait);
+  transition:
+    transform 0.07s ease-out,
+    box-shadow 0.07s ease-out;
+}
+
+.zone:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--trait);
+}
+
+.zone:hover {
+  border-color: var(--principal);
+}
+
+.zones li:first-child {
+  grid-column: 1 / -1;
+}
+
+.zone strong {
+  position: relative;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.zone span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.zone span .icone {
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--juste-fonce);
+  stroke-width: 3.4;
+}
+
+.zone svg.silhouette {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  fill: var(--principal-pale);
+}
+
+/* ===== Écrans de jeu ===== */
+.jeu {
+  display: flex;
+  flex-direction: column;
+  height: var(--hauteur);
+}
+
+.jeu .barre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 4px var(--marge) 0 6px;
+}
+
+.jeu .barre .avancee {
+  flex: 1;
+}
+
+/* Question écrite : tout tient dans les 300 premiers pixels, clavier ouvert. */
+.ecrite form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 8px var(--marge) 0;
+}
+
+.ecrite .sujet {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.ecrite .drapeau {
+  height: 130px;
+}
+
+.ecrite h1 {
+  font-size: 1.1875rem;
+  line-height: 1.12;
+}
+
+.ecrite .sujet .crans {
+  margin-top: 10px;
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+}
+
+.ecrite .bouton {
+  padding-inline: 18px;
+}
+
+.ecrite .lien {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: -6px;
+}
+
+.ecrite .astuce {
+  display: none;
+}
+
+/* Correction */
+.correction .cadre {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.correction .verdict {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin: 4px var(--marge) 0;
+  padding: 10px 14px 10px 6px;
+  border-radius: var(--rayon);
+  background: var(--revoir-pale);
+}
+
+.correction .verdict--juste {
+  background: var(--juste-pale);
+}
+
+.correction h1 {
+  font-size: 1.625rem;
+}
+
+.correction .etat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+  color: var(--revoir-encre);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.correction .etat .icone {
+  width: 1.25em;
+  height: 1.25em;
+  stroke-width: 3.2;
+}
+
+.correction .corps {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto minmax(190px, 1fr);
+  gap: 14px;
+  min-height: 0;
+  padding: 14px var(--marge);
+  overflow-y: auto;
+}
+
+.comparaison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.comparaison figure {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.comparaison .drapeau {
+  width: 100%;
+  height: 92px;
+}
+
+.comparaison small {
+  display: block;
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.explication {
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+
+.correction .suite {
+  display: grid;
+  gap: 8px;
+  padding: 8px var(--marge) max(12px, env(safe-area-inset-bottom));
+}
+
+.correction .suite p {
+  color: var(--encre-douce);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ===== Fin de partie ===== */
+.fin .bilan {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 14px var(--marge) 22px;
+  border-radius: 0 0 32px 32px;
+  background: var(--principal);
+  color: #fff;
+  text-align: center;
+}
+
+.fin .bilan .mascotte {
+  width: 150px;
+  margin-bottom: -4px;
+}
+
+.fin h1 {
+  font-size: 2.125rem;
+}
+
+.fin .bilan p {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.fin .groupes {
+  display: grid;
+  gap: 18px;
+  padding: 20px var(--marge) 8px;
+}
+
+.fin .groupe h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 1.125rem;
+}
+
+.fin .groupe h2 .icone {
+  color: var(--revoir-fonce);
+}
+
+.fin .pays {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 12px 8px;
+}
+
+.fin .pays li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.fin .pays .drapeau {
+  height: 40px;
+}
+
+.fin .actions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 18px var(--marge) max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--fond) 20%);
+}
+
+.fin .demain {
+  padding: 14px 16px;
+  border-radius: var(--rayon);
+  background: var(--principal-pale);
+  font-weight: 700;
+  text-align: center;
+}
+
+.fin .actions .bouton {
+  min-height: 60px;
+}
+
+/* ===== Pages de texte ===== */
+.attente,
+.credits {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px var(--marge) 40px;
+}
+
+.credits .bouton-rond {
+  margin-left: -10px;
+}
+
+.credits section {
+  margin-top: 14px;
+}
+
+.credits h2 {
+  margin-bottom: 4px;
+  font-size: 1.25rem;
+}
+
+.credits li {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 2px solid var(--trait);
+}
+
+.credits a:not(.bouton-rond),
+.attente a {
+  color: var(--principal-fonce);
+  font-weight: 700;
+}
+
+.credits small {
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+}
+
+/* ===== Tablette et ordinateur ===== */
+@container ecran (min-width: 720px) {
+  .entete {
+    padding: 18px 40px 0;
+  }
+
+  .logo {
+    font-size: 1.625rem;
+  }
+
+  .logo svg {
+    width: 38px;
+  }
+
+  .accueil .affiche {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    padding: 0 0 26px;
+  }
+
+  .accueil .entete {
+    grid-column: 1 / -1;
+  }
+
+  .accueil .appel {
+    padding: 0 0 0 40px;
+  }
+
+  .accueil .appel h1 {
+    font-size: clamp(2.25rem, 4.6cqw, 3.75rem);
+  }
+
+  .accueil .appel .bouton {
+    width: auto;
+    min-width: 280px;
+    margin-top: 30px;
+    padding-inline: 34px;
+  }
+
+  .accueil .monde {
+    margin: 0 28px 0 0;
+  }
+
+  .accueil .monde .mascotte {
+    right: auto;
+    bottom: -34px;
+    left: -9%;
+    width: 34%;
+  }
+
+  .accueil .choix {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 28px;
+    padding: 26px 40px 36px;
+  }
+
+  .accueil .choix h2 {
+    font-size: 1.5rem;
+  }
+
+  .jeux {
+    justify-self: end;
+    width: min(100%, 560px);
+    margin: 0;
+  }
+
+  .jeux button {
+    flex-direction: row;
+    gap: 8px;
+    min-height: 48px;
+    font-size: 1.0625rem;
+  }
+
+  .zones {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .zones li:first-child {
+    grid-column: span 2;
+  }
+
+  .zone {
+    min-height: 92px;
+    padding: 12px 20px;
+  }
+
+  .zone strong {
+    font-size: 1.25rem;
+  }
+
+  .zone span {
+    font-size: 1rem;
+  }
+
+  .jeu .barre {
+    max-width: 480px;
+    padding-top: 22px;
+  }
+
+  .ecrite form {
+    width: 100%;
+    max-width: 560px;
+    margin: auto;
+    padding-bottom: 60px;
+  }
+
+  .ecrite .sujet {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    justify-items: center;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .ecrite .drapeau {
+    order: 2;
+    width: 100%;
+    height: 290px;
+  }
+
+  .ecrite h1 {
+    font-size: 2.25rem;
+  }
+
+  .ecrite .champ,
+  .ecrite .bouton {
+    min-height: 62px;
+  }
+
+  .ecrite .champ {
+    font-size: 1.5rem;
+  }
+
+  .ecrite .astuce {
+    display: block;
+    grid-column: 1 / -1;
+    color: var(--encre-douce);
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .ecrite .lien {
+    margin-top: 6px;
+  }
+
+  .correction .cadre {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 0 36px;
+    width: 100%;
+    max-width: 1160px;
+    max-height: 660px;
+    margin: 0 auto;
+    padding: 26px 40px 36px;
+  }
+
+  .correction .verdict {
+    grid-template-columns: 128px minmax(0, 1fr);
+    margin: 0;
+    padding: 14px 22px 14px 12px;
+  }
+
+  .correction h1 {
+    font-size: 2.25rem;
+  }
+
+  .correction .corps {
+    display: contents;
+  }
+
+  .correction .details {
+    align-self: start;
+    padding-top: 26px;
+  }
+
+  .comparaison .drapeau {
+    height: 132px;
+  }
+
+  .comparaison figure {
+    font-size: 1.1875rem;
+  }
+
+  .explication {
+    margin-top: 20px;
+    font-size: 1.1875rem;
+  }
+
+  .correction .carte {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    height: 100%;
+  }
+
+  .correction .suite {
+    align-content: end;
+    padding: 24px 0 0;
+  }
+
+  .correction .suite p {
+    text-align: left;
+  }
+
+  .fin .cadre {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    min-height: var(--hauteur);
+  }
+
+  .fin .bilan {
+    grid-row: 1 / 3;
+    align-content: center;
+    border-radius: 0 40px 40px 0;
+    padding: 32px;
+  }
+
+  .fin .bilan .mascotte {
+    width: min(78%, 360px);
+  }
+
+  .fin h1 {
+    font-size: 3.25rem;
+  }
+
+  .fin .bilan p {
+    font-size: 1.375rem;
+  }
+
+  .fin .groupes {
+    align-content: center;
+    gap: 28px;
+    padding: 40px 48px 8px;
+  }
+
+  .fin .groupe h2 {
+    justify-content: flex-start;
+    gap: 14px;
+    font-size: 1.375rem;
+  }
+
+  .fin .pays {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+
+  .fin .pays li {
+    font-size: 1rem;
+  }
+
+  .fin .pays .drapeau {
+    height: 52px;
+  }
+
+  .fin .actions {
+    padding: 16px 48px 36px;
+  }
+}

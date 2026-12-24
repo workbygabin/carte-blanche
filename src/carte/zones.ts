@@ -1,0 +1,24 @@
+import type { Continent } from '../../donnees/perimetre.ts'
+
+export type Zone = 'monde' | Continent
+
+interface Cadrage {
+  nom: string
+  /** Centre de la projection : longitude, latitude. */
+  centre: [number, number]
+  /** Coins à faire tenir dans le cadre : ouest, sud, est, nord. */
+  bornes: [number, number, number, number]
+}
+
+/** Cadrage de chaque zone de jeu. L'est de l'Océanie dépasse 180° : le Pacifique reste d'un seul tenant. */
+export const ZONES: Record<Zone, Cadrage> = {
+  monde: { nom: 'Monde', centre: [11, 0], bornes: [-169, -57, 191, 84] },
+  afrique: { nom: 'Afrique', centre: [17, 2], bornes: [-19, -35, 52, 37.5] },
+  'amerique-nord': { nom: 'Amérique du Nord', centre: [-95, 42], bornes: [-165, 7, -55, 73] },
+  'amerique-sud': { nom: 'Amérique du Sud', centre: [-60, -20], bornes: [-82, -56, -34, 13] },
+  asie: { nom: 'Asie', centre: [88, 28], bornes: [27, -10, 146, 54] },
+  europe: { nom: 'Europe', centre: [15, 53], bornes: [-23, 35, 45, 71] },
+  oceanie: { nom: 'Océanie', centre: [160, -16], bornes: [113, -47, 201, 15] },
+}
+
+export const ORDRE_DES_ZONES = Object.keys(ZONES) as Zone[]

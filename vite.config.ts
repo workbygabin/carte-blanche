@@ -36,7 +36,8 @@ export default defineConfig({
   // Chemins relatifs : renommer le repo ne demande aucun changement ici.
   base: './',
   plugins: [react(), identiteDuSite()],
-  build: { target: 'es2022' },
+  // La liste des licences des logiciels embarqués est citée dans la page Crédits.
+  build: { target: 'es2022', license: { fileName: 'licences/logiciels.md' } },
   test: {
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts', 'donnees/**/*.test.ts'],

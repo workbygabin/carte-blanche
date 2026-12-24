@@ -1,0 +1,253 @@
+/* --- Boutons épais, qui s'enfoncent --- */
+.bouton {
+  --face: var(--principal);
+  --bord: var(--principal-fonce);
+  --texte: #fff;
+  --epaisseur: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-bottom: var(--epaisseur);
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--face);
+  color: var(--texte);
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: 0 var(--epaisseur) 0 var(--bord);
+  transition:
+    transform 0.07s ease-out,
+    box-shadow 0.07s ease-out;
+}
+
+.bouton:active:not(:disabled) {
+  transform: translateY(var(--epaisseur));
+  box-shadow: 0 0 0 var(--bord);
+}
+
+.bouton:disabled {
+  --face: #e2def6;
+  --bord: #cdc7ea;
+  --texte: #6d6694;
+  cursor: default;
+}
+
+.bouton small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.bouton--clair {
+  --face: #fff;
+  --bord: #bdb4f7;
+  --texte: var(--principal-fonce);
+}
+
+.bouton--contour {
+  --face: var(--surface);
+  --bord: var(--trait);
+  --texte: var(--principal-fonce);
+  border: 2px solid var(--trait);
+}
+
+.lien {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--encre-douce);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--trait);
+}
+
+.lien:hover {
+  text-decoration-color: currentcolor;
+}
+
+.bouton-rond {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--encre-douce);
+}
+
+.bouton-rond:hover {
+  background: var(--principal-pale);
+}
+
+.icone {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Facettes : l'avancée dans la partie, et les trois crans d'un élément --- */
+.facettes {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.facettes polygon {
+  fill: #dcd6fa;
+  stroke: #dcd6fa;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.facettes .juste {
+  fill: var(--juste);
+  stroke: var(--juste);
+}
+
+/* Une erreur est un contour vide : on la reconnaît sans voir les couleurs. */
+.facettes .faux {
+  fill: var(--surface);
+  stroke: var(--revoir-fonce);
+}
+
+.facettes .encours {
+  fill: var(--principal);
+  stroke: var(--principal);
+}
+
+.crans {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.crans .facettes {
+  width: 46px;
+  flex: none;
+}
+
+.crans .acquis {
+  fill: var(--principal);
+  stroke: var(--principal);
+}
+
+.crans .gagne {
+  fill: var(--juste);
+  stroke: var(--juste);
+}
+
+/* --- Drapeaux : proportions d'origine, liseré pour les bords blancs --- */
+.drapeau {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+}
+
+.drapeau img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 5px;
+  box-shadow:
+    0 0 0 1px rgb(35 28 71 / 0.22),
+    0 3px 0 rgb(35 28 71 / 0.1);
+}
+
+/* Le drapeau du Népal n'est pas rectangulaire : un cadre le trahirait. */
+.drapeau--libre img {
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 0 1px rgb(35 28 71 / 0.6));
+}
+
+.mascotte {
+  height: auto;
+  aspect-ratio: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* --- Champ de réponse --- */
+.champ {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 3px solid var(--principal);
+  border-radius: 18px;
+  background: var(--surface);
+  /* Au moins 16 px : en dessous, l'iPhone zoome tout seul. */
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.champ:focus-visible {
+  outline: 4px solid #c9c1fb;
+  outline-offset: 0;
+}
+
+.champ::placeholder {
+  color: #6d6694;
+  font-weight: 600;
+  opacity: 1;
+}
+
+/* --- Cartes --- */
+.carte {
+  display: block;
+  width: 100%;
+  min-height: 190px;
+  overflow: hidden;
+  background: var(--mer);
+  border-radius: var(--rayon);
+}
+
+.carte .terres {
+  fill: var(--surface);
+  stroke: #c9c1f4;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.carte .cible {
+  fill: var(--principal);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.carte .repere {
+  fill: none;
+  stroke: var(--principal);
+  stroke-width: 4;
+}
+
+.carte .etiquette {
+  font: 800 17px var(--police);
+  fill: var(--principal-fonce);
+  stroke: var(--surface);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  text-anchor: middle;
+}
