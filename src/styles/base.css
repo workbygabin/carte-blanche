@@ -81,6 +81,8 @@ h3 {
   font-weight: 800;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  /* Un nom plus long que l'écran se coupe, au lieu de déborder. */
+  overflow-wrap: break-word;
 }
 
 img,

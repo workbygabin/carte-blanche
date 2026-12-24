@@ -18,7 +18,15 @@
 }
 
 .logo svg {
-  width: 28px;
+  flex: none;
+  width: 32px;
+}
+
+/* Très petit téléphone : le nom suffit. */
+@container ecran (max-width: 345px) {
+  .entete .logo svg {
+    display: none;
+  }
 }
 
 .pastille {
@@ -663,7 +671,7 @@
   }
 
   .logo svg {
-    width: 38px;
+    width: 44px;
   }
 
   .pastille .pseudo {
@@ -915,6 +923,16 @@
 
   .tableau section:nth-of-type(4) {
     grid-row: 3;
+  }
+}
+
+/* Téléphone couché : la tortue laisse la place au bouton. */
+@media (max-height: 500px) and (min-width: 540px) {
+  .accueil .monde .mascotte {
+    right: 0;
+    bottom: -20px;
+    left: auto;
+    width: 26%;
   }
 }
 

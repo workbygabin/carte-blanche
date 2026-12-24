@@ -70,11 +70,14 @@ function autresLieux(code: string, tirer: () => number): string[] {
   }
 }
 
-/** `graine` : la même donne toujours les mêmes choix, pour qu'un rechargement ne change pas la question. */
-export function enonceDe(question: Question, graine: string): Enonce {
+/**
+ * `partie` : son identifiant. Une question y garde toujours les mêmes choix, même après un
+ * rechargement. Quand elle revient après une erreur, ils changent : on ne retient pas une place.
+ */
+export function enonceDe(question: Question, partie: string): Enonce {
   const { jeu, code, sens } = lireCle(question.cle)
   const pays = paysDeCode(code)
-  const tirer = hasard(graine)
+  const tirer = hasard(`${partie}:${question.cle}:${question.role}`)
   const pluriel = pays.article === 'les'
   const base = { question, jeu, pays, choix: [] }
 

@@ -8,6 +8,7 @@ import { questionCourante, type Seance } from '../moteur/seance.ts'
 import { sensDe } from '../moteur/suivi.ts'
 import type { Verdict } from '../reponses/corriger.ts'
 import { preparerDrapeaux } from '../ui/Drapeau.tsx'
+import { preparerMascotte } from '../ui/Mascotte.tsx'
 import { useTouches } from '../ui/useTouches.ts'
 import { Barre } from './Barre.tsx'
 import { Correction } from './Correction.tsx'
@@ -48,10 +49,19 @@ export function Partie() {
     }
   }, [id, etat.parties])
 
-  // La carte et les drapeaux de toute la partie arrivent dès le début : une coupure de réseau ne l'arrête pas.
+  // Toutes les images de la partie arrivent dès le début : une coupure de réseau ne l'arrête pas.
   useEffect(() => {
+    if (!seance) return
     chargerFond('detaillee').catch(() => {})
-    preparerDrapeaux((seance?.questions ?? []).map((q) => lireCle(q.cle).code))
+    preparerMascotte()
+    preparerDrapeaux(
+      seance.questions.slice(rang).flatMap((q) => {
+        const { jeu, code } = lireCle(q.cle)
+        // Après une erreur, le drapeau choisi s'affiche à côté du bon.
+        const choix = q.guidee && jeu !== 'localisation' ? enonceDe(q, seance.partie.id).choix : []
+        return [code, ...choix.map((c) => c.code)]
+      }),
+    )
   }, [id, rang])
 
   const etape = `${id} ${rang} ${retour ? 'retour' : 'question'}`
@@ -62,7 +72,7 @@ export function Partie() {
   }, [etape])
   const pret = etapePrete === etape
 
-  const enonce = question && enonceDe(question, `${id}:${rang}`)
+  const enonce = seance && question && enonceDe(question, seance.partie.id)
   const verdict = retour?.verdict
   const note = enonce && aSavoir(enonce)
   const enchainer = verdict?.type === 'juste' && !verdict.faute && !note

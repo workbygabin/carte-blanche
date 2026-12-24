@@ -65,6 +65,9 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
   const comportement = useRef<ZoomBehavior<SVGSVGElement, unknown>>(null)
   const vue = useRef<Vue>(VUE_ENTIERE)
   const pointeur = useRef<Pointeur>('doigt')
+  /** La carte zoome toute seule : un toucher tomberait à côté de ce que le joueur a vu, on l'ignore. */
+  const enZoom = useRef(false)
+  const aIgnorer = useRef(false)
   /** Zoom pour lequel les ronds sont placés : il suit la carte avec un temps de retard. */
   const [k, setK] = useState(1)
   const [viseur, setViseur] = useState<Point>()
@@ -77,6 +80,7 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
       .translateExtent([[0, 0], [scene.largeur, scene.hauteur]])
       .scaleExtent([1, zoomMaximal(scene)])
       .clickDistance(6)
+      .filter((e: MouseEvent) => !enZoom.current && (!e.ctrlKey || e.type === 'wheel') && !e.button)
       .on('zoom', ({ transform: { k, x, y } }) => {
         vue.current = { k, x, y }
         plan.current?.setAttribute('transform', `translate(${x},${y}) scale(${k})`)
@@ -97,8 +101,10 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
     const selection = select(svg.current).interrupt()
     // Les ronds se placent tout de suite pour le zoom d'arrivée.
     setK(cible.k)
-    if (anime && !mouvementsReduits()) selection.transition().duration(DUREE_ZOOM).call(comportement.current.transform, transformation)
-    else selection.call(comportement.current.transform, transformation)
+    if (!anime || mouvementsReduits()) return void selection.call(comportement.current.transform, transformation)
+    enZoom.current = true
+    const finir = () => void (enZoom.current = false)
+    selection.transition().duration(DUREE_ZOOM).on('end interrupt cancel', finir).call(comportement.current.transform, transformation)
   }
 
   const montree = useRef<{ scene: Scene; rang: number }>(undefined)
@@ -114,7 +120,7 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
   }, [scene, rang])
 
   const toucher = (point: Point, avec: Pointeur) => {
-    if (!scene || !actif) return
+    if (!scene || !actif || enZoom.current) return
     const visee = viser(scene, vue.current, point, avec)
     if (visee.type === 'choisir') {
       const { k, x, y } = vue.current
@@ -153,7 +159,13 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
       '+': () => zoomer(2.5),
       '=': () => zoomer(2.5),
       '-': () => zoomer(0.25),
-      Enter: () => (e.repeat ? undefined : choisi && scene.lieuEn(surPlan([x, y])) === choisi ? surValider() : toucher([x, y], 'souris')),
+      Enter: () => {
+        if (e.repeat || enZoom.current) return
+        const visee = viser(scene, vue.current, [x, y], 'souris')
+        // Le viseur désigne déjà le pays choisi : on valide.
+        if (choisi && visee.type === 'choisir' && visee.lieu === choisi) surValider()
+        else toucher([x, y], 'souris')
+      },
     }
     const action = actions[e.key]
     if (!action || !actif) return
@@ -161,9 +173,9 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
     e.stopPropagation()
     action()
   }
-  const surPlan = ([x, y]: Point): Point => [(x - vue.current.x) / vue.current.k, (y - vue.current.y) / vue.current.k]
 
   const cliquer = (e: MouseEvent) => {
+    if (aIgnorer.current) return
     const bords = e.currentTarget.getBoundingClientRect()
     setViseur(undefined)
     toucher([e.clientX - bords.left, e.clientY - bords.top], pointeur.current)
@@ -185,6 +197,7 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
             tabIndex={0}
             onPointerDown={(e: PointerEvent) => {
               pointeur.current = e.pointerType === 'mouse' ? 'souris' : 'doigt'
+              aIgnorer.current = enZoom.current
             }}
             onClick={cliquer}
             onKeyDown={clavier}

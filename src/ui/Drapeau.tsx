@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { preparer } from './preparer.ts'
 
 interface Props {
   /** Code ISO à deux lettres, en majuscules. */
@@ -29,16 +30,4 @@ export function Drapeau({ code, texte = '' }: Props) {
   )
 }
 
-/** Garde les images en mémoire : une coupure de réseau n'arrête pas la partie. */
-const prets = new Map<string, HTMLImageElement>()
-
-/** Charge des drapeaux d'avance, pour qu'ils s'affichent sans attendre. */
-export function preparerDrapeaux(codes: readonly string[]) {
-  for (const code of codes) {
-    if (prets.has(code)) continue
-    const image = new Image()
-    image.onerror = () => prets.delete(code)
-    image.src = adresse(code)
-    prets.set(code, image)
-  }
-}
+export const preparerDrapeaux = (codes: readonly string[]) => preparer(codes.map(adresse))
