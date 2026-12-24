@@ -1,6 +1,18 @@
-import { type GeoProjection, geoArea, geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth } from 'd3-geo'
+import {
+  type GeoProjection,
+  geoArea,
+  geoAzimuthalEqualArea,
+  geoBounds,
+  geoCentroid,
+  geoContains,
+  geoDistance,
+  geoEqualEarth,
+  geoInterpolate,
+} from 'd3-geo'
 import type { MultiPoint } from 'geojson'
-import type { Forme } from './fond.ts'
+import { ANCRES } from '../../donnees/ancres.ts'
+import { continentDe } from '../../donnees/perimetre.ts'
+import type { Forme } from './lire.ts'
 import { type Zone, ZONES } from './zones.ts'
 
 /** Kilomètres par pixel au centre de la carte. */
@@ -49,18 +61,35 @@ function rayon(forme: Forme, centre: [number, number]): number {
   return Math.max(...([[ouest, sud], [est, sud], [est, nord], [ouest, nord]] as [number, number][]).map((p) => geoDistance(centre, p)))
 }
 
-/**
- * Projection centrée sur un pays, assez large pour montrer ses voisins et des
- * côtes reconnaissables.
- */
-export function projectionAutour(forme: Forme, largeur: number, hauteur: number): GeoProjection {
+/** Îles si isolées qu'une vue habituelle ne montrerait que de l'eau autour d'elles. */
+const ILES_ISOLEES = new Set(['MU', 'SC', 'MV', 'KM'])
+
+/** Distance montrée au minimum de part et d'autre d'un pays, en radians : assez pour voir des côtes reconnaissables. */
+const porteeMinimale = (code: string) => (continentDe(code) === 'oceanie' ? 0.62 : ILES_ISOLEES.has(code) ? 0.4 : 0.27)
+
+/** Au-delà, montrer deux pays ensemble les rendrait trop petits. */
+const LOIN = 0.6
+
+interface Situation {
+  projection: GeoProjection
+  /** Vrai si l'autre pays tient aussi sur la carte. */
+  avecAutre: boolean
+}
+
+/** Projection centrée sur un pays, avec ses voisins. `autre` : un second pays à montrer, s'il n'est pas trop loin. */
+export function projectionAutour(code: string, forme: Forme, largeur: number, hauteur: number, autre?: string): Situation {
+  const repere = ANCRES[code]!.lieux[0]!
   const principale = partiePrincipale(forme)
-  const centre = geoCentroid(principale)
-  /** Au moins 1 700 km de part et d'autre du pays. */
-  const portee = Math.min(1.2, Math.max(0.27, rayon(principale, centre) * 1.7))
-  return geoAzimuthalEqualArea()
+  // Le centre d'un archipel tombe en pleine mer : son repère, lui, est sur une île.
+  const milieu = geoContains(principale, geoCentroid(principale)) ? geoCentroid(principale) : repere
+  const distance = autre ? geoDistance(milieu, ANCRES[autre]!.lieux[0]!) : 0
+  const avecAutre = distance > 0 && distance <= LOIN
+  const centre = avecAutre ? geoInterpolate(milieu, ANCRES[autre!]!.lieux[0]!)(0.5) : milieu
+  const portee = Math.min(1.2, Math.max(porteeMinimale(code), rayon(principale, centre) * (avecAutre ? 1.25 : 1.7), distance * 0.72))
+  const projection = geoAzimuthalEqualArea()
     .rotate([-centre[0], -centre[1]])
     .scale(Math.min(largeur, hauteur) / 2 / (2 * Math.sin(portee / 2)))
     .translate([largeur / 2, hauteur / 2])
     .clipAngle(120)
+  return { projection, avecAutre }
 }

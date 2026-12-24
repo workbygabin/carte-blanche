@@ -1,11 +1,12 @@
 /** Une zone prête à jouer : chaque pays dessiné, son repère, et ce qui se trouve sous un point. */
 import { type GeoProjection, geoBounds, geoContains, geoPath } from 'd3-geo'
+import type { Polygon } from 'geojson'
 import { ANCRES } from '../../donnees/ancres.ts'
 import { PAYS } from '../../donnees/pays.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
 import { TERRITOIRES } from '../../donnees/territoires.ts'
 import a3 from './codes.ts'
-import type { Fond, Forme } from './fond.ts'
+import type { Fond, Forme } from './lire.ts'
 import { kmParPixel, projectionDeZone } from './projections.ts'
 import { type Zone, ZONES } from './zones.ts'
 
@@ -39,20 +40,28 @@ export interface Scene {
   lieuEn: (point: Point) => Lieu | undefined
   /** Longitude et latitude d'un point. */
   geographie: (point: Point) => Point | undefined
+  /** L'inverse : où se trouve un endroit sur la carte. */
+  position: (endroit: Point) => Point | undefined
 }
 
 const codes = new Map(Object.entries(a3).map(([code, c]) => [c, code]))
 const noms = new Map(PAYS.map((p) => [p.code, p.nom]))
 
-/** Trouve la forme qui contient un point, sans parcourir toute la carte. */
+/** Trouve la forme qui contient un point. Chaque île a son cadre : la Guyane n'étire pas celui de la France. */
 function chercheur(formes: Forme[]) {
-  const cadres = formes.map((forme) => ({ forme, bornes: geoBounds(forme) }))
+  const morceaux = formes.flatMap((forme) => {
+    const { geometry: g } = forme
+    return (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map((coordinates) => {
+      const polygone: Polygon = { type: 'Polygon', coordinates }
+      return { forme, polygone, cadre: geoBounds(polygone) }
+    })
+  })
   return ([lon, lat]: Point) =>
-    cadres.find(({ forme, bornes: [[ouest, sud], [est, nord]] }) => {
+    morceaux.find(({ polygone, cadre: [[ouest, sud], [est, nord]] }) => {
       if (lat < sud || lat > nord) return false
-      // Un pays à cheval sur 180° a son bord ouest à droite de son bord est.
+      // Un cadre à cheval sur 180° a son bord ouest à droite de son bord est.
       const dedans = ouest <= est ? lon >= ouest && lon <= est : lon >= ouest || lon <= est
-      return dedans && geoContains(forme, [lon, lat])
+      return dedans && geoContains(polygone, [lon, lat])
     })?.forme
 }
 const chercheurs = new WeakMap<Fond, ReturnType<typeof chercheur>>()
@@ -92,6 +101,7 @@ export function construireScene(fond: Fond, projection: GeoProjection, largeur: 
     pointilles: chemin(fond.pointilles) ?? '',
     parCode: new Map(lieux.flatMap((l) => (l.code ? [[l.code, l]] : []))),
     geographie,
+    position: (endroit) => projection(endroit) ?? undefined,
     lieuEn(point) {
       const position = geographie(point)
       const forme = position && chercher(position)

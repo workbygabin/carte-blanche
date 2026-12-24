@@ -1,35 +1,13 @@
-import type { Feature, FeatureCollection, MultiLineString, LineString, MultiPolygon, Polygon } from 'geojson'
 import { useEffect, useState } from 'react'
-import { feature } from 'topojson-client'
-import type { GeometryCollection, Topology } from 'topojson-specification'
+import type { Topology } from 'topojson-specification'
 import adresseDetaillee from '../../donnees/carte-monde.json?url'
 import adresseLegere from '../../donnees/carte-legere.json?url'
-
-export type Forme = Feature<Polygon | MultiPolygon, { a3: string }>
-
-export interface Fond {
-  /** Pays et territoires. */
-  pays: Forme[]
-  parCode: Map<string, Forme>
-  /** Frontières contestées, à dessiner en pointillé. Vide sur la carte légère. */
-  pointilles: FeatureCollection<LineString | MultiLineString>
-}
+import { type Fond, lireFond } from './lire.ts'
 
 type Precision = 'legere' | 'detaillee'
 
 const ADRESSES: Record<Precision, string> = { legere: adresseLegere, detaillee: adresseDetaillee }
 const chargements = new Map<Precision, Promise<Fond>>()
-
-export function lireFond(topo: Topology): Fond {
-  const collection = feature(topo, topo.objects.pays as GeometryCollection<{ a3: string }>)
-  const pays = (collection as FeatureCollection<Polygon | MultiPolygon, { a3: string }>).features
-  const lignes = topo.objects.pointilles as GeometryCollection | undefined
-  return {
-    pays,
-    parCode: new Map(pays.map((p) => [p.properties.a3, p])),
-    pointilles: (lignes ? feature(topo, lignes) : { type: 'FeatureCollection', features: [] }) as Fond['pointilles'],
-  }
-}
 
 /** Charge une seule fois chaque fond de carte. */
 export function chargerFond(precision: Precision): Promise<Fond> {
@@ -48,16 +26,23 @@ export function chargerFond(precision: Precision): Promise<Fond> {
   return promesse
 }
 
+/** Le fond de carte, dès qu'il est là. Si le réseau manque, un nouvel essai a lieu toutes les trois secondes. */
 export function useFond(precision: Precision): Fond | undefined {
   const [fond, setFond] = useState<Fond>()
   useEffect(() => {
     let actif = true
-    chargerFond(precision).then(
-      (f) => actif && setFond(f),
-      () => {},
-    )
+    let minuteur: ReturnType<typeof setTimeout> | undefined
+    const essayer = () =>
+      chargerFond(precision).then(
+        (f) => actif && setFond(f),
+        () => {
+          if (actif) minuteur = setTimeout(essayer, 3000)
+        },
+      )
+    essayer()
     return () => {
       actif = false
+      clearTimeout(minuteur)
     }
   }, [precision])
   return fond

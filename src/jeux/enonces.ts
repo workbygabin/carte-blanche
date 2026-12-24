@@ -2,6 +2,7 @@
 import { drapeauxProches, jumeauDe, JUMEAUX } from '../../donnees/drapeaux-proches.ts'
 import { avecArticle, type Capitale, deArticle, nomsDesCapitales, type Pays, paysDeCode } from '../../donnees/pays.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
+import { bienEcartes, deGaucheADroite } from '../carte/choix.ts'
 import type { Question } from '../moteur/composer.ts'
 import { hasard, melanger } from '../moteur/hasard.ts'
 import type { Forme } from '../moteur/journal.ts'
@@ -9,6 +10,7 @@ import { type Jeu, lireCle, notionsDe } from './jeux.ts'
 
 export interface Choix {
   code: string
+  /** Un pays, une capitale, ou la lettre d'un repère sur la carte. */
   texte: string
 }
 
@@ -56,6 +58,18 @@ function mauvaisChoix(code: string, jeu: Jeu, tirer: () => number): string[] {
   return retenus
 }
 
+/** Trois autres pays de la même région, dont les repères ne se gênent pas sur la carte. */
+function autresLieux(code: string, tirer: () => number): string[] {
+  let voisins = voisinsDe(code, 'localisation', tirer)
+  for (;;) {
+    const retenus: string[] = []
+    for (const c of voisins) if (retenus.length < 3 && bienEcartes([code, ...retenus, c])) retenus.push(c)
+    if (retenus.length === 3 || voisins.length <= 3) return retenus
+    // Deux pays trop proches, comme les deux Corées, ne laissent de place à aucun autre : on se passe du premier.
+    voisins = voisins.filter((c) => c !== (retenus[0] ?? c))
+  }
+}
+
 /** `graine` : la même donne toujours les mêmes choix, pour qu'un rechargement ne change pas la question. */
 export function enonceDe(question: Question, graine: string): Enonce {
   const { jeu, code, sens } = lireCle(question.cle)
@@ -66,7 +80,9 @@ export function enonceDe(question: Question, graine: string): Enonce {
 
   if (jeu === 'localisation') {
     const phrase = [pluriel ? 'Où sont ' : 'Où est ', avecArticle(pays), ' ?'] as const
-    return { ...base, cherche: 'lieu', phrase, forme: question.guidee ? 'carte4' : 'carteMuette' }
+    if (!question.guidee) return { ...base, cherche: 'lieu', phrase, forme: 'carteMuette' }
+    const choix = deGaucheADroite([code, ...autresLieux(code, tirer)]).map((c, i) => ({ code: c, texte: 'ABCD'[i]! }))
+    return { ...base, cherche: 'lieu', phrase, forme: 'carte4', choix }
   }
 
   const forme = question.guidee ? 'qcm' : 'ecrit'

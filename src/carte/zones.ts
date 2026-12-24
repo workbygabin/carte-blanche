@@ -10,10 +10,13 @@ interface Cadrage {
   bornes: [number, number, number, number]
 }
 
-/** Cadrage de chaque zone de jeu. L'est de l'Océanie dépasse 180° : le Pacifique reste d'un seul tenant, jusqu'à Kiritimati. */
+/**
+ * Cadrage de chaque zone de jeu, îles comprises : du Cap-Vert à Maurice pour l'Afrique.
+ * L'est de l'Océanie dépasse 180° : le Pacifique reste d'un seul tenant, jusqu'à Kiritimati.
+ */
 export const ZONES: Record<Zone, Cadrage> = {
   monde: { nom: 'Monde', centre: [11, 0], bornes: [-169, -57, 191, 84] },
-  afrique: { nom: 'Afrique', centre: [17, 2], bornes: [-19, -35, 52, 37.5] },
+  afrique: { nom: 'Afrique', centre: [17, 2], bornes: [-26, -35, 59, 37.5] },
   'amerique-nord': { nom: 'Amérique du Nord', centre: [-95, 42], bornes: [-165, 7, -55, 73] },
   'amerique-sud': { nom: 'Amérique du Sud', centre: [-60, -20], bornes: [-82, -56, -34, 13] },
   asie: { nom: 'Asie', centre: [88, 28], bornes: [27, -10, 146, 54] },

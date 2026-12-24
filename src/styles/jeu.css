@@ -19,6 +19,11 @@
   flex: 1;
 }
 
+/* Une partie de quelques questions garde des facettes de taille normale. */
+.barre .facettes {
+  max-height: 44px;
+}
+
 .intitule h1 {
   font-size: 1.75rem;
   line-height: 1.1;
@@ -213,6 +218,184 @@
   display: none;
 }
 
+/* --- Montrer un pays sur la carte --- */
+.question--carte {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px var(--marge) max(6px, env(safe-area-inset-bottom));
+}
+
+.question--carte .carte {
+  flex: 1;
+  min-height: 220px;
+}
+
+.carte--jouable > svg {
+  cursor: pointer;
+  /* Un doigt déplace la carte, pas la page. */
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  outline: none;
+}
+
+.carte--jouable > svg:focus-visible {
+  outline: 4px solid var(--principal);
+  outline-offset: -4px;
+  border-radius: var(--rayon);
+}
+
+/* Tout est dessiné dans l'échelle de la carte : --zoom rend aux traits leur épaisseur. */
+.plan {
+  --zoom: 1;
+  stroke-width: calc(1px / var(--zoom));
+  stroke-linejoin: round;
+  /* Le toucher est calculé à part : voir carte/viser.ts. */
+  pointer-events: none;
+}
+
+.en-jeu {
+  fill: var(--surface);
+  stroke: #8f85d8;
+}
+
+.hors-jeu {
+  fill: #f1eefe;
+  stroke: #c3bbf0;
+}
+
+.plan .pointilles {
+  stroke-width: calc(1.2px / var(--zoom));
+  stroke-dasharray: calc(3px / var(--zoom)) calc(2.5px / var(--zoom));
+}
+
+.plan .choisi {
+  fill: var(--principal);
+  stroke: var(--principal-fonce);
+}
+
+.plan .trouve {
+  fill: var(--juste);
+  stroke: var(--juste-fonce);
+}
+
+/* Un rond signale un pays trop petit pour être vu. */
+.rond {
+  fill: rgb(255 255 255 / 0.9);
+  stroke: var(--principal);
+  stroke-width: 2;
+}
+
+.point {
+  fill: var(--principal);
+}
+
+.plan .rond.choisi {
+  fill: var(--principal);
+  stroke: var(--surface);
+  stroke-width: 2.5;
+}
+
+.plan .rond.trouve {
+  fill: var(--juste);
+  stroke: var(--juste-encre);
+}
+
+.viseur {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.commandes {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 8px;
+}
+
+.bouton--carre {
+  width: 54px;
+  padding: 0;
+}
+
+/* Deux lignes réservées : un message plus long ne change pas la taille de la carte. */
+.consigne {
+  display: grid;
+  align-content: center;
+  min-height: 46px;
+  color: var(--encre-douce);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.question--carte .consigne + .suite-question {
+  margin-top: -10px;
+}
+
+.question--carte:not(:has(svg:focus-visible)) .au-clavier,
+.question--carte:has(svg:focus-visible) .au-doigt {
+  display: none;
+}
+
+.consigne--refus {
+  color: var(--revoir-encre);
+}
+
+/* Quatre pays, quatre lettres. */
+.carte--choix .propose {
+  fill: #bdb4f7;
+  stroke: var(--surface);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.carte--choix .trouve {
+  fill: var(--juste);
+}
+
+/* Le repère : une pastille de 44 px, et une pointe posée sur le pays. */
+.lettre {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -53px 0 0 -22px;
+  padding: 0;
+  border: 2px solid var(--surface);
+  border-radius: 14px;
+  background: var(--principal);
+  color: #fff;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lettre::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 18px;
+  height: 11px;
+  margin: -1px 0 0 -9px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: '';
+}
+
+.lettre--juste {
+  z-index: 1;
+  border-color: var(--juste-encre);
+  background: var(--juste);
+  color: var(--juste-encre);
+}
+
 /* --- Correction --- */
 .correction {
   display: flex;
@@ -265,6 +448,15 @@
   grid-template-rows: auto minmax(190px, 1fr);
   gap: 14px;
   padding: 14px var(--marge);
+}
+
+/* Pour un pays à montrer, la carte est la réponse : elle prend toute la place. */
+.correction--carte .corps {
+  grid-template-rows: auto minmax(240px, 1fr);
+}
+
+.correction--carte .explication {
+  margin-top: 0;
 }
 
 .comparaison {
@@ -421,6 +613,34 @@
     font-size: 1rem;
   }
 
+  .question--carte {
+    flex: 1;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 6px 40px 20px;
+  }
+
+  .question--carte .carte {
+    max-height: 760px;
+  }
+
+  .question--carte .intitule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .question--carte .enjeu {
+    margin-top: 0;
+  }
+
+  .commandes {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
   .correction {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -434,13 +654,7 @@
   }
 
   .verdict {
-    grid-template-columns: 128px minmax(0, 1fr);
     margin: 0;
-    padding: 14px 22px 14px 12px;
-  }
-
-  .verdict h1 {
-    font-size: 2.25rem;
   }
 
   .correction .corps {
@@ -480,6 +694,74 @@
 
   .correction .suite p {
     text-align: left;
+  }
+}
+
+@container ecran (min-width: 1000px) {
+  .verdict {
+    grid-template-columns: 128px minmax(0, 1fr);
+    padding: 14px 22px 14px 12px;
+  }
+
+  .verdict h1 {
+    font-size: 2.25rem;
+  }
+}
+
+/* Téléphone couché : la carte à gauche, la question et les boutons à droite. */
+@media (max-height: 500px) and (min-width: 540px) {
+  .question.question--carte {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    grid-template-rows: auto auto auto 1fr;
+    gap: 6px 16px;
+    padding: 4px var(--marge) 8px;
+  }
+
+  .question--carte .carte {
+    grid-row: 1 / -1;
+    min-height: 0;
+  }
+
+  .question--carte > :not(.carte) {
+    grid-column: 2;
+  }
+
+  .question--carte .intitule {
+    display: block;
+    text-align: left;
+  }
+
+  .question.question--carte .intitule h1 {
+    font-size: 1.5rem;
+  }
+
+  .question--carte .enjeu {
+    margin-top: 6px;
+  }
+
+  .question--carte .suite-question {
+    align-self: end;
+  }
+
+  .barre {
+    padding-top: 2px;
+  }
+
+  .correction {
+    gap: 0 20px;
+    padding: 4px var(--marge) 8px;
+  }
+
+  .correction .details {
+    padding-top: 10px;
+  }
+
+  .correction .suite {
+    position: sticky;
+    bottom: 0;
+    padding: 6px 0 4px;
+    background: var(--fond);
   }
 }
 

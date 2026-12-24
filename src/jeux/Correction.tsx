@@ -6,6 +6,7 @@ import type { Verdict } from '../reponses/corriger.ts'
 import { Drapeau } from '../ui/Drapeau.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
+import { paysDeCode } from '../../donnees/pays.ts'
 import { bonneReponse, type Enonce } from './enonces.ts'
 import { expliquer, fiches } from './explications.ts'
 
@@ -27,10 +28,12 @@ export function Correction({ enonce, verdict, seance: { partie, questions }, pre
   }, [pret])
   const neutre = verdict.type === 'neutre'
   const explication = expliquer(enonce, verdict)
+  const surLaCarte = enonce.jeu === 'localisation'
   const [bonne, autre] = fiches(enonce, verdict)
+  const confusion = verdict.type !== 'juste' && 'confusion' in verdict && verdict.confusion ? paysDeCode(verdict.confusion) : undefined
   const revient = questions.slice(partie.reponses.length).some((q) => notionDe(q.cle) === notionDe(question.cle))
   return (
-    <div className="correction">
+    <div className={surLaCarte ? 'correction correction--carte' : 'correction'}>
       <div className={neutre ? 'verdict verdict--neutre' : 'verdict'} role="status">
         <Mascotte humeur={neutre ? 'contente' : 'encourage'} />
         <div>
@@ -43,20 +46,22 @@ export function Correction({ enonce, verdict, seance: { partie, questions }, pre
       </div>
       <div className="corps">
         <div className="details">
-          <div className="comparaison">
-            {[bonne!, ...(autre ? [autre] : [])].map(({ code, titre, detail }) => (
-              <figure key={code}>
-                <Drapeau code={code} />
-                <figcaption>
-                  {titre}
-                  <small>{detail}</small>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          {!surLaCarte && (
+            <div className="comparaison">
+              {[bonne!, ...(autre ? [autre] : [])].map(({ code, titre, detail }) => (
+                <figure key={code}>
+                  <Drapeau code={code} />
+                  <figcaption>
+                    {titre}
+                    <small>{detail}</small>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
           {explication && <p className="explication">{explication}</p>}
         </div>
-        <CarteSituation code={pays.code} nom={pays.nom} />
+        <CarteSituation code={pays.code} nom={pays.nom} {...(surLaCarte && confusion ? { montre: confusion } : {})} />
       </div>
       <div className="suite">
         <p>{revient ? 'Cette question revient un peu plus loin.' : 'Cette question reviendra demain.'}</p>

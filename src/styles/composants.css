@@ -154,6 +154,37 @@
   stroke: var(--juste);
 }
 
+/* --- Une barre partagée entre les états --- */
+.repartition {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.repartition > span {
+  flex: 0 1 0;
+  /* Les tout premiers progrès restent visibles. */
+  min-width: 5px;
+}
+
+.etat-0 {
+  background: var(--nouveau);
+}
+
+.etat-1 {
+  background: var(--encours);
+}
+
+.etat-2 {
+  background: var(--presque);
+}
+
+.etat-3 {
+  background: var(--connu);
+}
+
 /* --- Drapeaux : proportions d'origine, liseré pour les bords blancs --- */
 .drapeau {
   display: grid;
@@ -227,6 +258,7 @@
 
 /* --- Cartes --- */
 .carte {
+  position: relative;
   display: block;
   width: 100%;
   min-height: 190px;
@@ -235,25 +267,52 @@
   border-radius: var(--rayon);
 }
 
-.carte .terres {
-  fill: var(--surface);
-  stroke: #c9c1f4;
-  stroke-width: 1;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+/* La carte remplit son cadre sans jamais l'agrandir. */
+.carte > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.carte .cible {
+.carte .terres {
+  fill: var(--surface);
+  stroke: #b3a9ee;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.carte .cible,
+.carte .montre {
   fill: var(--principal);
   stroke: var(--surface);
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
 
+/* Le pays montré à tort : clair et cerné, quand la bonne réponse est pleine. */
+.carte .montre {
+  fill: var(--revoir-pale);
+  stroke: var(--revoir-fonce);
+}
+
 .carte .repere {
   fill: none;
   stroke: var(--principal);
   stroke-width: 4;
+}
+
+.carte .repere--montre {
+  stroke: var(--revoir-fonce);
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+
+.carte .pointilles {
+  fill: none;
+  stroke: #8f85d8;
+  stroke-width: 1;
+  stroke-dasharray: 3 2.5;
 }
 
 .carte .etiquette {
@@ -264,6 +323,27 @@
   stroke-linejoin: round;
   paint-order: stroke;
   text-anchor: middle;
+}
+
+.carte .etiquette--montre {
+  font-size: 15px;
+  fill: var(--revoir-encre);
+}
+
+.carte .etiquette--juste {
+  fill: var(--juste-encre);
+}
+
+.chargement {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: var(--encre-douce);
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* Au doigt, un survol resterait affiché après le toucher. */

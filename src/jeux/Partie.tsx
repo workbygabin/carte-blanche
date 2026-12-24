@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { aller } from '../adresse.ts'
+import { continentDe } from '../../donnees/perimetre.ts'
 import { chargerFond } from '../carte/fond.ts'
+import { type Zone, ZONES } from '../carte/zones.ts'
 import { useSite } from '../etat.tsx'
 import { questionCourante, type Seance } from '../moteur/seance.ts'
-import { type Crans, sensDe } from '../moteur/suivi.ts'
+import { sensDe } from '../moteur/suivi.ts'
 import type { Verdict } from '../reponses/corriger.ts'
 import { preparerDrapeaux } from '../ui/Drapeau.tsx'
 import { useTouches } from '../ui/useTouches.ts'
@@ -13,6 +15,7 @@ import { enonceDe } from './enonces.ts'
 import { aSavoir } from './explications.ts'
 import type { PropsQuestion } from './Intitule.tsx'
 import { lireCle } from './jeux.ts'
+import { QuestionCarte } from './QuestionCarte.tsx'
 import { QuestionChoix } from './QuestionChoix.tsx'
 import { QuestionEcrite } from './QuestionEcrite.tsx'
 
@@ -25,8 +28,6 @@ const DOUBLE_TOUCHER = 300
 interface Retour {
   seance: Seance
   verdict: Verdict
-  /** Crans avant cette réponse. */
-  avant: Crans
 }
 
 export function Partie() {
@@ -47,11 +48,11 @@ export function Partie() {
     }
   }, [id, etat.parties])
 
-  // Les prochaines images arrivent avant leur question, même si le réseau faiblit.
+  // La carte et les drapeaux de toute la partie arrivent dès le début : une coupure de réseau ne l'arrête pas.
   useEffect(() => {
     chargerFond('detaillee').catch(() => {})
-    preparerDrapeaux((seance?.questions ?? []).slice(rang, rang + 4).map((q) => lireCle(q.cle).code))
-  }, [rang])
+    preparerDrapeaux((seance?.questions ?? []).map((q) => lireCle(q.cle).code))
+  }, [id, rang])
 
   const etape = `${id} ${rang} ${retour ? 'retour' : 'question'}`
   const [etapePrete, setEtapePrete] = useState('')
@@ -83,11 +84,13 @@ export function Partie() {
   const repondre = (v: Verdict) => {
     if (retour) return
     const resultat = v.type === 'juste' || v.type === 'neutre' ? v.type : 'faux'
-    const avant = sensDe(enonce.question.cle, suivis).crans
     const apres = stockage.repondre(enonce.forme, resultat)
-    if (apres) setRetour({ seance: apres, verdict: v, avant })
+    if (apres) setRetour({ seance: apres, verdict: v })
   }
 
+  // Un entraînement mélange les zones : la carte se cadre alors sur le continent du pays.
+  const { filtre } = seance.partie
+  const zone = filtre && filtre in ZONES ? (filtre as Zone) : (continentDe(enonce.pays.code) ?? 'monde')
   const crans = sensDe(enonce.question.cle, suivis).crans
   const props: PropsQuestion & { surReponse: typeof repondre } = {
     enonce,
@@ -118,6 +121,8 @@ export function Partie() {
         <Barre seance={seance} surQuitter={() => aller('')} />
         {verdict && verdict.type !== 'juste' ? (
           <Correction enonce={enonce} verdict={verdict} seance={seance} pret={pret} surContinuer={continuer} />
+        ) : enonce.jeu === 'localisation' ? (
+          <QuestionCarte zone={zone} {...props} />
         ) : enonce.forme === 'ecrit' ? (
           <QuestionEcrite {...props} />
         ) : (
