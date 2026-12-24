@@ -1,0 +1,140 @@
+import { type ReactNode, useMemo } from 'react'
+import { paysDeCode } from '../../donnees/pays.ts'
+import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
+import { useLancer, useSite } from '../etat.tsx'
+import { partConnue } from '../jeux/avancee.ts'
+import { type Jeu, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
+import { type Bilan, bilan, plusRatees } from '../moteur/bilan.ts'
+import { type Notion, situer } from '../moteur/suivi.ts'
+import { Crans, NOMS_DES_ETATS } from '../ui/Crans.tsx'
+import { Icone } from '../ui/Icone.tsx'
+import { Mascotte } from '../ui/Mascotte.tsx'
+import { Repartition } from '../ui/Repartition.tsx'
+
+/** Assez pour remplir une partie, assez peu pour tenir à l'écran. */
+const NOMBRE_DE_RATES = 8
+
+const CE_QU_ON_RATE: Record<Jeu, string> = { drapeau: 'Drapeau', capitale: 'Capitale', localisation: 'Sur la carte' }
+
+/** Une ligne par jeu ou par continent : son nom, sa barre, sa part connue. */
+function Lignes({ lignes }: { lignes: { nom: string; icone?: ReactNode; bilan: Bilan }[] }) {
+  return (
+    <ul className="lignes">
+      {lignes.map(({ nom, icone, bilan }) => (
+        <li key={nom}>
+          <span className="nom">
+            {icone}
+            {nom}
+          </span>
+          <Repartition bilan={bilan} />
+          <strong>{partConnue(bilan)}</strong>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function Progres() {
+  const { suivis, jour } = useSite()
+  const { entrainer } = useLancer()
+  const { total, parJeu, parContinent, aReviser, rates } = useMemo(() => {
+    const notions = toutesLesNotions()
+    const faire = (liste: readonly Notion[]) => bilan(liste, suivis, jour)
+    return {
+      total: faire(notions),
+      parJeu: ORDRE_DES_JEUX.map((jeu) => ({ nom: JEUX[jeu].nom, icone: <Icone nom={JEUX[jeu].icone} />, bilan: faire(notionsDe(jeu)) })),
+      parContinent: ORDRE_DES_ZONES.filter((z) => z !== 'monde').map((z) => ({ nom: ZONES[z].nom, bilan: faire(toutesLesNotions(z)) })),
+      aReviser: notions.filter((n) => situer(n, suivis.get(n.id), jour).etat === 'revision'),
+      rates: plusRatees(notions, suivis, NOMBRE_DE_RATES),
+    }
+  }, [suivis, jour])
+  const connus = total.parCrans[3]
+
+  return (
+    <div className="ecran">
+      <main className="progres">
+        <header className="affiche">
+          <a className="bouton-rond" href="#/" aria-label="Accueil">
+            <Icone nom="retour" />
+          </a>
+          <h1>Progrès</h1>
+          <p className="chiffre">
+            <strong>{partConnue(total)}</strong>
+            du monde connu
+          </p>
+          <Mascotte humeur={connus ? 'contente' : 'neutre'} />
+        </header>
+
+        <div className="tableau">
+          <section className="ensemble" aria-label="Nombre par état">
+            <Repartition bilan={total} />
+            <ul className="etats">
+              {([3, 2, 1, 0] as const).map((n) => (
+                <li key={n} className={`cle-${n}`}>
+                  <Crans crans={n} />
+                  <strong>{total.parCrans[n]}</strong>
+                  {NOMS_DES_ETATS[n]}
+                </li>
+              ))}
+            </ul>
+            <p>« Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens.</p>
+          </section>
+
+          <section>
+            <h2>Aujourd’hui</h2>
+            {aReviser.length > 0 ? (
+              <>
+                <p>
+                  {aReviser.length} révision{aReviser.length > 1 ? 's' : ''} à faire, pour ne pas oublier ce que tu connais.
+                </p>
+                <button type="button" className="bouton" onClick={() => entrainer(aReviser)}>
+                  Réviser
+                </button>
+              </>
+            ) : (
+              <p>{connus ? 'Aucune révision à faire : tout est encore frais.' : 'Les révisions commencent avec tes premiers pays connus.'}</p>
+            )}
+          </section>
+
+          <section>
+            <h2>Par jeu</h2>
+            <Lignes lignes={parJeu} />
+          </section>
+
+          <section>
+            <h2>Par continent</h2>
+            <Lignes lignes={parContinent} />
+          </section>
+
+          <section>
+            <h2>Les plus ratés</h2>
+            {rates.length > 0 ? (
+              <>
+                {/* Sans drapeau ni capitale : la réponse ne se lit pas juste avant l'entraînement. */}
+                <ul className="rates">
+                  {rates.map(({ notion: { id }, rates: fois }) => {
+                    const { jeu, code } = lireCle(id)
+                    return (
+                      <li key={id}>
+                        <Icone nom={JEUX[jeu].icone} />
+                        <strong>{paysDeCode(code).nom}</strong>
+                        <span>
+                          {CE_QU_ON_RATE[jeu]}, {fois} erreur{fois > 1 ? 's' : ''}
+                        </span>
+                      </li>
+                    )
+                  })}
+                </ul>
+                <button type="button" className="bouton" onClick={() => entrainer(rates.map((r) => r.notion))}>
+                  M’entraîner dessus
+                </button>
+              </>
+            ) : (
+              <p>Rien pour l’instant. Ce qui te résiste apparaîtra ici.</p>
+            )}
+          </section>
+        </div>
+      </main>
+    </div>
+  )
+}

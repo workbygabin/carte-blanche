@@ -6,6 +6,7 @@ import { Bienvenue } from './pages/Bienvenue.tsx'
 import { Credits } from './pages/Credits.tsx'
 import { FinDePartie } from './pages/FinDePartie.tsx'
 import { Joueurs } from './pages/Joueurs.tsx'
+import { Progres } from './pages/Progres.tsx'
 
 export function App() {
   const [page, id = ''] = useAdresse()
@@ -15,5 +16,6 @@ export function App() {
   if (!joueur) return <Bienvenue />
   if (page === 'partie') return <Partie />
   if (page === 'fin') return <FinDePartie id={id} />
+  if (page === 'progres') return <Progres />
   return <Accueil />
 }

@@ -1,6 +1,6 @@
 /** Ce qu'une partie a changé, et ce qu'il reste à faire. */
 import { ORDRE_DES_ZONES, type Zone, ZONES } from '../carte/zones.ts'
-import { bilan } from '../moteur/bilan.ts'
+import { type Bilan, bilan } from '../moteur/bilan.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { cransDe, type Notion, notionDe, rejouer, type Sens, sensDe, situer, type Suivis } from '../moteur/suivi.ts'
 import { estJeu, type Jeu, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
@@ -47,6 +47,13 @@ export function resultatsDe(partie: Partie, parties: readonly Partie[], maintena
 export function paysEnAttente(suivis: Suivis, jour: number): Set<string> {
   const enAttente = toutesLesNotions().filter((n) => ['revision', 'encours'].includes(situer(n, suivis.get(n.id), jour).etat))
   return new Set(enAttente.map((n) => lireCle(n.id).code))
+}
+
+/** « 12 % ». Les premiers pays connus se voient, et « 100 % » veut dire tout. */
+export function partConnue({ parCrans, total }: Pick<Bilan, 'parCrans' | 'total'>): string {
+  const connus = parCrans[3]
+  const part = Math.min(connus < total ? 99 : 100, Math.round((100 * connus) / total))
+  return `${connus > 0 && part < 1 ? '<\u00a01' : part}\u00a0%`
 }
 
 export interface Selection {

@@ -27,6 +27,12 @@
   --bonus: #ffc52e;
   --bonus-fonce: #b97f00;
 
+  /* Les états d'un élément, du plus clair au plus foncé. « Connu » est la couleur principale. */
+  --nouveau: #ddd7fb;
+  --encours: #a89df3;
+  --presque: #8072ec;
+  --connu: var(--principal);
+
   --police: 'Gabarito Variable', 'Trebuchet MS', system-ui, sans-serif;
   --rayon: 20px;
   --marge: 16px;

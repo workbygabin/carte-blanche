@@ -3,7 +3,7 @@ import { PAYS_INTERROGES } from '../../donnees/perimetre.ts'
 import type { Reponse } from '../moteur/journal.ts'
 import { jour, midi, partie, rep } from '../moteur/outils-de-test.ts'
 import { rejouer } from '../moteur/suivi.ts'
-import { partieARelancer, paysEnAttente, partieSuivante, resultatsDe } from './avancee.ts'
+import { partConnue, partieARelancer, paysEnAttente, partieSuivante, resultatsDe } from './avancee.ts'
 
 const suivre = (reponses: Reponse[]) => rejouer([partie(reponses)], midi(10_000))
 /** Résultats de la partie du jour `n`, après des parties plus anciennes. */
@@ -97,4 +97,11 @@ describe('partie suivante', () => {
     const fini = suivre(['drapeau', 'capitale', 'localisation'].flatMap((j) => toutJouer(j, 'europe')))
     expect(partieSuivante({ jeu: 'capitale', zone: 'europe' }, fini, jour(0))).toEqual({ jeu: 'localisation', zone: 'monde' })
   })
+})
+
+it('la part connue ne cache pas les premiers progrès et n’annonce « 100 % » qu’à la fin', () => {
+  const part = (connus: number, total: number) => partConnue({ parCrans: [total - connus, 0, 0, connus], total })
+  expect([part(0, 583), part(1, 583), part(70, 583), part(582, 583), part(583, 583)].map((x) => x.replaceAll('\u00a0', ' '))).toEqual([
+    '0 %', '< 1 %', '12 %', '99 %', '100 %',
+  ])
 })
