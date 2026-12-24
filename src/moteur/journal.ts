@@ -33,17 +33,19 @@ export interface Partie {
   v: 1
 }
 
+/** Deux copies de la même partie : la plus complète l'emporte, et une partie close le reste. */
+export function reunir(a: Partie | undefined, b: Partie): Partie {
+  if (!a) return b
+  return { ...(a.reponses.length > b.reponses.length ? a : b), close: a.close || b.close }
+}
+
 /** Une horloge peut avancer un peu ; au-delà, la réponse attend son heure. */
 const MARGE_HORLOGE = 10 * 60_000
 
 /** Les réponses qui comptent, dans l'ordre, sans doublon, quel que soit l'ordre des parties. */
 export function reponsesQuiComptent(parties: Iterable<Partie>, maintenant: number): Reponse[] {
   const uniques = new Map<string, Partie>()
-  for (const p of parties) {
-    const deja = uniques.get(p.id)
-    // La même partie, reçue deux fois : on garde la version la plus complète.
-    if (!deja || p.reponses.length > deja.reponses.length) uniques.set(p.id, p)
-  }
+  for (const p of parties) uniques.set(p.id, reunir(uniques.get(p.id), p))
   return [...uniques.values()]
     .filter((p) => p.type !== 'defi')
     .flatMap((p) => p.reponses.map((reponse, rang) => ({ reponse, id: p.id, rang })))
