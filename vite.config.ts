@@ -12,13 +12,40 @@ const POLITIQUE_DE_CONTENU = [
   "form-action 'none'",
 ].join('; ')
 
-/** Écrit le nom du site dans index.html, pour qu'il ne soit défini qu'une fois. */
+/** Ce que le téléphone lit quand on ajoute le site à l'écran d'accueil : il s'ouvre alors comme une application. */
+const MANIFESTE = JSON.stringify({
+  name: SITE.nom,
+  short_name: SITE.nom,
+  description: SITE.accroche,
+  lang: 'fr',
+  start_url: './',
+  scope: './',
+  display: 'standalone',
+  background_color: '#f7f6ff',
+  theme_color: '#5546e0',
+  icons: [
+    { src: 'icones/petite.png', sizes: '192x192', type: 'image/png' },
+    { src: 'icones/grande.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: 'icones/grande.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  ],
+})
+
+/** Écrit le nom du site dans index.html et dans le manifeste, pour qu'il ne soit défini qu'une fois. */
 function identiteDuSite(): Plugin {
   let construction = false
   return {
     name: 'identite-du-site',
     configResolved(config) {
       construction = config.command === 'build'
+    },
+    configureServer(serveur) {
+      serveur.middlewares.use('/site.webmanifest', (_, reponse) => {
+        reponse.setHeader('Content-Type', 'application/manifest+json')
+        reponse.end(MANIFESTE)
+      })
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'site.webmanifest', source: MANIFESTE })
     },
     transformIndexHtml(html) {
       const politique = construction
@@ -28,6 +55,7 @@ function identiteDuSite(): Plugin {
         .replaceAll('%NOM_DU_SITE%', SITE.nom)
         .replaceAll('%ACCROCHE%', SITE.accroche)
         .replace('<!-- politique-de-contenu -->', politique)
+        .replace('<!-- manifeste -->', '<link rel="manifest" href="./site.webmanifest" />')
     },
   }
 }

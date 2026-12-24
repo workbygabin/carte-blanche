@@ -13,6 +13,7 @@
     "types": "tsc -b",
     "test": "vitest run",
     "donnees": "node scripts/donnees/verifier.ts",
+    "icones": "node scripts/icones/dessiner.ts",
     "test:e2e": "playwright test",
     "controle": "node scripts/controle-prive.ts --tout",
     "controle:installer": "git config core.hooksPath .githooks"
