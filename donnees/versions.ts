@@ -15,6 +15,18 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '2.1',
+    date: '2026-12-25',
+    titre: 'Tes progrès dès le premier jour',
+    changements: [
+      'La page Progrès montre d’abord ce que tu as découvert, puis ce qui est presque connu et connu. Fini le « 0 % » du début.',
+      'Pareil pour tes amis : tu vois combien de pays ils ont découverts.',
+      'La première page explique la différence entre jouer sans compte et avec un compte.',
+      'Sur iPhone, les drapeaux n’ont plus de fines lignes là où deux couleurs se touchent.',
+      'Le drapeau du Cap-Vert a retrouvé ses vraies proportions.',
+    ],
+  },
+  {
     numero: '2',
     date: '2026-12-25',
     titre: 'Les comptes et les amis',

@@ -1,7 +1,7 @@
 {
   "name": "carte-blanche",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -58,7 +58,6 @@
     "firebase-tools": "16.0.1",
     "polygon-clipping": "0.15.7",
     "polylabel": "2.1.0",
-    "svgo": "4.1.0",
     "topojson-server": "3.0.1",
     "topojson-simplify": "3.0.3",
     "typescript": "7.1.2",

@@ -4,11 +4,42 @@ import { aller } from '../adresse.ts'
 import type { Ami } from '../compte/compte.ts'
 import { useCompte } from '../compte/contexte.tsx'
 import type { Invitation } from '../compte/nuage.ts'
+import type { Resume } from '../compte/resume.ts'
 import { SITE } from '../config/site.ts'
 import { useSite } from '../etat.tsx'
+import { Avancement, detailEnPays } from '../ui/Avancement.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { useDemande } from '../ui/useDemande.ts'
 import { Entrer } from './Compte.tsx'
+
+/** Pays découverts, puis une barre par continent, avec les mêmes couleurs que la page Progrès. */
+function Avancee({ resume, decouverts }: { resume: Resume; decouverts: number }) {
+  const suite = detailEnPays({ presque: resume.presque ?? 0, connu: resume.connus })
+  return (
+    <>
+      <p>
+        <strong>{decouverts}</strong> pays découvert{decouverts > 1 ? 's' : ''} sur 195{suite && `, ${suite}`}
+      </p>
+      <ul className="lignes">
+        {CONTINENTS.map(({ id, nom }) => {
+          const connu = resume.continents[id]
+          const presque = resume.continentsPresque?.[id] ?? 0
+          const decouvert = resume.continentsDecouverts?.[id] ?? 0
+          const etapes = [connu, presque, Math.max(0, decouvert - presque - connu), 100 - decouvert]
+          return (
+            <li key={id}>
+              <span className="nom">{nom}</span>
+              <span className="repartition" aria-hidden="true">
+                {etapes.map((part, i) => part > 0 && <span key={i} className={`etat-${3 - i}`} style={{ flexGrow: part / 100 }} />)}
+              </span>
+              <Avancement parts={{ decouvert, presque, connu }} />
+            </li>
+          )
+        })}
+      </ul>
+    </>
+  )
+}
 
 function Fiche({ ami: { uid, resume } }: { ami: Ami }) {
   const { compte } = useCompte()
@@ -24,21 +55,11 @@ function Fiche({ ami: { uid, resume } }: { ami: Ami }) {
       {resume ? (
         <>
           <p className={parties ? 'actif' : undefined}>{parties ? `${parties} partie${parties > 1 ? 's' : ''} aujourd’hui` : 'Pas encore joué aujourd’hui'}</p>
-          <p>
-            <strong>{resume.connus}</strong> pays connu{resume.connus > 1 ? 's' : ''} sur 195
-          </p>
-          <ul className="lignes">
-            {CONTINENTS.map(({ id, nom }) => (
-              <li key={id}>
-                <span className="nom">{nom}</span>
-                <span className="repartition" aria-hidden="true">
-                  {resume.continents[id] > 0 && <span className="etat-3" style={{ flexGrow: resume.continents[id] / 100 }} />}
-                  {resume.continents[id] < 100 && <span className="etat-0" style={{ flexGrow: 1 - resume.continents[id] / 100 }} />}
-                </span>
-                <strong>{resume.continents[id]} %</strong>
-              </li>
-            ))}
-          </ul>
+          {resume.decouverts === undefined ? (
+            <p>Le détail de sa progression arrivera à sa prochaine visite.</p>
+          ) : (
+            <Avancee resume={resume} decouverts={resume.decouverts} />
+          )}
         </>
       ) : (
         <p>Sa progression n’est pas encore arrivée.</p>

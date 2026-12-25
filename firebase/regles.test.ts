@@ -17,6 +17,8 @@ const RESUME = {
   pseudo: 'Zoé', connus: 3, jour: 20_812, parties: 2,
   continents: { afrique: 1, 'amerique-nord': 0, 'amerique-sud': 0, asie: 0, europe: 12, oceanie: 0 },
 }
+/** Celui de la V2.1. Le précédent, sans ces champs, reste accepté. */
+const COMPLET = { ...RESUME, presque: 4, decouverts: 30, continentsPresque: RESUME.continents, continentsDecouverts: RESUME.continents }
 const CODE = 'a'.repeat(24)
 const dans = (jours: number) => Timestamp.fromMillis(Date.now() + jours * 86_400_000)
 const inviter = (uid: string, code = CODE) => setDoc(doc(de(uid), 'invitations', code), { de: uid, pseudo: uid, expire: dans(7) })
@@ -80,6 +82,10 @@ describe('les amis', () => {
     await assertFails(accepter('max', 'zoe', 'c'.repeat(24)))
   })
   it('un résumé truqué est refusé', async () => {
+    await assertSucceeds(setDoc(doc(de('zoe'), 'resumes/zoe'), COMPLET))
+    await assertFails(setDoc(doc(de('zoe'), 'resumes/zoe'), { ...COMPLET, decouverts: 999 }))
+    await assertFails(setDoc(doc(de('zoe'), 'resumes/zoe'), { ...COMPLET, presque: 'beaucoup' }))
+    await assertFails(setDoc(doc(de('zoe'), 'resumes/zoe'), { ...COMPLET, continentsDecouverts: { ...RESUME.continents, asie: 101 } }))
     await assertFails(setDoc(doc(de('zoe'), 'resumes/zoe'), { ...RESUME, connus: 999 }))
     await assertFails(setDoc(doc(de('zoe'), 'resumes/zoe'), { ...RESUME, email: 'zoe@example.com' }))
     await assertFails(setDoc(doc(de('zoe'), 'resumes/zoe'), { ...RESUME, continents: { ...RESUME.continents, europe: 101 } }))

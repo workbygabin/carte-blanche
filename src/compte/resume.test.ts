@@ -21,9 +21,9 @@ const partie = (jours: number, cles: readonly string[], n = 0): Partie => ({
 
 it('un nouveau joueur n’a rien à montrer, mais ses continents existent', () => {
   const resume = resumer('Zoé', [], MIDI)
-  expect(resume).toMatchObject({ pseudo: 'Zoé', connus: 0, parties: 0, jour: jourDe(MIDI) })
+  expect(resume).toMatchObject({ pseudo: 'Zoé', connus: 0, presque: 0, decouverts: 0, parties: 0, jour: jourDe(MIDI) })
   expect(Object.keys(resume.continents).sort()).toEqual(Object.keys(PAYS_INTERROGES).sort())
-  expect(new Set(Object.values(resume.continents))).toEqual(new Set([0]))
+  for (const parts of [resume.continents, resume.continentsPresque, resume.continentsDecouverts]) expect(new Set(Object.values(parts!))).toEqual(new Set([0]))
 })
 
 it('un pays compte quand tous ses jeux sont connus, et 100 veut dire tout le continent', () => {
@@ -34,9 +34,18 @@ it('un pays compte quand tous ses jeux sont connus, et 100 veut dire tout le con
   expect(tout.connus).toBe(PAYS_INTERROGES['amerique-sud'].length)
   expect(tout.continents['amerique-sud']).toBe(100)
   expect(tout.continents.europe).toBe(0)
+  expect(tout).toMatchObject({ presque: 0, decouverts: tout.connus })
   const sansUn = resumer('Zoé', parties.map((p) => ({ ...p, reponses: p.reponses.filter((r) => r.cle !== 'drapeau:BR') })), MIDI)
   expect(sansUn.connus).toBe(tout.connus - 1)
+  expect(sansUn.decouverts).toBe(tout.connus)
   expect(sansUn.continents['amerique-sud']).toBeLessThan(100)
+})
+
+it('les premiers pas se voient dès le premier jour', () => {
+  const resume = resumer('Zoé', [partie(0, ['drapeau:FR', 'capitale:FR:aller', 'drapeau:JP'])], MIDI)
+  expect(resume).toMatchObject({ connus: 0, presque: 0, decouverts: 2 })
+  expect(resume.continentsDecouverts).toMatchObject({ europe: 2, asie: 1, afrique: 0 })
+  expect(resume.continents.europe).toBe(0)
 })
 
 it('ne compte que les vraies parties du jour', () => {

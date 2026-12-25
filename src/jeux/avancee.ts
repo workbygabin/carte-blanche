@@ -50,12 +50,22 @@ export function paysEnAttente(suivis: Suivis, jour: number): Set<string> {
   return new Set(enAttente.map((n) => lireCle(n.id).code))
 }
 
-/** « 12 % ». Les premiers pays connus se voient, et « 100 % » veut dire tout. */
-export function partConnue({ parCrans, total }: Pick<Bilan, 'parCrans' | 'total'>): string {
-  const connus = parCrans[3]
-  const part = Math.min(connus < total ? 99 : 100, Math.round((100 * connus) / total))
-  return `${connus > 0 && part < 1 ? '<\u00a01' : part}\u00a0%`
+/** De 0 à 100. Un premier pas se voit toujours, et 100 veut dire tout. */
+export const pourcentage = (nombre: number, total: number): number =>
+  nombre === 0 ? 0 : Math.min(nombre < total ? 99 : 100, Math.max(1, Math.round((100 * nombre) / total)))
+
+/** Ce qui a eu au moins une bonne réponse, dont ce qui est « Presque » et ce qui est « Connu ». */
+export interface Avancement {
+  decouvert: number
+  presque: number
+  connu: number
 }
+
+export const avancement = ({ parCrans: [, encours, presque, connu], total }: Pick<Bilan, 'parCrans' | 'total'>): Avancement => ({
+  decouvert: pourcentage(encours + presque + connu, total),
+  presque: pourcentage(presque, total),
+  connu: pourcentage(connu, total),
+})
 
 export interface Selection {
   jeu: Jeu

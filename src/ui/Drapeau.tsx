@@ -8,7 +8,7 @@ interface Props {
   texte?: string
 }
 
-const adresse = (code: string) => `drapeaux/${code.toLowerCase()}.svg`
+const adresse = (code: string) => `drapeaux/${code.toLowerCase()}.webp`
 
 export function Drapeau({ code, texte = '' }: Props) {
   const [essai, setEssai] = useState(0)

@@ -5,7 +5,7 @@ import { hasard } from '../moteur/hasard.ts'
 import type { Partie, Reponse } from '../moteur/journal.ts'
 import { jour, midi, partie, rep } from '../moteur/outils-de-test.ts'
 import { rejouer } from '../moteur/suivi.ts'
-import { partConnue, partieARelancer, partieSuivante, paysEnAttente, resultatsDe, selectionDe } from './avancee.ts'
+import { avancement, partieARelancer, partieSuivante, paysEnAttente, resultatsDe, selectionDe } from './avancee.ts'
 import { notionsDe } from './jeux.ts'
 
 const suivre = (reponses: Reponse[]) => rejouer([partie(reponses)], midi(10_000))
@@ -174,9 +174,9 @@ it('ignore un jeu ou une zone inventés dans une copie', () => {
     expect(selectionDe(partie([], { jeu, filtre })), `${jeu}, ${filtre}`).toBeUndefined()
 })
 
-it('la part connue ne cache pas les premiers progrès et n’annonce « 100 % » qu’à la fin', () => {
-  const part = (connus: number, total: number) => partConnue({ parCrans: [total - connus, 0, 0, connus], total })
-  expect([part(0, 583), part(1, 583), part(70, 583), part(582, 583), part(583, 583)].map((x) => x.replaceAll('\u00a0', ' '))).toEqual([
-    '0 %', '< 1 %', '12 %', '99 %', '100 %',
-  ])
+it('l’avancement ne cache pas les premiers progrès et n’annonce 100 % qu’à la fin', () => {
+  const part = (connus: number, total: number) => avancement({ parCrans: [total - connus, 0, 0, connus], total }).connu
+  expect([part(0, 583), part(1, 583), part(70, 583), part(582, 583), part(583, 583)]).toEqual([0, 1, 12, 99, 100])
+  // « Découvert » compte tout ce qui a commencé, « Presque » et « Connu » compris.
+  expect(avancement({ parCrans: [60, 25, 10, 5], total: 100 })).toEqual({ decouvert: 40, presque: 10, connu: 5 })
 })

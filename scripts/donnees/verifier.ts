@@ -58,7 +58,7 @@ export function verifier(): Rapport {
   for (const p of PAYS) {
     if (!p.nom.trim()) erreurs.push(`${p.code} n'a pas de nom`)
     if (!continentDe(p.code)) erreurs.push(`${p.nom} n'a pas de continent`)
-    if (!existsSync(resolve(RACINE, 'public/drapeaux', `${p.code.toLowerCase()}.svg`))) erreurs.push(`${p.nom} n'a pas de drapeau`)
+    if (!existsSync(resolve(RACINE, 'public/drapeaux', `${p.code.toLowerCase()}.webp`))) erreurs.push(`${p.nom} n'a pas de drapeau`)
     if (!dessines.has(CODES[p.code] ?? '')) erreurs.push(`${p.nom} n'est pas sur la carte`)
     const exclu = p.code in (EXCLUS_PAR_JEU.capitale ?? {})
     if (exclu === p.capitales.length > 0) erreurs.push(`${p.nom} : ${exclu ? 'capitale à retirer (exclu du jeu)' : 'capitale manquante'}`)

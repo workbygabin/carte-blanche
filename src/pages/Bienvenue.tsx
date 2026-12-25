@@ -41,12 +41,43 @@ function Presentation() {
           <strong>Localisation</strong> : où se trouve ce pays sur la carte du monde ?
         </li>
       </ul>
-      <p>Chaque partie est un quiz de quelques minutes, sur le monde entier ou un seul continent. Sans publicité, et on peut jouer sans compte.</p>
+      <p>Chaque partie est un quiz de quelques minutes, sur le monde entier ou un seul continent. Sans publicité.</p>
     </section>
   )
 }
 
-/** Première visite : un pseudo, et c'est parti. */
+/** Les deux façons de jouer, et ce que chacune fait des données. Le détail est dans la page Crédits. */
+function Choix() {
+  return (
+    <div className="facons">
+      <section>
+        <h2>Jouer sans compte</h2>
+        <ul>
+          <li>Tout le jeu, et rien n’est envoyé : ta progression reste dans ton navigateur.</li>
+          <li>Pour changer d’appareil, il faut copier une sauvegarde à la main, à chaque fois.</li>
+        </ul>
+        <FormulaireJoueur question="Choisis un pseudo" bouton="C’est parti" surFait={() => aller('')} />
+      </section>
+      <section>
+        <h2>Jouer avec un compte</h2>
+        <ul>
+          <li>Ta progression te suit sur tous tes appareils, et tu peux ajouter des amis.</li>
+          <li>Ton e-mail, ton pseudo, tes parties et tes amis sont gardés en ligne. Tu peux tout effacer.</li>
+        </ul>
+        <div className="boutons">
+          <a className="bouton bouton--contour" href="#/compte">
+            Créer un compte
+          </a>
+          <a className="lien" href="#/compte/connexion">
+            J’ai déjà un compte
+          </a>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+/** Première visite : un pseudo et c'est parti, ou un compte. */
 export function Bienvenue() {
   return (
     <div className="ecran">
@@ -58,11 +89,10 @@ export function Bienvenue() {
           <p>Un jeu de géographie gratuit : les drapeaux, les capitales et la carte des 195 pays du monde.</p>
         </div>
         <div className="corps">
-          <FormulaireJoueur question="Choisis un pseudo" bouton="C’est parti" surFait={() => aller('')} />
+          <Choix />
           {dansSafariMobile() && <Installer />}
           <Presentation />
           <p className="liens">
-            <a href="#/compte/connexion">J’ai déjà un compte</a>
             <a href="#/joueurs">J’ai déjà une sauvegarde</a>
             <a href={SITE.transfert}>J’ai joué à l’ancienne adresse</a>
             <a href="#/credits">Crédits et mentions légales</a>

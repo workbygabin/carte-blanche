@@ -2,10 +2,11 @@ import { type ReactNode, useMemo } from 'react'
 import { paysDeCode } from '../../donnees/pays.ts'
 import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
 import { useLancer, useSite } from '../etat.tsx'
-import { partConnue } from '../jeux/avancee.ts'
+import { avancement } from '../jeux/avancee.ts'
 import { type Jeu, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
 import { type Bilan, bilan, plusRatees } from '../moteur/bilan.ts'
 import { type Notion, situer } from '../moteur/suivi.ts'
+import { Avancement, detail } from '../ui/Avancement.tsx'
 import { Crans, NOMS_DES_ETATS } from '../ui/Crans.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
@@ -16,7 +17,7 @@ const NOMBRE_DE_RATES = 8
 
 const CE_QU_ON_RATE: Record<Jeu, string> = { drapeau: 'Drapeau', capitale: 'Capitale', localisation: 'Sur la carte' }
 
-/** Une ligne par jeu ou par continent : son nom, sa barre, sa part connue. */
+/** Une ligne par jeu ou par continent : son nom, sa barre, ce qui est découvert, presque et connu. */
 function Lignes({ lignes }: { lignes: { nom: string; icone?: ReactNode; bilan: Bilan }[] }) {
   return (
     <ul className="lignes">
@@ -27,9 +28,7 @@ function Lignes({ lignes }: { lignes: { nom: string; icone?: ReactNode; bilan: B
             {nom}
           </span>
           <Repartition bilan={bilan} />
-          <strong>
-            {partConnue(bilan)} <small>connu</small>
-          </strong>
+          <Avancement parts={avancement(bilan)} />
         </li>
       ))}
     </ul>
@@ -51,6 +50,7 @@ export function Progres() {
     }
   }, [suivis, jour])
   const connus = total.parCrans[3]
+  const parts = avancement(total)
 
   return (
     <div className="ecran">
@@ -61,10 +61,11 @@ export function Progres() {
           </a>
           <h1>Progrès</h1>
           <p className="chiffre">
-            <strong>{partConnue(total)}</strong>
-            du monde connu
+            <strong>{parts.decouvert}&nbsp;%</strong>
+            du monde découvert
+            {detail(parts) && <small>{detail(parts)}</small>}
           </p>
-          <Mascotte humeur={connus ? 'contente' : 'neutre'} />
+          <Mascotte humeur={parts.decouvert ? 'contente' : 'neutre'} />
         </header>
 
         <div className="tableau">
@@ -80,7 +81,7 @@ export function Progres() {
                 </li>
               ))}
             </ul>
-            <p>Chaque couleur est une étape. « Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens.</p>
+            <p>Chaque couleur est une étape. « Découvert », c’est au moins une bonne réponse. « Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens.</p>
           </section>
 
           <section>

@@ -33,16 +33,22 @@ service cloud.firestore {
     // Ce que voient les amis.
     match /resumes/{uid} {
       function pourcent(c, zone) { return c[zone] is int && c[zone] >= 0 && c[zone] <= 100; }
+      function pourcents(c) {
+        return c.keys().hasOnly(['afrique', 'amerique-nord', 'amerique-sud', 'asie', 'europe', 'oceanie'])
+          && pourcent(c, 'afrique') && pourcent(c, 'amerique-nord') && pourcent(c, 'amerique-sud')
+          && pourcent(c, 'asie') && pourcent(c, 'europe') && pourcent(c, 'oceanie');
+      }
+      function nombre(n) { return n is int && n >= 0 && n <= 250; }
+      // Un site resté ouvert depuis la V2 envoie encore un résumé sans « presque » ni « découverts ».
       function valide(d) {
-        return d.keys().hasOnly(['pseudo', 'connus', 'continents', 'jour', 'parties'])
+        return d.keys().hasOnly(['pseudo', 'connus', 'presque', 'decouverts', 'continents', 'continentsPresque', 'continentsDecouverts', 'jour', 'parties'])
           && pseudoValide(d.pseudo)
-          && d.connus is int && d.connus >= 0 && d.connus <= 250
+          && nombre(d.connus) && nombre(d.get('presque', 0)) && nombre(d.get('decouverts', 0))
           && d.jour is int
           && d.parties is int && d.parties >= 0 && d.parties <= 1000
-          && d.continents.keys().hasOnly(['afrique', 'amerique-nord', 'amerique-sud', 'asie', 'europe', 'oceanie'])
-          && pourcent(d.continents, 'afrique') && pourcent(d.continents, 'amerique-nord')
-          && pourcent(d.continents, 'amerique-sud') && pourcent(d.continents, 'asie')
-          && pourcent(d.continents, 'europe') && pourcent(d.continents, 'oceanie');
+          && pourcents(d.continents)
+          && pourcents(d.get('continentsPresque', d.continents))
+          && pourcents(d.get('continentsDecouverts', d.continents));
       }
       allow get: if connecte() && (moi() == uid || exists(chemin('amities', paire(moi(), uid))));
       allow create, update: if connecte() && moi() == uid && valide(request.resource.data);

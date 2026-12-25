@@ -252,7 +252,7 @@
   display: grid;
   justify-items: center;
   gap: 4px;
-  padding: calc(14px + var(--sous-l-heure)) var(--marge) 26px;
+  padding: calc(10px + var(--sous-l-heure)) var(--marge) 16px;
   border-radius: 0 0 32px 32px;
   background: var(--principal);
   color: #fff;
@@ -263,13 +263,13 @@
   margin: 0;
 }
 
+/* Une petite tortue et un titre court laissent voir les deux façons de jouer. */
 .bienvenue .mascotte {
-  width: 190px;
+  width: 104px;
 }
 
 .bienvenue h1 {
-  max-width: 16ch;
-  font-size: 2rem;
+  font-size: 1.5rem;
 }
 
 .bienvenue .affiche p {
@@ -285,7 +285,7 @@
   gap: 18px;
   max-width: 520px;
   margin: 0 auto;
-  padding: 24px var(--marge) 32px;
+  padding: 14px var(--marge) 32px;
 }
 
 .bienvenue .liens {
@@ -303,6 +303,57 @@
 
 .presentation h2 {
   font-size: 1.25rem;
+}
+
+/* Deux façons de jouer, l'une sous l'autre : chacune se lit d'un coup d'œil. */
+.facons {
+  display: grid;
+  gap: 12px;
+}
+
+.facons section {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 2px solid var(--trait);
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+
+.facons h2 {
+  font-size: 1.25rem;
+}
+
+.facons ul {
+  display: grid;
+  gap: 4px;
+}
+
+.facons li {
+  padding-left: 1.1em;
+  text-indent: -1.1em;
+}
+
+.facons li::before {
+  content: '•';
+  display: inline-block;
+  width: 1.1em;
+  color: var(--principal);
+  font-weight: 900;
+  text-indent: 0;
+}
+
+.facons .nouveau-joueur label {
+  font-size: 1rem;
+}
+
+.facons .boutons {
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.facons .boutons .bouton {
+  padding-inline: 16px;
 }
 
 .conseil {
@@ -325,10 +376,6 @@
   font-weight: 800;
 }
 
-/* Une tortue plus petite laisse voir le champ du pseudo. */
-.bienvenue:where(:has(.conseil)) .mascotte {
-  width: 120px;
-}
 
 .nouveau-joueur {
   display: grid;
@@ -647,6 +694,14 @@
   max-width: 170px;
 }
 
+.progres .chiffre small {
+  display: block;
+  /* La tortue occupe la droite. */
+  max-width: 58%;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
 .tableau {
   display: grid;
   gap: 30px;
@@ -715,6 +770,10 @@
   color: var(--encre-douce);
   font-size: 0.9375rem;
   font-weight: 600;
+}
+
+.lignes .detail {
+  grid-column: 1 / -1;
 }
 
 .lignes .icone,
@@ -798,6 +857,7 @@
   }
 
   .bienvenue h1 {
+    max-width: 16ch;
     font-size: 2.75rem;
   }
 
@@ -973,6 +1033,10 @@
 
   .progres .chiffre strong {
     font-size: clamp(4rem, 9cqw, 7rem);
+  }
+
+  .progres .chiffre small {
+    max-width: none;
   }
 
   .progres .affiche .mascotte {

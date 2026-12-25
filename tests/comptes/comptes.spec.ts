@@ -68,6 +68,7 @@ test('un compte suit le joueur, deux amis se voient, puis tout s’efface', asyn
   await max.getByRole('button', { name: 'Accepter' }).click()
   await expect(max.getByRole('heading', { name: 'Zoé' })).toBeVisible()
   await expect(max.locator('.ami')).toContainText('1 partie aujourd’hui')
+  await expect(max.locator('.ami')).toContainText(/\d+ pays découverts? sur 195/)
   await controler(max)
 
   await page.reload()

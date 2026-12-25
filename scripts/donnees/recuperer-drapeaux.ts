@@ -4,12 +4,15 @@
  *   node scripts/donnees/recuperer-drapeaux.ts
  *
  * Source : country-flags, figé à un commit précis, pour ses vraies proportions.
- * Onze fichiers y sont périmés ou inexacts : ils viennent de Wikimedia Commons.
+ * Douze fichiers y sont périmés ou inexacts : ils viennent de Wikimedia Commons.
+ *
+ * Le site montre des images, pas les dessins d'origine : sur iPhone, Safari laisse voir de fins traits
+ * là où deux formes d'un dessin se touchent (la croix de la Norvège, par exemple).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { optimize } from 'svgo'
+import { chromium } from '@playwright/test'
 import { TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
 
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -29,6 +32,7 @@ export const REMPLACEMENTS: Record<string, { chemin: string; raison: string }> =
   VA: { chemin: 'b/b3/Flag_of_Vatican_City_%282023%E2%80%93present%29.svg', raison: 'emblème redessiné en 2023' },
   PE: { chemin: 'c/cf/Flag_of_Peru.svg', raison: 'drapeau national, sans les armoiries réservées à l’État' },
   CR: { chemin: 'f/f2/Flag_of_Costa_Rica.svg', raison: 'drapeau national, sans les armoiries réservées à l’État' },
+  CV: { chemin: '7/7a/Flag_of_Cape_Verde_%283-2%29.svg', raison: 'proportions 2:3 du guide graphique du gouvernement' },
   OM: { chemin: 'd/dd/Flag_of_Oman.svg', raison: 'proportions 4:7 fixées par décret en 2004' },
   AT: { chemin: '4/41/Flag_of_Austria.svg', raison: 'nuance de rouge officielle' },
   KM: { chemin: '9/94/Flag_of_the_Comoros.svg', raison: 'nuances actuelles' },
@@ -57,23 +61,50 @@ async function original(code: string): Promise<string> {
   }
 }
 
+/** Le plus grand drapeau affiché fait 361 × 230 points, sur des écrans qui en montrent trois fois plus. */
+const LARGEUR_MAX = 1080
+const HAUTEUR_MAX = 690
+
+const navigateur = await chromium.launch(process.env.CI ? {} : { channel: 'chrome-canary' })
+const page = await navigateur.newPage()
+
+/** Dessine le drapeau trois fois trop grand, puis le réduit : les bords sont lisses et sans trait. */
+const enImage = (svg: string) =>
+  page.evaluate(
+    async ({ svg, largeurMax, hauteurMax }) => {
+      const racine = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement as unknown as SVGSVGElement
+      if (!racine.hasAttribute('viewBox')) racine.setAttribute('viewBox', `0 0 ${racine.width.baseVal.value} ${racine.height.baseVal.value}`)
+      const { width, height } = racine.viewBox.baseVal
+      const echelle = Math.min(largeurMax / width, hauteurMax / height)
+      const [l, h] = [Math.round(width * echelle), Math.round(height * echelle)]
+      racine.setAttribute('width', `${l * 3}`)
+      racine.setAttribute('height', `${h * 3}`)
+      racine.setAttribute('preserveAspectRatio', 'none')
+      const image = new Image()
+      image.src = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(racine)], { type: 'image/svg+xml' }))
+      await image.decode()
+      const toile = (largeur: number, hauteur: number, source: CanvasImageSource) => {
+        const canvas = Object.assign(document.createElement('canvas'), { width: largeur, height: hauteur })
+        const crayon = canvas.getContext('2d')!
+        crayon.imageSmoothingQuality = 'high'
+        crayon.drawImage(source, 0, 0, largeur, hauteur)
+        return canvas
+      }
+      const drapeau = toile(l, h, toile(l * 3, h * 3, image))
+      // Qualité 1 : sans perte. Les armoiries détaillées y pèsent trop lourd pour un téléphone.
+      const fidele = drapeau.toDataURL('image/webp', 1)
+      return fidele.length < 60_000 ? fidele : drapeau.toDataURL('image/webp', 0.92)
+    },
+    { svg, largeurMax: LARGEUR_MAX, hauteurMax: HAUTEUR_MAX },
+  )
+
 rmSync(SORTIE, { recursive: true, force: true })
 mkdirSync(SORTIE, { recursive: true })
-let avant = 0
-let apres = 0
+let poids = 0
 for (const code of TOUS_LES_PAYS) {
-  const source = await original(code)
-  const { data } = optimize(source, {
-    multipass: true,
-    floatPrecision: 3,
-    plugins: [
-      // `viewBox` et les dimensions donnent les vraies proportions : on les garde.
-      { name: 'preset-default', params: { overrides: { cleanupIds: { minify: true } } } },
-      { name: 'prefixIds', params: { prefix: code.toLowerCase() } },
-    ],
-  })
-  avant += source.length
-  apres += data.length
-  writeFileSync(resolve(SORTIE, `${code.toLowerCase()}.svg`), data)
+  const image = Buffer.from((await enImage(await original(code))).split(',')[1]!, 'base64')
+  poids += image.length
+  writeFileSync(resolve(SORTIE, `${code.toLowerCase()}.webp`), image)
 }
-console.log(`${readdirSync(SORTIE).length} drapeaux : ${(avant / 1024).toFixed(0)} Ko → ${(apres / 1024).toFixed(0)} Ko`)
+await navigateur.close()
+console.log(`${readdirSync(SORTIE).length} drapeaux, ${(poids / 1024).toFixed(0)} Ko`)
