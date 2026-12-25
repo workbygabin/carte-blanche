@@ -70,9 +70,14 @@
   font-size: 2.125rem;
 }
 
+/* La mer est claire : « Connu » a la couleur du haut de la page, et s'y perdrait. */
 .accueil .monde {
   position: relative;
-  margin-top: 12px;
+  display: block;
+  margin: 16px var(--marge) 0;
+  padding: 12px 8px;
+  border-radius: 24px;
+  background: var(--mer);
 }
 
 .accueil .monde svg {
@@ -80,17 +85,102 @@
   overflow: visible;
 }
 
-.accueil .monde path {
-  fill: #fff;
-  stroke: var(--principal);
-  stroke-width: 0.9;
+/* ===== Carte à conquérir ===== */
+.conquise {
+  display: block;
+  stroke: var(--mer);
+  stroke-width: 1.2;
 }
 
+.conquise circle {
+  stroke-width: 2;
+}
+
+.pays-0 {
+  fill: #fff;
+}
+
+.pays-1 {
+  fill: var(--encours);
+}
+
+.pays-2 {
+  fill: var(--presque);
+}
+
+.pays-3 {
+  fill: var(--connu);
+}
+
+.conquise .voisins {
+  fill: var(--trait);
+}
+
+.conquete .conquise {
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 24px;
+  background: var(--mer);
+}
+
+.continents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.continents button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--principal-pale);
+  color: var(--encre);
+  font-weight: 700;
+}
+
+.continents button[aria-pressed='true'] {
+  background: var(--principal);
+  color: #fff;
+}
+
+.conquete > .bouton {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.conquete .etats li {
+  white-space: nowrap;
+}
+
+.prochains > li {
+  padding: 12px 0;
+  border-top: 2px solid var(--trait);
+}
+
+.prochains ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 4px;
+}
+
+.prochains ul li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* Dans le Pacifique sud : elle ne cache aucun pays. */
 .accueil .monde .mascotte {
   position: absolute;
-  right: 0;
-  bottom: -26px;
-  width: 43%;
+  bottom: -18px;
+  left: 2px;
+  width: 27%;
 }
 
 .accueil .appel .bouton {
@@ -443,13 +533,13 @@
   color: var(--revoir-fonce);
 }
 
-.fin .pays {
+.pays {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
   gap: 12px 8px;
 }
 
-.fin .pays li {
+.pays li {
   display: grid;
   justify-items: center;
   gap: 6px;
@@ -461,7 +551,7 @@
   hyphens: auto;
 }
 
-.fin .pays .drapeau {
+.pays .drapeau {
   height: 40px;
   padding-inline: 3px;
 }
@@ -892,14 +982,14 @@
   }
 
   .accueil .monde {
-    margin: 0 28px 0 0;
+    margin: 14px 40px 0 0;
+    padding: 20px 16px;
   }
 
   .accueil .monde .mascotte {
-    right: auto;
     bottom: -34px;
-    left: 2%;
-    width: 34%;
+    left: -3%;
+    width: 27%;
   }
 
   .accueil .choix {
@@ -991,15 +1081,15 @@
     font-size: 1.375rem;
   }
 
-  .fin .pays {
+  .pays {
     grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   }
 
-  .fin .pays li {
+  .pays li {
     font-size: 1rem;
   }
 
-  .fin .pays .drapeau {
+  .pays .drapeau {
     height: 52px;
   }
 

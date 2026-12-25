@@ -5,6 +5,7 @@ import { Accueil } from './pages/Accueil.tsx'
 import { Amis, Invitation } from './pages/Amis.tsx'
 import { Bienvenue } from './pages/Bienvenue.tsx'
 import { Compte } from './pages/Compte.tsx'
+import { Conquete } from './pages/Conquete.tsx'
 import { Credits } from './pages/Credits.tsx'
 import { FinDePartie } from './pages/FinDePartie.tsx'
 import { Joueurs } from './pages/Joueurs.tsx'
@@ -25,6 +26,7 @@ export function App() {
   if (page === 'partie') return <Partie />
   if (page === 'fin') return <FinDePartie id={id} />
   if (page === 'amis') return <Amis />
+  if (page === 'carte') return <Conquete />
   if (page === 'progres') return <Progres />
   return <Accueil />
 }

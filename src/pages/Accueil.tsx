@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
 import { VERSIONS } from '../../donnees/versions.ts'
 import { aller } from '../adresse.ts'
-import { CarteMuette, Silhouette } from '../carte/CarteMuette.tsx'
+import { CarteConquise } from '../carte/CarteConquise.tsx'
+import { Silhouette } from '../carte/Silhouette.tsx'
 import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
 import { useCompte } from '../compte/contexte.tsx'
 import { useLancer, useSite } from '../etat.tsx'
 import { nomDe, partieARelancer, paysEnAttente, selectionDe } from '../jeux/avancee.ts'
+import { compterEtapes, conquetes } from '../jeux/conquete.ts'
 import { JEUX, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
 import { bilan } from '../moteur/bilan.ts'
 import type { Suivis } from '../moteur/suivi.ts'
@@ -32,6 +35,8 @@ export function Accueil() {
   // Un double toucher en fin de partie tomberait sur une zone, ou sur « Jouer » après « Qui joue ? ».
   const pret = usePret('accueil')
 
+  const carte = useMemo(() => conquetes(suivis), [suivis])
+  const [nouveaux, , , conquis] = compterEtapes(TOUS_LES_PAYS, carte)
   const enCours = seance && selectionDe(seance.partie)
   return (
     <div className="ecran">
@@ -68,10 +73,10 @@ export function Accueil() {
               </button>
             )}
           </div>
-          <div className="monde">
-            <CarteMuette />
+          <a className="monde" href="#/carte">
+            <CarteConquise carte={carte} titre={`Ta carte : ${TOUS_LES_PAYS.length - nouveaux} pays découverts, dont ${conquis} conquis`} />
             <Mascotte humeur="neutre" />
-          </div>
+          </a>
         </div>
 
         {!enregistre && (

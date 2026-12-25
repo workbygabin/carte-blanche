@@ -85,7 +85,7 @@ async function visiter(page: Page) {
   await page.getByRole('button', { name: 'Continuer' }).waitFor()
   await controler(page, 'correction sur la carte')
 
-  for (const [adresse, attendu] of [['progres', '.rates li'], ['joueurs', '.boutons'], ['compte', '.formulaire'], ['compte/connexion', '.formulaire'], ['amis', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
+  for (const [adresse, attendu] of [['progres', '.rates li'], ['carte', '.conquise path'], ['joueurs', '.boutons'], ['compte', '.formulaire'], ['compte/connexion', '.formulaire'], ['amis', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
     await page.goto(`./#/${adresse}`)
     await page.locator(attendu).first().waitFor()
     await controler(page, adresse)

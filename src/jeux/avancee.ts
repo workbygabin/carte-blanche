@@ -107,6 +107,12 @@ function autourDe({ jeu, zone }: Selection): Selection[] {
   return zones.flatMap((z) => jeux.map((j) => ({ jeu: j, zone: z })))
 }
 
+/** La partie la plus utile dans une zone, tous jeux confondus. */
+export function partieDeZone(zone: Zone, suivis: Suivis, jour: number): Selection {
+  const possibles = ORDRE_DES_JEUX.map((jeu) => ({ jeu, zone }))
+  return choisirParmi(possibles, suivis, jour) ?? possibles[0]!
+}
+
 /** La partie à proposer après celle-ci. */
 export const partieSuivante = (jouee: Selection, suivis: Suivis, jour: number): Selection =>
   choisirParmi(autourDe(jouee), suivis, jour) ?? jouee
