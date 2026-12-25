@@ -5,6 +5,7 @@ import { palmaresDe } from '../jeux/palmares.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { lireFaits } from '../stockage/faits.ts'
 import { Icone } from '../ui/Icone.tsx'
+import { enKm } from '../ui/km.ts'
 import { Medaille, niveauDit } from '../ui/Medaille.tsx'
 
 /** Ce qu'une partie a rapporté : on compare le joueur avant et après elle. */
@@ -31,7 +32,7 @@ function Resume({ partie }: { partie: Partie }) {
     <ul className="gagne">
       {xp > 0 && (
         <li>
-          <Icone nom="eclair" />+{xp}&nbsp;XP
+          <Icone nom="trajet" />+{enKm(xp)}
         </li>
       )}
       {serie > 1 && (

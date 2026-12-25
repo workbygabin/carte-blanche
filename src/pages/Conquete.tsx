@@ -72,7 +72,7 @@ export function Conquete() {
           ))}
         </ul>
         <p>Un pays est conquis quand tu connais son drapeau, sa capitale et sa place sur la carte.</p>
-        <button type="button" className="bouton" onClick={() => choisir(suite)}>
+        <button type="button" className="bouton" onClick={() => choisir(suite, 'decouverte')}>
           <span>
             Jouer
             <small>{nomDe(suite)}</small>

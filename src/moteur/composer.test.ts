@@ -17,11 +17,11 @@ describe('première partie', () => {
   const notions = codes(30).map(drapeau)
   const questions = composer(notions, new Map(), jour(0), hasard(1))
 
-  it('propose les 8 éléments les plus connus en QCM, puis les fait écrire', () => {
+  it('propose les 5 éléments les plus connus en QCM, puis les fait écrire', () => {
     expect(roles(questions)).toEqual({ nouveau: NOUVEAUX_MAX, rappel: NOUVEAUX_MAX })
     const nouveaux = questions.slice(0, NOUVEAUX_MAX)
     expect(nouveaux.every((q) => q.guidee)).toBe(true)
-    expect(new Set(nouveaux.map((q) => q.cle))).toEqual(new Set(codes(8).map((c) => `drapeau:${c}`)))
+    expect(new Set(nouveaux.map((q) => q.cle))).toEqual(new Set(codes(NOUVEAUX_MAX).map((c) => `drapeau:${c}`)))
     expect(questions.slice(NOUVEAUX_MAX).every((q) => !q.guidee)).toBe(true)
   })
 
@@ -39,12 +39,12 @@ describe('première partie', () => {
       // Deux pays choisis l'un après l'autre ne s'écrivent pas l'un après l'autre.
       for (const [i, cle] of ecrits.entries()) if (i > 0) expect(choix.indexOf(cle)).not.toBe(choix.indexOf(ecrits[i - 1]!) + 1)
     }
-    expect(ordres.size).toBeGreaterThan(200)
+    expect(ordres.size).toBeGreaterThan(15)
   })
 })
 
 describe('priorités', () => {
-  it('place les révisions d’abord, deux tiers au plus, les plus en retard en premier', () => {
+  it('réserve la place des nouveautés, puis donne deux tiers au plus aux révisions, les plus en retard en premier', () => {
     const anciens = codes(6, 'V')
     const recents = codes(8, 'R')
     const suivis = suivre([...connus(anciens), ...connus(recents, 3)].sort((a, b) => a.heure - b.heure))
@@ -53,11 +53,11 @@ describe('priorités', () => {
     const notions = [...codes(9, 'N'), ...enCours, ...recents, ...anciens].map(drapeau)
     const questions = composer(notions, suivis, jour(21), hasard(2), 15)
 
-    expect(roles(questions)).toEqual({ revision: 10, encours: 3, nouveau: 2 })
+    expect(roles(questions)).toEqual({ revision: 7, encours: 3, nouveau: 5 })
     const revisees = questions.filter((q) => q.role === 'revision').map((q) => q.cle)
     for (const c of anciens) expect(revisees).toContain(`drapeau:${c}`)
     // Les nouveautés suivent l'ordre de notoriété.
-    expect(questions.filter((q) => q.role === 'nouveau').map((q) => q.cle).sort()).toEqual(['drapeau:N0', 'drapeau:N1'])
+    expect(questions.filter((q) => q.role === 'nouveau').map((q) => q.cle).sort()).toEqual([0, 1, 2, 3, 4].map((n) => `drapeau:N${n}`))
   })
 
   it('dépasse ces deux tiers seulement s’il n’y a rien d’autre à apprendre', () => {
@@ -82,7 +82,23 @@ describe('priorités', () => {
   it('écrit d’abord, choisit ensuite', () => {
     const suivis = suivre(codes(6, 'C').map((c) => rep(`drapeau:${c}`, 0)))
     const questions = composer([...codes(6, 'C'), ...codes(20, 'N')].map(drapeau), suivis, jour(1), hasard(5), 15)
-    expect(questions.map((q) => q.guidee)).toEqual([...Array(6).fill(false), ...Array(8).fill(true), false])
+    expect(questions.map((q) => q.guidee)).toEqual([...Array(6).fill(false), ...Array(5).fill(true), ...Array(4).fill(false)])
+  })
+})
+
+describe('mode Consolidation', () => {
+  const vues = codes(8, 'V')
+  const notions = [...codes(20, 'N'), ...vues].map(drapeau)
+
+  it('ne pose que ce qui a déjà été vu', () => {
+    const suivis = suivre(vues.map((c) => rep(`drapeau:${c}`, 0, 'juste', 'qcm')))
+    expect(roles(composer(notions, suivis, jour(1), hasard(1), TAILLE, 'consolidation'))).toEqual({ encours: 8 })
+    // Tout est fait pour aujourd'hui : on s'entraîne quand même, sans rien de nouveau.
+    expect(roles(composer(notions, suivis, jour(0), hasard(1), TAILLE, 'consolidation'))).toEqual({ rappel: 8 })
+  })
+
+  it('n’a rien à proposer à qui n’a encore rien vu', () => {
+    expect(composer(notions, new Map(), jour(0), hasard(1), TAILLE, 'consolidation')).toEqual([])
   })
 })
 
@@ -91,13 +107,13 @@ describe('longueur', () => {
 
   it('suit le rythme du joueur quand il y a beaucoup à gagner', () => {
     const suivis = suivre(codes(40).map((c) => rep(`drapeau:${c}`, 0, 'juste', 'qcm')))
-    for (const taille of [TAILLE_MIN, 20, TAILLE_MAX]) expect(roles(composer(notions, suivis, jour(1), hasard(1), taille))).toEqual({ encours: taille })
+    for (const taille of [TAILLE_MIN, 20, TAILLE_MAX]) expect(roles(composer(notions, suivis, jour(1), hasard(1), taille))).toEqual({ encours: taille - NOUVEAUX_MAX, nouveau: NOUVEAUX_MAX })
   })
 
   it('ne remplit pas une longue partie de questions qui ne rapportent rien', () => {
     const suivis = suivre(codes(30).map((c) => rep(`drapeau:${c}`, 0, 'juste', 'qcm')))
-    expect(roles(composer(notions, suivis, jour(0), hasard(1), TAILLE_MAX))).toEqual({ nouveau: 8, rappel: TAILLE - 8 })
-    expect(roles(composer(notions, suivis, jour(0), hasard(1), TAILLE_MIN))).toEqual({ nouveau: 8, rappel: 4 })
+    expect(roles(composer(notions, suivis, jour(0), hasard(1), TAILLE_MAX))).toEqual({ nouveau: 5, rappel: TAILLE - 5 })
+    expect(roles(composer(notions, suivis, jour(0), hasard(1), TAILLE_MIN))).toEqual({ nouveau: 5, rappel: 7 })
   })
 })
 

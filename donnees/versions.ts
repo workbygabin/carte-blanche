@@ -15,6 +15,21 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '3.1',
+    date: '2026-12-25',
+    titre: 'Découvrir ou consolider',
+    changements: [
+      'Un interrupteur sur l’accueil. Découverte apporte du nouveau, Consolidation ne reprend que ce que tu as déjà vu. Une pastille dit combien de pays t’attendent.',
+      'En Découverte, une partie apporte cinq nouveautés au plus, au lieu de huit : tu retiens mieux.',
+      'Le mode sombre est là. Il suit ton appareil, ou tu choisis dans ta page de joueur.',
+      'L’XP devient des kilomètres. Rien ne change dans ce que tu gagnes, et tu gardes tout.',
+      'Un nouveau badge, « Œil de lynx », pour qui sait départager les drapeaux qui se ressemblent.',
+      'La page Progrès montre les mêmes chiffres sur toi que ceux que voient tes amis : tes parties du jour, ta série, ton défi, tes kilomètres.',
+      'La page Amis tient en une ligne par ami. Touche un ami pour voir le détail.',
+      'La première visite se lit en plusieurs écrans, un sujet à la fois.',
+    ],
+  },
+  {
     numero: '3',
     date: '2026-12-25',
     titre: 'Une carte à conquérir',

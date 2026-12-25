@@ -3,6 +3,7 @@
  * Rien n'est gardé à part : on relit le journal, donc deux appareils tombent toujours d'accord.
  */
 import { CONTINENTS, type Continent, continentDe } from '../../donnees/perimetre.ts'
+import { DRAPEAUX_RESSEMBLANTS, GROUPES_RESSEMBLANTS } from '../../donnees/drapeaux-proches.ts'
 import { estUneLecon, type Partie, reponsesQuiComptent } from '../moteur/journal.ts'
 import { jourDe } from '../moteur/jours.ts'
 import { semaineDe, type Serie, serieDe } from '../moteur/serie.ts'
@@ -37,6 +38,8 @@ export interface Palmares {
   conquis: number
   /** Continents où un pays a été connu entièrement. */
   continentsConquis: number
+  /** Le plus de drapeaux connus en même temps que tous ceux d'un groupe où l'on peut les confondre. */
+  sosies: number
 }
 
 const parJeu = <T>(valeur: () => T) => Object.fromEntries(ORDRE_DES_JEUX.map((jeu) => [jeu, valeur()])) as Record<Jeu, T>
@@ -69,6 +72,8 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
   const continents = new Set<Continent>()
   let paysConquis = 0
   let conquis = 0
+  const drapeauxConnus = new Set<string>()
+  let sosies = 0
 
   for (const reponse of reponsesQuiComptent(parties, maintenant)) {
     const { jeu, code } = lireCle(reponse.cle)
@@ -90,6 +95,13 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
     actuels[jeu][continent] += ecart
     connus[jeu][continent] = Math.max(connus[jeu][continent], actuels[jeu][continent])
     connusDuMonde[jeu] = Math.max(connusDuMonde[jeu], Object.values(actuels[jeu]).reduce((a, b) => a + b, 0))
+    if (jeu === 'drapeau') {
+      drapeauxConnus[apres ? 'add' : 'delete'](code)
+      if (apres && DRAPEAUX_RESSEMBLANTS.has(code)) {
+        const departages = GROUPES_RESSEMBLANTS.filter((groupe) => groupe.every((c) => drapeauxConnus.has(c)))
+        sosies = Math.max(sosies, new Set(departages.flat()).size)
+      }
+    }
     const total = nombreDeJeux(code)
     const nombre = jeuxConnus.get(code) ?? 0
     jeuxConnus.set(code, nombre + ecart)
@@ -122,6 +134,7 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
     connusDuMonde,
     conquis,
     continentsConquis: continents.size,
+    sosies,
   }
 }
 

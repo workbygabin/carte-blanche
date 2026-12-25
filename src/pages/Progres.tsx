@@ -1,12 +1,15 @@
 import { type ReactNode, useMemo } from 'react'
 import { paysDeCode } from '../../donnees/pays.ts'
 import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
+import { resumer } from '../compte/resume.ts'
 import { useLancer, useSite } from '../etat.tsx'
-import { avancement } from '../jeux/avancee.ts'
+import { avancement, paysEnAttente } from '../jeux/avancee.ts'
 import { type Jeu, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
 import { type Bilan, bilan, plusRatees } from '../moteur/bilan.ts'
-import { type Notion, situer } from '../moteur/suivi.ts'
+import { lireFaits } from '../stockage/faits.ts'
+import type { Notion } from '../moteur/suivi.ts'
 import { Avancement, detail } from '../ui/Avancement.tsx'
+import { Chiffres } from '../ui/Chiffres.tsx'
 import { Crans, NOMS_DES_ETATS } from '../ui/Crans.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
@@ -36,20 +39,21 @@ function Lignes({ lignes }: { lignes: { nom: string; icone?: ReactNode; bilan: B
 }
 
 export function Progres() {
-  const { suivis, jour } = useSite()
-  const { entrainer } = useLancer()
-  const { total, parJeu, parContinent, aReviser, rates } = useMemo(() => {
+  const { stockage, etat, suivis, jour } = useSite()
+  const { entrainer, consolider } = useLancer()
+  // Exactement ce que verraient ses amis.
+  const resume = useMemo(() => resumer(etat.joueur?.pseudo ?? '', etat.parties, Date.now(), lireFaits(stockage, etat.joueur?.id)), [stockage, etat.joueur, etat.parties, jour])
+  const { total, parJeu, parContinent, attente, rates } = useMemo(() => {
     const notions = toutesLesNotions()
     const faire = (liste: readonly Notion[]) => bilan(liste, suivis, jour)
     return {
       total: faire(notions),
       parJeu: ORDRE_DES_JEUX.map((jeu) => ({ nom: JEUX[jeu].nom, icone: <Icone nom={JEUX[jeu].icone} />, bilan: faire(notionsDe(jeu)) })),
       parContinent: ORDRE_DES_ZONES.filter((z) => z !== 'monde').map((z) => ({ nom: ZONES[z].nom, bilan: faire(toutesLesNotions(z)) })),
-      aReviser: notions.filter((n) => situer(n, suivis.get(n.id), jour).etat === 'revision'),
+      attente: paysEnAttente(suivis, jour).size,
       rates: plusRatees(notions, suivis, NOMBRE_DE_RATES),
     }
   }, [suivis, jour])
-  const connus = total.parCrans[3]
   const parts = avancement(total)
 
   return (
@@ -70,6 +74,11 @@ export function Progres() {
 
         <div className="tableau">
           <section className="ensemble">
+            <h2>Tes chiffres</h2>
+            <Chiffres resume={resume} moi />
+          </section>
+
+          <section className="ensemble">
             <h2>Où tu en es</h2>
             <Repartition bilan={total} />
             <ul className="etats">
@@ -85,18 +94,18 @@ export function Progres() {
           </section>
 
           <section>
-            <h2>Aujourd’hui</h2>
-            {aReviser.length > 0 ? (
+            <h2>À consolider</h2>
+            {attente > 0 ? (
               <>
                 <p>
-                  {aReviser.length} révision{aReviser.length > 1 ? 's' : ''} à faire, pour ne pas oublier ce que tu connais.
+                  {attente} pays à revoir aujourd’hui, pour ne pas les oublier.
                 </p>
-                <button type="button" className="bouton" onClick={() => entrainer(aReviser)}>
-                  Réviser
+                <button type="button" className="bouton" onClick={consolider}>
+                  Consolider
                 </button>
               </>
             ) : (
-              <p>{connus ? 'Aucune révision à faire : tout est encore frais.' : 'Les révisions commencent avec tes premiers pays connus.'}</p>
+              <p>{suivis.size ? 'Rien à revoir aujourd’hui : tout est encore frais.' : 'Ce que tu découvres revient ici les jours suivants.'}</p>
             )}
           </section>
 

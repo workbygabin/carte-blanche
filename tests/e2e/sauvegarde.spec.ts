@@ -76,14 +76,14 @@ test('chaque joueur d’un appareil garde sa propre progression', async ({ page 
   expect((await lireQuestion(page)).pays.code).toBe(pays.code)
 })
 
-test('les révisions du jour s’ouvrent depuis Progrès', async ({ page }) => {
+test('ce qui attend se consolide depuis Progrès', async ({ page }) => {
   // Trois jours de bonnes réponses, il y a trois semaines : la révision des 7 jours est due.
   const deux = ['drapeau:FR', 'drapeau:JP']
   await reprendre(page, { 21: deux, 20: deux, 19: deux })
   await page.goto('./#/progres')
   await expect(page.locator('.etats li', { hasText: 'Connu' }).locator('strong')).toHaveText('2')
-  await expect(page.getByText('2 révisions à faire')).toBeVisible()
-  await page.getByRole('button', { name: 'Réviser' }).click()
+  await expect(page.getByText('2 pays à revoir aujourd’hui')).toBeVisible()
+  await page.getByRole('button', { name: 'Consolider' }).click()
   const question = await lireQuestion(page)
   expect(['FR', 'JP']).toContain(question.pays.code)
   expect(question.forme).toBe('ecrit')

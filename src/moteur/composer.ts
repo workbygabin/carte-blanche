@@ -1,11 +1,15 @@
 import { melanger } from './hasard.ts'
 import { type Notion, situer, type Situation, type Suivis } from './suivi.ts'
 
-export const NOUVEAUX_MAX = 8
+/** `decouverte` : quelques nouveautés à chaque partie. `consolidation` : seulement ce qu'on a déjà vu. */
+export type Mode = 'decouverte' | 'consolidation'
+
+/** Peu à la fois : on retient mieux cinq drapeaux vus plusieurs fois que dix vus une seule. */
+export const NOUVEAUX_MAX = 5
 /** Questions d'une partie ordinaire. S'il y a plus à gagner, elle s'allonge, au rythme du joueur : voir rythme.ts. */
 export const TAILLE = 20
-/** Les révisions laissent un tiers de la partie au reste. */
-export const revisionsMax = (taille: number) => Math.round((2 * taille) / 3)
+/** Les révisions laissent un tiers des places à ce qui est en cours. */
+const revisionsMax = (places: number) => Math.round((2 * places) / 3)
 /** Une notion ne revient pas avant ce nombre de questions. */
 const DISTANCE_MIN = 3
 
@@ -39,10 +43,10 @@ export interface Question {
 }
 
 /**
- * Choisit les questions d'une partie : révisions dues, notions en cours, puis nouveautés.
+ * Choisit les questions d'une partie : révisions dues, notions en cours, et quelques nouveautés en mode Découverte.
  * `notions` est rangé de la plus connue à la moins connue. `taille` : nombre de questions au plus.
  */
-export function composer(notions: readonly Notion[], suivis: Suivis, jour: number, hasard: () => number, taille = TAILLE): Question[] {
+export function composer(notions: readonly Notion[], suivis: Suivis, jour: number, hasard: () => number, taille = TAILLE, mode: Mode = 'decouverte'): Question[] {
   const parEtat: Record<Situation['etat'], Situation[]> = { revision: [], encours: [], nouveau: [], fini: [] }
   for (const n of notions) {
     const situation = situer(n, suivis.get(n.id), jour)
@@ -58,12 +62,12 @@ export function composer(notions: readonly Notion[], suivis: Suivis, jour: numbe
   // D'abord les nouveautés ratées, puis les plus anciennes, puis les plus proches de « Connu ».
   const enCours = trier(encours, (s) => Math.min(s.sens.crans, 1), (s) => s.sens.jour, (s) => -s.sens.crans)
 
-  const choisies: Situation[] = []
-  const ajouter = (liste: Situation[]) => choisies.push(...liste.slice(0, taille - choisies.length))
-  ajouter(revisions.slice(0, revisionsMax(taille)))
-  ajouter(enCours)
-  ajouter(nouveau.slice(0, NOUVEAUX_MAX))
-  ajouter(revisions.slice(revisionsMax(taille)))
+  // Leur place est réservée : même avec beaucoup de révisions en retard, Découverte fait découvrir.
+  const nouveautes = mode === 'decouverte' ? nouveau.slice(0, NOUVEAUX_MAX) : []
+  const places = taille - nouveautes.length
+  const enRevision = revisionsMax(places)
+  const connues = [...revisions.slice(0, enRevision), ...enCours, ...revisions.slice(enRevision)]
+  const choisies: Situation[] = [...connues.slice(0, places), ...nouveautes]
 
   const enjeu = melanger(choisies, hasard).map(
     ({ cle, sens, etat }): Question => ({ cle, guidee: sens.crans === 0, role: etat as 'revision' | 'encours' | 'nouveau' }),

@@ -25,7 +25,7 @@ test('le défi du jour : dix questions, un seul essai, et on peut jouer autre ch
   expect((await lireQuestion(page)).question.cle).toBe(troisieme)
   expect(await finir(page)).toHaveLength(8)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('9 sur 10')
-  await expect(page.locator('.gagne')).toContainText('+20 XP')
+  await expect(page.locator('.gagne')).toContainText(/\+20\skm/)
 
   await page.getByRole('button', { name: 'Accueil' }).click()
   await expect(page.locator('.defi')).toContainText('9 sur 10')
@@ -33,19 +33,19 @@ test('le défi du jour : dix questions, un seul essai, et on peut jouer autre ch
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('9 sur 10')
 })
 
-test('l’XP, la série et les badges se gagnent en jouant', async ({ page }) => {
+test('les kilomètres, la série et les badges se gagnent en jouant', async ({ page }) => {
   test.slow()
   await reprendre(page, { 2: ['FR', 'ES', 'IT', 'DE', 'PT'].map((c) => `drapeau:${c}`), 1: ['FR', 'ES', 'IT', 'DE', 'PT'].map((c) => `drapeau:${c}`) })
   await expect(page.locator('.elan')).toContainText('2 jours')
-  await expect(page.locator('.elan')).toContainText('100 XP')
+  await expect(page.locator('.elan')).toContainText(/100\skm/)
   await lancer(page, 'Drapeaux', 'Europe')
   await finir(page)
   await expect(page.locator('.gagne')).toContainText('3 jours d’affilée')
-  await expect(page.locator('.gagne')).toContainText('XP')
+  await expect(page.locator('.gagne')).toContainText(/\d+\skm/)
   await expect(page.getByRole('heading', { name: 'Croix et rayures' })).toBeVisible()
   await page.goto('./#/badges')
   await expect(page.locator('.badges li', { hasText: 'Croix et rayures' })).toContainText('Niveau 1 sur 5')
-  await expect(page.locator('.badges li')).toHaveCount(31)
+  await expect(page.locator('.badges li')).toHaveCount(32)
 })
 
 test('les quatre repères : on dézoome un peu, on zoome, et chaque lettre reste au bon endroit', async ({ page }) => {
@@ -83,4 +83,25 @@ test('les quatre repères : on dézoome un peu, on zoome, et chaque lettre reste
   const { choix, pays } = await lireQuestion(page)
   await page.keyboard.press(String(choix.findIndex((c) => c.code === pays.code) + 1))
   await expect(page.locator('.bravo')).toBeVisible()
+})
+
+test('Découverte apporte du nouveau, Consolidation seulement ce qu’on a déjà vu', async ({ page }) => {
+  test.slow()
+  const vus = ['FR', 'ES', 'IT', 'DE', 'PT', 'BE'].map((c) => `drapeau:${c}`)
+  await reprendre(page, { 1: vus })
+  const consolidation = page.getByRole('button', { name: /^Consolidation/ })
+  await expect(consolidation).toContainText('6')
+  await consolidation.click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('6 pays à consolider aujourd’hui')
+  // Rien à y revoir : la zone attend d'être découverte.
+  await expect(page.locator('.zone', { hasText: 'Océanie' })).toBeDisabled()
+  await page.getByRole('button', { name: /^Consolider/ }).click()
+  expect(new Set((await finir(page)).map((q) => q.question.cle))).toEqual(new Set(vus))
+
+  // Tout est consolidé : le jeu propose de découvrir, et l'interrupteur suit.
+  await page.getByRole('button', { name: /^Découvrir/ }).click()
+  const cles = new Set((await finir(page)).map((q) => q.question.cle))
+  expect([...cles].filter((cle) => !vus.includes(cle))).toHaveLength(5)
+  await page.goto('./#/')
+  await expect(page.getByRole('button', { name: 'Découverte' })).toHaveAttribute('aria-pressed', 'true')
 })

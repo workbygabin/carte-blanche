@@ -4,7 +4,11 @@ import { type Badge, BADGES, FAMILLES, type Famille, type Faits, niveauxDe } fro
 import { type Palmares, XP_DU_DEFI, XP_MAX_PAR_JOUR, XP_PAR_ERREUR, XP_PAR_PROGRES } from '../jeux/palmares.ts'
 import { lireFaits } from '../stockage/faits.ts'
 import { Icone } from '../ui/Icone.tsx'
+import { enKm } from '../ui/km.ts'
 import { Echelle, Medaille, niveauDit } from '../ui/Medaille.tsx'
+
+/** À l'équateur. */
+const TOUR_DE_LA_TERRE = 40_075
 
 const jours = (n: number) => `${n} jour${n > 1 ? 's' : ''}`
 
@@ -90,8 +94,8 @@ export function Badges() {
             <strong>{palmares.serie.actuelle}</strong> jour{palmares.serie.actuelle > 1 ? 's' : ''}
           </li>
           <li>
-            <Icone nom="eclair" />
-            <strong>{palmares.xp.toLocaleString('fr-FR')}</strong> XP
+            <Icone nom="trajet" />
+            <strong>{palmares.xp.toLocaleString('fr-FR')}</strong> km
           </li>
           <li>
             <Icone nom="medaille" />
@@ -100,22 +104,23 @@ export function Badges() {
         </ul>
         <Serie serie={palmares.serie} />
         <section>
-          <h2>Gagner de l’XP</h2>
+          <h2>Parcourir des kilomètres</h2>
+          <p>Ce que tu apprends te fait avancer sur la route. Le tour de la Terre fait {enKm(TOUR_DE_LA_TERRE)}.</p>
           <ul className="gains">
             <li>
-              <strong>+{XP_PAR_PROGRES}</strong> Un drapeau, une capitale ou une place monte d’une étape : En cours, Presque, puis Connu.
+              <strong>+{enKm(XP_PAR_PROGRES)}</strong> Un drapeau, une capitale ou une place monte d’une étape : En cours, Presque, puis Connu.
             </li>
             <li>
-              <strong>+{XP_PAR_PROGRES}</strong> Ce que tu connais revient pour une révision, et tu le sais toujours.
+              <strong>+{enKm(XP_PAR_PROGRES)}</strong> Ce que tu connais revient pour une révision, et tu le sais toujours.
             </li>
             <li className="perte">
-              <strong>−{XP_PAR_ERREUR}</strong> Tu te trompes. Une partie ne descend jamais sous zéro.
+              <strong>−{enKm(XP_PAR_ERREUR)}</strong> Tu te trompes. Une partie ne descend jamais sous zéro.
             </li>
             <li>
-              <strong>+{XP_DU_DEFI}</strong> Tu finis le défi du jour, quel que soit ton score.
+              <strong>+{enKm(XP_DU_DEFI)}</strong> Tu finis le défi du jour, quel que soit ton score.
             </li>
           </ul>
-          <p>Refaire tout de suite ce que tu viens de réussir ne rapporte rien. Le classement entre amis compte {XP_MAX_PAR_JOUR}&nbsp;XP par jour au plus.</p>
+          <p>Refaire tout de suite ce que tu viens de réussir ne rapporte rien. Le classement entre amis compte {enKm(XP_MAX_PAR_JOUR)} par jour au plus.</p>
         </section>
         {(Object.keys(FAMILLES) as Famille[]).map((famille) => (
           <Famille key={famille} famille={famille} palmares={palmares} faits={faits} niveaux={niveaux} />

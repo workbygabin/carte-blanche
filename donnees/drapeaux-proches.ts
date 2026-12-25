@@ -100,6 +100,10 @@ export const FAMILLES: readonly Famille[] = [
   { codes: ['CM', 'SN', 'ML', 'GN'], difference: 'Vert, rouge, jaune avec une étoile jaune pour le Cameroun ; vert, jaune, rouge avec une étoile verte pour le Sénégal, sans étoile pour le Mali ; rouge, jaune, vert pour la Guinée.' },
 ]
 
+/** Tous les groupes de drapeaux à ne pas confondre, jumeaux compris. */
+export const GROUPES_RESSEMBLANTS: readonly (readonly string[])[] = [...JUMEAUX, ...FAMILLES].map(({ codes }) => codes)
+export const DRAPEAUX_RESSEMBLANTS: ReadonlySet<string> = new Set(GROUPES_RESSEMBLANTS.flat())
+
 export function jumeauDe(code: string): string | undefined {
   const paire = JUMEAUX.find((j) => j.codes.includes(code))
   return paire?.codes.find((c) => c !== code)

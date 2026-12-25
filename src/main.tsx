@@ -11,6 +11,9 @@ import { FournirCompte } from './compte/contexte.tsx'
 import { FournirEtat } from './etat.tsx'
 import { Secours } from './Secours.tsx'
 import { ouvrirStockage } from './stockage/stockage.ts'
+import { demarrerTheme } from './ui/theme.ts'
+
+demarrerTheme()
 
 const racine = document.getElementById('racine')
 if (!racine) throw new Error('Élément #racine introuvable dans index.html')

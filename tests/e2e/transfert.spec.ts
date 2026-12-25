@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, type Page, test } from '@playwright/test'
 import { SITE } from '../../src/config/site.ts'
-import { commencer, continuer, lireSauvegarde, repondre } from './joueur.ts'
+import { commencer, continuer, jusquAuPseudo, lireSauvegarde, repondre } from './joueur.ts'
 
 const lire = (nom: string) => readFileSync(new URL(`../../transfert/${nom}`, import.meta.url), 'utf8')
 
@@ -24,6 +24,7 @@ async function simuler(page: Page, baseURL: string) {
 test('la progression suit le joueur à la nouvelle adresse', async ({ page, baseURL }) => {
   await simuler(page, baseURL!)
   await page.goto('https://workbygabin.github.io/carte-blanche/')
+  await jusquAuPseudo(page)
   await page.getByLabel('Choisis un pseudo').fill('Zoé')
   await page.getByRole('button', { name: 'C’est parti' }).click()
   await page.getByRole('button', { name: /^Jouer/ }).click()

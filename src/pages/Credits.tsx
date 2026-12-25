@@ -14,12 +14,12 @@ export function Credits() {
         <p>{SITE.nom} est un jeu gratuit, sans publicité. Ses données viennent de sources libres, copiées dans le site.</p>
         <section>
           <h2>Tes données</h2>
-          <p><strong>Sans compte</strong>, ton pseudo et tes réponses restent dans ton navigateur, sur ton appareil. Le jeu ne les envoie à personne.</p>
+          <p><strong>Sans compte</strong>, ton pseudo, tes réponses et tes réglages restent dans ton navigateur, sur ton appareil. Le jeu ne les envoie à personne.</p>
           <p>
             <strong>Avec un compte</strong>, le jeu garde aussi en ligne ton adresse e-mail, ton pseudo, tes parties, tes amis et, avant 15 ans, l’accord de ton parent. Ton mot de passe est gardé brouillé : personne ne
             peut le lire. L’adresse sert seulement à te connecter et à changer de mot de passe.
           </p>
-          <p>Tes amis voient ton pseudo, ton nombre de parties du jour, ton XP de la semaine et de la précédente, ta série, tes badges, ton score au défi du jour et ta progression par continent. Ils ne voient ni ton adresse e-mail, ni tes erreurs.</p>
+          <p>Tes amis voient ton pseudo, ton nombre de parties du jour, tes kilomètres de la semaine et de la précédente, ta série, tes badges, ton score au défi du jour et ta progression par continent. Ils ne voient ni ton adresse e-mail, ni tes erreurs.</p>
           <p>
             Ces données sont chez Firebase, un service de Google : la progression à Paris, la connexion aux États-Unis, avec ton adresse IP pendant quelques semaines. L’auteur du jeu peut y accéder, pour réparer un
             problème, et ne les donne ni ne les vend à personne. <a href="https://firebase.google.com/support/privacy">Les règles de Firebase</a>

@@ -31,9 +31,9 @@
 }
 
 .bouton:disabled {
-  --face: #e2def6;
-  --bord: #cdc7ea;
-  --texte: #6d6694;
+  --face: var(--eteint);
+  --bord: var(--eteint-fonce);
+  --texte: var(--encre-pale);
   cursor: default;
 }
 
@@ -54,7 +54,7 @@
 .bouton--contour {
   --face: var(--surface);
   --bord: var(--trait);
-  --texte: var(--principal-fonce);
+  --texte: var(--lien);
   border: 2px solid var(--trait);
 }
 
@@ -104,8 +104,8 @@
 }
 
 .facettes polygon {
-  fill: #dcd6fa;
-  stroke: #dcd6fa;
+  fill: var(--vide);
+  stroke: var(--vide);
   stroke-width: 3;
   stroke-linejoin: round;
 }
@@ -122,13 +122,13 @@
 
 /* Ni gagné, ni perdu : une question faite, sans couleur de réussite ni d'erreur. */
 .facettes .neutre {
-  fill: #a89df3;
-  stroke: #a89df3;
+  fill: var(--neutre);
+  stroke: var(--neutre);
 }
 
 .facettes .encours {
-  fill: var(--principal);
-  stroke: var(--principal);
+  fill: var(--accent);
+  stroke: var(--accent);
 }
 
 .crans {
@@ -204,7 +204,7 @@
   max-height: 100%;
   border-radius: 5px;
   box-shadow:
-    0 0 0 1px rgb(35 28 71 / 0.22),
+    0 0 0 1px var(--lisere),
     0 3px 0 rgb(35 28 71 / 0.1);
 }
 
@@ -212,7 +212,7 @@
 .drapeau--libre img {
   border-radius: 0;
   box-shadow: none;
-  filter: drop-shadow(0 0 1px rgb(35 28 71 / 0.6));
+  filter: drop-shadow(0 0 1px var(--lisere-libre));
 }
 
 .mascotte {
@@ -227,7 +227,7 @@
   width: 100%;
   min-height: 52px;
   padding: 0 16px;
-  border: 3px solid var(--principal);
+  border: 3px solid var(--accent);
   border-radius: 18px;
   background: var(--surface);
   /* Au moins 16 px : en dessous, l'iPhone zoome tout seul. */
@@ -236,12 +236,12 @@
 }
 
 .champ:focus-visible {
-  outline: 4px solid #c9c1fb;
+  outline: 4px solid var(--halo);
   outline-offset: 0;
 }
 
 .champ::placeholder {
-  color: #6d6694;
+  color: var(--encre-pale);
   font-weight: 600;
   opacity: 1;
 }
@@ -282,15 +282,15 @@
 }
 
 .carte .terres {
-  fill: var(--surface);
-  stroke: #b3a9ee;
+  fill: var(--terre);
+  stroke: var(--frontiere);
   stroke-width: 1;
   stroke-linejoin: round;
 }
 
 .carte .cible,
 .carte .montre {
-  fill: var(--principal);
+  fill: var(--accent);
   stroke: var(--surface);
   stroke-width: 1.5;
   stroke-linejoin: round;
@@ -304,7 +304,7 @@
 
 .carte .repere {
   fill: none;
-  stroke: var(--principal);
+  stroke: var(--accent);
   stroke-width: 4;
 }
 
@@ -320,14 +320,14 @@
 
 .carte .pointilles {
   fill: none;
-  stroke: #8f85d8;
+  stroke: var(--frontiere-nette);
   stroke-width: 1;
   stroke-dasharray: 3 2.5;
 }
 
 .carte .etiquette {
   font: 800 17px var(--police);
-  fill: var(--principal-fonce);
+  fill: var(--lien);
   stroke: var(--surface);
   stroke-width: 5;
   stroke-linejoin: round;

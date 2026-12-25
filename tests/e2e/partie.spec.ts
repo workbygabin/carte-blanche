@@ -36,11 +36,11 @@ test('une partie entière : une erreur revient plus loin, puis vient le bilan', 
   await continuer(page)
 
   const posees = await finir(page)
-  expect(posees).toHaveLength(15)
+  expect(posees).toHaveLength(9)
   expect(posees.map((q) => q.pays.code)).toContain(ratee.pays.code)
   expect(new Set(posees.map((q) => q.forme))).toEqual(new Set(['qcm', 'ecrit']))
 
-  await expect(page.getByText('15 bonnes réponses sur 16')).toBeVisible()
+  await expect(page.getByText('9 bonnes réponses sur 10')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'À revoir', exact: true })).toBeVisible()
   await page.getByRole('button', { name: /^Encore une partie/ }).click()
   await expect(page.locator('.question')).toBeVisible()
@@ -235,7 +235,7 @@ test('une partie interrompue reprend à la même question', async ({ page }) => 
 
   await page.getByRole('button', { name: 'Quitter la partie' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ta partie t’attend')
-  await page.getByRole('button', { name: /^Reprendre.*question 3 sur 16/ }).click()
+  await page.getByRole('button', { name: /^Reprendre.*question 3 sur 10/ }).click()
   await page.locator('.question').waitFor()
   expect((await lireQuestion(page)).pays.code).toBe(pays.code)
 })
@@ -296,7 +296,7 @@ test('une coupure de réseau n’arrête pas la partie', async ({ page, context 
     await repondre(page)
     await continuer(page)
   }
-  await expect(page.getByText('15 bonnes réponses sur 16')).toBeVisible()
+  await expect(page.getByText('9 bonnes réponses sur 10')).toBeVisible()
   await visible('.fin .drapeau img')
   expect(plantages).toEqual([])
 })

@@ -10,10 +10,6 @@ const dont = (parties: (string | false)[]) => {
 export const detail = ({ presque, connu }: Suite) =>
   dont([presque > 0 && `${presque}\u00a0% presque connu`, connu > 0 && `${connu}\u00a0% connu`])
 
-/** La même chose en nombre de pays : « dont 8 presque connus et 1 connu ». */
-export const detailEnPays = ({ presque, connu }: Suite) =>
-  dont([presque > 0 && `${presque} presque connu${presque > 1 ? 's' : ''}`, connu > 0 && `${connu} connu${connu > 1 ? 's' : ''}`])
-
 /** Une ligne de progression : ce qui est découvert, puis le détail sous la barre. */
 export function Avancement({ parts }: { parts: Parts }) {
   const suite = detail(parts)

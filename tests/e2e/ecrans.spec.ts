@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { commencer, continuer, finir, lancer, montrerPays, poser, repondre, reprendre } from './joueur.ts'
+import { commencer, continuer, finir, jusquAuPseudo, lancer, montrerPays, poser, repondre, reprendre } from './joueur.ts'
 
 /** Contrastes, noms des boutons, titres… et rien qui dépasse de l'écran. */
 async function controler(page: Page, ecran: string) {
@@ -42,11 +42,19 @@ async function visiter(page: Page) {
   await page.goto('./')
   await page.locator('.bienvenue').waitFor()
   const auDoigt = await page.evaluate(() => !matchMedia('(hover: hover) and (pointer: fine)').matches)
-  await expect(page.locator('.conseil')).toHaveCount(auDoigt ? 1 : 0)
-  await controler(page, 'bienvenue')
-  await commencer(page, 'Pseudo-de-20-lettres')
+  let conseils = 0
+  await jusquAuPseudo(page, async () => {
+    conseils += await page.locator('.conseil').count()
+    await controler(page, `bienvenue, ${new URL(page.url()).hash}`)
+  })
+  expect(conseils).toBe(auDoigt ? 1 : 0)
+  await page.getByLabel('Choisis un pseudo').fill('Pseudo-de-20-lettres')
+  await page.getByRole('button', { name: 'C’est parti' }).click()
   await page.locator('.accueil').waitFor()
   await controler(page, 'accueil')
+  await page.getByRole('button', { name: 'Consolidation' }).click()
+  await controler(page, 'accueil, rien à consolider')
+  await page.getByRole('button', { name: 'Découverte' }).click()
 
   // Les noms les plus longs du jeu, et un drapeau hors format.
   await lancer(page, 'Drapeaux', 'Monde')
@@ -93,6 +101,26 @@ async function visiter(page: Page) {
 }
 
 test('chaque écran est lisible, accessible et tient dans la largeur', async ({ page }) => visiter(page))
+
+test.describe('mode sombre', () => {
+  test.use({ colorScheme: 'dark' })
+  test('chaque écran reste lisible', async ({ page }) => {
+    await visiter(page)
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sombre')
+  })
+})
+
+test('clair ou sombre : le choix du joueur passe avant celui du téléphone, et reste', async ({ page }) => {
+  await commencer(page)
+  await page.goto('./#/joueurs')
+  await page.getByRole('button', { name: 'Sombre' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'sombre')
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'sombre')
+  await expect(page.getByRole('button', { name: 'Sombre' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Automatique' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'clair')
+})
 
 test.describe('très petit téléphone', () => {
   test.use({ viewport: { width: 320, height: 568 } })

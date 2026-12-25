@@ -2,7 +2,7 @@ import { useAdresse } from './adresse.ts'
 import { useSite } from './etat.tsx'
 import { Partie } from './jeux/Partie.tsx'
 import { Accueil } from './pages/Accueil.tsx'
-import { Amis, Invitation } from './pages/Amis.tsx'
+import { Amis, FicheAmi, Invitation } from './pages/Amis.tsx'
 import { Badges } from './pages/Badges.tsx'
 import { Bienvenue } from './pages/Bienvenue.tsx'
 import { Compte } from './pages/Compte.tsx'
@@ -23,10 +23,10 @@ export function App() {
   if (page === 'joueurs') return <Joueurs />
   if (page === 'transfert') return <Joueurs transfert={id} />
   // Une copie avec plusieurs joueurs vient d'être ouverte : chacun choisit son nom.
-  if (!joueur) return profils.length ? <Joueurs /> : <Bienvenue />
+  if (!joueur) return profils.length ? <Joueurs /> : <Bienvenue etape={page === 'bienvenue' ? id : ''} />
   if (page === 'partie') return <Partie />
   if (page === 'fin') return <FinDePartie id={id} />
-  if (page === 'amis') return <Amis />
+  if (page === 'amis') return id ? <FicheAmi key={id} uid={id} /> : <Amis />
   if (page === 'badges') return <Badges />
   if (page === 'carte') return <Conquete />
   if (page === 'progres') return <Progres />

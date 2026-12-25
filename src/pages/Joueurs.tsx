@@ -6,6 +6,7 @@ import { useSite } from '../etat.tsx'
 import type { Import } from '../stockage/stockage.ts'
 import { lireTransfert } from '../stockage/transfert.ts'
 import { Icone } from '../ui/Icone.tsx'
+import { choisirTheme, type Theme, themeChoisi, THEMES } from '../ui/theme.ts'
 
 const parties = (n: number) => `${n} partie${n > 1 ? 's' : ''}`
 
@@ -119,6 +120,32 @@ function Sauvegarde({ transfert }: { transfert?: string | undefined }) {
   )
 }
 
+/** Clair, sombre, ou comme le téléphone. */
+function Apparence() {
+  const [theme, setTheme] = useState(themeChoisi)
+  return (
+    <section>
+      <h2>Apparence</h2>
+      <div className="onglets" role="group" aria-label="Apparence">
+        {(Object.keys(THEMES) as Theme[]).map((t) => (
+          <button
+            key={t}
+            type="button"
+            aria-pressed={t === theme}
+            onClick={() => {
+              choisirTheme(t)
+              setTheme(t)
+            }}
+          >
+            {THEMES[t]}
+          </button>
+        ))}
+      </div>
+      <p className="aide">{theme === 'auto' ? 'Clair ou sombre, comme ton appareil.' : 'Sur cet appareil seulement.'}</p>
+    </section>
+  )
+}
+
 /** Qui joue, et où est gardée sa progression. `transfert` : celle rapportée de l'ancienne adresse. */
 export function Joueurs({ transfert }: { transfert?: string }) {
   const { stockage, etat } = useSite()
@@ -170,6 +197,7 @@ export function Joueurs({ transfert }: { transfert?: string }) {
             </div>
           </section>
         )}
+        {joueur && <Apparence />}
         <Sauvegarde transfert={transfert} />
       </main>
     </div>

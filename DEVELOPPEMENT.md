@@ -38,7 +38,9 @@ Chaque envoi sur `main` relance les tests, puis met le site en ligne s'ils passe
 | Les questions et les nouveautés d'une partie | `src/moteur/composer.ts` |
 | La durée visée, et le nombre de questions selon le rythme du joueur | `src/moteur/rythme.ts` |
 | Les jours avant chaque révision | `src/moteur/suivi.ts` |
-| L'XP gagnée, et ce que le classement compte par jour | `src/jeux/palmares.ts` |
+| Les couleurs, en clair et en sombre | `src/styles/base.css` |
+| Les écrans de la première visite | `src/pages/Bienvenue.tsx` |
+| Les kilomètres gagnés (« xp » dans le code), et ce que le classement compte par jour | `src/jeux/palmares.ts` |
 | Les badges, leurs noms et leurs paliers | `src/jeux/badges.ts` (ne jamais changer un `id`) |
 | Les images des badges | `public/badges/` (mode d'emploi : `outils/badges/LISEZMOI.md`) |
 | Les questions du défi du jour | `src/jeux/defi.ts` |

@@ -85,10 +85,13 @@ export const selectionDe = (partie: Partie | undefined): Selection | undefined =
 /** En dessous, une partie ferait trop peu avancer : les autres questions ne seraient que des rappels. */
 const UTILES_MIN = 5
 
-/** La première de ces parties qui vaut le coup aujourd'hui. Ce qui est déjà commencé passe avant les nouveautés. */
+/** La première de ces parties qui vaut le coup aujourd'hui : de quoi découvrir d'abord, avec ce qui est déjà commencé si possible. */
 function choisirParmi(possibles: readonly Selection[], suivis: Suivis, jour: number): Selection | undefined {
-  const utiles = ({ enAttente, aGagner }: Bilan) => enAttente + Math.min(NOUVEAUX_MAX, aGagner - enAttente)
+  const nouveaux = ({ enAttente, aGagner }: Bilan) => Math.min(NOUVEAUX_MAX, aGagner - enAttente)
+  const utiles = (b: Bilan) => b.enAttente + nouveaux(b)
   const criteres: ((b: Bilan) => boolean)[] = [
+    (b) => nouveaux(b) > 0 && b.enAttente > 0 && utiles(b) >= UTILES_MIN,
+    (b) => nouveaux(b) > 0 && utiles(b) >= UTILES_MIN,
     (b) => b.enAttente > 0 && utiles(b) >= UTILES_MIN,
     (b) => b.enAttente > 0,
     (b) => utiles(b) >= UTILES_MIN,

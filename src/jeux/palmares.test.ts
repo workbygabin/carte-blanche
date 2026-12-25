@@ -80,6 +80,17 @@ describe('les badges', () => {
     expect(niveaux([...appris, oublis], 20).get('drapeau-amerique-sud')).toBe(3)
     expect(niveaux([0, 1, 2].map((n) => jouer(n, codes)), 2).get('drapeau-amerique-sud')).toBe(5)
   })
+  it('un drapeau n’est départagé que si l’on connaît aussi ceux qui lui ressemblent', () => {
+    const connaitre = (...codes: string[]) => palmaresDe([0, 1, 2].map((n) => jouer(n, codes.map((c) => `drapeau:${c}`))), midi(2)).sosies
+    expect(connaitre('AU')).toBe(0)
+    expect(connaitre('AU', 'NZ')).toBe(2)
+    // La France ne ressemble à aucun autre drapeau du jeu.
+    expect(connaitre('AU', 'NZ', 'FR')).toBe(2)
+    // La Belgique va avec l'Allemagne, mais aussi avec le Tchad et la Roumanie : un groupe entier suffit.
+    expect(connaitre('AU', 'NZ', 'BE', 'DE')).toBe(4)
+    const oubli = [0, 1, 2].map((n) => jouer(n, ['drapeau:AU', 'drapeau:NZ']))
+    expect(palmaresDe([...oubli, partie([rep('drapeau:NZ', 9, 'faux')])], midi(9)).sosies).toBe(2)
+  })
   it('tout connaître donne tous ceux des pays, y compris là où la capitale n’est pas demandée', () => {
     const cles = toutesLesNotions().map((n) => n.cles)
     const obtenus = niveaux([0, 1, 2, 3, 4, 5].map((n) => jouer(n, cles.map((c) => c[n % c.length]!))), 5)

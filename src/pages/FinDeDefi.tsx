@@ -2,10 +2,9 @@ import { useEffect, useRef } from 'react'
 import { paysDeCode } from '../../donnees/pays.ts'
 import { aller } from '../adresse.ts'
 import { useCompte } from '../compte/contexte.tsx'
-import { useLancer, useSite } from '../etat.tsx'
-import { nomDe, partieARelancer } from '../jeux/avancee.ts'
 import { QUESTIONS_DU_DEFI, scoreDe } from '../jeux/defi.ts'
 import { lireCle } from '../jeux/jeux.ts'
+import { useProchaine } from '../jeux/useProchaine.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { jourDe } from '../moteur/jours.ts'
 import { Drapeau } from '../ui/Drapeau.tsx'
@@ -41,15 +40,13 @@ function ScoresDesAmis({ jour }: { jour: number }) {
 }
 
 export function FinDeDefi({ partie }: { partie: Partie }) {
-  const { etat, suivis, jour } = useSite()
-  const { jouer } = useLancer()
   const pret = usePret('fin')
   const annonce = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     prendreLeFocus(annonce.current)
   }, [])
   const score = scoreDe(partie)
-  const suite = partieARelancer(etat.parties, suivis, jour)
+  const suite = useProchaine()
   const groupes = [
     ['Trouvés', partie.reponses.filter((r) => r.resultat === 'juste')],
     ['À revoir', partie.reponses.filter((r) => r.resultat !== 'juste')],
@@ -90,10 +87,10 @@ export function FinDeDefi({ partie }: { partie: Partie }) {
             <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>
               Accueil
             </button>
-            <button type="button" className="bouton" disabled={!pret} onClick={() => jouer(suite)}>
+            <button type="button" className="bouton" disabled={!pret} onClick={suite.lancer}>
               <span>
-                Jouer
-                <small>{nomDe(suite)}</small>
+                {suite.nom}
+                <small>{suite.detail}</small>
               </span>
             </button>
           </div>

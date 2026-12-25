@@ -66,8 +66,62 @@
 }
 
 .accueil .appel h1 {
-  max-width: 13ch;
+  max-width: 15ch;
+  margin-top: 16px;
   font-size: 2.125rem;
+}
+
+/* L'interrupteur : Découverte ou Consolidation. */
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 18px;
+  background: rgb(0 0 0 / 0.24);
+}
+
+.modes button {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: #fff;
+  font-weight: 700;
+}
+
+.modes button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--principal-fonce);
+}
+
+.modes .icone {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.modes .attente {
+  position: relative;
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 12px;
+  background: var(--bonus);
+  color: var(--sur-bonus);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.accueil .appel .mode {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-wrap: balance;
 }
 
 /* La mer est claire : « Connu » a la couleur du haut de la page, et s'y perdrait. */
@@ -97,7 +151,7 @@
 }
 
 .pays-0 {
-  fill: #fff;
+  fill: var(--vierge);
 }
 
 .pays-1 {
@@ -219,7 +273,7 @@
   border: 0;
   border-radius: 14px;
   background: none;
-  color: var(--principal-fonce);
+  color: var(--lien);
   font-size: 0.9375rem;
   font-weight: 700;
 }
@@ -231,7 +285,7 @@
 }
 
 .jeux .icone {
-  color: var(--principal);
+  color: var(--accent);
 }
 
 .zones {
@@ -262,6 +316,11 @@
   transition:
     transform 0.07s ease-out,
     box-shadow 0.07s ease-out;
+}
+
+.zone:disabled {
+  box-shadow: none;
+  cursor: default;
 }
 
 .zone:active:not(:disabled) {
@@ -353,7 +412,49 @@
   margin: 0;
 }
 
-/* Une petite tortue et un titre court laissent voir les deux façons de jouer. */
+/* Une étape à la fois : la flèche de retour reste dans le coin. */
+.bienvenue .affiche {
+  position: relative;
+}
+
+.bienvenue .affiche .bouton-rond {
+  position: absolute;
+  top: calc(6px + var(--sous-l-heure));
+  left: 8px;
+  color: inherit;
+}
+
+.bienvenue .affiche :focus-visible {
+  outline-color: #fff;
+}
+
+/* Il ne reçoit le focus que pour être lu à voix haute. */
+.bienvenue h1:focus-visible {
+  outline: none;
+}
+
+.etapes {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.etapes i {
+  width: 22px;
+  height: 18px;
+  background: var(--vide);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.etapes i:nth-of-type(even) {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.etapes .faite {
+  background: var(--accent);
+}
+
+/* Une petite tortue et un titre court laissent la place à ce qu'il faut lire. */
 .bienvenue .mascotte {
   width: 104px;
 }
@@ -428,13 +529,9 @@
   content: '•';
   display: inline-block;
   width: 1.1em;
-  color: var(--principal);
+  color: var(--accent);
   font-weight: 900;
   text-indent: 0;
-}
-
-.facons .nouveau-joueur label {
-  font-size: 1rem;
 }
 
 .facons .boutons {
@@ -462,7 +559,7 @@
 }
 
 .conseil li::marker {
-  color: var(--principal-fonce);
+  color: var(--lien);
   font-weight: 800;
 }
 
@@ -619,7 +716,7 @@
 
 .credits a:not(.bouton-rond),
 .attente a {
-  color: var(--principal-fonce);
+  color: var(--lien);
   font-weight: 700;
 }
 
@@ -631,7 +728,7 @@
 /* ===== Nouveautés ===== */
 .nouveautes h2 {
   margin-bottom: 2px;
-  color: var(--principal);
+  color: var(--accent);
   font-size: 1.5rem;
 }
 
@@ -692,11 +789,11 @@
 }
 
 .liste button > .icone {
-  color: var(--principal);
+  color: var(--accent);
 }
 
 .liste button[aria-current] {
-  border-color: var(--principal);
+  border-color: var(--accent);
 }
 
 .liste button span {
@@ -817,6 +914,45 @@
   height: 22px;
 }
 
+/* Les mêmes chiffres pour soi, dans Progrès, et pour un ami. */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 33% - 10px)), 1fr));
+  gap: 10px;
+}
+
+.chiffres li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 2px 8px;
+  padding: 12px;
+  border: 2px solid var(--trait);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.chiffres .icone {
+  width: 1.3em;
+  height: 1.3em;
+  align-self: center;
+  color: var(--accent);
+}
+
+.chiffres strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.chiffres span {
+  grid-column: 1 / -1;
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
 /* Deux colonnes, ou une seule si le texte est trop grand pour elles. */
 .etats {
   display: grid;
@@ -868,7 +1004,7 @@
 
 .lignes .icone,
 .rates .icone {
-  color: var(--principal);
+  color: var(--accent);
 }
 
 .lignes .repartition {
@@ -967,7 +1103,11 @@
   }
 
   .accueil .appel {
-    padding: 14px 0 0 40px;
+    padding: 14px 28px 0 40px;
+  }
+
+  .modes {
+    max-width: 420px;
   }
 
   .accueil .appel h1 {
@@ -1179,17 +1319,17 @@
   }
 
   /* Deux colonnes : les chiffres d'un côté, ce qu'on peut faire de l'autre. */
-  .tableau section:nth-of-type(2),
-  .tableau section:nth-of-type(5) {
+  .tableau section:nth-of-type(3),
+  .tableau section:nth-of-type(6) {
     grid-column: 2;
-  }
-
-  .tableau section:nth-of-type(3) {
-    grid-row: 2;
   }
 
   .tableau section:nth-of-type(4) {
     grid-row: 3;
+  }
+
+  .tableau section:nth-of-type(5) {
+    grid-row: 4;
   }
 }
 
@@ -1230,14 +1370,14 @@
 
   .zone:hover,
   .liste button:hover {
-    border-color: var(--principal);
+    border-color: var(--accent);
   }
 }
 
 /* ===== Compte et amis ===== */
 .page > p a,
 .formulaire a {
-  color: var(--principal-fonce);
+  color: var(--lien);
   font-weight: 700;
 }
 
@@ -1260,7 +1400,7 @@
 }
 
 .onglets button[aria-pressed='true'] {
-  border-color: var(--principal);
+  border-color: var(--accent);
   background: var(--principal-pale);
 }
 
@@ -1306,7 +1446,7 @@
   width: 22px;
   height: 22px;
   margin: 0;
-  accent-color: var(--principal);
+  accent-color: var(--accent);
 }
 
 a.bouton {
@@ -1321,33 +1461,8 @@ a.bouton {
   background: var(--principal-pale);
 }
 
-.fiches {
-  display: grid;
-  gap: 16px;
-}
-
-.ami {
-  display: grid;
-  justify-items: start;
-  gap: 6px;
-  padding: 16px;
-  border: 2px solid var(--trait);
-  border-radius: 18px;
-  background: var(--surface);
-}
-
-.page .ami h2 {
-  margin: 0;
-}
-
-.ami .actif {
-  color: var(--principal-fonce);
-  font-weight: 800;
-}
-
-.ami .lignes {
-  width: 100%;
-  margin-top: 6px;
+.ami > .lien {
+  justify-self: start;
 }
 
 .champ.adresse {
@@ -1371,7 +1486,7 @@ a.bouton {
 
 .vers-amis .icone {
   flex: none;
-  color: var(--principal);
+  color: var(--accent);
 }
 
 /* ===== XP, série, badges et défi ===== */
@@ -1392,7 +1507,7 @@ a.bouton {
   border: 0;
   border-radius: 18px;
   background: var(--bonus);
-  color: var(--encre);
+  color: var(--sur-bonus);
   text-align: left;
   box-shadow: 0 4px 0 var(--bonus-fonce);
   transition:
@@ -1457,7 +1572,7 @@ a.bouton {
 }
 
 .elan .icone {
-  color: var(--principal);
+  color: var(--accent);
 }
 
 .recompenses h2,
@@ -1486,11 +1601,11 @@ a.bouton {
 
 .gains li {
   display: grid;
-  grid-template-columns: 3.2rem minmax(0, 1fr);
+  grid-template-columns: 4.5rem minmax(0, 1fr);
 }
 
 .gains strong {
-  color: var(--principal);
+  color: var(--accent);
   font-weight: 900;
 }
 
@@ -1534,7 +1649,7 @@ a.bouton {
 }
 
 .badges .avancee strong {
-  color: var(--principal-fonce);
+  color: var(--lien);
 }
 
 .badges progress {
@@ -1552,11 +1667,38 @@ a.bouton {
 }
 
 .badges progress::-webkit-progress-value {
-  background: var(--principal);
+  background: var(--accent);
 }
 
 .badges progress::-moz-progress-bar {
-  background: var(--principal);
+  background: var(--accent);
+}
+
+/* Les badges d'un ami, sans leur mode d'emploi. */
+.vitrine {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
+  gap: 16px 8px;
+}
+
+.vitrine li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 2px;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.vitrine strong {
+  font-weight: 800;
+}
+
+.vitrine small {
+  color: var(--encre-douce);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 /* L'écaille et l'objet, l'un sur l'autre. */
@@ -1664,7 +1806,7 @@ a.bouton {
   padding: 5px 12px 5px 8px;
   border-radius: 14px;
   background: var(--bonus);
-  color: var(--encre);
+  color: var(--sur-bonus);
   font-weight: 800;
 }
 
@@ -1674,7 +1816,33 @@ a.bouton {
   list-style: none;
 }
 
-.classement li,
+.classement li {
+  border-top: 2px solid var(--trait);
+}
+
+.classement li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 6px 4px 6px 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.classement a > .icone {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--encre-douce);
+}
+
+.classement small {
+  display: block;
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
 .scores li {
   display: flex;
   align-items: center;
@@ -1705,6 +1873,7 @@ a.bouton {
 
 .classement .rang--1 {
   background: var(--bonus);
+  color: var(--sur-bonus);
   clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
 }
 
@@ -1725,18 +1894,6 @@ a.bouton {
   color: var(--encre-douce);
 }
 
-.ami details {
-  width: 100%;
-}
-
-.ami summary {
-  min-height: 40px;
-  padding: 6px 0;
-  color: var(--principal-fonce);
-  font-weight: 700;
-  cursor: pointer;
-}
-
 @container ecran (min-width: 720px) {
   .motivation {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1753,4 +1910,15 @@ a.bouton {
   .motivation .elan {
     align-items: center;
   }
+}
+
+/* La case choisie ressort en clair, comme le reste. */
+:root[data-theme='sombre'] .jeux button[aria-pressed='true'] {
+  background: var(--trait);
+  box-shadow: none;
+}
+
+/* Sur le fond sombre, cette matière-là disparaîtrait. */
+:root[data-theme='sombre'] .echelle [data-matiere='obsidienne'] {
+  --matiere: #776da0;
 }

@@ -1,5 +1,6 @@
 /** Les badges. Presque tous se recalculent depuis les parties ; les autres viennent des `Faits`, gardés à part. */
 import { CONTINENTS, type Continent, TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
+import { DRAPEAUX_RESSEMBLANTS } from '../../donnees/drapeaux-proches.ts'
 import { type Jeu, JEUX, notionsDe, ORDRE_DES_JEUX } from './jeux.ts'
 import type { Palmares } from './palmares.ts'
 
@@ -74,6 +75,8 @@ const DANS: Record<Continent | 'monde', string> = {
   monde: 'du monde',
 }
 
+const enPart = (total: number) => POURCENTS.map((p) => Math.ceil((total * p) / 100))
+
 /** « 14 drapeaux d'Afrique » : un nombre se compte, un pourcentage non. */
 const buts: Record<Jeu, (n: number | string, ou: string) => string> = {
   drapeau: (n, ou) => `Connaître ${n} drapeau${n === 1 ? '' : 'x'} ${ou}`,
@@ -89,7 +92,7 @@ const pays = ORDRE_DES_JEUX.flatMap((jeu): Badge[] => [
       famille: jeu,
       nom: NOMS[jeu][id],
       but: (n) => buts[jeu](n, DANS[id]),
-      paliers: POURCENTS.map((p) => Math.ceil((total * p) / 100)),
+      paliers: enPart(total),
       valeur: ({ connus }) => connus[jeu][id],
     }
   }),
@@ -111,11 +114,12 @@ export const BADGES: readonly Badge[] = [
   { id: 'serie', famille: 'regularite', nom: 'Au long cours', but: (n) => `Jouer ${n} jours d’affilée`, paliers: [7, 15, 30, 50, 75, 100, 200, 300, 365, 1000], valeur: (p) => p.serie.record },
   { id: 'journee', famille: 'regularite', nom: 'Grande étape', but: (n) => `Faire ${lecons(n)} en une journée`, paliers: [1, 3, 5, 10, 25, 50], valeur: (p) => p.leconsEnUnJour },
   { id: 'lecons', famille: 'regularite', nom: 'Globe-trotteur', but: (n) => `Faire ${lecons(n)} en tout`, paliers: [1, 10, 100, 1000], valeur: (p) => p.lecons },
-  { id: 'xp', famille: 'regularite', nom: 'Soif d’horizons', but: (n) => `Gagner ${enChiffres(n)} XP en tout`, paliers: [10, 100, 1000, 10_000, 100_000, 1_000_000], valeur: (p) => p.xp },
+  { id: 'xp', famille: 'regularite', nom: 'Soif d’horizons', but: (n) => `Parcourir ${enChiffres(n)} km en tout`, paliers: [10, 100, 1000, 10_000, 100_000, 1_000_000], valeur: (p) => p.xp },
   { id: 'pays', famille: 'conquete', nom: 'Première conquête', but: () => 'Connaître un pays entièrement : drapeau, capitale et place', paliers: [1], valeur: (p) => p.conquis },
   { id: 'continents', famille: 'conquete', nom: 'Un pied partout', but: () => 'Connaître entièrement un pays dans chaque continent', paliers: [CONTINENTS.length], valeur: (p) => p.continentsConquis },
   { id: 'tout', famille: 'conquete', nom: 'Carte blanche', but: (n) => `Connaître entièrement les ${n} pays du monde`, paliers: [TOUS_LES_PAYS.length], valeur: (p) => p.conquis },
   ...pays,
+  { id: 'sosies', famille: 'drapeau', nom: 'Œil de lynx', but: (n) => `Savoir départager ${n} drapeaux qui se ressemblent`, paliers: enPart(DRAPEAUX_RESSEMBLANTS.size), valeur: (p) => p.sosies },
   { id: 'compte', famille: 'amis', nom: 'Passeport', but: () => 'Créer un compte', paliers: [1], valeur: (_, f) => Number(f.compte) },
   { id: 'amis', famille: 'amis', nom: 'Compagnons de route', but: (n) => `Ajouter ${n} ami${n > 1 ? 's' : ''}`, paliers: [1, 3, 5, 10], valeur: (_, f) => f.amis },
   { id: 'premier', famille: 'amis', nom: 'Tête de cordée', but: () => 'Finir une semaine premier du classement entre amis', paliers: [1], valeur: (_, f) => Number(f.premier) },

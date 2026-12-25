@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { paysDeCode } from '../../donnees/pays.ts'
 import { aller } from '../adresse.ts'
-import { useLancer, useSite } from '../etat.tsx'
-import { nomDe, partieARelancer, partieSuivante, paysEnAttente, resultatsDe, selectionDe } from '../jeux/avancee.ts'
+import { useSite } from '../etat.tsx'
+import { paysEnAttente, resultatsDe, selectionDe } from '../jeux/avancee.ts'
+import { useProchaine } from '../jeux/useProchaine.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { Crans, NOMS_DES_ETATS } from '../ui/Crans.tsx'
 import { Drapeau } from '../ui/Drapeau.tsx'
@@ -37,7 +38,6 @@ export function FinDePartie({ id }: { id: string }) {
 
 function Bilan({ partie }: { partie: Partie }) {
   const { etat, suivis, jour } = useSite()
-  const { jouer } = useLancer()
   const resultats = useMemo(() => resultatsDe(partie, etat.parties, Date.now()), [partie, etat.parties])
   // Un double toucher sur le dernier « Continuer » lancerait une autre partie, sans avoir vu ce bilan.
   const pret = usePret('fin')
@@ -52,8 +52,7 @@ function Bilan({ partie }: { partie: Partie }) {
   const demain = paysEnAttente(suivis, jour + 1).size
   // La règle s'explique tant qu'aucun pays n'est arrivé au bout.
   const debutant = ![...suivis.values()].some(({ sens }) => [...sens.values()].some(({ crans }) => crans === 3))
-  const jouee = selectionDe(partie)
-  const suite = jouee ? partieSuivante(jouee, suivis, jour) : partieARelancer(etat.parties, suivis, jour)
+  const suite = useProchaine(selectionDe(partie))
   const titre =
     nombre > 0
       ? `${nombre} pays ${nombre > 1 ? 'ont' : 'a'} avancé`
@@ -117,10 +116,10 @@ function Bilan({ partie }: { partie: Partie }) {
             <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>
               Accueil
             </button>
-            <button type="button" className="bouton" disabled={!pret} onClick={() => jouer(suite)}>
+            <button type="button" className="bouton" disabled={!pret} onClick={suite.lancer}>
               <span>
-                Encore une partie
-                <small>{nomDe(suite)}</small>
+                {suite.nom === 'Jouer' ? 'Encore une partie' : suite.nom}
+                <small>{suite.detail}</small>
               </span>
             </button>
           </div>

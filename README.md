@@ -38,7 +38,12 @@ Un pays devient « Connu » après trois bonnes réponses, **trois jours diff�
 - **Réviser.** Un pays connu revient au bout d’une semaine, puis de plus en plus rarement. Si tu l’as oublié, il recule d’une étape.
 - **Se tromper.** Le jeu montre la bonne réponse et le pays sur la carte, puis repose la question un peu plus loin.
 
-Chaque partie est composée pour toi : ce qu’il est temps de réviser, ce que tu es en train d’apprendre, et huit nouveaux pays au plus. Elle compte de 12 à 25 questions, selon ton rythme.
+Deux modes, et un interrupteur pour passer de l’un à l’autre :
+
+- **Découverte** apporte du nouveau, peu à la fois : cinq nouveautés au plus par partie, mêlées à ce que tu es en train d’apprendre.
+- **Consolidation** ne pose que des questions sur ce que tu as déjà vu, et commence par ce qu’il est temps de réviser.
+
+Chaque partie est composée pour toi. Elle compte 25 questions au plus, selon ton rythme et ce qu’il y a à revoir.
 
 <p align="center">
   <img src="docs/images/parcours.png" width="880" alt="Trois écrans du jeu. Se tromper : la capitale de l’Australie est Canberra, pas Sydney. Avancer : en fin de partie, neuf pays ont avancé, dont trois sont connus. Faire le point : la page Progrès, avec la part du monde découverte et une couleur par étape.">
@@ -47,13 +52,13 @@ Chaque partie est composée pour toi : ce qu’il est temps de réviser, ce que
 ## De quoi revenir demain
 
 - **Une carte à conquérir.** Elle est blanche au départ. Un pays est conquis quand tu connais son drapeau, sa capitale et sa place.
-- **De l’XP.** Tu en gagnes quand un pays avance d’une étape, ou quand tu réussis une révision. Une erreur en retire un peu, et rejouer tout de suite ce que tu sais déjà ne rapporte rien.
+- **Des kilomètres.** Tu en parcours quand un pays avance d’une étape, ou quand tu réussis une révision. Une erreur en retire un peu, et rejouer tout de suite ce que tu sais déjà ne rapporte rien.
 - **Une série.** Elle compte les jours joués d’affilée, et pardonne un jour manqué par semaine.
-- **Trente et un badges modélisés en 3D**, de « Première conquête » à « Carte blanche », pour qui connaît les 195 pays. Leur matière change à chaque niveau, du bronze au diamant.
+- **Trente-deux badges modélisés en 3D**, de « Première conquête » à « Carte blanche », pour qui connaît les 195 pays. Leur matière change à chaque niveau, du bronze au diamant.
 - **Un défi du jour.** Dix questions, les mêmes pour tout le monde, et un seul essai.
 
 <p align="center">
-  <img src="docs/images/badges.webp" width="880" alt="Les trente et un badges en 3D, sur des écailles de bronze, d’argent, d’or, de pierres précieuses et de diamant : un lion, un aigle, un dragon, un phare, une boussole, la tortue couronnée…">
+  <img src="docs/images/badges.webp" width="880" alt="Les trente-deux badges en 3D, sur des écailles de bronze, d’argent, d’or, de pierres précieuses et de diamant : un lion, un aigle, un dragon, un phare, une boussole, la tortue couronnée…">
 </p>
 
 <br>
@@ -74,7 +79,7 @@ Les 195 pays sont les 193 membres de l’ONU, le Vatican et la Palestine. Les au
 
 ## Sur ton téléphone
 
-Ajouté à l’écran d’accueil, le jeu s’ouvre comme une application.
+Ajouté à l’écran d’accueil, le jeu s’ouvre comme une application. Il a aussi un mode sombre.
 
 - **iPhone et iPad** : dans Safari, touche « Partager », puis « Sur l’écran d’accueil ». Fais-le avant ta première partie, car cette version garde sa propre progression.
 - **Android** : dans le menu de Chrome, touche « Ajouter à l’écran d’accueil ».
@@ -86,8 +91,8 @@ Sans compte, le jeu ne demande qu’un pseudo, et ta progression reste sur ton a
 Un compte est gratuit, et facultatif. Il demande un pseudo, une adresse e-mail et un mot de passe.
 
 - **Ta progression te suit** sur tous tes appareils.
-- **Tu ajoutes un ami avec un lien.** Chacun voit les parties que l’autre a faites aujourd’hui, son XP de la semaine, sa série, ses badges, son score au défi du jour, et son avancée par continent. Rien d’autre : ni l’adresse e-mail, ni les erreurs.
-- **Un classement** entre amis repart de zéro chaque lundi. Il compte 150 XP par jour au plus : jouer souvent y vaut mieux que jouer longtemps.
+- **Tu ajoutes un ami avec un lien.** Chacun voit les parties que l’autre a faites aujourd’hui, ses kilomètres de la semaine, sa série, ses badges, son score au défi du jour, et son avancée par continent. Rien d’autre : ni l’adresse e-mail, ni les erreurs.
+- **Un classement** entre amis repart de zéro chaque lundi. Il compte 150 km par jour au plus : jouer souvent y vaut mieux que jouer longtemps.
 - **Avant 15 ans**, il faut l’accord d’un parent. Il n’y a ni messagerie, ni photo, ni recherche de joueurs.
 - **Tu effaces tout quand tu veux**, depuis la page de ton compte.
 
@@ -112,6 +117,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V3.1](https://github.com/workbygabin/carte-blanche/releases/tag/v3.1)** | 25/12/2026 | Découverte ou Consolidation, un mode sombre, des kilomètres à la place de l’XP, et une page Amis plus courte. |
 | **[V3](https://github.com/workbygabin/carte-blanche/releases/tag/v3)** | 25/12/2026 | Une carte à conquérir, de l’XP, des badges, un défi chaque jour et un classement entre amis. |
 | **[V2.1](https://github.com/workbygabin/carte-blanche/releases/tag/v2.1)** | 25/12/2026 | Tes progrès se voient dès le premier jour, et la première page explique la différence avec ou sans compte. |
 | **[V2](https://github.com/workbygabin/carte-blanche/releases/tag/v2)** | 25/12/2026 | Un compte facultatif : ta progression sur tous tes appareils, et celle de tes amis. |

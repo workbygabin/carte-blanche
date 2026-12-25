@@ -159,9 +159,23 @@ export async function continuer(page: Page): Promise<void> {
   else await page.waitForFunction((n) => document.querySelectorAll('.question').length === 1 && !document.querySelector('.bravo') && n >= 0, faites)
 }
 
+/** Les écrans de la première visite, un par un. Sur téléphone, il y en a un de plus : l'icône sur l'écran d'accueil. */
+export async function jusquAuPseudo(page: Page, surEcran: () => Promise<void> = async () => {}): Promise<void> {
+  const ecran = page.locator('.bienvenue')
+  for (;;) {
+    const classe = (await ecran.getAttribute('class'))!
+    await surEcran()
+    if (classe.includes('--pseudo')) return
+    // Le premier bouton fait avancer : « Continuer », puis « Jouer sans compte ».
+    await ecran.locator('.corps .bouton').first().click()
+    await expect(ecran).not.toHaveClass(classe)
+  }
+}
+
 /** Ouvre le site pour la première fois et crée un joueur. */
 export async function commencer(page: Page, pseudo = 'Testeur'): Promise<void> {
   await page.goto('./')
+  await jusquAuPseudo(page)
   await page.getByLabel('Choisis un pseudo').fill(pseudo)
   await page.getByRole('button', { name: 'C’est parti' }).click()
 }

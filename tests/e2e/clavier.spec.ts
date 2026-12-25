@@ -38,6 +38,10 @@ async function viserAuClavier(page: Page, code: string, zone: Parameters<typeof 
 test('une partie entière de drapeaux se joue sans souris, dès la première visite', async ({ page }) => {
   test.slow()
   await page.goto('./')
+  for (const bouton of ['Continuer', 'Jouer sans compte']) {
+    await tabuler(page, bouton)
+    await page.keyboard.press('Enter')
+  }
   await tabuler(page, '')
   await page.getByLabel('Choisis un pseudo').press('Enter')
   await expect(page.getByText('Écris un pseudo.')).toBeVisible()
@@ -47,7 +51,7 @@ test('une partie entière de drapeaux se joue sans souris, dès la première vis
   await tabuler(page, 'Jouer')
   await page.keyboard.press('Enter')
 
-  for (let rang = 0; rang < 16; rang++) {
+  for (let rang = 0; rang < 10; rang++) {
     await page.locator('.question').waitFor()
     const { forme, choix, pays } = await lireQuestion(page)
     await page.waitForTimeout(350)
@@ -67,9 +71,9 @@ test('une partie entière de drapeaux se joue sans souris, dès la première vis
       await page.waitForTimeout(350)
       await page.keyboard.press('Enter')
     }
-    if (rang < 15) await expect.poll(() => page.locator('.bravo, .correction').count()).toBe(0)
+    if (rang < 9) await expect.poll(() => page.locator('.bravo, .correction').count()).toBe(0)
   }
-  await expect(page.getByText('15 bonnes réponses sur 16')).toBeVisible()
+  await expect(page.getByText('9 bonnes réponses sur 10')).toBeVisible()
 })
 
 test('la carte se joue avec les flèches, le zoom et Entrée', async ({ page }) => {

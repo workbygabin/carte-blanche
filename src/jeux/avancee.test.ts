@@ -93,11 +93,12 @@ describe('partie suivante', () => {
     expect(partieSuivante({ jeu: 'drapeau', zone: 'europe' }, suivis, jour(1))).toEqual({ jeu: 'localisation', zone: 'monde' })
   })
 
-  it('l’accueil relance la dernière partie, sauf s’il n’y reste rien à gagner', () => {
+  it('l’accueil relance la dernière partie, sauf s’il n’y reste rien à découvrir', () => {
     expect(partieARelancer(drapeauxAfrique, new Map(), jour(0))).toEqual(afrique)
     const fini = suivre(toutJouer('drapeau', 'afrique'))
     expect(partieARelancer(drapeauxAfrique, fini, jour(0))).toEqual({ jeu: 'capitale', zone: 'afrique' })
-    expect(partieARelancer(drapeauxAfrique, fini, jour(1))).toEqual(afrique)
+    // Le lendemain, ils attendent, mais il n'y a plus rien à y découvrir : ceux du monde ont les deux.
+    expect(partieARelancer(drapeauxAfrique, fini, jour(1))).toEqual({ jeu: 'drapeau', zone: 'monde' })
   })
 
   it('l’accueil propose les pays qu’il annonce avant de nouveaux pays', () => {
@@ -114,15 +115,14 @@ describe('partie suivante', () => {
     const [a, b, c, ...connus] = PAYS_INTERROGES.oceanie
     const presqueFinie = [...connus.flatMap((code) => connuLe(`drapeau:${code}`, 3)), ...[a, b, c].map((code) => rep(`drapeau:${code}`, 4, 'juste', 'qcm'))]
     const capitales = PAYS_INTERROGES.afrique.slice(0, 10).map((code) => rep(`capitale:${code}:aller`, 4, 'juste', 'qcm'))
-    const oceanie = { jeu: 'drapeau', zone: 'oceanie' } as const
     const parties = [dernierement('drapeau', 'oceanie', { choisie: true })]
     expect(partieARelancer(parties, suivre([...presqueFinie, ...capitales]), jour(5))).toEqual({ jeu: 'capitale', zone: 'monde' })
     // Les mêmes trois drapeaux attendent dans ceux du monde, avec des nouveautés en plus.
     expect(partieARelancer(parties, suivre(presqueFinie), jour(5))).toEqual({ jeu: 'drapeau', zone: 'monde' })
     expect(partieSuivante({ jeu: 'localisation', zone: 'oceanie' }, suivre(presqueFinie), jour(5))).toEqual({ jeu: 'drapeau', zone: 'monde' })
-    // Tous les autres drapeaux du monde sont connus : ces trois-là passent avant les capitales, encore à découvrir.
+    // Tous les autres drapeaux du monde sont connus : on découvre les capitales. Ces trois-là attendent en Consolidation.
     const autres = TOUS_LES_PAYS.filter((code) => !PAYS_INTERROGES.oceanie.includes(code))
-    expect(partieARelancer(parties, suivre([...autres.flatMap((code) => connuLe(`drapeau:${code}`, 3)), ...presqueFinie]), jour(5))).toEqual(oceanie)
+    expect(partieARelancer(parties, suivre([...autres.flatMap((code) => connuLe(`drapeau:${code}`, 3)), ...presqueFinie]), jour(5))).toEqual({ jeu: 'capitale', zone: 'oceanie' })
   })
 
   it('change de zone quand la zone est finie pour aujourd’hui', () => {
@@ -146,7 +146,7 @@ describe('le point de départ de « Jouer »', () => {
     expect(depart()).toEqual({ jeu: 'drapeau', zone: 'monde' })
   })
 
-  it('un joueur retrouve son jeu chaque jour, même s’il touche « Jouer » plusieurs fois', () => {
+  it('un joueur retrouve son jeu chaque jour, tant qu’il y reste à découvrir, même s’il touche « Jouer » plusieurs fois', () => {
     // Lundi, les drapeaux du monde. Mardi, il choisit la localisation en Afrique, puis « Jouer » trois fois par jour.
     const alea = hasard(7)
     let parties: Partie[] = []
@@ -156,7 +156,8 @@ describe('le point de départ de « Jouer »', () => {
         const suivis = rejouer(parties, midi(j))
         const choisie = j === 1 && k === 0
         const { jeu, zone } = choisie ? ({ jeu: 'localisation', zone: 'afrique' } as const) : partieARelancer(parties, suivis, jour(j))
-        if (j > 1 && k === 0) debuts.push(`${jeu} ${zone}`)
+        const reste = notionsDe('localisation', 'afrique').some((n) => !suivis.has(n.id))
+        if (j > 1 && k === 0 && reste) debuts.push(`${jeu} ${zone}`)
         const reponses = composer(notionsDe(jeu, zone), suivis, jour(j), alea).map(({ cle, guidee, role }, i): Reponse => ({
           ...rep(cle, j, alea() < 0.8 ? 'juste' : 'faux', guidee ? 'qcm' : 'ecrit'),
           heure: midi(j) + k * 600_000 + i * 9_000,
@@ -164,7 +165,8 @@ describe('le point de départ de « Jouer »', () => {
         }))
         parties = [...parties, partie(reponses, { id: `${j}-${k}`, jeu, filtre: zone, ...(choisie ? { choisie: true } : {}) })]
       }
-    expect(debuts).toEqual(Array(13).fill('localisation afrique'))
+    expect(debuts.length).toBeGreaterThan(2)
+    expect(new Set(debuts)).toEqual(new Set(['localisation afrique']))
   })
 })
 

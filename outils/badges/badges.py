@@ -383,6 +383,29 @@ def drapeau_monde(p):
 
 
 # --- Capitales ---
+def sosies(p):
+    """Un lynx : deux yeux perçants, des favoris, et des pinceaux noirs au bout des oreilles."""
+    B(p, (0, 0.06, 0.02), (0.68, 0.46, 0.62), "#C98A4B")
+    for s in (-1, 1):
+        # Les favoris, en deux touffes.
+        C(p, (s * 0.56, 0.0, -0.36), 0.24, 0.02, 0.62, CREME, (0, s * 142, 0), 5)
+        C(p, (s * 0.36, -0.06, -0.52), 0.2, 0.02, 0.56, "#E3B580", (0, s * 160, 0), 5)
+        C(p, (s * 0.44, 0.04, 0.64), 0.23, 0.05, 0.58, "#A96C34", (0, s * 16, 0), 5)
+        C(p, (s * 0.43, -0.08, 0.6), 0.13, 0.03, 0.4, CREME, (0, s * 16, 0), 5)
+        C(p, (s * 0.555, 0.04, 1.04), 0.055, 0.008, 0.34, ENCRE, (0, s * 16, 0), 5)
+        # L'œil jaune, fendu : c'est lui qui voit la différence.
+        B(p, (s * 0.26, -0.36, 0.14), (0.19, 0.1, 0.15), OR, (0, s * -14, 0), relief=0, brillant=True)
+        B(p, (s * 0.25, -0.45, 0.14), (0.055, 0.04, 0.12), ENCRE, relief=0, brillant=True)
+        B(p, (s * 0.25 - 0.04, -0.485, 0.2), 0.028, BLANC, fin=1, relief=0)
+        K(p, (s * 0.28, -0.4, 0.35), (0.3, 0.1, 0.055), "#8A5527", (0, s * 10, 0))
+        B(p, (s * 0.13, -0.46, -0.22), (0.19, 0.16, 0.14), CREME)
+        for z in (0.36, 0.5):
+            B(p, (s * 0.2, -0.3 + (z - 0.36) * 0.9, z), (0.05, 0.05, 0.05), "#8A5527", fin=1, relief=0)
+    C(p, (0, -0.4, 0.02), 0.14, 0.09, 0.34, "#E3B580", (12, 0, 0), 6)
+    B(p, (0, -0.62, -0.12), (0.09, 0.06, 0.065), "#B4524A", fin=1, relief=0)
+    T(p, [(-0.13, -0.6, -0.27), (-0.05, -0.64, -0.3), (0, -0.64, -0.23), (0.05, -0.64, -0.3), (0.13, -0.6, -0.27)], 0.018, ENCRE)
+
+
 def capitale_afrique(p):
     B(p, (0.1, 0.35, 0.42), (0.55, 0.08, 0.55), OR, relief=0)
     K(p, (0, 0, -0.62), (1.6, 0.5, 0.66), "#DB9A55")
@@ -624,6 +647,7 @@ OBJETS = {
     "pays": (pays, -10), "continents": (continents, 24), "tout": (tout, -28),
     "drapeau-afrique": (drapeau_afrique, -16), "drapeau-amerique-nord": (drapeau_amerique_nord, 14), "drapeau-amerique-sud": (drapeau_amerique_sud, 20),
     "drapeau-asie": (drapeau_asie, 26), "drapeau-europe": (drapeau_europe, -20), "drapeau-oceanie": (drapeau_oceanie, -14), "drapeau-monde": (drapeau_monde, 0),
+    "sosies": (sosies, -14),
     "capitale-afrique": (capitale_afrique, -14), "capitale-amerique-nord": (capitale_amerique_nord, 26), "capitale-amerique-sud": (capitale_amerique_sud, -8),
     "capitale-asie": (capitale_asie, 0), "capitale-europe": (capitale_europe, -20), "capitale-oceanie": (capitale_oceanie, 0), "capitale-monde": (capitale_monde, -24),
     "localisation-afrique": (localisation_afrique, 16), "localisation-amerique-nord": (localisation_amerique_nord, 0), "localisation-amerique-sud": (localisation_amerique_sud, 18),
