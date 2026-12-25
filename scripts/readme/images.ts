@@ -97,12 +97,17 @@ const barre = (faites: number) => {
   )
 }
 
-/** Une capture dans un téléphone aux couleurs du jeu. */
-const telephone = (capture: Buffer) =>
+/** Trois écrans du jeu côte à côte, dans des téléphones, chacun avec sa légende. */
+const trio = (ecrans: Record<string, Buffer>) =>
   page(
-    `<div class="image"><img src="data:image/png;base64,${capture.toString('base64')}"></div>`,
-    `.image { width: 384px; padding: 12px; border-radius: 48px; background: var(--encre) }
-     img { display: block; width: 360px; border-radius: 37px }`,
+    `<div class="image">${Object.entries(ecrans)
+      .map(([nom, ecran]) => `<figure><div><img src="data:image/png;base64,${ecran.toString('base64')}"></div><figcaption>${nom}</figcaption></figure>`)
+      .join('')}</div>`,
+    `.image { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 880px; padding: 32px 32px 24px; border-radius: 32px; background: var(--fond) }
+     figure { display: grid; gap: 14px; justify-items: center }
+     figure div { padding: 8px; border-radius: 36px; background: var(--encre) }
+     img { display: block; width: 100%; border-radius: 28px }
+     figcaption { font-size: 30px; font-weight: 800; letter-spacing: -.01em }`,
   )
 
 const navigateur: Browser = await chromium.launch(process.env.CI ? {} : { channel: 'chrome-canary' })
@@ -116,14 +121,15 @@ async function dessiner(html: string, nom: string) {
 }
 
 /** Joue sur un téléphone jusqu'à l'écran voulu, puis le photographie. */
-async function capturer(nom: string, jouer: (ecran: Page) => Promise<void>) {
+async function capturer(jouer: (ecran: Page) => Promise<void>): Promise<Buffer> {
   const ecran = await navigateur.newPage({
     baseURL: 'http://localhost:4173/', viewport: { width: 360, height: 700 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR', timezoneId: 'Europe/Paris',
   })
   await jouer(ecran)
   await ecran.waitForTimeout(800)
-  await dessiner(telephone(await ecran.screenshot()), nom)
+  const image = await ecran.screenshot()
   await ecran.close()
+  return image
 }
 
 await dessiner(banniere, 'banniere')
@@ -140,12 +146,12 @@ async function arriver(ecran: Page, jeu: string, zone: string, cles: string[], {
     await continuer(ecran)
   }
 }
-await capturer('drapeaux', (ecran) => arriver(ecran, 'Drapeaux', 'Monde', ['FR', 'JP', 'CA', 'IT', 'BR', 'KE'].map((c) => `drapeau:${c}`), { rate: 3 }))
-await capturer('capitales', (ecran) => arriver(ecran, 'Capitales', 'Monde', ['FR', 'JP', 'CA', 'KE'].map((c) => `capitale:${c}:aller`)))
-await capturer('localisation', (ecran) => arriver(ecran, 'Localisation', 'Afrique', ['EG', 'MG', 'ZA', 'MA', 'DZ', 'TN', 'KE'].map((c) => `localisation:${c}`), { rate: 4 }))
+const drapeau = await capturer((ecran) => arriver(ecran, 'Drapeaux', 'Monde', ['FR', 'JP', 'CA', 'IT', 'BR', 'KE'].map((c) => `drapeau:${c}`), { rate: 3 }))
+const capitales = await capturer((ecran) => arriver(ecran, 'Capitales', 'Monde', ['FR', 'JP', 'CA', 'KE'].map((c) => `capitale:${c}:aller`)))
+const localisation = await capturer((ecran) => arriver(ecran, 'Localisation', 'Afrique', ['EG', 'MG', 'ZA', 'MA', 'DZ', 'TN', 'KE'].map((c) => `localisation:${c}`), { rate: 4 }))
 
-// L'erreur la plus courante du monde.
-await capturer('erreur', async (ecran) => {
+// Une erreur classique.
+const erreur = await capturer(async (ecran) => {
   await commencer(ecran, 'Zoé')
   await lancer(ecran, 'Capitales', 'Monde')
   await poser(ecran, ['capitale:AU:aller', ...Array(11).fill('capitale:FR:aller')])
@@ -158,24 +164,26 @@ await capturer('erreur', async (ecran) => {
 /** Du pays le plus connu au moins connu. */
 const connus = PAYS.map((p) => p.code)
 const drapeaux = (de: number, a: number) => connus.slice(de, a).map((c) => `drapeau:${c}`)
-await capturer('fin', async (ecran) => {
+const fin = await capturer(async (ecran) => {
   await reprendre(ecran, { 2: drapeaux(0, 3), 1: drapeaux(0, 5) })
   await lancer(ecran, 'Drapeaux', 'Monde')
   await poser(ecran, drapeaux(0, 9), drapeaux(0, 9).map((_, i) => i > 4))
   await finir(ecran)
 })
-await capturer('progres', async (ecran) => {
-  const capitales = (sens: string, a: number) => connus.slice(0, a).filter((c) => !['IL', 'PS'].includes(c)).map((c) => `capitale:${c}:${sens}`)
+const progres = await capturer(async (ecran) => {
+  const villes = (sens: string, a: number) => connus.slice(0, a).filter((c) => !['IL', 'PS'].includes(c)).map((c) => `capitale:${c}:${sens}`)
   const lieux = (a: number) => connus.slice(0, a).map((c) => `localisation:${c}`)
   await reprendre(ecran, {
-    6: [...drapeaux(0, 74), ...capitales('aller', 38), ...lieux(40)],
-    5: [...drapeaux(0, 74), ...capitales('retour', 38), ...lieux(40)],
-    4: [...drapeaux(0, 74), ...capitales('aller', 38), ...lieux(40)],
-    3: [...drapeaux(74, 112), ...capitales('retour', 38), ...lieux(74)],
-    2: [...drapeaux(74, 112), ...capitales('aller', 62), ...lieux(74)],
-    1: [...drapeaux(112, 146), ...capitales('retour', 38), ...lieux(96)],
+    6: [...drapeaux(0, 74), ...villes('aller', 38), ...lieux(40)],
+    5: [...drapeaux(0, 74), ...villes('retour', 38), ...lieux(40)],
+    4: [...drapeaux(0, 74), ...villes('aller', 38), ...lieux(40)],
+    3: [...drapeaux(74, 112), ...villes('retour', 38), ...lieux(74)],
+    2: [...drapeaux(74, 112), ...villes('aller', 62), ...lieux(74)],
+    1: [...drapeaux(112, 146), ...villes('retour', 38), ...lieux(96)],
   })
   await ecran.goto('./#/progres')
   await ecran.locator('.etats').waitFor()
 })
+await dessiner(trio({ Drapeaux: drapeau, Capitales: capitales, Localisation: localisation }), 'jeux')
+await dessiner(trio({ 'Se tromper': erreur, Avancer: fin, 'Faire le point': progres }), 'parcours')
 await navigateur.close()

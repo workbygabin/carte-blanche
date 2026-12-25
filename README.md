@@ -2,28 +2,23 @@
   <a href="https://workbygabin.github.io/carte-blanche/"><img src="docs/images/banniere.png" width="880" alt="Carte Blanche. Le monde à conquérir, pays par pays. Jouer."></a>
 </p>
 
-Carte Blanche est un jeu gratuit pour connaître les 195 pays du monde : leur drapeau, leur capitale et leur place sur la carte.
+Carte Blanche est un jeu gratuit pour connaître les 195 pays du monde : leur drapeau, leur capitale et leur place sur la carte.
 Une partie dure quelques minutes, sur téléphone, tablette ou ordinateur.
 
-Pas de publicité, pas de compte à créer, rien à installer : **[ouvre le jeu](https://workbygabin.github.io/carte-blanche/)**, choisis un pseudo et joue.
+Pas de publicité, pas de compte à créer, rien à installer : **[ouvre le jeu](https://workbygabin.github.io/carte-blanche/)**, choisis un pseudo et joue.
 
 <br>
 <img src="docs/images/barre-1.png" width="260" alt="">
 
 ## Trois jeux
 
-<table>
-  <tr>
-    <td width="33%"><img src="docs/images/drapeaux.png" alt="Le drapeau du Kenya et quatre pays au choix"></td>
-    <td width="33%"><img src="docs/images/capitales.png" alt="La capitale du Kenya, avec quatre villes au choix"></td>
-    <td width="33%"><img src="docs/images/localisation.png" alt="Une carte de l’Afrique de l’Est, avec quatre pays marqués A, B, C et D"></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Drapeaux</strong><br>À quel pays appartient ce drapeau ?</td>
-    <td align="center"><strong>Capitales</strong><br>La capitale d’un pays, et le pays d’une capitale.</td>
-    <td align="center"><strong>Localisation</strong><br>Où se trouve ce pays ?</td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/images/jeux.png" width="880" alt="Trois écrans du jeu, avec le Kenya à chaque fois : son drapeau, sa capitale, puis sa place sur une carte où quatre pays sont marqués A, B, C et D">
+</p>
+
+- **Drapeaux** : à quel pays appartient ce drapeau ?
+- **Capitales** : quelle est la capitale de ce pays ? Et cette ville, de quel pays est-elle la capitale ?
+- **Localisation** : où se trouve ce pays ?
 
 Chaque jeu se joue avec le monde entier, ou un seul continent.
 
@@ -32,10 +27,10 @@ Chaque jeu se joue avec le monde entier, ou un seul continent.
 
 ## Connaître pour de bon
 
-Un pays devient « Connu » après trois bonnes réponses, **trois jours différents**.
+Un pays devient « Connu » après trois bonnes réponses, **trois jours différents**.
 
 <p align="center">
-  <img src="docs/images/etapes.png" width="720" alt="Les quatre étapes : Nouveau, En cours le premier jour, Presque le deuxième, Connu le troisième">
+  <img src="docs/images/etapes.png" width="720" alt="Les quatre étapes : Nouveau, En cours le premier jour, Presque le deuxième, Connu le troisième">
 </p>
 
 - **Découvrir.** La première fois, tu choisis entre quatre réponses.
@@ -43,29 +38,20 @@ Un pays devient « Connu » après trois bonnes réponses, **trois jours différ
 - **Réviser.** Un pays connu revient au bout d’une semaine, puis de plus en plus rarement. Si tu l’as oublié, il recule d’une étape.
 - **Se tromper.** Le jeu montre la bonne réponse et le pays sur la carte, puis repose la question un peu plus loin.
 
-Chaque partie est composée pour toi : ce qu’il est temps de réviser, ce que tu es en train d’apprendre, et huit nouveaux pays au plus. Elle compte de 12 à 25 questions, selon ton rythme.
+Chaque partie est composée pour toi : ce qu’il est temps de réviser, ce que tu es en train d’apprendre, et huit nouveaux pays au plus. Elle compte de 12 à 25 questions, selon ton rythme.
 
-<table>
-  <tr>
-    <td width="33%"><img src="docs/images/erreur.png" alt="Après une erreur : la capitale est Canberra, et Sydney se trouve bien en Australie"></td>
-    <td width="33%"><img src="docs/images/fin.png" alt="Fin de partie : neuf pays ont avancé, dont trois sont connus"></td>
-    <td width="33%"><img src="docs/images/progres.png" alt="La page Progrès : 32 % du monde connu, et une couleur par étape"></td>
-  </tr>
-  <tr>
-    <td align="center">Une erreur, et son explication</td>
-    <td align="center">Les pays qui ont avancé</td>
-    <td align="center">Où tu en es, une couleur par étape</td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/images/parcours.png" width="880" alt="Trois écrans du jeu. Se tromper : la capitale de l’Australie est Canberra, pas Sydney. Avancer : en fin de partie, neuf pays ont avancé, dont trois sont connus. Faire le point : la page Progrès, avec 32 % du monde connu et une couleur par étape.">
+</p>
 
 <br>
 <img src="docs/images/barre-3.png" width="260" alt="">
 
 ## Des réponses jugées avec bon sens
 
-- **Les petites fautes sont pardonnées.** « bresil » est juste, et le jeu te montre « Brésil ».
-- **Un autre nom juste est accepté.** « Beijing » reste « Beijing », avec une simple note : on dit aussi « Pékin ».
-- **Deux pays ne se confondent pas.** « Nigeria » n’est pas « Niger ».
+- **Les petites fautes sont pardonnées.** « bresil » est juste, et le jeu te montre « Brésil ».
+- **Un autre nom juste est accepté.** « Beijing » reste « Beijing », avec une simple note : on dit aussi « Pékin ».
+- **Deux pays ne se confondent pas.** « Nigeria » n’est pas « Niger ».
 - **Même Monaco se touche du doigt.** Un point marque les plus petits pays. Si plusieurs pays sont sous ton doigt, la carte s’approche au lieu de choisir à ta place.
 - **Au clavier aussi.** Sur ordinateur, tout se joue sans souris, même la carte.
 
@@ -78,10 +64,10 @@ Les 195 pays sont les 193 membres de l’ONU, le Vatican et la Palestine. Les au
 
 Ajouté à l’écran d’accueil, le jeu s’ouvre comme une application.
 
-- **iPhone et iPad** : dans Safari, touche « Partager », puis « Sur l’écran d’accueil ». Fais-le avant ta première partie, car cette version garde sa propre progression.
-- **Android** : dans le menu de Chrome, touche « Ajouter à l’écran d’accueil ».
+- **iPhone et iPad** : dans Safari, touche « Partager », puis « Sur l’écran d’accueil ». Fais-le avant ta première partie, car cette version garde sa propre progression.
+- **Android** : dans le menu de Chrome, touche « Ajouter à l’écran d’accueil ».
 
-Ta progression reste sur ton appareil. Le jeu ne demande qu’un pseudo, n’envoie rien et ne contient aucun traceur. Plusieurs joueurs peuvent partager le même appareil. Pour en changer, « Garder une copie » puis « Ouvrir une copie » suffisent : rien n’est écrasé.
+Ta progression reste sur ton appareil. Le jeu ne demande qu’un pseudo, n’envoie rien et ne contient aucun traceur. Plusieurs joueurs peuvent partager le même appareil. Pour en changer, « Garder une copie » puis « Ouvrir une copie » suffisent : rien n’est écrasé.
 
 <br>
 <img src="docs/images/barre-5.png" width="260" alt="">
@@ -102,8 +88,8 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
-| **[V1.1](https://github.com/workbygabin/carte-blanche/releases/tag/v1.1)** | 25 décembre 2026 | Les premiers retours : le clavier s’ouvre seul, une réponse juste reste comme tu l’as écrite, chaque étape a sa couleur. |
-| **[V1](https://github.com/workbygabin/carte-blanche/releases/tag/v1)** | 25 décembre 2026 | La première version jouable : trois jeux et 195 pays. |
+| **[V1.1](https://github.com/workbygabin/carte-blanche/releases/tag/v1.1)** | 25 décembre 2026 | Les premiers retours : le clavier s’ouvre seul, une réponse juste reste comme tu l’as écrite, chaque étape a sa couleur. |
+| **[V1](https://github.com/workbygabin/carte-blanche/releases/tag/v1)** | 25 décembre 2026 | La première version jouable : trois jeux et 195 pays. |
 
 Le second numéro change à chaque mise à jour, le premier à chaque grande étape. Dans le jeu, la page [Nouveautés](https://workbygabin.github.io/carte-blanche/#/nouveautes) donne le détail.
 
