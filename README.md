@@ -88,8 +88,8 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
-| **[V1.1](https://github.com/workbygabin/carte-blanche/releases/tag/v1.1)** | 25 décembre 2026 | Les premiers retours : le clavier s’ouvre seul, une réponse juste reste comme tu l’as écrite, chaque étape a sa couleur. |
-| **[V1](https://github.com/workbygabin/carte-blanche/releases/tag/v1)** | 25 décembre 2026 | La première version jouable : trois jeux et 195 pays. |
+| **[V1.1](https://github.com/workbygabin/carte-blanche/releases/tag/v1.1)** | 25/12/2026 | Les premiers retours : le clavier s’ouvre seul, une réponse juste reste comme tu l’as écrite, chaque étape a sa couleur. |
+| **[V1](https://github.com/workbygabin/carte-blanche/releases/tag/v1)** | 25/12/2026 | La première version jouable : trois jeux et 195 pays. |
 
 Le second numéro change à chaque mise à jour, le premier à chaque grande étape. Dans le jeu, la page [Nouveautés](https://workbygabin.github.io/carte-blanche/#/nouveautes) donne le détail.
 
