@@ -52,6 +52,10 @@ Chaque partie est composée pour toi : ce qu’il est temps de réviser, ce que
 - **Trente et un badges modélisés en 3D**, de « Première conquête » à « Carte blanche », pour qui connaît les 195 pays. Leur matière change à chaque niveau, du bronze au diamant.
 - **Un défi du jour.** Dix questions, les mêmes pour tout le monde, et un seul essai.
 
+<p align="center">
+  <img src="docs/images/badges.webp" width="880" alt="Les trente et un badges en 3D, sur des écailles de bronze, d’argent, d’or, de pierres précieuses et de diamant : un lion, un aigle, un dragon, un phare, une boussole, la tortue couronnée…">
+</p>
+
 <br>
 <img src="docs/images/barre-3.png" width="260" alt="">
 

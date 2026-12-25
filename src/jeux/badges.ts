@@ -140,7 +140,7 @@ export type Matiere = keyof typeof MATIERES
 const ECHELLES: Record<number, readonly Matiere[]> = {
   1: ['diamant'],
   4: ['bronze', 'argent', 'or', 'diamant'],
-  5: ['bronze', 'argent', 'or', 'rubis', 'diamant'],
+  5: ['bronze', 'argent', 'or', 'saphir', 'diamant'],
   6: ['bronze', 'argent', 'or', 'saphir', 'rubis', 'diamant'],
   10: Object.keys(MATIERES) as Matiere[],
 }
