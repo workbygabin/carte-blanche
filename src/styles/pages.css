@@ -272,6 +272,14 @@
   font-size: 2rem;
 }
 
+.bienvenue .affiche p {
+  max-width: 32ch;
+  margin-top: 6px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
 .bienvenue .corps {
   display: grid;
   gap: 18px;
@@ -285,6 +293,16 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0 12px;
+}
+
+.presentation,
+.presentation ul {
+  display: grid;
+  gap: 10px;
+}
+
+.presentation h2 {
+  font-size: 1.25rem;
 }
 
 .conseil {
@@ -347,6 +365,11 @@
 
 .fin h1 {
   font-size: 2.125rem;
+}
+
+/* Il ne reçoit le focus que pour être lu à voix haute. */
+.fin h1:focus-visible {
+  outline: none;
 }
 
 .fin .bilan p {
@@ -443,6 +466,10 @@
 .page h2 {
   margin-bottom: 6px;
   font-size: 1.25rem;
+}
+
+.credits section p + p {
+  margin-top: 8px;
 }
 
 .credits li {

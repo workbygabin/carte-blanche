@@ -161,7 +161,7 @@ export async function continuer(page: Page): Promise<void> {
 /** Ouvre le site pour la première fois et crée un joueur. */
 export async function commencer(page: Page, pseudo = 'Testeur'): Promise<void> {
   await page.goto('./')
-  await page.getByLabel('Comment on t’appelle').fill(pseudo)
+  await page.getByLabel('Choisis un pseudo').fill(pseudo)
   await page.getByRole('button', { name: 'C’est parti' }).click()
 }
 

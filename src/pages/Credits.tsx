@@ -11,6 +11,20 @@ export function Credits() {
         </a>
         <h1>Crédits</h1>
         <p>{SITE.nom} est un jeu gratuit, sans publicité. Ses données viennent de sources libres, copiées dans le site.</p>
+        <section>
+          <h2>Tes données</h2>
+          <p>Ton pseudo et tes réponses restent dans ton navigateur, sur ton appareil. Ils servent seulement à garder ta progression. Le jeu ne les envoie à personne : même son auteur ne peut pas les voir. Il n’y a ni cookie, ni publicité, ni suivi.</p>
+          <p>Pour tout effacer, supprime les données de ce site dans les réglages de ton navigateur.</p>
+          <p>
+            Quand tu ouvres le site, son hébergeur, GitHub, enregistre ton adresse IP (le numéro de ta connexion à Internet), pour la sécurité.{' '}
+            <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Les règles de GitHub</a>
+          </p>
+        </section>
+        <section>
+          <h2>Mentions légales</h2>
+          <p>Ce site est fait par un particulier, à titre non professionnel.</p>
+          <p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</p>
+        </section>
         {CREDITS.map(({ sujet, sources }) => (
           <section key={sujet}>
             <h2>{sujet}</h2>

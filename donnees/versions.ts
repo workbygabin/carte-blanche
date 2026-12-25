@@ -15,6 +15,18 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '1.2',
+    date: '2026-12-25',
+    titre: 'Ouvert à tout le monde',
+    changements: [
+      'Le jeu n’est plus caché aux moteurs de recherche.',
+      'Un lien partagé montre une image et une phrase qui présentent le jeu.',
+      'La première page dit ce qu’est le jeu, et on peut jouer tout de suite.',
+      'La fin de partie rappelle comment un pays devient « Connu ».',
+      'La page Crédits explique ce que deviennent tes données.',
+    ],
+  },
+  {
     numero: '1.1',
     date: '2026-12-25',
     titre: 'Les premiers retours',

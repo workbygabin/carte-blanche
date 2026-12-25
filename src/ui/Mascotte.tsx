@@ -3,7 +3,7 @@ import { preparer } from './preparer.ts'
 const HUMEURS = ['neutre', 'contente', 'encourage', 'fete'] as const
 export type Humeur = (typeof HUMEURS)[number]
 
-/** Les quatre images se remplacent dans `public/mascotte/` (voir LISEZMOI.md). */
+/** Les quatre images se remplacent dans `public/mascotte/` (voir `outils/mascotte/LISEZMOI.md`). */
 const adresse = (humeur: Humeur) => `mascotte/${humeur}.png`
 
 export function Mascotte({ humeur }: { humeur: Humeur }) {

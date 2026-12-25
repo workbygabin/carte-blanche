@@ -16,7 +16,7 @@ const POLITIQUE_DE_CONTENU = [
 const MANIFESTE = JSON.stringify({
   name: SITE.nom,
   short_name: SITE.nom,
-  description: SITE.accroche,
+  description: SITE.presentation,
   lang: 'fr',
   start_url: './',
   scope: './',
@@ -30,7 +30,7 @@ const MANIFESTE = JSON.stringify({
   ],
 })
 
-/** Écrit le nom du site dans index.html et dans le manifeste, pour qu'il ne soit défini qu'une fois. */
+/** Écrit l'identité du site dans index.html et dans le manifeste, pour qu'elle ne soit définie qu'une fois. */
 function identiteDuSite(): Plugin {
   let construction = false
   return {
@@ -53,7 +53,9 @@ function identiteDuSite(): Plugin {
         : ''
       return html
         .replaceAll('%NOM_DU_SITE%', SITE.nom)
-        .replaceAll('%ACCROCHE%', SITE.accroche)
+        .replaceAll('%TITRE%', SITE.titre)
+        .replaceAll('%PRESENTATION%', SITE.presentation)
+        .replaceAll('%ADRESSE%', SITE.adresse)
         .replace('<!-- politique-de-contenu -->', politique)
         .replace('<!-- manifeste -->', '<link rel="manifest" href="./site.webmanifest" />')
     },

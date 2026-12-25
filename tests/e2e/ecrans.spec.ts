@@ -37,11 +37,12 @@ async function controler(page: Page, ecran: string) {
 
 async function visiter(page: Page) {
   test.slow()
-  // Comme Safari sur iPhone, où s'affiche le conseil d'installation.
+  // Comme Safari : le conseil d'installation s'affiche sur iPhone, pas sur Mac.
   await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: false }))
   await page.goto('./')
-  await page.locator('.conseil').waitFor()
   await page.locator('.bienvenue').waitFor()
+  const auDoigt = await page.evaluate(() => !matchMedia('(hover: hover) and (pointer: fine)').matches)
+  await expect(page.locator('.conseil')).toHaveCount(auDoigt ? 1 : 0)
   await controler(page, 'bienvenue')
   await commencer(page, 'Pseudo-de-20-lettres')
   await page.locator('.accueil').waitFor()

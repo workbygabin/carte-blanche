@@ -43,6 +43,8 @@ export function FinDePartie({ id }: { id: string }) {
   const { justes, total, avances, retenus, aRevoir } = resultats
   const nombre = avances[1].length + avances[2].length + avances[3].length
   const demain = paysEnAttente(suivis, jour + 1).size
+  // La règle s'explique tant qu'aucun pays n'est arrivé au bout.
+  const debutant = ![...suivis.values()].some(({ sens }) => [...sens.values()].some(({ crans }) => crans === 3))
   const jouee = selectionDe(partie)
   const suite = jouee ? partieSuivante(jouee, suivis, jour) : partieARelancer(etat.parties, suivis, jour)
   const titre =
@@ -95,7 +97,12 @@ export function FinDePartie({ id }: { id: string }) {
                 <Liste codes={aRevoir} />
               </section>
             )}
-            {demain > 0 && <p className="demain">Demain, {demain > 1 ? `${demain} pays pourront` : '1 pays pourra'} encore avancer.</p>}
+            {demain > 0 && (
+              <p className="demain">
+                Demain, {demain > 1 ? `${demain} pays pourront` : '1 pays pourra'} encore avancer.
+                {debutant && ' Un pays est « Connu » après trois bonnes réponses, trois jours différents.'}
+              </p>
+            )}
           </div>
           <div className="actions">
             <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>

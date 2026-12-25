@@ -1,5 +1,5 @@
 /**
- * Les images du README : la bannière, les étapes, et de vraies captures du jeu.
+ * Les images du README (la bannière, les étapes, de vraies captures du jeu) et celle d'un lien partagé.
  *
  * À relancer quand un écran change : `npm run build`, `npm run preview`, puis `npm run images` dans un autre terminal.
  */
@@ -32,7 +32,8 @@ const page = (contenu: string, style: string) => `<!doctype html><meta charset="
   ${style}
 </style>${contenu}`
 
-const banniere = page(
+/** L'affiche du jeu : bannière du README, ou image d'un lien partagé. */
+const affiche = (hauteur: number, arrondi: number) => page(
   `<div class="image">
     <svg class="monde" viewBox="0 0 1000 472"><path d="${monde}"/></svg>
     <img src="${tortue('contente')}">
@@ -46,8 +47,8 @@ const banniere = page(
       <span class="bouton">Jouer</span>
     </div>
   </div>`,
-  `.image { position: relative; width: 880px; height: 400px; overflow: hidden; border-radius: 32px; background: var(--principal) }
-   .monde { position: absolute; top: 42px; right: 26px; width: 560px; fill: #fff; stroke: var(--principal); stroke-width: 1 }
+  `.image { position: relative; width: 880px; height: ${hauteur}px; overflow: hidden; border-radius: ${arrondi}px; background: var(--principal) }
+   .monde { position: absolute; top: ${hauteur * 0.17 - 26}px; right: 26px; width: 560px; fill: #fff; stroke: var(--principal); stroke-width: 1 }
    img { position: absolute; right: 22px; bottom: -2px; width: 262px }
    .texte { position: absolute; inset: 0 auto 0 0; display: grid; align-content: center; justify-items: start; padding-left: 48px; color: #fff }
    .logo { width: 78px }
@@ -112,11 +113,11 @@ const trio = (ecrans: Record<string, Buffer>) =>
 
 const navigateur: Browser = await chromium.launch(process.env.CI ? {} : { channel: 'chrome-canary' })
 
-async function dessiner(html: string, nom: string) {
-  const feuille = await navigateur.newPage({ deviceScaleFactor: 2, viewport: { width: 900, height: 900 } })
+async function dessiner(html: string, nom: string, { dossier = 'docs/images', echelle = 2 } = {}) {
+  const feuille = await navigateur.newPage({ deviceScaleFactor: echelle, viewport: { width: 900, height: 900 } })
   await feuille.setContent(html)
   await feuille.evaluate(() => document.fonts.ready)
-  await feuille.locator('.image').screenshot({ path: `docs/images/${nom}.png`, omitBackground: true })
+  await feuille.locator('.image').screenshot({ path: `${dossier}/${nom}.png`, omitBackground: true })
   await feuille.close()
 }
 
@@ -132,7 +133,9 @@ async function capturer(jouer: (ecran: Page) => Promise<void>): Promise<Buffer> 
   return image
 }
 
-await dessiner(banniere, 'banniere')
+await dessiner(affiche(400, 32), 'banniere')
+// 1200 × 630 : le format attendu par les messageries et les réseaux.
+await dessiner(affiche(462, 0), 'partage', { dossier: 'public', echelle: 1200 / 880 })
 await dessiner(etapes, 'etapes')
 for (const [i, faites] of [3, 8, 13, 18, 23, 28].entries()) await dessiner(barre(faites), `barre-${i + 1}`)
 

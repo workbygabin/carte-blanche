@@ -42,6 +42,15 @@ describe('contrôle avant publication', () => {
     for (const contenu of [cle, compte, chemin]) expect(chercher('a', contenu, [])).toHaveLength(1)
   })
 
+  // Écrits en morceaux : sinon, ce fichier serait lui-même bloqué.
+  it('bloque une adresse e-mail, un téléphone et un nom d’appareil', () => {
+    const adresse = ['quelquun', 'courrier.fr'].join('@')
+    const telephone = ['06', '12', '34', '56', '78'].join(' ')
+    const appareil = ['iPhone', 'de', 'Quelquun'].join(' ')
+    for (const contenu of [adresse, telephone, appareil]) expect(chercher('a', contenu, [])).toHaveLength(1)
+    expect(chercher('a', 'joueur@example.com', [])).toEqual([])
+  })
+
   it('laisse passer un texte ordinaire', () => {
     expect(chercher('README.md', 'Un jeu pour apprendre les capitales.', mots)).toEqual([])
   })

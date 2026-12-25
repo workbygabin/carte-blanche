@@ -18,7 +18,7 @@ function annoncer(suivis: Suivis, jour: number): string {
   if (attente) return `${attente} pays à faire avancer aujourd’hui`
   const notions = toutesLesNotions()
   if (!suivis.size) return `${notionsDe('drapeau').length} pays à découvrir`
-  return bilan(notions, suivis, jour).aGagner ? 'Tout est à jour. On explore ?' : 'Tout est fait pour aujourd’hui !'
+  return bilan(notions, suivis, jour).aGagner ? 'De nouveaux pays t’attendent' : 'Tout est fait pour aujourd’hui !'
 }
 
 export function Accueil() {
@@ -112,7 +112,7 @@ export function Accueil() {
         </section>
         <footer className="pied">
           <a href="#/nouveautes">Nouveautés de la V{VERSIONS[0].numero}</a>
-          <a href="#/credits">Crédits</a>
+          <a href="#/credits">Crédits et mentions légales</a>
         </footer>
       </main>
     </div>

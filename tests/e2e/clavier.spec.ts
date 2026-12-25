@@ -39,7 +39,7 @@ test('une partie entière de drapeaux se joue sans souris, dès la première vis
   test.slow()
   await page.goto('./')
   await tabuler(page, '')
-  await page.getByLabel('Comment on t’appelle').press('Enter')
+  await page.getByLabel('Choisis un pseudo').press('Enter')
   await expect(page.getByText('Écris un pseudo.')).toBeVisible()
   await page.keyboard.type('Zoé')
   await page.keyboard.press('Enter')

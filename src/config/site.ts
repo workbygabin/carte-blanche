@@ -1,12 +1,18 @@
 /**
  * Identité du site.
  *
- * `nom` est le seul endroit à modifier pour renommer le site : le titre de
- * l'onglet et tous les écrans le lisent ici.
+ * `nom` est le seul endroit à modifier pour renommer le site : tous les écrans le lisent ici.
  */
 export const SITE = {
   nom: 'Carte Blanche',
   accroche: 'Le monde à conquérir, pays par pays.',
+
+  /** Ce qu'on lit dans un moteur de recherche, et sous l'image d'un lien partagé. */
+  titre: 'Carte Blanche : jeu de géographie, drapeaux et capitales',
+  presentation: 'Jeu de géographie gratuit : apprends les drapeaux, les capitales et la place des 195 pays du monde. Quelques minutes par jour, sans pub et sans compte.',
+
+  /** Adresse publique. L'aperçu d'un lien partagé demande des adresses complètes. */
+  adresse: 'https://workbygabin.github.io/carte-blanche/',
 
   /**
    * Nom technique de la sauvegarde sur l'appareil. À ne JAMAIS changer, même si

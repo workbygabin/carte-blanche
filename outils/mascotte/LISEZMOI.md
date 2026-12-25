@@ -1,6 +1,6 @@
 # La mascotte
 
-Quatre images, une par humeur. Pour changer de mascotte, remplace-les en gardant
+Quatre images dans `public/mascotte/`, une par humeur. Pour changer de mascotte, remplace-les en gardant
 exactement les mêmes noms. Aucun code à modifier.
 
 | Fichier | Quand elle apparaît |
@@ -24,5 +24,5 @@ exactement les mêmes noms. Aucun code à modifier.
 3. Propriétés de sortie → 512 × 512, format PNG, couleur RGBA.
 4. Lance le rendu (F12), puis enregistre l'image sous le bon nom.
 
-Un fichier `.blend` garde en mémoire des chemins de l'ordinateur, qui contiennent
-souvent un nom de famille. Ce site est public : n'envoie que les images PNG.
+Un fichier `.blend` peut garder des chemins de l'ordinateur où il a été fait :
+lance `npm run controle` avant de l'envoyer.

@@ -25,6 +25,10 @@ const MOTIFS: { nom: string; motif: RegExp }[] = [
   { nom: 'jeton GitHub', motif: /\b(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})/ },
   { nom: 'clé d’API Google', motif: /\bAIza[A-Za-z0-9_-]{35}\b/ },
   { nom: 'chemin de la machine', motif: /(\/Users\/|\/home\/(?!runner\b)|[A-Z]:\\Users\\)[A-Za-z0-9._-]+/ },
+  { nom: 'chemin de la machine', motif: /(%2FUsers%2F|-Users-|\/Volumes\/|\/var\/folders\/)[A-Za-z0-9]/ },
+  { nom: 'adresse e-mail', motif: /[A-Za-z0-9._%+-]{2,}@(?!example\.|anthropic\.com)[A-Za-z0-9-]{2,}\.(com|fr|net|org|me|io|eu)\b/ },
+  { nom: 'numéro de téléphone', motif: /(?<![\d.,-])(\+33 ?|0)[67]([ .]?\d{2}){4}(?![\d.])/ },
+  { nom: 'nom d’appareil', motif: /\b(MacBook|iPhone|iPad|iMac)[- ](Pro[- ]|Air[- ])?(de |de-|d’|d')[A-Z]/ },
 ]
 
 export function normaliser(texte: string): string {

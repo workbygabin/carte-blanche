@@ -5,11 +5,12 @@
  */
 import { execFileSync } from 'node:child_process'
 import { VERSIONS } from '../../donnees/versions.ts'
+import { SITE } from '../../src/config/site.ts'
 import { ponctuer } from '../../src/ui/francais/ponctuer.ts'
 
 const [numero = VERSIONS[0].numero, commit = 'main'] = process.argv.slice(2)
 const version = VERSIONS.find((v) => v.numero === numero)
 if (!version) throw new Error(`La version ${numero} n'est pas dans donnees/versions.ts`)
 
-const notes = `${version.changements.map((c) => `- ${c}`).join('\n')}\n\n**[Jouer à Carte Blanche](https://workbygabin.github.io/carte-blanche/)**`
+const notes = `${version.changements.map((c) => `- ${c}`).join('\n')}\n\n**[Jouer à ${SITE.nom}](${SITE.adresse})**`
 execFileSync('gh', ['release', 'create', `v${numero}`, '--target', commit, '--title', ponctuer(`V${numero} : ${version.titre}`), '--notes', ponctuer(notes)], { stdio: 'inherit' })

@@ -2,25 +2,47 @@ import { SITE } from '../config/site.ts'
 import { aller } from '../adresse.ts'
 import { Logo } from '../ui/Logo.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
+import { surOrdinateur } from '../ui/surOrdinateur.ts'
 import { FormulaireJoueur } from './FormulaireJoueur.tsx'
 
-/** Safari sur iPhone et iPad, hors écran d'accueil : la progression peut y être effacée. */
-const dansSafariMobile = () => (navigator as { standalone?: boolean }).standalone === false
+/** Safari sur iPhone et iPad, hors écran d'accueil : la progression peut y être effacée. Safari sur Mac a aussi `standalone`. */
+const dansSafariMobile = () => (navigator as { standalone?: boolean }).standalone === false && !surOrdinateur()
 
-/** À faire avant de jouer : la version de l'écran d'accueil a sa propre sauvegarde. Les mots sont ceux d'iOS. */
+/** Sous le formulaire : on peut d'abord essayer le jeu. Les mots sont ceux d'iOS. */
 function Installer() {
   return (
     <div className="conseil">
       <p>
-        <strong>Sur iPhone et iPad, commence par là :</strong>
+        <strong>Pour garder ta progression, ajoute le jeu à ton écran d’accueil :</strong>
       </p>
       <ol>
         <li>Touche « Partager ». Sur un iPhone récent, c’est dans le menu à côté de l’adresse.</li>
         <li>Choisis « Sur l’écran d’accueil ». Il est parfois caché sous « En voir plus ».</li>
         <li>Joue depuis la nouvelle icône.</li>
       </ol>
-      <p>Sinon, Safari peut effacer ta progression après une semaine sans jouer.</p>
+      <p>Fais-le avant de jouer : ta progression ne passe pas de Safari à l’icône, et Safari peut l’effacer après une semaine sans jouer.</p>
     </div>
+  )
+}
+
+/** Pour un inconnu, et pour les moteurs de recherche, qui ne voient que cette page. */
+function Presentation() {
+  return (
+    <section className="presentation">
+      <h2>Trois jeux</h2>
+      <ul>
+        <li>
+          <strong>Drapeaux</strong> : à quel pays appartient ce drapeau ?
+        </li>
+        <li>
+          <strong>Capitales</strong> : quelle est la capitale de ce pays ? Et cette ville, de quel pays est-elle la capitale ?
+        </li>
+        <li>
+          <strong>Localisation</strong> : où se trouve ce pays sur la carte du monde ?
+        </li>
+      </ul>
+      <p>Chaque partie est un quiz de quelques minutes, sur le monde entier ou un seul continent. Sans compte et sans publicité.</p>
+    </section>
   )
 }
 
@@ -33,13 +55,15 @@ export function Bienvenue() {
           <Logo />
           <Mascotte humeur="contente" />
           <h1>{SITE.accroche}</h1>
+          <p>Un jeu de géographie gratuit : les drapeaux, les capitales et la carte des 195 pays du monde.</p>
         </div>
         <div className="corps">
+          <FormulaireJoueur question="Choisis un pseudo" bouton="C’est parti" surFait={() => aller('')} />
           {dansSafariMobile() && <Installer />}
-          <FormulaireJoueur question="Comment on t’appelle ?" bouton="C’est parti" surFait={() => aller('')} />
+          <Presentation />
           <p className="liens">
             <a href="#/joueurs">J’ai déjà une sauvegarde</a>
-            <a href="#/credits">Crédits</a>
+            <a href="#/credits">Crédits et mentions légales</a>
           </p>
         </div>
       </main>

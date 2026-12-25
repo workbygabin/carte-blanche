@@ -67,7 +67,7 @@ Ajouté à l’écran d’accueil, le jeu s’ouvre comme une application.
 - **iPhone et iPad** : dans Safari, touche « Partager », puis « Sur l’écran d’accueil ». Fais-le avant ta première partie, car cette version garde sa propre progression.
 - **Android** : dans le menu de Chrome, touche « Ajouter à l’écran d’accueil ».
 
-Ta progression reste sur ton appareil. Le jeu ne demande qu’un pseudo, n’envoie rien et ne contient aucun traceur. Plusieurs joueurs peuvent partager le même appareil. Pour en changer, « Garder une copie » puis « Ouvrir une copie » suffisent : rien n’est écrasé.
+Ta progression reste sur ton appareil. Le jeu ne demande qu’un pseudo, n’envoie rien et ne te suit pas. Plusieurs joueurs peuvent partager le même appareil. Pour en changer, « Garder une copie » puis « Ouvrir une copie » suffisent : rien n’est écrasé.
 
 <br>
 <img src="docs/images/barre-5.png" width="260" alt="">
@@ -88,6 +88,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V1.2](https://github.com/workbygabin/carte-blanche/releases/tag/v1.2)** | 25/12/2026 | Ouvert à tout le monde : le jeu n’est plus caché aux moteurs de recherche, et la première page le présente. |
 | **[V1.1](https://github.com/workbygabin/carte-blanche/releases/tag/v1.1)** | 25/12/2026 | Les premiers retours : le clavier s’ouvre seul, une réponse juste reste comme tu l’as écrite, chaque étape a sa couleur. |
 | **[V1](https://github.com/workbygabin/carte-blanche/releases/tag/v1)** | 25/12/2026 | La première version jouable : trois jeux et 195 pays. |
 

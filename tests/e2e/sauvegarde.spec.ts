@@ -35,7 +35,7 @@ test('une copie se garde, puis se retrouve sur un autre appareil sans rien compt
   await autreAppareil.close()
 })
 
-test('une copie de toute la famille demande qui joue, au lieu de créer un joueur de plus', async ({ page }) => {
+test('une copie avec plusieurs joueurs demande qui joue, au lieu de créer un joueur de plus', async ({ page }) => {
   const profils = ['Zoé', 'Max'].map((pseudo, i) => ({ id: `j${i}`, pseudo, cree: Date.now() + i, v: 1 as const }))
   await page.goto('./#/joueurs')
   await ouvrir(page, versFichier({ profils, parties: [] }))

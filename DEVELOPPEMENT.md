@@ -33,7 +33,7 @@ Chaque envoi sur `main` relance les tests, puis met le site en ligne s'ils passe
 | Une réponse refusée à tort, ou acceptée à tort | `donnees/pays.json` (`variantes` pour un autre nom, `fautes` pour une orthographe à corriger) ou `donnees/faux-amis.ts` |
 | Les drapeaux qui se ressemblent | `donnees/drapeaux-proches.ts` |
 | Un drapeau | `public/drapeaux/`, un fichier SVG par code de pays |
-| La mascotte | `public/mascotte/`, avec son mode d'emploi |
+| La mascotte | `public/mascotte/` (mode d'emploi : `outils/mascotte/LISEZMOI.md`) |
 | Le logo et l'icône | `src/ui/Logo.tsx` et `public/icone.svg`, puis `npm run icones` |
 | Les questions et les nouveautés d'une partie | `src/moteur/composer.ts` |
 | La durée visée, et le nombre de questions selon le rythme du joueur | `src/moteur/rythme.ts` |
