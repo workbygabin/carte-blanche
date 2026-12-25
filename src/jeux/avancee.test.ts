@@ -3,7 +3,7 @@ import { PAYS_INTERROGES } from '../../donnees/perimetre.ts'
 import type { Reponse } from '../moteur/journal.ts'
 import { jour, midi, partie, rep } from '../moteur/outils-de-test.ts'
 import { rejouer } from '../moteur/suivi.ts'
-import { partConnue, partieARelancer, paysEnAttente, partieSuivante, resultatsDe } from './avancee.ts'
+import { partConnue, partieARelancer, paysEnAttente, partieSuivante, resultatsDe, selectionDe } from './avancee.ts'
 
 const suivre = (reponses: Reponse[]) => rejouer([partie(reponses)], midi(10_000))
 /** Résultats de la partie du jour `n`, après des parties plus anciennes. */
@@ -93,10 +93,25 @@ describe('partie suivante', () => {
     expect(partieARelancer(afrique, fini, jour(1))).toEqual(afrique)
   })
 
+  it('l’accueil propose les pays qu’il annonce avant de nouveaux pays', () => {
+    const hier = [rep('capitale:KE:aller', 0, 'juste', 'qcm'), rep('drapeau:ML', 0, 'juste', 'qcm')]
+    // Les drapeaux d'abord, puisqu'un pays y attend. Puis les capitales, même s'il reste des drapeaux à découvrir.
+    expect(partieARelancer(afrique, suivre(hier), jour(1))).toEqual(afrique)
+    expect(partieARelancer(afrique, suivre([...hier, rep('drapeau:ML', 1)]), jour(1))).toEqual({ jeu: 'capitale', zone: 'afrique' })
+    // Plus rien n'attend : les nouveautés de la dernière partie.
+    expect(partieARelancer(afrique, suivre([...hier, rep('drapeau:ML', 1), rep('capitale:KE:retour', 1, 'juste', 'qcm')]), jour(1))).toEqual(afrique)
+  })
+
   it('change de zone quand la zone est finie pour aujourd’hui', () => {
     const fini = suivre(['drapeau', 'capitale', 'localisation'].flatMap((j) => toutJouer(j, 'europe')))
     expect(partieSuivante({ jeu: 'capitale', zone: 'europe' }, fini, jour(0))).toEqual({ jeu: 'localisation', zone: 'monde' })
   })
+})
+
+it('ignore un jeu ou une zone inventés dans une copie', () => {
+  expect(selectionDe(partie([], { jeu: 'drapeau', filtre: 'asie' }))).toEqual({ jeu: 'drapeau', zone: 'asie' })
+  for (const [jeu, filtre] of [['constructor', 'asie'], ['drapeau', '__proto__'], ['drapeau', 'toString']] as const)
+    expect(selectionDe(partie([], { jeu, filtre })), `${jeu}, ${filtre}`).toBeUndefined()
 })
 
 it('la part connue ne cache pas les premiers progrès et n’annonce « 100 % » qu’à la fin', () => {

@@ -137,7 +137,8 @@ function corrigerNom(saisie: Ecriture, { nature, code }: Cible): Verdict {
 export function corrigerDrapeau(texte: string, code: string): Verdict {
   const verdict = corriger(texte, { nature: 'pays', code })
   const jumeau = jumeauDe(code)
-  if (verdict.type === 'juste' || !jumeau || corriger(texte, { nature: 'pays', code: jumeau }).type !== 'juste') return verdict
+  // « Hollande » désigne aussi les Pays-Bas, même s'il faudrait préciser devant leur propre drapeau.
+  if (verdict.type === 'juste' || !jumeau || !['juste', 'preciser'].includes(corriger(texte, { nature: 'pays', code: jumeau }).type)) return verdict
   return { type: 'neutre', confusion: jumeau, message: differenceEntre(code, jumeau)! }
 }
 

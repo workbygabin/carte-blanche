@@ -14,7 +14,7 @@ export const JEUX: Record<Jeu, { nom: string; icone: NomIcone }> = {
 }
 export const ORDRE_DES_JEUX = Object.keys(JEUX) as Jeu[]
 
-export const estJeu = (x: string | undefined): x is Jeu => x !== undefined && x in JEUX
+export const estJeu = (x: string | undefined): x is Jeu => x !== undefined && Object.hasOwn(JEUX, x)
 
 /** Un pays et sa capitale s'apprennent dans les deux sens : le pays vers la capitale, puis le retour. */
 export type Sens = 'aller' | 'retour'
@@ -26,6 +26,17 @@ export function lireCle(cle: string) {
   return { jeu, code, sens }
 }
 
+const notion = (jeu: Jeu, code: string): Notion => {
+  const id = `${jeu}:${code}`
+  return { id, cles: SENS[jeu]?.map((sens) => `${id}:${sens}`) ?? [id] }
+}
+
+/** Ce que travaille une question : pour une capitale, les deux sens. */
+export function notionDeCle(cle: string): Notion {
+  const { jeu, code } = lireCle(cle)
+  return notion(jeu, code)
+}
+
 const catalogue = new Map<string, readonly Notion[]>()
 
 /** Ce qu'un jeu fait apprendre dans une zone, du pays le plus connu au moins connu. */
@@ -35,10 +46,7 @@ export function notionsDe(jeu: Jeu, zone: Zone = 'monde'): readonly Notion[] {
   if (!notions) {
     const codes = new Set(zone === 'monde' ? TOUS_LES_PAYS : PAYS_INTERROGES[zone])
     const exclus = EXCLUS_PAR_JEU[jeu] ?? {}
-    notions = PAYS.filter((p) => codes.has(p.code) && !(p.code in exclus)).map(({ code }) => {
-      const id = `${jeu}:${code}`
-      return { id, cles: SENS[jeu]?.map((sens) => `${id}:${sens}`) ?? [id] }
-    })
+    notions = PAYS.filter((p) => codes.has(p.code) && !(p.code in exclus)).map((p) => notion(jeu, p.code))
     catalogue.set(nom, notions)
   }
   return notions

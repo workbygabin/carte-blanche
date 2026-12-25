@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 import { continentDe } from '../../donnees/perimetre.ts'
-import { commencer, continuer, finir, lancer, lireQuestion, lireSauvegarde, poser, repondre } from './joueur.ts'
+import { commencer, continuer, finir, lancer, lireQuestion, lireSauvegarde, poser, repondre, reprendre } from './joueur.ts'
 import { surveillerErreurs } from './outils.ts'
 
 const jouer = (page: Page) => page.getByRole('button', { name: /^Jouer/ }).click()
@@ -61,6 +61,82 @@ test('Capitales et Localisation se jouent aussi jusqu’au bout', async ({ page 
     await page.getByRole('button', { name: 'Accueil' }).click()
   }
   expect(erreurs).toEqual([])
+})
+
+test('valider deux fois de suite une réponse presque juste n’est pas une erreur', async ({ page }) => {
+  await commencer(page)
+  await lancer(page, 'Drapeaux', 'Asie')
+  await poser(page, ['drapeau:VN'])
+  const champ = page.getByRole('textbox')
+  await champ.fill('Vietman')
+  await page.getByRole('button', { name: 'Valider' }).dblclick()
+  await expect(page.locator('.aide--alerte')).toContainText('presque')
+  expect((await lireSauvegarde(page)).parties).toEqual([])
+  await champ.fill('Vietnam')
+  await champ.press('Enter')
+  await expect.poll(async () => (await lireSauvegarde(page)).parties[0]?.reponses[0]?.resultat).toBe('juste')
+})
+
+test('une précision à lire amène « Continuer » à l’écran, et la question suivante s’ouvre en haut', async ({ page, hasTouch }) => {
+  if (hasTouch) await page.setViewportSize({ width: 360, height: 560 })
+  await commencer(page)
+  await lancer(page, 'Capitales', 'Monde')
+  await poser(page, ['capitale:LK:aller', 'capitale:ZA:aller', 'capitale:FR:aller'], true)
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+  for (let i = 0; i < 2; i++) {
+    await repondre(page)
+    const suite = page.getByRole('button', { name: 'Continuer' })
+    await expect(suite).toBeInViewport({ ratio: 1 })
+    await expect(suite).toBeFocused()
+    await continuer(page)
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+    expect(await page.evaluate(() => scrollY)).toBe(0)
+  }
+  // La correction aussi s'ouvre en haut.
+  await page.evaluate(() => scrollTo(0, 1000))
+  await repondre(page, false)
+  await expect(page.locator('.correction')).toBeVisible()
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})
+
+test('la question annonce le même état que Progrès, et dit quand le pays reviendra', async ({ page }) => {
+  // Le drapeau de la France est connu depuis deux jours. La capitale du Kenya ne l'est que dans un sens.
+  await reprendre(page, { 4: ['drapeau:FR', 'capitale:KE:aller'], 3: ['drapeau:FR', 'capitale:KE:aller'], 2: ['drapeau:FR', 'capitale:KE:aller'] })
+  const raterDeuxFois = async () => {
+    await repondre(page, false)
+    await expect(page.getByText('Cette question revient un peu plus loin.')).toBeVisible()
+    await continuer(page)
+    await expect(page.locator('.enjeu')).toHaveText('Deuxième chance')
+    await repondre(page, false)
+  }
+  await lancer(page, 'Capitales', 'Afrique')
+  await poser(page, ['capitale:KE:aller'])
+  await expect(page.locator('.enjeu')).toHaveText('En cours')
+  await raterDeuxFois()
+  await expect(page.getByText('Ce pays reviendra demain.')).toBeVisible()
+
+  await page.goto('./#/')
+  await lancer(page, 'Drapeaux', 'Europe')
+  await poser(page, ['drapeau:FR'], false, 'rappel')
+  await expect(page.locator('.enjeu')).toHaveText('Pour t’entraîner')
+  await raterDeuxFois()
+  await expect(page.getByText('Ce pays reviendra un autre jour.')).toBeVisible()
+})
+
+test('un double toucher sur « Accueil », en fin de partie, ne lance pas une autre partie', async ({ page }) => {
+  await commencer(page)
+  await lancer(page, 'Drapeaux', 'Monde')
+  await poser(page, ['drapeau:FR'], true)
+  await finir(page)
+  // Le second toucher tombe sur une zone, dès qu'elle apparaît.
+  await page.getByRole('button', { name: 'Accueil' }).evaluate(async (accueil: HTMLButtonElement) => {
+    accueil.click()
+    while (!document.querySelector('.zone')) await new Promise(requestAnimationFrame)
+    document.querySelector<HTMLButtonElement>('.zone')!.click()
+  })
+  await expect(page.locator('.zone').first()).toBeEnabled()
+  await expect(page.locator('.accueil')).toBeVisible()
+  expect((await lireSauvegarde(page)).seances).toEqual([])
 })
 
 test('une partie interrompue reprend à la même question', async ({ page }) => {

@@ -18,8 +18,21 @@ describe('contrôle avant publication', () => {
     expect(alerte?.quoi).toBe('mot privé n° 1 de la liste')
   })
 
+  it.each([
+    ['une espace', 'dupont exemple'],
+    ['une espace insécable', 'dupont\u00a0exemple'],
+    ['son code HTML', 'dupont&nbsp;exemple'],
+    ['un point, dans une adresse', 'ete.secret@example.com'],
+    ['un tiret bas', 'ete_secret.png'],
+    ['un retour à la ligne', 'été\nsecret'],
+    ['un retour à la ligne dans un commentaire', ' * signé Dupont\n * Exemple'],
+    ['rien', 'DupontExemple'],
+  ])('trouve un nom composé séparé par %s', (_nom, texte) => {
+    expect(chercher('a.md', texte, mots)).toHaveLength(1)
+  })
+
   it('ne réagit pas à un mot qui en contient un autre', () => {
-    expect(chercher('a.md', 'dupont-exemples', mots)).toEqual([])
+    for (const texte of ['dupont-exemples', 'dupontexemples', 'un été, puis un secret']) expect(chercher('a.md', texte, mots)).toEqual([])
   })
 
   it('bloque les clés et les chemins de la machine', () => {

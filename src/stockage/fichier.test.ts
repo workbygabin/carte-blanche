@@ -8,7 +8,7 @@ import type { Profil } from './support.ts'
 const lea: Profil = { id: 'j1', pseudo: 'Léa', cree: midi(0), v: 1 }
 const parties = [
   partie([rep('drapeau:FR', 0), rep('capitale:KE:aller', 0, 'faux', 'qcm')], { joueur: 'j1', jeu: 'drapeaux', filtre: 'europe' }),
-  partie([rep('localisation:MC', 1, 'neutre', 'carteMuette')], { joueur: 'j1', type: 'entrainement', close: false }),
+  partie([rep('localisation:MC', 1, 'neutre', 'carteMuette'), { ...rep('drapeau:FR', 1), rappel: true }], { joueur: 'j1', type: 'entrainement', close: false }),
 ]
 const texte = versFichier({ profils: [lea], parties })
 const avec = (change: (f: Record<string, any>) => void) => {

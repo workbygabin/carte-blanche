@@ -51,10 +51,12 @@ export function composer(notions: readonly Notion[], suivis: Suivis, jour: numbe
   // S'il reste de la place, on s'entraîne : on écrit ce qu'on vient de choisir, puis on revoit les notions les moins sûres.
   const rappel = ({ cle }: { cle: string }): Question => ({ cle, guidee: false, role: 'rappel' })
   const place = TAILLE - enjeu.length
-  const relances = guidees.slice(0, place).map(rappel)
-  const rappels = trier(fini, (s) => s.sens.crans, (s) => s.sens.jour)
-    .slice(0, place - relances.length)
-    .map(rappel)
+  const finis = trier(fini, (s) => s.sens.crans, (s) => s.sens.jour).map(rappel)
+  const aEcrire = guidees.slice(0, place)
+  // Écrire un nom qu'on vient de choisir ne fait rien retenir : sans autres questions entre les deux, on revoit plutôt d'autres notions.
+  const entreDeux = guidees.length + Math.min(finis.length, place - aEcrire.length)
+  const relances = entreDeux >= DISTANCE_MIN ? aEcrire.map(rappel) : []
+  const rappels = finis.slice(0, place - relances.length)
 
   return [
     // Les réponses écrites d'abord, ensemble : le clavier du téléphone reste ouvert.
@@ -62,6 +64,6 @@ export function composer(notions: readonly Notion[], suivis: Suivis, jour: numbe
     ...guidees,
     ...rappels,
     // Dans le même ordre que les choix, pour laisser le plus de temps possible entre les deux.
-    ...(guidees.length + rappels.length >= DISTANCE_MIN ? relances : []),
+    ...relances,
   ]
 }

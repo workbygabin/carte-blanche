@@ -193,6 +193,30 @@ describe('deux onglets', () => {
     expect(cle(a)).toBe('drapeau:BR')
   })
 
+  it('garde son joueur, même si un autre onglet en a choisi un autre', async () => {
+    const lea = await avecJoueur('Léa')
+    lea.commencer(TROIS, DRAPEAUX)
+    repondre(lea)
+    await lea.enregistrement()
+    const max = await ouvrir()
+    max.creerJoueur('Max')
+    max.commencer(TROIS, DRAPEAUX)
+    repondre(max)
+    await max.enregistrement()
+
+    await lea.actualiser()
+    expect(lea.etat().joueur?.pseudo).toBe('Léa')
+    expect(cle(lea)).toBe('drapeau:KE')
+    repondre(lea)
+    await lea.enregistrement()
+    // Un nouvel onglet s'ouvre sur le dernier joueur choisi, et chacun garde ses réponses.
+    const ensuite = await ouvrir()
+    expect(ensuite.etat().joueur?.pseudo).toBe('Max')
+    expect(ensuite.etat().seance?.partie.reponses).toHaveLength(1)
+    ensuite.choisirJoueur(lea.etat().joueur!.id)
+    expect(ensuite.etat().seance?.partie.reponses).toHaveLength(2)
+  })
+
   it('un onglet en retard ne raccourcit jamais une partie', async () => {
     const a = await avecJoueur()
     a.commencer(TROIS, DRAPEAUX)
@@ -333,7 +357,7 @@ describe('export et import', () => {
     a.commencer(TROIS, DRAPEAUX)
     for (let i = 0; i < 3; i++) repondre(a)
     const b = await ouvrir('neuf-1')
-    expect(b.apercu(a.exporter())).toEqual({ joueurs: [{ pseudo: 'Léa', parties: 1 }], ignorees: 0 })
+    expect(b.apercu(a.exporter())).toEqual({ joueurs: [{ pseudo: 'Léa', parties: 1, nouveau: true }], ignorees: 0 })
     expect(b.etat().profils).toEqual([])
     b.importer(a.exporter())
     expect(b.etat()).toEqual({ ...a.etat(), seance: undefined })
@@ -345,7 +369,7 @@ describe('export et import', () => {
     a.commencer(TROIS, DRAPEAUX)
     repondre(a)
     const avant = a.etat()
-    expect(a.importer(a.exporter()).joueurs).toEqual([{ pseudo: 'Léa', parties: 0 }])
+    expect(a.importer(a.exporter()).joueurs).toEqual([{ pseudo: 'Léa', parties: 0, nouveau: false }])
     expect(a.etat().parties).toEqual(avant.parties)
     expect(cle(a)).toBe('drapeau:KE')
   })
@@ -361,7 +385,7 @@ describe('export et import', () => {
     b.creerJoueur('lea')
     b.commencer(questions('JP'), DRAPEAUX)
     repondre(b)
-    expect(b.importer(a.exporter()).joueurs).toEqual([{ pseudo: 'lea', parties: 1 }, { pseudo: 'Le Boss', parties: 1 }])
+    expect(b.importer(a.exporter()).joueurs).toEqual([{ pseudo: 'lea', parties: 1, nouveau: false }, { pseudo: 'Le Boss', parties: 1, nouveau: true }])
     expect(b.etat().profils.map((p) => p.pseudo).sort()).toEqual(['Boss', 'Le Boss', 'lea'])
     expect(b.etat().parties.map((p) => p.reponses[0]!.cle)).toEqual(['drapeau:FR', 'drapeau:JP'])
   })
@@ -374,7 +398,7 @@ describe('export et import', () => {
     b.importer(a.exporter())
     expect(b.etat().joueur?.pseudo).toBe('Tom')
     // Le même joueur, renommé dans le fichier.
-    expect(a.importer(a.exporter().replace('Léa', 'Zoé')).joueurs).toEqual([{ pseudo: 'Léa', parties: 0 }])
+    expect(a.importer(a.exporter().replace('Léa', 'Zoé')).joueurs).toEqual([{ pseudo: 'Léa', parties: 0, nouveau: false }])
     expect(a.etat().profils.map((p) => p.pseudo)).toEqual(['Léa'])
   })
 

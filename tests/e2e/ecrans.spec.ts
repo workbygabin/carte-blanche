@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { commencer, continuer, finir, lancer, montrerPays, poser, repondre } from './joueur.ts'
+import { commencer, continuer, finir, lancer, montrerPays, poser, repondre, reprendre } from './joueur.ts'
 
 /** Contrastes, noms des boutons, titres… et rien qui dépasse de l'écran. */
 async function controler(page: Page, ecran: string) {
@@ -101,29 +101,96 @@ test.describe('très petit téléphone', () => {
   })
 })
 
-test.describe('téléphone couché', () => {
-  test.use({ viewport: { width: 740, height: 360 } })
-  test('la question et la réponse se voient ensemble, sans défiler', async ({ page, hasTouch }) => {
-    test.skip(!hasTouch, 'Un téléphone')
-    const enEntier = async (selecteur: string, hauteur = 360) => {
-      await page.locator(selecteur).first().waitFor()
-      const bas = await page.locator(selecteur).evaluateAll((elements) => Math.max(...elements.map((e) => e.getBoundingClientRect().bottom)))
-      expect.soft(bas, selecteur).toBeLessThanOrEqual(hauteur)
-    }
-    await commencer(page)
-    await lancer(page, 'Drapeaux', 'Monde')
-    await poser(page, ['drapeau:VC'], true)
-    await enEntier('.question .drapeau')
-    await enEntier('.reponse')
-    await poser(page, ['drapeau:VC'])
-    // Le clavier d'un téléphone couché ne laisse voir que le haut de l'écran.
-    await enEntier('.question .drapeau, .champ, .question .bouton', 160)
+for (const viewport of [{ width: 740, height: 360 }, { width: 667, height: 375 }])
+  test.describe(`téléphone couché de ${viewport.width} × ${viewport.height}`, () => {
+    test.use({ viewport })
+    test('la question et la réponse se voient ensemble, sans défiler', async ({ page, hasTouch }) => {
+      test.skip(!hasTouch, 'Un téléphone')
+      const enEntier = async (selecteur: string, hauteur = viewport.height) => {
+        await page.locator(selecteur).first().waitFor()
+        const bas = await page.locator(selecteur).evaluateAll((elements) => Math.max(...elements.map((e) => e.getBoundingClientRect().bottom)))
+        expect.soft(bas, selecteur).toBeLessThanOrEqual(hauteur)
+      }
+      await commencer(page)
+      await lancer(page, 'Drapeaux', 'Monde')
+      await poser(page, ['drapeau:VC'], true)
+      await enEntier('.question .drapeau')
+      await enEntier('.reponse')
+      await poser(page, ['drapeau:VC'])
+      // Le clavier d'un téléphone couché ne laisse voir que le haut de l'écran.
+      await enEntier('.question .drapeau, .champ, .question .bouton', 160)
+      await controler(page, 'réponse écrite')
 
-    await page.goto('./#/')
-    await lancer(page, 'Localisation', 'Monde')
-    await poser(page, ['localisation:VC'], true)
-    await enEntier('.lettre')
-    await poser(page, ['localisation:VC'])
-    await enEntier('.carte--jouable, .commandes .bouton')
+      await page.goto('./#/')
+      await lancer(page, 'Localisation', 'Monde')
+      await poser(page, ['localisation:VC'], true)
+      await enEntier('.lettre')
+      await poser(page, ['localisation:VC'])
+      await enEntier('.carte--jouable, .commandes .bouton')
+      await repondre(page, false)
+      await enEntier('.correction .carte, .correction .bouton')
+    })
   })
+
+test('téléphone couché, rien ne passe sous l’encoche', async ({ page, context, hasTouch, browserName }) => {
+  test.skip(!hasTouch || browserName !== 'chromium', 'Seul Chrome sait simuler une encoche')
+  test.slow()
+  const encoche = 62
+  await page.setViewportSize({ width: 874, height: 402 })
+  const chrome = await context.newCDPSession(page)
+  await chrome.send('Emulation.setSafeAreaInsetsOverride', { insets: { left: encoche, right: encoche } })
+  const verifier = async (selecteur: string) => {
+    await page.locator(selecteur).first().waitFor()
+    const caches = await page.locator('main').evaluate((main, encoche) => {
+      const utile = (e: Element) => e.matches('button, a, input, img') || [...e.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.nodeValue!.trim())
+      return [...main.querySelectorAll('*')].filter((e) => {
+        const { left, right, width } = e.getBoundingClientRect()
+        return utile(e) && width > 1 && !e.closest('svg, .discret') && (left < encoche - 1 || right > innerWidth - encoche + 1)
+      }).map((e) => `${e.tagName} « ${e.textContent} »`)
+    }, encoche)
+    expect.soft(caches, selecteur).toEqual([])
+  }
+  await page.goto('./')
+  await verifier('.bienvenue')
+  await commencer(page)
+  await verifier('.accueil')
+  await lancer(page, 'Capitales', 'Monde')
+  await poser(page, ['capitale:ZA:aller', 'capitale:FR:aller'], true)
+  await verifier('.reponse')
+  await repondre(page, false)
+  await verifier('.correction')
+  await continuer(page)
+  await finir(page)
+  await verifier('.fin')
+  await page.goto('./#/')
+  await lancer(page, 'Drapeaux', 'Monde')
+  await poser(page, ['drapeau:VC'])
+  await verifier('.champ')
+  await page.goto('./#/')
+  await lancer(page, 'Localisation', 'Monde')
+  await poser(page, ['localisation:VC'])
+  await verifier('.commandes')
+  for (const [adresse, attendu] of [['progres', '.etats'], ['joueurs', '.liste'], ['credits', 'h1']] as const) {
+    await page.goto(`./#/${adresse}`)
+    await verifier(attendu)
+  }
+})
+
+test('avec un texte deux fois plus grand, rien ne se recouvre ni ne dépasse', async ({ page, hasTouch }) => {
+  test.skip(!hasTouch, 'Un téléphone')
+  await reprendre(page, { 2: ['drapeau:FR', 'capitale:KE:aller'], 1: ['drapeau:FR'] })
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
+  /** Deux textes voisins ne se touchent jamais. */
+  const melanges = (selecteur: string) =>
+    page.locator(selecteur).evaluateAll((elements) => {
+      const cadres = elements.map((e) => ({ nom: e.textContent, ...e.getBoundingClientRect().toJSON() }) as DOMRect & { nom: string })
+      return cadres.flatMap((a, i) => cadres.slice(i + 1).filter((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1).map((b) => `${a.nom} et ${b.nom}`))
+    })
+  await controler(page, 'accueil')
+  expect.soft(await melanges('.entete > *')).toEqual([])
+  expect.soft(await melanges('.jeux button')).toEqual([])
+  await page.getByRole('link', { name: 'Progrès' }).click()
+  await page.locator('.etats').waitFor()
+  await controler(page, 'progrès')
+  expect.soft(await melanges('.etats li > *')).toEqual([])
 })

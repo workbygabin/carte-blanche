@@ -187,6 +187,7 @@ describe('noms longs', () => {
     for (const [saisie, code] of [
       ['République du Togo', 'TG'], ['royaume de belgique', 'BE'], ['Principauté de Monaco', 'MC'], ['République du Tgo', 'TG'], ['Rép. dém. du Congo', 'CD'],
       ['Republike democratik du congo', 'CD'], ['République de l’Union de Birmanie', 'MM'], ['États-Unis du Mexique', 'MX'], ['États-Unis d’Amérique', 'US'],
+      ['République d’Irlande', 'IE'], ['République de Centrafrique', 'CF'], ['Îles Palau', 'PW'], ['îles vanuatu', 'VU'],
     ] as const)
       expect(verdict(saisie, 'pays', code), saisie).toBe('juste')
   })
@@ -194,7 +195,7 @@ describe('noms longs', () => {
   it('compare la fin du nom, pas le titre', () => {
     for (const [saisie, code, donne] of [
       ['République du Togo', 'CG', 'TG'], ['République de Chine', 'KR', 'CN'], ['République de Hongrie', 'MU', 'HU'], ['Rép. dém. du Congo', 'CG', 'CD'],
-      ['République du Congo', 'CD', 'CG'], ['États-Unis du Mexique', 'US', 'MX'], ['République du Soudan du Sud', 'SD', 'SS'],
+      ['République du Congo', 'CD', 'CG'], ['République d’Islande', 'IE', 'IS'], ['États-Unis du Mexique', 'US', 'MX'], ['République du Soudan du Sud', 'SD', 'SS'],
     ] as const)
       expect(corriger(saisie, { nature: 'pays', code }), saisie).toEqual({ type: 'faux', confusion: donne })
     expect(verdict('République populaire de Corée', 'pays', 'CN')).toBe('faux')
@@ -212,10 +213,11 @@ describe('noms longs', () => {
 describe('capitales écrites autrement', () => {
   it.each([
     ['Panama City', 'PA'], ['Ville de Panama', 'PA'], ['Mexico City', 'MX'], ['Luxembourg-Ville', 'LU'], ['Djibouti-ville', 'DJ'], ['la ville de Koweït', 'KW'], ['ville de Saint-Marin', 'SM'],
+    ['Kuwait', 'KW'], ['Lapaz', 'BO'], ['la pase', 'BO'], ['Lecap', 'ZA'], ['le kap', 'ZA'],
   ])('accepte %s', (saisie, code) => expect(verdict(saisie, 'capitale', code)).toBe('juste'))
 
   it.each([
-    ['Ville de Managua', 'PA'], ['Ville de Monaco', 'MX'], ['Hô Chi Minh-Ville', 'VN'], ['Ciudad de la Paz', 'BO'],
+    ['Ville de Managua', 'PA'], ['Ville de Monaco', 'MX'], ['Hô Chi Minh-Ville', 'VN'], ['Ciudad de la Paz', 'BO'], ['la pas', 'BO'], ['Manama City', 'PA'],
   ])('refuse %s pour %s', (saisie, code) => expect(verdict(saisie, 'capitale', code)).toBe('faux'))
 
   it('accepte plusieurs noms ensemble, si chacun est juste', () => {
@@ -250,7 +252,7 @@ describe('pièges', () => {
   })
 
   it('demande de préciser quand la réponse est incomplète, seulement pour le bon pays', () => {
-    for (const [saisie, code] of [['Congo', 'CD'], ['le congo', 'CG'], ['Corée', 'KR'], ['Angleterre', 'GB'], ['Hollande', 'NL'], ['Amérique', 'US'], ['Zaïre', 'CD']] as const)
+    for (const [saisie, code] of [['Congo', 'CD'], ['le congo', 'CG'], ['Corée', 'KR'], ['Angleterre', 'GB'], ['GB', 'GB'], ['Hollande', 'NL'], ['Amérique', 'US'], ['Zaïre', 'CD']] as const)
       expect(verdict(saisie, 'pays', code), saisie).toBe('preciser')
     expect(verdict('Corée', 'pays', 'JP')).toBe('faux')
   })
@@ -291,6 +293,9 @@ describe('pièges', () => {
         expect(corrigerDrapeau(paysDeCode(jumeau!).nom, code!)).toEqual({ type: 'neutre', confusion: jumeau, message: difference })
       }
     expect(corrigerDrapeau('roumani', 'TD').type).toBe('neutre')
+    // Le joueur pense bien aux Pays-Bas, même s'il en donne une région ou la capitale.
+    for (const saisie of ['Hollande', 'Amsterdam']) expect(corrigerDrapeau(saisie, 'LU')).toMatchObject({ type: 'neutre', confusion: 'NL' })
+    expect(corrigerDrapeau('Hollande', 'NL').type).toBe('preciser')
     expect(corrigerDrapeau('Belgique', 'TD').type).toBe('faux')
     // Hors du jeu des drapeaux, la confusion reste une erreur.
     expect(verdict('Roumanie', 'pays', 'TD')).toBe('faux')

@@ -25,6 +25,7 @@ export const A_PRECISER: readonly { nom: string; pour: readonly string[]; messag
   { nom: 'Corée', pour: ['KP', 'KR'], message: 'Il y a deux Corées. Précise laquelle.' },
   { nom: 'Angleterre', pour: ['GB'], message: 'L’Angleterre n’est qu’une partie du pays. On cherche le nom du pays entier.' },
   { nom: 'Grande-Bretagne', pour: ['GB'], message: 'La Grande-Bretagne est la plus grande île du pays. On cherche le nom du pays entier.' },
+  { nom: 'GB', pour: ['GB'], message: 'La Grande-Bretagne est la plus grande île du pays. On cherche le nom du pays entier.' },
   { nom: 'Hollande', pour: ['NL'], message: 'La Hollande n’est qu’une région du pays. On cherche le nom du pays entier.' },
   { nom: 'Amérique', pour: ['US'], message: 'L’Amérique est un continent. On cherche le nom du pays.' },
   { nom: 'Zaïre', pour: ['CD'], message: 'C’est l’ancien nom du pays, jusqu’en 1997. On cherche le nom actuel.' },

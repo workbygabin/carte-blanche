@@ -27,7 +27,7 @@ export interface Etat {
 
 export interface Import {
   /** Joueurs du fichier, avec le nombre de parties nouvelles ou plus complètes que sur l'appareil. */
-  joueurs: { pseudo: string; parties: number }[]
+  joueurs: { pseudo: string; parties: number; nouveau: boolean }[]
   /** Parties illisibles, laissées de côté. */
   ignorees: number
 }
@@ -133,11 +133,11 @@ export async function ouvrirStockage({ support = supportIndexedDB(), maintenant 
         (p) => p.joueur === profil.id && p.reponses.length > (contenu.parties.get(p.id)?.reponses.length ?? 0),
       )
       for (const p of nouvelles) operations.push({ table: 'parties', cle: p.id, valeur: { ...p, joueur: joueur.id } })
-      return { id: joueur.id, pseudo: joueur.pseudo, parties: nouvelles.length }
+      return { id: joueur.id, pseudo: joueur.pseudo, parties: nouvelles.length, nouveau: !local }
     })
     // Sur un appareil neuf, on entre directement dans le profil importé.
     if (!etat.joueur && joueurs.length === 1) operations.push({ table: 'reglages', cle: 'joueur', valeur: joueurs[0]!.id })
-    return { joueurs: joueurs.map(({ pseudo, parties }) => ({ pseudo, parties })), ignorees: fichier.ignorees, operations }
+    return { joueurs: joueurs.map(({ id: _, ...joueur }) => joueur), ignorees: fichier.ignorees, operations }
   }
 
   return {
@@ -157,7 +157,12 @@ export async function ouvrirStockage({ support = supportIndexedDB(), maintenant 
       if (!ephemere && !enAttente.length) {
         const lu = await support.lire().catch(() => contenu)
         // Une réponse donnée pendant la lecture n'y figure pas : on garde alors la copie en mémoire.
-        if (changements === avant) contenu = lu
+        if (changements === avant) {
+          // Un onglet garde son joueur : sinon ses réponses partiraient chez celui choisi dans un autre onglet.
+          const joueur = contenu.reglages.get('joueur')
+          if (joueur && lu.profils.has(joueur)) lu.reglages.set('joueur', joueur)
+          contenu = lu
+        }
       }
       prevenir()
       cloreLesAnciennes()

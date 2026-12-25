@@ -58,6 +58,13 @@ it('garde chaque réponse, dans l’ordre, sans modifier la séance précédente
   expect(() => jouer(seance([]), 'juste')).toThrow()
 })
 
+it('marque les retours et les rappels, qui ne comptent jamais', () => {
+  const s = jouer(seance([q('A', 'nouveau', true), q('B'), q('C', 'revision'), q('D', 'rappel')]), 'juste', 'faux', 'juste', 'juste')
+  expect(s.partie.reponses.map((r) => [r.cle.slice(8), r.rappel])).toEqual([['A', undefined], ['B', undefined], ['C', undefined], ['B', true]])
+  const [avecRappel] = jouer(seance([q('D', 'rappel')]), 'faux').partie.reponses
+  expect(avecRappel).toMatchObject({ rappel: true })
+})
+
 it('se termine toujours, sans jamais poser plus de deux fois la même notion', () => {
   const alea = hasard(5)
   const notions = Array.from({ length: 20 }, (_, i) => drapeau(`A${i}`))

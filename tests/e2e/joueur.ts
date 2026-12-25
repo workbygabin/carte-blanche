@@ -10,6 +10,7 @@ import { type Enonce, enonceDe } from '../../src/jeux/enonces.ts'
 import type { Question } from '../../src/moteur/composer.ts'
 import type { Partie } from '../../src/moteur/journal.ts'
 import type { Seance } from '../../src/moteur/seance.ts'
+import { versFichier } from '../../src/stockage/fichier.ts'
 
 const fond = lireFond(JSON.parse(readFileSync(new URL('../../donnees/carte-monde.json', import.meta.url), 'utf8')))
 
@@ -32,8 +33,8 @@ export const lireSauvegarde = (page: Page): Promise<{ seances: Seance[]; parties
   }, SITE.cleDeStockage)
 
 /** Remplace les questions de la partie en cours, pour arriver tout de suite à celles qu'on veut essayer. */
-export async function poser(page: Page, cles: readonly string[], guidee = false): Promise<void> {
-  const questions = cles.map((cle): Question => ({ cle, guidee, role: guidee ? 'nouveau' : 'encours' }))
+export async function poser(page: Page, cles: readonly string[], guidee = false, role: Question['role'] = guidee ? 'nouveau' : 'encours'): Promise<void> {
+  const questions = cles.map((cle): Question => ({ cle, guidee, role }))
   await page.evaluate(
     async ([nom, questions]) => {
       const base = await new Promise<IDBDatabase>((resoudre) => {
@@ -151,7 +152,7 @@ export async function continuer(page: Page): Promise<void> {
     await bouton.click()
   }
   if (faites === undefined) await page.waitForURL(new RegExp(`#/fin/${parties.at(-1)?.id ?? ''}`))
-  else await page.waitForFunction((n) => document.querySelectorAll('.question').length === 1 && !document.querySelector('.bravo:not(:empty)') && n >= 0, faites)
+  else await page.waitForFunction((n) => document.querySelectorAll('.question').length === 1 && !document.querySelector('.bravo') && n >= 0, faites)
 }
 
 /** Ouvre le site pour la première fois et crée un joueur. */
@@ -159,6 +160,24 @@ export async function commencer(page: Page, pseudo = 'Testeur'): Promise<void> {
   await page.goto('./')
   await page.getByLabel('Comment on t’appelle').fill(pseudo)
   await page.getByRole('button', { name: 'C’est parti' }).click()
+}
+
+/** Ouvre une copie dans la page des joueurs. */
+export const ouvrirCopie = (page: Page, contenu: string) =>
+  page.getByLabel('Fichier de sauvegarde').setInputFiles({ name: 'copie.json', mimeType: 'application/json', buffer: Buffer.from(contenu) })
+
+/** Ouvre le site pour un joueur qui a déjà répondu juste, par écrit : « il y a 3 jours, à ces questions ». */
+export async function reprendre(page: Page, passe: Record<number, readonly string[]>): Promise<void> {
+  const parties = Object.entries(passe).map(([jours, cles]): Partie => {
+    const debut = Date.now() - Number(jours) * 86_400_000
+    const reponses = cles.map((cle) => ({ cle, forme: 'ecrit' as const, resultat: 'juste' as const, heure: debut }))
+    return { id: `il-y-a-${jours}`, joueur: 'zoe', type: 'normale', jeu: 'drapeau', filtre: 'monde', debut, close: true, reponses, v: 1 }
+  })
+  await page.goto('./#/joueurs')
+  await ouvrirCopie(page, versFichier({ profils: [{ id: 'zoe', pseudo: 'Zoé', cree: Math.min(...parties.map((p) => p.debut)), v: 1 }], parties }))
+  await page.getByRole('button', { name: 'Ajouter', exact: true }).click()
+  await page.goto('./#/')
+  await page.locator('.accueil').waitFor()
 }
 
 /** Joue jusqu'à l'écran de fin, sans se tromper. Renvoie les questions posées. */

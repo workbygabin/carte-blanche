@@ -1,29 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { aller } from '../adresse.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
 import { chargerFond } from '../carte/fond.ts'
-import { type Zone, ZONES } from '../carte/zones.ts'
+import { estZone } from '../carte/zones.ts'
 import { useSite } from '../etat.tsx'
 import { questionCourante, type Seance } from '../moteur/seance.ts'
-import { sensDe } from '../moteur/suivi.ts'
+import { cransDe } from '../moteur/suivi.ts'
 import type { Verdict } from '../reponses/corriger.ts'
 import { preparerDrapeaux } from '../ui/Drapeau.tsx'
 import { preparerMascotte } from '../ui/Mascotte.tsx'
+import { usePret } from '../ui/usePret.ts'
 import { useTouches } from '../ui/useTouches.ts'
 import { Barre } from './Barre.tsx'
 import { Correction } from './Correction.tsx'
 import { enonceDe } from './enonces.ts'
 import { aSavoir } from './explications.ts'
 import type { PropsQuestion } from './Intitule.tsx'
-import { lireCle } from './jeux.ts'
+import { lireCle, notionDeCle } from './jeux.ts'
 import { QuestionCarte } from './QuestionCarte.tsx'
 import { QuestionChoix } from './QuestionChoix.tsx'
 import { QuestionEcrite } from './QuestionEcrite.tsx'
 
 /** Le temps de voir qu'une réponse est juste, sans casser le rythme. */
 const DUREE_BRAVO = 1000
-/** Un second toucher involontaire, juste après un changement d'écran, est ignoré. */
-const DOUBLE_TOUCHER = 300
 
 /** Ce qui s'affiche après une réponse. La réponse, elle, est déjà enregistrée. */
 interface Retour {
@@ -65,15 +64,17 @@ export function Partie() {
   }, [id, rang])
 
   const etape = `${id} ${rang} ${retour ? 'retour' : 'question'}`
-  const [etapePrete, setEtapePrete] = useState('')
-  useEffect(() => {
-    const minuteur = setTimeout(() => setEtapePrete(etape), DOUBLE_TOUCHER)
-    return () => clearTimeout(minuteur)
-  }, [etape])
-  const pret = etapePrete === etape
+  const pret = usePret(etape)
 
   const enonce = seance && question && enonceDe(question, seance.partie.id)
   const verdict = retour?.verdict
+  const aCorriger = !!verdict && verdict.type !== 'juste'
+  // Chaque question et chaque correction s'ouvrent en haut de la page. Entre deux réponses écrites, le clavier reste
+  // ouvert et Safari a déjà placé le champ : on n'y touche pas.
+  useLayoutEffect(() => {
+    if (document.activeElement?.tagName !== 'INPUT') scrollTo(0, 0)
+  }, [rang, aCorriger])
+
   const note = enonce && aSavoir(enonce)
   const enchainer = verdict?.type === 'juste' && !verdict.faute && !note
 
@@ -100,12 +101,13 @@ export function Partie() {
 
   // Un entraînement mélange les zones : la carte se cadre alors sur le continent du pays.
   const { filtre } = seance.partie
-  const zone = filtre && filtre in ZONES ? (filtre as Zone) : (continentDe(enonce.pays.code) ?? 'monde')
-  const crans = sensDe(enonce.question.cle, suivis).crans
+  const zone = estZone(filtre) ? filtre : (continentDe(enonce.pays.code) ?? 'monde')
+  const notion = notionDeCle(enonce.question.cle)
   const props: PropsQuestion & { surReponse: typeof repondre } = {
     enonce,
     rang,
-    crans,
+    // Les crans du pays, comme partout ailleurs : une capitale sue dans un seul sens n'est pas encore « Connue ».
+    crans: cransDe(notion, suivis.get(notion.id)),
     pret,
     surReponse: repondre,
     surPasser: () => repondre({ type: 'faux' }),
@@ -129,7 +131,7 @@ export function Partie() {
     <div className="ecran">
       <main className="jeu">
         <Barre seance={seance} surQuitter={() => aller('')} />
-        {verdict && verdict.type !== 'juste' ? (
+        {aCorriger ? (
           <Correction enonce={enonce} verdict={verdict} seance={seance} pret={pret} surContinuer={continuer} />
         ) : enonce.jeu === 'localisation' ? (
           <QuestionCarte zone={zone} {...props} />

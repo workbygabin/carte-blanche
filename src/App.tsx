@@ -10,10 +10,11 @@ import { Progres } from './pages/Progres.tsx'
 
 export function App() {
   const [page, id = ''] = useAdresse()
-  const { joueur } = useSite().etat
+  const { joueur, profils } = useSite().etat
   if (page === 'credits') return <Credits />
   if (page === 'joueurs') return <Joueurs />
-  if (!joueur) return <Bienvenue />
+  // Une copie de toute la famille vient d'être ouverte : chacun choisit son nom.
+  if (!joueur) return profils.length ? <Joueurs /> : <Bienvenue />
   if (page === 'partie') return <Partie />
   if (page === 'fin') return <FinDePartie id={id} />
   if (page === 'progres') return <Progres />

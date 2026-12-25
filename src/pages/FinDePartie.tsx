@@ -46,7 +46,7 @@ export function FinDePartie({ id }: { id: string }) {
     <div className="ecran">
       <main className="fin">
         <div className="cadre">
-          <div className="bilan">
+          <div className="affiche bilan">
             <Mascotte humeur={avances[3].length > 0 ? 'fete' : 'contente'} />
             <h1>{titre}</h1>
             <p>

@@ -10,13 +10,14 @@ import type { Suivis } from '../moteur/suivi.ts'
 import { Icone } from '../ui/Icone.tsx'
 import { Logo } from '../ui/Logo.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
+import { usePret } from '../ui/usePret.ts'
 
 function annoncer(suivis: Suivis, jour: number): string {
   const attente = paysEnAttente(suivis, jour).size
   if (attente) return `${attente} pays à faire avancer aujourd’hui`
   const notions = toutesLesNotions()
   if (!suivis.size) return `${notionsDe('drapeau').length} pays à découvrir`
-  return bilan(notions, suivis, jour).aGagner ? 'Tout est à jour. On explore ?' : 'Tout est fait. À demain !'
+  return bilan(notions, suivis, jour).aGagner ? 'Tout est à jour. On explore ?' : 'Tout est fait pour aujourd’hui !'
 }
 
 export function Accueil() {
@@ -25,6 +26,8 @@ export function Accueil() {
   const { joueur, parties, seance, enregistre } = etat
   const suite = partieARelancer(derniereSelection(parties), suivis, jour)
   const [jeu, setJeu] = useState(suite.jeu)
+  // En fin de partie, un double toucher sur « Accueil » tomberait sur une zone.
+  const pret = usePret('accueil')
 
   const enCours = seance && selectionDe(seance.partie)
   return (
@@ -89,7 +92,7 @@ export function Accueil() {
               const { aGagner } = bilan(notionsDe(jeu, zone), suivis, jour)
               return (
                 <li key={zone}>
-                  <button type="button" className="zone" onClick={() => jouer({ jeu, zone })}>
+                  <button type="button" className="zone" disabled={!pret} onClick={() => jouer({ jeu, zone })}>
                     <Silhouette zone={zone} />
                     <strong>{ZONES[zone].nom}</strong>
                     {aGagner > 0 ? (
@@ -97,7 +100,7 @@ export function Accueil() {
                     ) : (
                       <span>
                         <Icone nom="valide" />
-                        Fini, à demain
+                        À jour
                       </span>
                     )}
                   </button>

@@ -1,5 +1,5 @@
 /** Ce qu'une partie a changé, et ce qu'il reste à faire. */
-import { ORDRE_DES_ZONES, type Zone, ZONES } from '../carte/zones.ts'
+import { estZone, ORDRE_DES_ZONES, type Zone, ZONES } from '../carte/zones.ts'
 import { type Bilan, bilan } from '../moteur/bilan.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { cransDe, type Notion, notionDe, rejouer, type Sens, sensDe, situer, type Suivis } from '../moteur/suivi.ts'
@@ -69,7 +69,7 @@ export const nomDe = ({ jeu, zone }: Selection) => `${JEUX[jeu].nom}, ${ZONES[zo
 
 /** Le jeu et la zone d'une partie. Rien si elle mélange les jeux. */
 export const selectionDe = ({ jeu, filtre }: Partie): Selection | undefined =>
-  estJeu(jeu) && filtre && filtre in ZONES ? { jeu, zone: filtre as Zone } : undefined
+  estJeu(jeu) && estZone(filtre) ? { jeu, zone: filtre } : undefined
 
 /** La dernière partie choisie par le joueur, sans compter les entraînements. */
 export function derniereSelection(parties: readonly Partie[]): Selection {
@@ -90,7 +90,13 @@ export function partieSuivante({ jeu, zone }: Selection, suivis: Suivis, jour: n
   return choisie?.selection ?? { jeu, zone }
 }
 
-/** Ce que lance le gros bouton de l'accueil : la dernière partie, tant qu'elle peut encore rapporter. */
+/**
+ * Ce que lance le gros bouton de l'accueil : la dernière partie. Si elle n'a plus rien de commencé
+ * à faire avancer aujourd'hui, une autre qui en a encore, sinon ses nouveautés.
+ */
 export function partieARelancer(derniere: Selection, suivis: Suivis, jour: number): Selection {
-  return bilan(notionsDe(derniere.jeu, derniere.zone), suivis, jour).aGagner > 0 ? derniere : partieSuivante(derniere, suivis, jour)
+  const reste = ({ jeu, zone }: Selection) => bilan(notionsDe(jeu, zone), suivis, jour)
+  if (reste(derniere).enAttente > 0) return derniere
+  const suite = partieSuivante(derniere, suivis, jour)
+  return reste(suite).enAttente > 0 || !reste(derniere).aGagner ? suite : derniere
 }

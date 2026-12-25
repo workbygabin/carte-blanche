@@ -1,6 +1,8 @@
 /* ===== Accueil ===== */
+/* Avec un texte très agrandi, les boutons passent à la ligne au lieu de se recouvrir. */
 .entete {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
   padding: 8px var(--marge) 0;
@@ -8,6 +10,7 @@
 
 .logo {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 8px;
   margin-right: auto;
@@ -31,6 +34,7 @@
 
 .pastille {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 6px;
   min-height: 44px;
@@ -106,7 +110,7 @@
 
 .jeux {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
   gap: 4px;
   margin-top: 10px;
   padding: 4px;
@@ -147,6 +151,10 @@
   margin-top: 14px;
 }
 
+.zones li {
+  display: grid;
+}
+
 .zone {
   position: relative;
   display: grid;
@@ -166,7 +174,7 @@
     box-shadow 0.07s ease-out;
 }
 
-.zone:active {
+.zone:active:not(:disabled) {
   transform: translateY(4px);
   box-shadow: 0 0 0 var(--trait);
 }
@@ -595,9 +603,10 @@
   border-radius: 9px;
 }
 
+/* Deux colonnes, ou une seule si le texte est trop grand pour elles. */
 .etats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.25rem, 50% - 6px)), 1fr));
   gap: 10px 12px;
   margin: 14px 0 12px;
 }
@@ -610,6 +619,7 @@
 }
 
 .etats strong {
+  flex: none;
   font-size: 1.1875rem;
   font-weight: 800;
 }
@@ -706,6 +716,13 @@
     min-height: var(--hauteur);
   }
 
+  /* À gauche de l'écran, l'aplat ne touche plus que ce bord-là. */
+  .bienvenue .affiche,
+  .fin .affiche,
+  .progres .affiche {
+    box-shadow: calc(-1 * var(--encoche-gauche)) 0 var(--principal);
+  }
+
   .bienvenue .affiche {
     align-content: center;
     height: 100%;
@@ -736,7 +753,7 @@
   }
 
   .accueil .appel {
-    padding: 0 0 0 40px;
+    padding: 14px 0 0 40px;
   }
 
   .accueil .appel h1 {
@@ -757,7 +774,7 @@
   .accueil .monde .mascotte {
     right: auto;
     bottom: -34px;
-    left: -9%;
+    left: 2%;
     width: 34%;
   }
 
@@ -914,7 +931,15 @@
   }
 
   .etats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 40px;
+  }
+}
+
+/* Plus étroit, le bouton « Jouer » lui cacherait le visage. */
+@container ecran (min-width: 900px) {
+  .accueil .monde .mascotte {
+    left: -9%;
   }
 }
 
@@ -947,13 +972,32 @@
   }
 }
 
-/* Téléphone couché : la tortue laisse la place au bouton. */
+/* Téléphone couché : la tortue laisse la place au texte et au bouton. */
 @media (max-height: 500px) and (min-width: 540px) {
+  .bienvenue .mascotte {
+    width: 120px;
+  }
+
   .accueil .monde .mascotte {
     right: 0;
     bottom: -20px;
     left: auto;
     width: 26%;
+  }
+}
+
+/* Texte deux fois plus grand sur un téléphone : une seule colonne, et la tortue laisse la place aux mots. */
+@container ecran (max-width: 14rem) {
+  .accueil .appel h1 {
+    font-size: 1.5rem;
+  }
+
+  .zones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .progres .affiche .mascotte {
+    display: none;
   }
 }
 

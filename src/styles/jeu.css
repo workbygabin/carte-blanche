@@ -29,6 +29,11 @@
   line-height: 1.1;
 }
 
+/* Il ne reçoit le focus que pour être lu à voix haute. */
+.intitule h1:focus-visible {
+  outline: none;
+}
+
 .intitule strong {
   color: var(--principal);
   font-weight: 800;
@@ -44,9 +49,13 @@
   font-weight: 700;
 }
 
-.suite-question {
+.suite-question,
+.suite-question [role='status'] {
   display: grid;
   justify-items: center;
+}
+
+.suite-question {
   align-content: start;
   min-height: 44px;
 }
@@ -55,13 +64,10 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   color: var(--juste-encre);
   font-size: 1.25rem;
   font-weight: 800;
-}
-
-.bravo:not(:empty) {
-  min-height: 44px;
   animation: apparaitre 0.18s ease-out;
 }
 
@@ -90,6 +96,8 @@
   flex-direction: column;
   gap: 14px;
   padding: 8px var(--marge) max(8px, env(safe-area-inset-bottom));
+  /* La barre flottante de Safari cache le bas de l'écran. */
+  scroll-margin-bottom: 110px;
 }
 
 .question--choix .drapeau {
@@ -175,7 +183,8 @@
 
 .sujet--drapeau {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  /* Le drapeau rétrécit sur un très petit téléphone : la question garde la place de ses mots. */
+  grid-template-columns: min(200px, 100% - 128px) minmax(0, 1fr);
   gap: 14px;
   align-items: center;
 }
@@ -216,6 +225,9 @@
 
 .question--ecrite .astuce {
   display: none;
+  color: var(--encre-douce);
+  font-size: 1rem;
+  text-align: center;
 }
 
 /* --- Montrer un pays sur la carte --- */
@@ -489,6 +501,8 @@
   font-weight: 800;
   line-height: 1.15;
   text-align: center;
+  /* « Jayewardenepura » dépasserait de sa colonne sur un petit téléphone. */
+  overflow-wrap: anywhere;
 }
 
 .comparaison .drapeau {
@@ -613,19 +627,12 @@
     font-size: 1.5rem;
   }
 
-  .question--ecrite .aide,
-  .question--ecrite .astuce {
+  .question--ecrite .aide {
     text-align: center;
   }
 
   .question--ecrite .suite-question {
     margin-top: 14px;
-  }
-
-  .question--ecrite .astuce {
-    display: block;
-    color: var(--encre-douce);
-    font-size: 1rem;
   }
 
   .question--carte {
@@ -738,6 +745,7 @@
 
   .question--choix .intitule {
     display: block;
+    justify-items: start;
     margin-block: 0;
     text-align: left;
   }
@@ -787,6 +795,10 @@
     margin: 0 10px 0 0;
   }
 
+  .sujet--drapeau {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .question.question--ecrite > :not(.sujet, .saisie, .bouton) {
     grid-column: 2 / -1;
   }
@@ -815,10 +827,6 @@
     margin-top: 0;
   }
 
-  .question--ecrite .astuce {
-    display: none;
-  }
-
   .question.question--carte {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 250px;
@@ -838,6 +846,7 @@
 
   .question--carte .intitule {
     display: block;
+    justify-items: start;
     text-align: left;
   }
 
@@ -858,24 +867,57 @@
   }
 
   .correction {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto 1fr;
     gap: 0 20px;
     padding: 4px var(--marge) 8px;
+  }
+
+  .verdict {
+    grid-template-columns: 60px minmax(0, 1fr);
+    margin: 0;
+  }
+
+  .verdict h1 {
+    font-size: 1.375rem;
+  }
+
+  .correction .corps {
+    display: contents;
   }
 
   .correction .details {
     padding-top: 10px;
   }
 
+  .comparaison .drapeau {
+    height: 64px;
+  }
+
+  .correction .carte {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    height: 100%;
+  }
+
   .correction .suite {
     position: sticky;
     bottom: 0;
+    align-content: end;
     padding: 6px 0 4px;
     background: var(--fond);
+    /* Cache aussi le liseré des drapeaux qui passent dessous. */
+    box-shadow: 0 0 0 2px var(--fond);
   }
 }
 
-/* Avec un clavier, les touches 1 à 4 répondent. */
+/* Avec un clavier, les touches 1 à 4 répondent, et Entrée valide. */
 @media (hover: hover) and (pointer: fine) {
+  .question--ecrite .astuce {
+    display: block;
+  }
+
   .reponse:hover:not(:disabled) {
     border-color: var(--principal);
   }

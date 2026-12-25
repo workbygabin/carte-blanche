@@ -40,6 +40,12 @@ describe('monter', () => {
     const r = (heure: number): Reponse => ({ cle, forme: 'ecrit', resultat: 'juste', heure })
     expect(crans([r(minuit - 60_000), r(minuit + 60_000)])).toBe(2)
   })
+
+  it('un rappel ne compte jamais, même après minuit', () => {
+    expect(crans([rep(cle, 0), { ...rep(cle, 1), rappel: true }])).toBe(1)
+    expect(crans([...CONNU, rep(cle, 9, 'faux'), { ...rep(cle, 10, 'faux'), rappel: true }])).toBe(2)
+    expect(crans([...CONNU.slice(0, 2), rep(cle, 9, 'faux'), { ...rep(cle, 10), rappel: true }])).toBe(1)
+  })
 })
 
 describe('descendre', () => {
@@ -205,7 +211,7 @@ function reference(reponses: Reponse[]) {
   const suite: Record<string, number[]> = {}
   const due: Record<string, number> = {}
   const parJour = new Map<string, Reponse[]>()
-  for (const r of [...reponses].sort((a, b) => a.heure - b.heure)) {
+  for (const r of reponses.filter((r) => !r.rappel).sort((a, b) => a.heure - b.heure)) {
     const k = `${jourDe(r.heure)}|${r.cle.split(':').slice(0, 2).join(':')}`
     parJour.set(k, [...(parJour.get(k) ?? []), r])
   }
@@ -249,6 +255,7 @@ describe('cent mille journaux au hasard', () => {
           forme: choix<Forme>(['ecrit', 'ecrit', 'ecrit', 'qcm', 'carteMuette', 'carte4']),
           resultat: choix<Resultat>(['juste', 'juste', 'juste', 'juste', 'faux', 'neutre']),
           heure: Math.floor(t),
+          ...(alea() < 0.15 ? { rappel: true } : {}),
         })
       }
 

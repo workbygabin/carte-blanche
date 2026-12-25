@@ -91,6 +91,14 @@ describe('quand il reste peu à apprendre', () => {
     expect(composer(codes(3).map(drapeau), new Map(), jour(0), hasard(7))).toHaveLength(6)
   })
 
+  it('remplit la partie même s’il n’y a pas la place de faire écrire ce qu’on vient de choisir', () => {
+    const [enCours, finies] = [codes(11, 'A'), codes(5, 'B')]
+    const suivis = suivre([...enCours.map((c) => rep(`drapeau:${c}`, 0, 'juste', 'qcm')), ...finies.map((c) => rep(`drapeau:${c}`, 1, 'juste', 'qcm'))])
+    const questions = composer([...enCours, ...finies, ...codes(2, 'C')].map(drapeau), suivis, jour(1), hasard(3))
+    expect(questions.map((q) => q.role).filter((r) => r !== 'encours')).toEqual(['nouveau', 'nouveau', 'rappel', 'rappel'])
+    expect(questions).toHaveLength(TAILLE)
+  })
+
   it('renvoie une partie vide si on ne lui donne rien', () => {
     expect(composer([], new Map(), jour(0), hasard(8))).toEqual([])
   })

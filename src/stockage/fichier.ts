@@ -29,10 +29,10 @@ export function nettoyerPseudo(x: unknown): string | undefined {
 
 function lireReponse(x: unknown): Reponse | undefined {
   if (!estObjet(x)) return
-  const { cle, forme, resultat, heure } = x
+  const { cle, forme, resultat, heure, rappel } = x
   if (typeof cle !== 'string' || !/^[\w-]{1,40}(:[\w-]{1,40}){1,2}$/.test(cle)) return
   if (!parmi(forme, ['qcm', 'ecrit', 'carte4', 'carteMuette']) || !parmi(resultat, ['juste', 'faux', 'neutre']) || !estDate(heure)) return
-  return { cle, forme, resultat, heure }
+  return { cle, forme, resultat, heure, ...(rappel === true ? { rappel } : {}) }
 }
 
 function lirePartie(x: unknown): Partie | undefined {

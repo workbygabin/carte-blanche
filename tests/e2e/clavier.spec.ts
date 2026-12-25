@@ -66,7 +66,7 @@ test('une partie entière de drapeaux se joue sans souris, dès la première vis
       await page.waitForTimeout(350)
       await page.keyboard.press('Enter')
     }
-    if (rang < 14) await expect.poll(() => page.locator('.bravo:not(:empty), .correction').count()).toBe(0)
+    if (rang < 14) await expect.poll(() => page.locator('.bravo, .correction').count()).toBe(0)
   }
   await expect(page.getByText('14 bonnes réponses sur 15')).toBeVisible()
 })
@@ -84,6 +84,6 @@ test('la carte se joue avec les flèches, le zoom et Entrée', async ({ page }) 
     // Entrée une seconde fois au même endroit : la réponse est validée.
     await page.keyboard.press('Enter')
     await expect.poll(async () => (await lireSauvegarde(page)).parties[0]?.reponses.at(-1)).toMatchObject({ cle: `localisation:${code}`, resultat: 'juste' })
-    await expect.poll(() => page.locator('.bravo:not(:empty)').count()).toBe(0)
+    await expect.poll(() => page.locator('.bravo').count()).toBe(0)
   }
 })

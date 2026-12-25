@@ -15,6 +15,8 @@ export interface Reponse {
   forme: Forme
   resultat: Resultat
   heure: number
+  /** Une question reposée ou un simple rappel entraîne, sans rien faire gagner ni perdre. */
+  rappel?: true
 }
 
 export interface Partie {
@@ -49,7 +51,7 @@ export function reponsesQuiComptent(parties: Iterable<Partie>, maintenant: numbe
   return [...uniques.values()]
     .filter((p) => p.type !== 'defi')
     .flatMap((p) => p.reponses.map((reponse, rang) => ({ reponse, id: p.id, rang })))
-    .filter(({ reponse }) => reponse.heure <= maintenant + MARGE_HORLOGE)
+    .filter(({ reponse }) => !reponse.rappel && reponse.heure <= maintenant + MARGE_HORLOGE)
     .sort((a, b) => a.reponse.heure - b.reponse.heure || (a.id < b.id ? -1 : a.id > b.id ? 1 : a.rang - b.rang))
     .map(({ reponse }) => reponse)
 }

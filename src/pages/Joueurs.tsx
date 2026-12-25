@@ -58,7 +58,7 @@ function Sauvegarde() {
     const { joueurs } = stockage.importer(copie.texte)
     const total = joueurs.reduce((n, j) => n + j.parties, 0)
     setCopie(undefined)
-    setMessage({ texte: total ? `C’est fait : ${parties(total)} en plus.` : 'C’est fait : tout était déjà là.' })
+    setMessage({ texte: total ? `C’est fait : ${parties(total)} en plus.` : joueurs.some((j) => j.nouveau) ? 'C’est fait.' : 'C’est fait : tout était déjà là.' })
   }
 
   return (
@@ -81,9 +81,9 @@ function Sauvegarde() {
         <div ref={apercu} className="copie">
           <p>Cette copie contient :</p>
           <ul>
-            {copie.contenu.joueurs.map(({ pseudo, parties: n }) => (
+            {copie.contenu.joueurs.map(({ pseudo, parties: n, nouveau }) => (
               <li key={pseudo}>
-                <strong>{pseudo}</strong> {n ? `${parties(n)} à ajouter` : 'rien de nouveau'}
+                <strong>{pseudo}</strong> {n ? `${parties(n)} à ajouter` : nouveau ? 'à ajouter' : 'rien de nouveau'}
               </li>
             ))}
           </ul>
@@ -112,9 +112,11 @@ export function Joueurs() {
   return (
     <div className="ecran">
       <main className="page joueurs">
-        <a className="bouton-rond" href="#/" aria-label="Accueil">
-          <Icone nom="retour" />
-        </a>
+        {(joueur || !profils.length) && (
+          <a className="bouton-rond" href="#/" aria-label="Accueil">
+            <Icone nom="retour" />
+          </a>
+        )}
         <h1>{profils.length ? 'Qui joue ?' : 'Ta sauvegarde'}</h1>
         {profils.length > 0 && (
           <ul className="liste">

@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
 import { corriger, corrigerDrapeau, type Verdict } from '../reponses/corriger.ts'
+import { normaliser } from '../reponses/ecriture.ts'
 import { Drapeau } from '../ui/Drapeau.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { Intitule, type PropsQuestion, Suite } from './Intitule.tsx'
@@ -13,7 +14,8 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
   const { jeu, pays, cherche, indice } = enonce
   const [saisie, setSaisie] = useState('')
   const [aide, setAide] = useState<string>()
-  const [secondEssai, setSecondEssai] = useState(false)
+  /** Le premier essai, presque juste. Le valider encore, par un double toucher, ne compte pas comme le second. */
+  const [premier, setPremier] = useState<string>()
   const champ = useRef<HTMLInputElement>(null)
   const id = useId()
 
@@ -22,7 +24,7 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
     setRangAffiche(rang)
     setSaisie('')
     setAide(undefined)
-    setSecondEssai(false)
+    setPremier(undefined)
   }
   useEffect(() => {
     champ.current?.focus({ preventScroll: true })
@@ -34,9 +36,9 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
     const verdict = jeu === 'drapeau' ? corrigerDrapeau(saisie, pays.code) : corriger(saisie, { nature: cherche === 'capitale' ? 'capitale' : 'pays', code: pays.code })
     if (verdict.type === 'vide') return
     if (verdict.type === 'preciser') setAide(verdict.message)
-    else if (verdict.type === 'presque' && !secondEssai) {
-      setSecondEssai(true)
-      setAide('Tu y es presque ! Vérifie l’orthographe.')
+    else if (verdict.type === 'presque' && (premier === undefined || premier === normaliser(saisie))) {
+      setPremier(normaliser(saisie))
+      setAide(premier === undefined ? 'Tu y es presque ! Vérifie l’orthographe.' : 'C’est presque ça ! Change le mot, ou touche « Je ne sais pas ».')
     } else {
       setAide(undefined)
       surReponse(verdict)

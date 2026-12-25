@@ -29,9 +29,16 @@ const MOTIFS: { nom: string; motif: RegExp }[] = [
 
 export function normaliser(texte: string): string {
   return texte
+    .replace(/&(nbsp|#160|#xa0);/gi, ' ')
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
+}
+
+/** Reconnaît un mot de la liste. Un nom composé se reconnaît quel que soit ce qui sépare ses morceaux : retour à la ligne, point, rien… */
+const motifDe = (mot: string) => {
+  const morceaux = mot.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+  return new RegExp(`(?<![\\p{L}\\p{N}])${morceaux.join('[^\\p{L}\\p{N}]{0,12}')}(?![\\p{L}\\p{N}])`, 'u')
 }
 
 /** Un mot par ligne ; les lignes vides et celles qui commencent par # sont ignorées. */
@@ -47,12 +54,9 @@ export function chercher(ou: string, contenu: string, mots: string[]): Alerte[] 
   const alertes: Alerte[] = []
   for (const { nom, motif } of MOTIFS) if (motif.test(contenu)) alertes.push({ ou, quoi: nom })
   const texte = normaliser(`${ou}\n${contenu}`)
-  for (const mot of mots) {
-    const limite = mot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    if (new RegExp(`(?<![\\p{L}\\p{N}])${limite}(?![\\p{L}\\p{N}])`, 'u').test(texte)) {
-      // On ne répète pas le mot : ce message peut finir dans un journal public.
-      alertes.push({ ou, quoi: `mot privé n° ${mots.indexOf(mot) + 1} de la liste` })
-    }
+  for (const [i, mot] of mots.entries()) {
+    // On ne répète pas le mot : ce message peut finir dans un journal public.
+    if (motifDe(mot).test(texte)) alertes.push({ ou, quoi: `mot privé n° ${i + 1} de la liste` })
   }
   return alertes
 }

@@ -54,7 +54,7 @@ test('après une erreur, la carte montre le bon pays et celui qui a été choisi
   await expect(page.locator('.correction .carte')).toBeInViewport()
 })
 
-test('au doigt, la carte ne parle pas du clavier', async ({ page }) => {
+test('au doigt, le jeu ne parle pas du clavier', async ({ page }) => {
   await commencer(page)
   await lancer(page, 'Localisation', 'Monde')
   await poser(page, ['localisation:FR'])
@@ -62,6 +62,12 @@ test('au doigt, la carte ne parle pas du clavier', async ({ page }) => {
   const auDoigt = await page.evaluate(() => !matchMedia('(hover: hover) and (pointer: fine)').matches)
   await expect(page.locator(auDoigt ? '.au-doigt' : '.au-clavier')).toBeVisible()
   await expect(page.locator(auDoigt ? '.au-clavier' : '.au-doigt')).toBeHidden()
+
+  await page.goto('./#/')
+  await lancer(page, 'Drapeaux', 'Monde')
+  await poser(page, ['drapeau:FR'])
+  await page.locator('.champ').waitFor()
+  await expect(page.locator('.astuce')).toBeVisible({ visible: !auDoigt })
 })
 
 test('un double toucher zoome une fois, sans choisir de pays par accident', async ({ page }) => {

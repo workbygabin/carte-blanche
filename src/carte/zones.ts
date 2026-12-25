@@ -25,3 +25,5 @@ export const ZONES: Record<Zone, Cadrage> = {
 }
 
 export const ORDRE_DES_ZONES = Object.keys(ZONES) as Zone[]
+
+export const estZone = (x: string | undefined): x is Zone => x !== undefined && Object.hasOwn(ZONES, x)

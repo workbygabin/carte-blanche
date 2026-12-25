@@ -1,5 +1,5 @@
 import type { Question } from './composer.ts'
-import type { Forme, Partie, Resultat } from './journal.ts'
+import type { Forme, Partie, Reponse, Resultat } from './journal.ts'
 import { notionDe } from './suivi.ts'
 
 /** Une partie en train d'être jouée : ses réponses, et ses questions passées et prévues. */
@@ -32,8 +32,7 @@ export function repondre(seance: Seance, forme: Forme, resultat: Resultat, heure
     prevues.splice(ECART, 0, { ...question, role: 'retour' })
     questions.push(...prevues)
   }
-  return {
-    questions,
-    partie: { ...partie, reponses: [...partie.reponses, { cle: question.cle, forme, resultat, heure }] },
-  }
+  const rappel = question.role === 'rappel' || question.role === 'retour'
+  const reponse: Reponse = { cle: question.cle, forme, resultat, heure, ...(rappel ? { rappel } : {}) }
+  return { questions, partie: { ...partie, reponses: [...partie.reponses, reponse] } }
 }

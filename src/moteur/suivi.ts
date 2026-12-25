@@ -2,7 +2,7 @@
  * Ce que le joueur sait, calculé à partir de ses réponses.
  *
  * - Trois bonnes réponses, sur trois jours différents, mènent à « Connu ».
- * - Seule la première réponse du jour compte pour une notion.
+ * - Seule la première réponse du jour compte pour une notion. Un rappel ne compte jamais, même après minuit.
  * - Quatre choix proposés ne donnent que le premier cran.
  * - Une erreur retire un cran, sans jamais revenir à « Nouveau ».
  */

@@ -120,10 +120,22 @@ button {
 
 /* Les écrans s'adaptent à leur propre largeur, pas à celle de la fenêtre. */
 .ecran {
+  /* Téléphone couché : rien ne passe sous l'encoche. Les marges habituelles en couvrent déjà une partie. */
+  --encoche-gauche: max(0px, env(safe-area-inset-left) - var(--marge));
+  --encoche-droite: max(0px, env(safe-area-inset-right) - var(--marge));
+
   container: ecran / inline-size;
   position: relative;
   min-height: var(--hauteur);
+  padding-inline: var(--encoche-gauche) var(--encoche-droite);
   background: var(--fond);
+}
+
+/* Les grands aplats, eux, vont jusqu'au bord de l'écran. */
+.affiche {
+  box-shadow:
+    calc(-1 * var(--encoche-gauche)) 0 var(--principal),
+    var(--encoche-droite) 0 var(--principal);
 }
 
 /* Le message de index.html, invisible pendant un démarrage normal. */
