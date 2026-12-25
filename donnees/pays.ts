@@ -78,8 +78,10 @@ export function deArticle({ nom, article }: Pick<Pays, 'nom' | 'article'>): stri
   }
 }
 
+export const majuscule = (texte: string): string => texte.charAt(0).toUpperCase() + texte.slice(1)
+
 /** « Pretoria, Le Cap et Bloemfontein ». */
-export function nomsDesCapitales({ capitales }: Pick<Pays, 'capitales'>): string {
-  const noms = capitales.map((c) => c.nom)
-  return noms.length < 2 ? (noms[0] ?? '') : `${noms.slice(0, -1).join(', ')} et ${noms.at(-1)}`
-}
+export const enumerer = (noms: readonly string[]): string =>
+  noms.length < 2 ? (noms[0] ?? '') : `${noms.slice(0, -1).join(', ')} et ${noms.at(-1)}`
+
+export const nomsDesCapitales = ({ capitales }: Pick<Pays, 'capitales'>): string => enumerer(capitales.map((c) => c.nom))

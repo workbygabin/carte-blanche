@@ -34,7 +34,7 @@ describe('un toucher imprécis choisit toujours le bon pays', () => {
   ]
   for (const [nom, cadre, pointeur, ecarts] of cas) {
     for (const vue of ['monde', 'continent'] as const) {
-      it(`${nom}, depuis la carte du ${vue}, en 3 touchers au plus`, { timeout: 30_000 }, () => {
+      it(`${nom}, depuis la carte du ${vue}, en 3 touchers au plus`, () => {
         const rates: string[] = []
         for (const code of TOUS_LES_PAYS) {
           const zone: Zone = vue === 'monde' ? 'monde' : continentDe(code)!
@@ -111,6 +111,13 @@ describe('hors des pays demandés', () => {
     expect(toucher([45, 24])).toBe('Arabie saoudite : c’est dans la zone Asie.')
     // L'Algérie, elle, est bien demandée ici.
     expect(toucher([3, 28])).toBeUndefined()
+  })
+
+  it('nomme la région d’outre-mer touchée, plutôt que la France', () => {
+    const scene = sceneDeZone(fond, 'amerique-sud', ...ORDINATEUR)
+    const guyane: Point = [-53.2, 3.9]
+    const visee = viser(scene, VUE_ENTIERE, positionDe(scene, guyane), 'souris')
+    expect(visee.type === 'choisir' && horsJeu(visee.lieu, guyane)).toBe('La Guyane fait partie de la France, un pays de la zone Europe.')
   })
 
   it('le Sahara occidental est montré à part et n’est jamais une réponse', () => {

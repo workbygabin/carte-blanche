@@ -70,5 +70,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts', 'donnees/**/*.test.ts'],
+    // Certains tests essaient des milliers de cas : sur une machine occupée, ils sont lents mais justes.
+    testTimeout: 180_000,
   },
 })

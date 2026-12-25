@@ -22,7 +22,7 @@ export const JUMEAUX: readonly Jumeaux[] = [
   {
     codes: ['ID', 'MC'],
     indices: { ID: 'Ce pays est en Asie.', MC: 'Ce pays est en Europe.' },
-    difference: 'L’Indonésie et Monaco ont les mêmes couleurs : le drapeau de Monaco est plus haut, celui de l’Indonésie plus allongé.',
+    difference: 'L’Indonésie et Monaco ont les mêmes couleurs : le drapeau de Monaco est plus proche du carré, celui de l’Indonésie plus allongé.',
   },
   {
     codes: ['NL', 'LU'],
@@ -61,9 +61,16 @@ export const FAMILLES: readonly Famille[] = [
   { codes: ['ML', 'SN'], difference: 'Vert, jaune, rouge pour les deux : une étoile verte au milieu pour le Sénégal, rien pour le Mali.' },
   { codes: ['BO', 'GH'], difference: 'Rouge, jaune, vert pour les deux : une étoile noire pour le Ghana, un blason pour la Bolivie.' },
   { codes: ['IN', 'NE'], difference: 'Au milieu : une roue bleue pour l’Inde, un disque orange pour le Niger.' },
+  { codes: ['LT', 'MM'], difference: 'Jaune, vert, rouge pour les deux : une grande étoile blanche pour la Birmanie, rien pour la Lituanie.' },
+  { codes: ['SD', 'EG', 'IQ', 'YE'], difference: 'Rouge, blanc, noir pour les quatre : un triangle vert côté mât pour le Soudan, un aigle au milieu pour l’Égypte, une inscription verte pour l’Irak, rien pour le Yémen.' },
+  { codes: ['CR', 'KP'], difference: 'Bleu, blanc, rouge, blanc, bleu pour les deux : une étoile rouge dans un rond blanc pour la Corée du Nord, rien pour le Costa Rica.' },
   { codes: ['FM', 'SO'], difference: 'Quatre étoiles pour la Micronésie, une seule pour la Somalie.' },
   // Mêmes couleurs, autre ordre ou autre forme.
   { codes: ['IE', 'CI'], difference: 'Mêmes couleurs, ordre inversé : côté mât, c’est vert pour l’Irlande et orange pour la Côte d’Ivoire.' },
+  { codes: ['IE', 'IT', 'CI'], difference: 'De gauche à droite : vert, blanc, orange pour l’Irlande ; vert, blanc, rouge pour l’Italie ; orange, blanc, vert pour la Côte d’Ivoire.' },
+  { codes: ['BE', 'TD', 'RO'], difference: 'Côté mât, c’est noir pour la Belgique, bleu pour le Tchad et la Roumanie.' },
+  { codes: ['AT', 'PE'], difference: 'Rouge, blanc, rouge pour les deux : des bandes horizontales pour l’Autriche, verticales pour le Pérou.' },
+  { codes: ['ET', 'BO', 'GH'], difference: 'De haut en bas : vert, jaune, rouge avec un disque bleu pour l’Éthiopie ; rouge, jaune, vert avec un blason pour la Bolivie, avec une étoile noire pour le Ghana.' },
   { codes: ['ML', 'GN'], difference: 'Mêmes couleurs, ordre inversé : côté mât, c’est vert pour le Mali et rouge pour la Guinée.' },
   { codes: ['PL', 'ID', 'MC'], difference: 'Le blanc est en haut pour la Pologne, en bas pour l’Indonésie et Monaco.' },
   { codes: ['TH', 'CR'], difference: 'La large bande du milieu est bleue pour la Thaïlande, rouge pour le Costa Rica.' },
@@ -74,6 +81,9 @@ export const FAMILLES: readonly Famille[] = [
   { codes: ['GA', 'SL', 'UZ'], difference: 'De haut en bas : vert, jaune, bleu pour le Gabon ; vert, blanc, bleu pour la Sierra Leone ; bleu, blanc, vert avec un croissant pour l’Ouzbékistan.' },
   { codes: ['HT', 'LI'], difference: 'Un blason au milieu pour Haïti, une couronne dorée dans le coin pour le Liechtenstein.' },
   { codes: ['AR', 'GT', 'HN'], difference: 'Un soleil pour l’Argentine, des bandes verticales pour le Guatemala, cinq étoiles pour le Honduras.' },
+  { codes: ['AR', 'GT', 'HN', 'SV', 'NI'], difference: 'Bleu clair pour l’Argentine (avec un soleil) et le Guatemala (bandes verticales) ; bleu plus foncé pour le Honduras (cinq étoiles), le Salvador et le Nicaragua (un emblème rond).' },
+  { codes: ['RU', 'BG', 'NL', 'LU'], difference: 'De haut en bas : blanc, bleu, rouge pour la Russie ; blanc, vert, rouge pour la Bulgarie ; rouge, blanc, bleu pour les Pays-Bas et le Luxembourg.' },
+  { codes: ['RS', 'HR', 'SI', 'SK', 'RU'], difference: 'De haut en bas : rouge, bleu, blanc pour la Serbie ; rouge, blanc, bleu avec un damier pour la Croatie ; blanc, bleu, rouge pour la Slovénie, la Slovaquie et la Russie.' },
   // Familles.
   { codes: ['NO', 'IS', 'DK', 'SE', 'FI'], difference: 'Croix bleue bordée de blanc sur rouge pour la Norvège, rouge bordée de blanc sur bleu pour l’Islande, blanche sur rouge pour le Danemark, jaune sur bleu pour la Suède, bleue sur blanc pour la Finlande.' },
   { codes: ['SY', 'AE', 'KW', 'JO', 'PS', 'SD'], difference: 'Trois étoiles rouges pour la Syrie, une bande rouge côté mât pour les Émirats arabes unis, une forme noire pour le Koweït, un triangle vert pour le Soudan, un triangle rouge pour la Jordanie (avec une étoile) et la Palestine.' },

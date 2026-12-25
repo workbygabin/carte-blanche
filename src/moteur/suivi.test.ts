@@ -231,7 +231,7 @@ function reference(reponses: Reponse[]) {
 }
 
 describe('cent mille journaux au hasard', () => {
-  it('donnent le même résultat que la seconde écriture des règles, quel que soit l’appareil et l’ordre', { timeout: 120_000 }, () => {
+  it('donnent le même résultat que la seconde écriture des règles, quel que soit l’appareil et l’ordre', () => {
     const alea = hasard(20261224)
     const choix = <T,>(liste: readonly T[]) => liste[Math.floor(alea() * liste.length)]!
     const cles = ['drapeau:KE', 'capitale:KE:aller', 'capitale:KE:retour']
@@ -279,7 +279,7 @@ describe('cent mille journaux au hasard', () => {
     expect(connus).toBeGreaterThan(20_000)
   })
 
-  it('ne donnent jamais « Connu » sans trois jours différents ni deux réponses sans aide', { timeout: 60_000 }, () => {
+  it('ne donnent jamais « Connu » sans trois jours différents ni deux réponses sans aide', () => {
     const alea = hasard(7)
     for (let essai = 0; essai < 20_000; essai++) {
       const suivis: Suivis = new Map()

@@ -48,7 +48,7 @@ function Muette({ enonce: { pays }, zone, rang, pret, reussite, surReponse }: Pr
     setMessage(CONSIGNE)
   }
 
-  const refus = choisi && horsJeu(choisi.lieu)
+  const refus = choisi && horsJeu(choisi.lieu, choisi.position)
   const valider = () => {
     if (!pret) return
     if (reussite) return reussite.continuer()
@@ -68,7 +68,7 @@ function Muette({ enonce: { pays }, zone, rang, pret, reussite, surReponse }: Pr
         actif={pret && !reussite}
         surChoix={(lieu, position) => {
           setChoisi({ lieu, position })
-          setMessage(horsJeu(lieu) ?? 'Valide, ou choisis un autre pays.')
+          setMessage(horsJeu(lieu, position) ?? 'Valide, ou choisis un autre pays.')
         }}
         surZoom={() => {
           setChoisi(undefined)

@@ -42,7 +42,7 @@ export const CREDITS: readonly Credit[] = [
         nom: 'Wikimedia Commons',
         adresse: 'https://commons.wikimedia.org/wiki/Category:SVG_flags_by_country',
         licence: 'Domaine public',
-        precision: 'Onze drapeaux plus récents ou plus exacts.',
+        precision: 'Dix drapeaux plus récents ou plus exacts.',
       },
       {
         nom: 'Drapeau d’Oman, sur Wikimedia Commons',

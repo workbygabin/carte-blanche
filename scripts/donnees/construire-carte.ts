@@ -109,20 +109,20 @@ const pays: Feature<Surface, Pays>[] = [...parCode.values()].map((g) => ({
 }))
 const trouver = (a3: string) => pays.find((p) => p.properties.a3 === a3)!
 
-// 2. Golan : la partie dessinée en Israël passe à la Syrie, sans créer de recouvrement.
+// 2. Golan : la partie dessinée en Israël passe à la Syrie, sans créer de recouvrement. Le polygone de
+// Natural Earth s'arrête avant la zone tampon de l'ONU : la bande qui reste à l'est est syrienne aussi.
 const golan = zones.features.find((z) => (z.properties.NAME ?? z.properties.BRK_NAME)?.includes('Golan'))
 if (!golan) throw new Error('Polygone du Golan introuvable')
 const israel = trouver('ISR')
 const syrie = trouver('SYR')
-const partie = polygonClipping.intersection(surfaces(israel.geometry), surfaces(golan.geometry))
-israel.geometry = {
-  type: 'MultiPolygon',
-  coordinates: orienter(polygonClipping.difference(surfaces(israel.geometry), surfaces(golan.geometry))),
-} as unknown as MultiPolygon
-syrie.geometry = {
-  type: 'MultiPolygon',
-  coordinates: orienter(polygonClipping.union(surfaces(syrie.geometry), partie)),
-} as unknown as MultiPolygon
+const multiple = (coordonnees: Surfaces) => ({ type: 'MultiPolygon', coordinates: orienter(coordonnees) }) as unknown as MultiPolygon
+const [principal] = polygonClipping
+  .difference(surfaces(israel.geometry), surfaces(golan.geometry))
+  .sort((a, b) => aire(multiple([b])) - aire(multiple([a])))
+if (!principal) throw new Error('Israël introuvable')
+const partie = polygonClipping.difference(surfaces(israel.geometry), [principal])
+israel.geometry = multiple([principal])
+syrie.geometry = multiple(polygonClipping.union(surfaces(syrie.geometry), partie))
 
 const pointilles = lignes.features
   .filter((l) => POINTILLES.includes(l.properties.NOTE ?? l.properties.note ?? ''))

@@ -6,8 +6,8 @@
  */
 import { differenceEntre, jumeauDe } from '../../donnees/drapeaux-proches.ts'
 import { A_PRECISER, FAUX_AMIS } from '../../donnees/faux-amis.ts'
-import { PAYS, paysDeCode } from '../../donnees/pays.ts'
-import { ecart, ecartMinimal, type Ecriture, ecrire, tolerance } from './ecriture.ts'
+import { enumerer, PAYS, paysDeCode } from '../../donnees/pays.ts'
+import { DE, ecart, ecartMinimal, type Ecriture, ecrire, motsDe, tolerance } from './ecriture.ts'
 
 /** Ce qu'il faut écrire : le nom d'un pays, ou sa capitale. */
 export interface Cible {
@@ -50,6 +50,9 @@ const FORMES: readonly Forme[] = [
 
 const PRECISIONS = A_PRECISER.map((p) => ({ ...p, ...ecrire(p.nom) }))
 
+/** « République du Congo », « Fédération de Russie »… */
+const TITREES = FORMES.filter((f) => f.fin)
+
 /** Une saisie qui se prononce comme un nom désigne bien ce nom. */
 const MEME_NOM = 0.5
 
@@ -69,8 +72,39 @@ function laPlusProche(saisie: Ecriture, formes: readonly Forme[], limite = Infin
   return meilleure
 }
 
-export function corriger(texte: string, { nature, code }: Cible): Verdict {
-  const saisie = ecrire(texte)
+/** « Royaume de Belgique » → « Belgique », mais « République du Congo » est déjà un nom complet. */
+function sansTitre(saisie: Ecriture): Ecriture {
+  if (!saisie.fin) return saisie
+  const complet = laPlusProche(saisie, TITREES)
+  return complet.ecart <= tolerance(complet.forme) ? saisie : sansTitre(saisie.fin)
+}
+
+/** « Ville de Panama », « Mexico City » → « Panama », « Mexico ». */
+function sansVille(texte: string): Ecriture {
+  const mots = motsDe(texte)
+  const debut = mots[0] === 'ville' && DE.has(mots[1] ?? '') ? 2 : 0
+  const fin = ['ville', 'city'].includes(mots.at(-1) ?? '') ? -1 : mots.length
+  return ecrire(mots.slice(debut, fin).join(' '))
+}
+
+export function corriger(texte: string, cible: Cible): Verdict {
+  const verdict = corrigerNom(sansTitre(ecrire(texte)), cible)
+  if (verdict.type === 'juste') return verdict
+
+  // Pas juste telle quelle : la réponse peut se lire autrement.
+  if (cible.nature === 'capitale') {
+    const ville = corrigerNom(sansVille(texte), cible)
+    if (ville.type === 'juste') return ville
+  }
+  // « Sucre et La Paz », « Birmanie (Myanmar) » : chaque nom doit être juste.
+  const noms = texte.split(/\set\s|[,;/&+()]/i).map(ecrire).filter((nom) => nom.texte)
+  const justes = noms.length > 1 ? noms.map((nom) => corrigerNom(nom, cible)).filter((v) => v.type === 'juste') : []
+  if (justes.length > 0 && justes.length === noms.length)
+    return { type: 'juste', nom: enumerer([...new Set(justes.map((v) => v.nom))]), faute: justes.some((v) => v.faute) }
+  return verdict
+}
+
+function corrigerNom(saisie: Ecriture, { nature, code }: Cible): Verdict {
   if (!saisie.texte) return { type: 'vide' }
 
   const attendues = FORMES.filter((f) => f.nature === nature && f.code === code)
@@ -115,10 +149,12 @@ function autreNom(f: Forme, attendue: Proche, cible: Cible): Verdict {
     return { type: 'faux', ...(proche ? { message: FAUX_AMIS.find((a) => a.nom === f.nom)?.explication } : {}) }
   }
   if (f.code !== cible.code) return { type: 'faux', ...(f.nature === cible.nature ? { confusion: f.code } : {}) }
-  if (cible.nature === 'pays')
-    return { type: 'preciser', message: f.nature === 'capitale' ? 'C’est sa capitale. On cherche le nom du pays.' : 'C’est dans ce pays. On cherche le nom du pays.' }
+  const { capitales, neutres, refus } = paysDeCode(cible.code)
+  if (cible.nature === 'pays') {
+    const quoi = f.nature !== 'capitale' ? 'dans ce pays' : capitales.length > 1 ? 'une de ses capitales' : 'sa capitale'
+    return { type: 'preciser', message: `C’est ${quoi}. On cherche le nom du pays.` }
+  }
   if (f.nature === 'pays') return { type: 'preciser', message: 'C’est le nom du pays. On cherche sa capitale.' }
-  const { neutres, refus } = paysDeCode(cible.code)
   const neutre = neutres?.[f.nom]
   if (neutre) return { type: 'neutre', message: neutre }
   return { type: 'faux', message: refus?.[f.nom] ?? `${f.nom} se trouve bien dans ce pays, mais ce n’est pas la capitale.` }

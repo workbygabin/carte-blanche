@@ -1,7 +1,7 @@
 /** Ce qu'on dit après une réponse : jamais plus d'une phrase ou deux, et seulement si c'est sûr. */
 import { differenceEntre } from '../../donnees/drapeaux-proches.ts'
 import { regionDOutreMer } from '../../donnees/outre-mer.ts'
-import { avecArticle, nomsDesCapitales, paysDeCode } from '../../donnees/pays.ts'
+import { avecArticle, majuscule, nomsDesCapitales, paysDeCode } from '../../donnees/pays.ts'
 import type { Verdict } from '../reponses/corriger.ts'
 import type { Enonce } from './enonces.ts'
 
@@ -35,7 +35,7 @@ export function fiches({ cherche, pays }: Enonce, verdict: Verdict): Fiche[] {
     const p = paysDeCode(code)
     return cherche === 'capitale' && p.capitales.length
       ? { code, titre: nomsDesCapitales(p), detail: role ? `${p.nom}, ${role}` : p.nom }
-      : { code, titre: p.nom, detail: role ? role.charAt(0).toUpperCase() + role.slice(1) : 'Bonne réponse' }
+      : { code, titre: p.nom, detail: majuscule(role) || 'Bonne réponse' }
   }
   const confusion = 'confusion' in verdict ? verdict.confusion : undefined
   return [fiche(pays.code, ''), ...(confusion ? [fiche(confusion, 'ta réponse')] : [])]

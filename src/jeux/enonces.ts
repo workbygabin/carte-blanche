@@ -1,6 +1,6 @@
 /** Transforme une question du moteur en ce qu'on affiche : la phrase, les choix, la bonne réponse. */
 import { drapeauxProches, jumeauDe, JUMEAUX } from '../../donnees/drapeaux-proches.ts'
-import { avecArticle, type Capitale, deArticle, nomsDesCapitales, type Pays, paysDeCode } from '../../donnees/pays.ts'
+import { avecArticle, type Capitale, deArticle, majuscule, nomsDesCapitales, type Pays, paysDeCode } from '../../donnees/pays.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
 import { bienEcartes, deGaucheADroite } from '../carte/choix.ts'
 import type { Question } from '../moteur/composer.ts'
@@ -29,7 +29,6 @@ export interface Enonce {
   choix: readonly Choix[]
 }
 
-const majuscule = (texte: string) => texte.charAt(0).toUpperCase() + texte.slice(1)
 const nomComplet = ({ nom, article }: Capitale) => (article ? `${article} ${nom}` : nom)
 const demandees = ({ capitales }: Pays) => capitales.filter((c) => c.demandee !== false)
 

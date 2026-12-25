@@ -29,6 +29,8 @@ const POINTS_SENSIBLES: [string, number, number, string][] = [
   ['Laâyoune (Sahara occidental)', -13.1, 27.1, 'ESH'],
   ['Tifariti (Sahara occidental)', -10.57, 26.16, 'ESH'],
   ['Golan', 35.8, 33.0, 'SYR'],
+  ['Quneitra', 35.824, 33.126, 'SYR'],
+  ['Mont Hermon', 35.857, 33.416, 'SYR'],
   ['Hargeisa (Somaliland)', 44.06, 9.56, 'SOM'],
   ['Nord de Chypre', 33.4, 35.27, 'CYP'],
   ['Pristina (Kosovo)', 21.17, 42.66, 'XKX'],

@@ -2,7 +2,8 @@
 import { type GeoProjection, geoBounds, geoContains, geoPath } from 'd3-geo'
 import type { Polygon } from 'geojson'
 import { ANCRES } from '../../donnees/ancres.ts'
-import { PAYS } from '../../donnees/pays.ts'
+import { regionDOutreMer } from '../../donnees/outre-mer.ts'
+import { majuscule, PAYS } from '../../donnees/pays.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
 import { TERRITOIRES } from '../../donnees/territoires.ts'
 import a3 from './codes.ts'
@@ -126,9 +127,12 @@ export function sceneDeZone(fond: Fond, zone: Zone, largeur: number, hauteur: nu
   return scene
 }
 
-/** Pourquoi un lieu touché n'est pas une réponse possible. */
-export function horsJeu({ code, nom, interroge }: Lieu): string | undefined {
+/** Pourquoi un lieu touché n'est pas une réponse possible. `position` : longitude et latitude du toucher. */
+export function horsJeu({ code, nom, interroge }: Lieu, position?: Point): string | undefined {
   if (interroge) return undefined
   const continent = code && continentDe(code)
-  return continent ? `${nom} : c’est dans la zone ${ZONES[continent].nom}.` : `${nom} : jamais demandé dans ce jeu.`
+  if (!continent) return `${nom} : jamais demandé dans ce jeu.`
+  const zone = ZONES[continent].nom
+  const region = code === 'FR' && position && regionDOutreMer(position)
+  return region ? `${majuscule(region)} fait partie de la France, un pays de la zone ${zone}.` : `${nom} : c’est dans la zone ${zone}.`
 }
