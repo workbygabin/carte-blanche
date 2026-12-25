@@ -126,6 +126,22 @@ button {
   background: var(--fond);
 }
 
+/* Le message de index.html, invisible pendant un démarrage normal. */
+.demarrage {
+  max-width: 26em;
+  margin: 35vh auto 0;
+  padding: 0 var(--marge);
+  text-align: center;
+  text-wrap: balance;
+  animation: reveler 1ms 6s backwards;
+}
+
+@keyframes reveler {
+  from {
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

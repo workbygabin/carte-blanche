@@ -10,5 +10,5 @@ const REGIONS: { nom: string; lieu: [number, number] }[] = [
 /** Le nom de la région d'outre-mer qui se trouve à cet endroit de la France, s'il y en a une. */
 export function regionDOutreMer([lon, lat]: readonly [number, number]): string | undefined {
   const ecart = ([x, y]: [number, number]) => Math.hypot(x - lon, y - lat)
-  return REGIONS.toSorted((a, b) => ecart(a.lieu) - ecart(b.lieu)).find(({ lieu }) => ecart(lieu) < 4)?.nom
+  return [...REGIONS].sort((a, b) => ecart(a.lieu) - ecart(b.lieu)).find(({ lieu }) => ecart(lieu) < 4)?.nom
 }

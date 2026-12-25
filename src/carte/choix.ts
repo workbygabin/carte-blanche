@@ -70,5 +70,5 @@ export function bienEcartes(codes: readonly string[]): boolean {
 /** Range les pays de gauche à droite : les lettres se lisent dans l'ordre. */
 export function deGaucheADroite(codes: readonly string[]): string[] {
   const projection = projectionDesChoix(codes, ...CADRE_MINIMAL)
-  return codes.toSorted((a, b) => projection(lieuDe(a))![0] - projection(lieuDe(b))![0])
+  return [...codes].sort((a, b) => projection(lieuDe(a))![0] - projection(lieuDe(b))![0])
 }
