@@ -20,6 +20,7 @@
     "images": "node scripts/readme/images.ts",
     "version:publier": "node scripts/versions/publier.ts",
     "test:e2e": "playwright test",
+    "test:comptes": "vite build --mode emulateur --outDir dist-emulateur && firebase emulators:exec --project carte-blanche-workbygabin \"vitest run --config vitest.regles.config.ts && playwright test --config playwright.comptes.config.ts\"",
     "controle": "node scripts/controle-prive.ts --tout",
     "controle:installer": "git config core.hooksPath .githooks"
   },
@@ -29,6 +30,7 @@
     "d3-selection": "3.0.1",
     "d3-transition": "3.0.2",
     "d3-zoom": "3.0.1",
+    "firebase": "13.5.1",
     "idb": "8.0.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -36,6 +38,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@firebase/rules-unit-testing": "6.0.0",
     "@playwright/test": "1.66.1",
     "@types/d3-geo": "3.1.1",
     "@types/d3-selection": "3.0.14",
@@ -52,6 +55,7 @@
     "@types/topojson-specification": "1.0.5",
     "@vitejs/plugin-react": "6.4.0",
     "fake-indexeddb": "6.2.9",
+    "firebase-tools": "16.0.1",
     "polygon-clipping": "0.15.7",
     "polylabel": "2.1.0",
     "svgo": "4.1.0",

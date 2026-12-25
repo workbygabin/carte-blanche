@@ -31,6 +31,9 @@ const MOTIFS: { nom: string; motif: RegExp }[] = [
   { nom: 'nom d’appareil', motif: /\b(MacBook|iPhone|iPad|iMac)[- ](Pro[- ]|Air[- ])?(de |de-|d’|d')[A-Z]/ },
 ]
 
+/** La clé Web de Firebase désigne le projet sans donner aucun droit : elle est publique par nature. Celle-ci, et aucune autre. */
+const CLE_PUBLIQUE = ['AIza', 'SyDCxS22wwFD6-U09Bi5ShSISph2NwpfL0Q'].join('')
+
 export function normaliser(texte: string): string {
   return texte
     .replace(/&(nbsp|#160|#xa0);/gi, ' ')
@@ -56,7 +59,7 @@ export function lireMots(contenu: string): string[] {
 
 export function chercher(ou: string, contenu: string, mots: string[]): Alerte[] {
   const alertes: Alerte[] = []
-  for (const { nom, motif } of MOTIFS) if (motif.test(contenu)) alertes.push({ ou, quoi: nom })
+  for (const { nom, motif } of MOTIFS) if (motif.test(contenu.replaceAll(CLE_PUBLIQUE, ''))) alertes.push({ ou, quoi: nom })
   const texte = normaliser(`${ou}\n${contenu}`)
   for (const [i, mot] of mots.entries()) {
     // On ne répète pas le mot : ce message peut finir dans un journal public.

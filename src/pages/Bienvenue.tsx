@@ -41,7 +41,7 @@ function Presentation() {
           <strong>Localisation</strong> : où se trouve ce pays sur la carte du monde ?
         </li>
       </ul>
-      <p>Chaque partie est un quiz de quelques minutes, sur le monde entier ou un seul continent. Sans compte et sans publicité.</p>
+      <p>Chaque partie est un quiz de quelques minutes, sur le monde entier ou un seul continent. Sans publicité, et on peut jouer sans compte.</p>
     </section>
   )
 }
@@ -62,6 +62,7 @@ export function Bienvenue() {
           {dansSafariMobile() && <Installer />}
           <Presentation />
           <p className="liens">
+            <a href="#/compte/connexion">J’ai déjà un compte</a>
             <a href="#/joueurs">J’ai déjà une sauvegarde</a>
             <a href={SITE.transfert}>J’ai joué à l’ancienne adresse</a>
             <a href="#/credits">Crédits et mentions légales</a>

@@ -3,14 +3,19 @@ import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import { SITE } from './src/config/site.ts'
 
-/** N'autorise que les fichiers du site : aucun appel extérieur pendant le jeu. */
+/** N'autorise que les fichiers du site, et Firebase pour les comptes. */
 const POLITIQUE_DE_CONTENU = [
   "default-src 'self'",
+  // Les comptes. Sans compte, le jeu n'appelle aucune de ces adresses.
+  "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com",
   "img-src 'self' data: blob:",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
 ].join('; ')
+
+/** Les essais des comptes passent par un faux Firebase, sur la machine. */
+const EMULATEUR = ' http://127.0.0.1:9099 http://127.0.0.1:8080'
 
 /** Ce que le téléphone lit quand on ajoute le site à l'écran d'accueil : il s'ouvre alors comme une application. */
 const MANIFESTE = JSON.stringify({
@@ -33,10 +38,12 @@ const MANIFESTE = JSON.stringify({
 /** Écrit l'identité du site dans index.html et dans le manifeste, pour qu'elle ne soit définie qu'une fois. */
 function identiteDuSite(): Plugin {
   let construction = false
+  let emulateur = false
   return {
     name: 'identite-du-site',
     configResolved(config) {
       construction = config.command === 'build'
+      emulateur = config.mode === 'emulateur'
     },
     configureServer(serveur) {
       serveur.middlewares.use('/site.webmanifest', (_, reponse) => {
@@ -49,7 +56,7 @@ function identiteDuSite(): Plugin {
     },
     transformIndexHtml(html) {
       const politique = construction
-        ? `<meta http-equiv="Content-Security-Policy" content="${POLITIQUE_DE_CONTENU}" />`
+        ? `<meta http-equiv="Content-Security-Policy" content="${emulateur ? POLITIQUE_DE_CONTENU.replace(' https://identity', `${EMULATEUR} https://identity`) : POLITIQUE_DE_CONTENU}" />`
         : ''
       return html
         .replaceAll('%NOM_DU_SITE%', SITE.nom)

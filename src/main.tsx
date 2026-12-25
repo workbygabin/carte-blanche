@@ -6,6 +6,8 @@ import './styles/composants.css'
 import './styles/pages.css'
 import './styles/jeu.css'
 import { App } from './App.tsx'
+import { creerCompte } from './compte/compte.ts'
+import { FournirCompte } from './compte/contexte.tsx'
 import { FournirEtat } from './etat.tsx'
 import { Secours } from './Secours.tsx'
 import { ouvrirStockage } from './stockage/stockage.ts'
@@ -14,11 +16,15 @@ const racine = document.getElementById('racine')
 if (!racine) throw new Error('Élément #racine introuvable dans index.html')
 
 const stockage = await ouvrirStockage()
+const compte = creerCompte(stockage, () => import('./compte/nuage.ts'))
+void compte.demarrer()
 createRoot(racine).render(
   <StrictMode>
     <Secours stockage={stockage}>
       <FournirEtat stockage={stockage}>
-        <App />
+        <FournirCompte compte={compte}>
+          <App />
+        </FournirCompte>
       </FournirEtat>
     </Secours>
   </StrictMode>,

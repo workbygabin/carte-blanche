@@ -1,11 +1,11 @@
 import { type ChangeEvent, useEffect, useRef, useState } from 'react'
 import { aller } from '../adresse.ts'
+import { useCompte } from '../compte/contexte.tsx'
 import { SITE } from '../config/site.ts'
 import { useSite } from '../etat.tsx'
 import type { Import } from '../stockage/stockage.ts'
 import { lireTransfert } from '../stockage/transfert.ts'
 import { Icone } from '../ui/Icone.tsx'
-import { FormulaireJoueur } from './FormulaireJoueur.tsx'
 
 const parties = (n: number) => `${n} partie${n > 1 ? 's' : ''}`
 
@@ -80,8 +80,7 @@ function Sauvegarde({ transfert }: { transfert?: string | undefined }) {
     <section>
       <h2>Sauvegarde</h2>
       <p>
-        La progression reste sur cet appareil. Garde une copie pour ne rien perdre, ou pour la retrouver sur un autre appareil : rien
-        ne sera écrasé.
+        Une copie est un fichier à garder, pour ne rien perdre ou pour retrouver ta progression ailleurs, même sans compte. L’ouvrir n’écrase rien.
       </p>
       <div className="boutons">
         <button type="button" className="bouton bouton--contour" disabled={!etat.profils.length} onClick={() => void donner(stockage.exporter())}>
@@ -124,6 +123,8 @@ function Sauvegarde({ transfert }: { transfert?: string | undefined }) {
 export function Joueurs({ transfert }: { transfert?: string }) {
   const { stockage, etat } = useSite()
   const { profils, joueur } = etat
+  const { statut } = useCompte().etat
+  const connecte = statut === 'connecte' || statut === 'ouverture'
   return (
     <div className="ecran">
       <main className="page joueurs">
@@ -132,8 +133,8 @@ export function Joueurs({ transfert }: { transfert?: string }) {
             <Icone nom="retour" />
           </a>
         )}
-        <h1>{profils.length ? 'Qui joue ?' : 'Ta sauvegarde'}</h1>
-        {profils.length > 0 && (
+        <h1>{!profils.length ? 'Ta sauvegarde' : joueur && profils.length === 1 ? joueur.pseudo : 'Qui joue ?'}</h1>
+        {(profils.length > 1 || (profils.length > 0 && !joueur)) && (
           <ul className="liste">
             {profils.map(({ id, pseudo }) => (
               <li key={id}>
@@ -158,7 +159,17 @@ export function Joueurs({ transfert }: { transfert?: string }) {
             ))}
           </ul>
         )}
-        {profils.length > 0 && <FormulaireJoueur question="Ajouter un joueur" bouton="Ajouter" surFait={() => aller('')} />}
+        {joueur && (
+          <section>
+            <h2>Compte</h2>
+            <p>{connecte ? 'Ta progression te suit sur tous tes appareils.' : 'Avec un compte, ta progression te suit sur tous tes appareils, et tu peux ajouter des amis.'}</p>
+            <div className="boutons">
+              <a className="bouton bouton--contour" href="#/compte">
+                {connecte ? 'Voir mon compte' : 'Créer un compte ou me connecter'}
+              </a>
+            </div>
+          </section>
+        )}
         <Sauvegarde transfert={transfert} />
       </main>
     </div>

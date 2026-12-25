@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test'
+import { versFichier } from '../../src/stockage/fichier.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
-import { commencer, continuer, finir, lancer, lireQuestion, lireSauvegarde, poser, repondre, reprendre } from './joueur.ts'
+import { commencer, continuer, finir, lancer, lireQuestion, lireSauvegarde, ouvrirCopie, poser, repondre, reprendre } from './joueur.ts'
 import { surveillerErreurs } from './outils.ts'
 
 const jouer = (page: Page) => page.getByRole('button', { name: /^Jouer/ }).click()
@@ -187,6 +188,8 @@ test('un double toucher sur le dernier « Continuer » laisse voir le bilan', as
 test('un double toucher sur un joueur ne lance pas de partie', async ({ page }) => {
   await commencer(page)
   await page.goto('./#/joueurs')
+  await ouvrirCopie(page, versFichier({ profils: [{ id: 'max', pseudo: 'Max', cree: 1, v: 1 }], parties: [] }))
+  await page.getByRole('button', { name: 'Ajouter', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Qui joue ?' })).toBeVisible()
   await toucherDeuxFois(page, '.liste button', '.accueil .appel .bouton')
   await expect(page.getByRole('button', { name: /^Jouer/ })).toBeEnabled()

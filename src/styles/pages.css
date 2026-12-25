@@ -1079,3 +1079,138 @@
     border-color: var(--principal);
   }
 }
+
+/* ===== Compte et amis ===== */
+.page > p a,
+.formulaire a {
+  color: var(--principal-fonce);
+  font-weight: 700;
+}
+
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.onglets button {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--trait);
+  border-radius: 14px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+
+.onglets button[aria-pressed='true'] {
+  border-color: var(--principal);
+  background: var(--principal-pale);
+}
+
+.formulaire {
+  display: grid;
+  gap: 16px;
+}
+
+.formulaire .case {
+  display: grid;
+  gap: 6px;
+}
+
+.formulaire .case label,
+.formulaire legend {
+  padding: 0;
+  font-weight: 800;
+}
+
+.formulaire small {
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+}
+
+.formulaire fieldset {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.formulaire label:has(input[type='radio'], input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.formulaire input[type='radio'],
+.formulaire input[type='checkbox'] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--principal);
+}
+
+.accord {
+  padding: 14px 16px;
+  border-radius: var(--rayon);
+  background: var(--principal-pale);
+}
+
+.fiches {
+  display: grid;
+  gap: 16px;
+}
+
+.ami {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 16px;
+  border: 2px solid var(--trait);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.page .ami h2 {
+  margin: 0;
+}
+
+.ami .actif {
+  color: var(--juste-fonce);
+  font-weight: 800;
+}
+
+.ami .lignes {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.champ.adresse {
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+.vers-amis {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin: 16px var(--marge) 0;
+  padding: 8px 16px;
+  border: 2px solid var(--trait);
+  border-radius: 18px;
+  background: var(--surface);
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vers-amis .icone {
+  flex: none;
+  color: var(--principal);
+}

@@ -3,6 +3,7 @@ import { VERSIONS } from '../../donnees/versions.ts'
 import { aller } from '../adresse.ts'
 import { CarteMuette, Silhouette } from '../carte/CarteMuette.tsx'
 import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
+import { useCompte } from '../compte/contexte.tsx'
 import { useLancer, useSite } from '../etat.tsx'
 import { nomDe, partieARelancer, paysEnAttente, selectionDe } from '../jeux/avancee.ts'
 import { JEUX, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
@@ -24,6 +25,7 @@ function annoncer(suivis: Suivis, jour: number): string {
 export function Accueil() {
   const { etat, suivis, jour } = useSite()
   const { choisir, jouer } = useLancer()
+  const { etat: compte } = useCompte()
   const { joueur, parties, seance, enregistre } = etat
   const suite = partieARelancer(parties, suivis, jour)
   const [jeu, setJeu] = useState(suite.jeu)
@@ -77,6 +79,11 @@ export function Accueil() {
             Ta progression ne s’enregistre pas sur cet appareil. Recharge la page. Si ça continue, quitte la navigation privée.
           </p>
         )}
+
+        <a className="vers-amis" href="#/amis">
+          <Icone nom="amis" />
+          {compte.statut === 'connecte' ? 'Voir où en sont mes amis' : 'Jouer avec des amis'}
+        </a>
 
         <section className="choix" aria-labelledby="titre-choix">
           <h2 id="titre-choix">Choisis ta partie</h2>

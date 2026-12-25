@@ -19,5 +19,5 @@
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "scripts", "tests", "donnees", "src/**/*.test.ts", "src/**/*.test.tsx"]
+  "include": ["vite.config.ts", "playwright.config.ts", "playwright.comptes.config.ts", "vitest.regles.config.ts", "firebase", "scripts", "tests", "donnees", "src/**/*.test.ts", "src/**/*.test.tsx"]
 }

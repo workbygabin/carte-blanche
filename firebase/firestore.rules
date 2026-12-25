@@ -1,0 +1,79 @@
+rules_version = '2';
+
+// Qui peut lire et écrire quoi. Ces règles tournent chez Google : même un site modifié ne peut pas les contourner.
+service cloud.firestore {
+  match /databases/{base}/documents {
+    function moi() { return request.auth.uid; }
+    function connecte() { return request.auth != null; }
+    function chemin(collection, id) { return /databases/$(base)/documents/$(collection)/$(id); }
+    // Une amitié a un seul nom, quel que soit l'ordre des deux amis.
+    function paire(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    function pseudoValide(p) { return p is string && p.size() >= 1 && p.size() <= 40; }
+
+    // Le compte : son propriétaire seulement.
+    match /joueurs/{uid} {
+      allow read, delete: if connecte() && moi() == uid;
+      allow create, update: if connecte() && moi() == uid
+        && request.resource.data.keys().hasOnly(['pseudo', 'accordParent'])
+        && pseudoValide(request.resource.data.pseudo)
+        && request.resource.data.accordParent is bool;
+
+      // Le détail des parties n'est jamais montré aux amis.
+      match /parties/{id} {
+        allow read, delete: if connecte() && moi() == uid;
+        allow create, update: if connecte() && moi() == uid
+          && id.size() <= 64
+          && request.resource.data.keys().hasOnly(['partie', 'recu'])
+          && request.resource.data.partie is string
+          && request.resource.data.partie.size() <= 20000
+          && request.resource.data.recu == request.time;
+      }
+    }
+
+    // Ce que voient les amis.
+    match /resumes/{uid} {
+      function pourcent(c, zone) { return c[zone] is int && c[zone] >= 0 && c[zone] <= 100; }
+      function valide(d) {
+        return d.keys().hasOnly(['pseudo', 'connus', 'continents', 'jour', 'parties'])
+          && pseudoValide(d.pseudo)
+          && d.connus is int && d.connus >= 0 && d.connus <= 250
+          && d.jour is int
+          && d.parties is int && d.parties >= 0 && d.parties <= 1000
+          && d.continents.keys().hasOnly(['afrique', 'amerique-nord', 'amerique-sud', 'asie', 'europe', 'oceanie'])
+          && pourcent(d.continents, 'afrique') && pourcent(d.continents, 'amerique-nord')
+          && pourcent(d.continents, 'amerique-sud') && pourcent(d.continents, 'asie')
+          && pourcent(d.continents, 'europe') && pourcent(d.continents, 'oceanie');
+      }
+      allow get: if connecte() && (moi() == uid || exists(chemin('amities', paire(moi(), uid))));
+      allow create, update: if connecte() && moi() == uid && valide(request.resource.data);
+      allow delete: if connecte() && moi() == uid;
+    }
+
+    // Un lien d'invitation. Son code est impossible à deviner, et la liste n'est lisible que par son auteur.
+    match /invitations/{code} {
+      allow get: if connecte();
+      allow list: if connecte() && resource.data.de == moi();
+      allow create: if connecte()
+        && code.size() >= 20 && code.size() <= 40
+        && request.resource.data.keys().hasOnly(['de', 'pseudo', 'expire'])
+        && request.resource.data.de == moi()
+        && pseudoValide(request.resource.data.pseudo)
+        && request.resource.data.expire > request.time
+        && request.resource.data.expire < request.time + duration.value(8, 'd');
+      allow delete: if connecte() && resource.data.de == moi();
+    }
+
+    // On ne devient ami qu'avec l'invitation, encore valable, de l'autre.
+    match /amities/{id} {
+      allow read, delete: if connecte() && moi() in resource.data.membres;
+      allow create: if connecte()
+        && request.resource.data.keys().hasOnly(['membres', 'invitation'])
+        && request.resource.data.membres.size() == 2
+        && request.resource.data.membres[0] == moi()
+        && request.resource.data.membres[1] != moi()
+        && id == paire(request.resource.data.membres[0], request.resource.data.membres[1])
+        && get(chemin('invitations', request.resource.data.invitation)).data.de == request.resource.data.membres[1]
+        && get(chemin('invitations', request.resource.data.invitation)).data.expire > request.time;
+    }
+  }
+}

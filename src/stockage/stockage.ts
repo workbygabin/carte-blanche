@@ -180,6 +180,30 @@ export async function ouvrirStockage({ support = supportIndexedDB(), maintenant 
       ])
     },
 
+    /** Un joueur de plus, pour un compte ouvert sur un appareil déjà utilisé. Le pseudo peut exister déjà. */
+    ajouterJoueur(saisie: string): string {
+      const profil: Profil = { id: nouvelId(), pseudo: nettoyerPseudo(saisie) ?? 'Joueur', cree: maintenant(), v: 1 }
+      modifier([
+        { table: 'profils', cle: profil.id, valeur: profil },
+        { table: 'reglages', cle: 'joueur', valeur: profil.id },
+      ])
+      return profil.id
+    },
+
+    renommerJoueur(id: string, saisie: string) {
+      const profil = contenu.profils.get(id)
+      const pseudo = nettoyerPseudo(saisie)
+      if (profil && pseudo && pseudo !== profil.pseudo) modifier([{ table: 'profils', cle: id, valeur: { ...profil, pseudo } }])
+    },
+
+    partiesDe: (joueur: string): Partie[] => [...contenu.parties.values()].filter((p) => p.joueur === joueur),
+
+    lireReglage: (cle: string): string | undefined => contenu.reglages.get(cle),
+    /** Sans valeur, le réglage est supprimé. */
+    ecrireReglage(cle: string, valeur: string | undefined) {
+      modifier([valeur === undefined ? { table: 'reglages', cle } : { table: 'reglages', cle, valeur }])
+    },
+
     choisirJoueur(id: string) {
       modifier([{ table: 'reglages', cle: 'joueur', valeur: id }])
     },

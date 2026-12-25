@@ -43,7 +43,7 @@ export function FormulaireJoueur({ question, bouton, surFait }: Props) {
         {bouton}
       </button>
       <p id={`${id}-aide`} className={erreur ? 'aide aide--alerte' : 'aide'} role="status">
-        {erreur ?? 'Pas besoin de ton vrai nom. Tout reste sur cet appareil.'}
+        {erreur ?? 'Pas besoin de ton vrai nom, ni de compte.'}
       </p>
     </form>
   )

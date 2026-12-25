@@ -64,11 +64,9 @@ test('chaque joueur d’un appareil garde sa propre progression', async ({ page 
   await repondre(page)
   const { pays } = await lireQuestion(page)
   await page.goto('./#/joueurs')
-  await page.getByLabel('Ajouter un joueur').fill('zoe')
+  await ouvrir(page, versFichier({ profils: [{ id: 'max', pseudo: 'Max', cree: Date.now(), v: 1 }], parties: [] }))
   await page.getByRole('button', { name: 'Ajouter', exact: true }).click()
-  await expect(page.getByText('Ce pseudo existe déjà sur cet appareil.')).toBeVisible()
-  await page.getByLabel('Ajouter un joueur').fill('Max')
-  await page.getByRole('button', { name: 'Ajouter', exact: true }).click()
+  await page.getByRole('button', { name: 'Max' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('195 pays à découvrir')
 
   await page.goto('./#/joueurs')
