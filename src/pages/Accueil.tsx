@@ -6,12 +6,16 @@ import { CarteConquise } from '../carte/CarteConquise.tsx'
 import { Silhouette } from '../carte/Silhouette.tsx'
 import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
 import { useCompte } from '../compte/contexte.tsx'
-import { useLancer, useSite } from '../etat.tsx'
+import { useLancer, usePalmares, useSite } from '../etat.tsx'
 import { nomDe, partieARelancer, paysEnAttente, selectionDe } from '../jeux/avancee.ts'
+import { niveauxDe } from '../jeux/badges.ts'
 import { compterEtapes, conquetes } from '../jeux/conquete.ts'
+import { defiDuJour, QUESTIONS_DU_DEFI, scoreDe } from '../jeux/defi.ts'
 import { JEUX, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
+import { XP_DU_DEFI } from '../jeux/palmares.ts'
 import { bilan } from '../moteur/bilan.ts'
 import type { Suivis } from '../moteur/suivi.ts'
+import { lireFaits } from '../stockage/faits.ts'
 import { Icone } from '../ui/Icone.tsx'
 import { Logo } from '../ui/Logo.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
@@ -23,6 +27,51 @@ function annoncer(suivis: Suivis, jour: number): string {
   const notions = toutesLesNotions()
   if (!suivis.size) return `${notionsDe('drapeau').length} pays à découvrir`
   return bilan(notions, suivis, jour).aGagner ? 'De nouveaux pays t’attendent' : 'Tout est fait pour aujourd’hui !'
+}
+
+/** Dix questions, les mêmes pour tout le monde. */
+function Defi({ pret }: { pret: boolean }) {
+  const { etat, jour } = useSite()
+  const { defier } = useLancer()
+  const defi = defiDuJour(etat.parties, jour)
+  return (
+    <button type="button" className="defi" disabled={!pret} onClick={defier}>
+      <Icone nom={defi?.close ? 'valide' : 'defi'} />
+      <span>
+        <strong>Défi du jour</strong>
+        {defi?.close
+          ? `${scoreDe(defi)} sur ${QUESTIONS_DU_DEFI}. Le prochain arrive demain.`
+          : defi
+            ? `Reprends à la question ${defi.reponses.length + 1} sur ${QUESTIONS_DU_DEFI}`
+            : `${QUESTIONS_DU_DEFI} questions, les mêmes pour tout le monde`}
+      </span>
+      {!defi?.close && <em>+{XP_DU_DEFI}&nbsp;XP</em>}
+    </button>
+  )
+}
+
+/** Série, XP et badges, d'un coup d'œil. */
+function Elan() {
+  const { stockage, etat } = useSite()
+  const palmares = usePalmares()
+  const badges = niveauxDe(palmares, lireFaits(stockage, etat.joueur?.id)).size
+  const { actuelle } = palmares.serie
+  return (
+    <a className="elan" href="#/badges">
+      <span>
+        <Icone nom="flamme" />
+        <strong>{actuelle}</strong> jour{actuelle > 1 ? 's' : ''}
+      </span>
+      <span>
+        <Icone nom="eclair" />
+        <strong>{palmares.xp}</strong> XP
+      </span>
+      <span>
+        <Icone nom="medaille" />
+        <strong>{badges}</strong> badge{badges > 1 ? 's' : ''}
+      </span>
+    </a>
+  )
 }
 
 export function Accueil() {
@@ -60,7 +109,7 @@ export function Accueil() {
                 <span>
                   Reprendre
                   <small>
-                    {enCours ? nomDe(enCours) : 'Entraînement'}, question {seance.partie.reponses.length + 1} sur {seance.questions.length}
+                    {enCours ? nomDe(enCours) : seance.partie.type === 'defi' ? 'Défi du jour' : 'Entraînement'}, question {seance.partie.reponses.length + 1} sur {seance.questions.length}
                   </small>
                 </span>
               </button>
@@ -85,10 +134,14 @@ export function Accueil() {
           </p>
         )}
 
-        <a className="vers-amis" href="#/amis">
-          <Icone nom="amis" />
-          {compte.statut === 'connecte' ? 'Voir où en sont mes amis' : 'Jouer avec des amis'}
-        </a>
+        <div className="motivation">
+          <Defi pret={pret} />
+          <Elan />
+          <a className="vers-amis" href="#/amis">
+            <Icone nom="amis" />
+            {compte.statut === 'connecte' ? 'Le classement entre amis' : 'Jouer avec des amis'}
+          </a>
+        </div>
 
         <section className="choix" aria-labelledby="titre-choix">
           <h2 id="titre-choix">Choisis ta partie</h2>

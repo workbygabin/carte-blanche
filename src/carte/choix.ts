@@ -34,8 +34,11 @@ function milieu(lieux: Point[]): Point {
   return [Math.atan2(y, x) / rad, Math.atan2(z, Math.hypot(x, y)) / rad]
 }
 
-/** Cadre la carte sur ces pays, avec la place de leurs repères. */
-export function projectionDesChoix(codes: readonly string[], largeur: number, hauteur: number): GeoProjection {
+/**
+ * Cadre la carte sur ces pays, avec la place de leurs repères.
+ * `debord` : ce qui est dessiné au-delà du cadre, en nombre de cadres, pour pouvoir dézoomer.
+ */
+export function projectionDesChoix(codes: readonly string[], largeur: number, hauteur: number, debord = 0): GeoProjection {
   const lieux = codes.map(lieuDe)
   const [lon, lat] = milieu(lieux)
   const projection = geoAzimuthalEqualArea().rotate([-lon, -lat]).scale(1).translate([0, 0])
@@ -53,18 +56,47 @@ export function projectionDesChoix(codes: readonly string[], largeur: number, ha
     .scale(echelle)
     .translate([largeur / 2 - (echelle * (x0 + x1)) / 2, (hauteur + haut - bas) / 2 - (echelle * (y0 + y1)) / 2])
     .clipExtent([
-      [-3, -3],
-      [largeur + 3, hauteur + 3],
+      [-3 - debord * largeur, -3 - debord * hauteur],
+      [largeur * (1 + debord) + 3, hauteur * (1 + debord) + 3],
     ])
+}
+
+/** Dézoomé à fond, on voit à peu près un continent : assez pour se repérer, sans se perdre dans le monde entier. */
+const TERRAIN_MAXIMAL = 9000
+/** Si les quatre pays sont déjà loin les uns des autres, on peut encore reculer d'autant. */
+const RECUL_MINIMAL = 1.4
+/** Au départ, la carte recule jusque-là si les repères ne se gênent pas : on reconnaît mieux un bout de continent. */
+const TERRAIN_DE_DEPART = 4500
+const RAPPORT_MAX = 8
+
+export interface Zooms {
+  min: number
+  max: number
+  /** Le zoom de la question qui s'affiche. À 1, les quatre pays remplissent le cadre. */
+  depart: number
+}
+
+/** Points des repères, une fois la carte zoomée autour du milieu du cadre. */
+const zoomes = (points: readonly Point[], k: number, largeur: number, hauteur: number): Point[] =>
+  points.map(([x, y]) => [largeur / 2 + (x - largeur / 2) * k, hauteur / 2 + (y - hauteur / 2) * k])
+
+/** Vrai si aucun repère n'en recouvre un autre. */
+export const separes = (points: readonly Point[]): boolean =>
+  points.every(([ax, ay], i) => points.slice(i + 1).every(([bx, by]) => Math.abs(ax - bx) >= REPERE.largeur + VIDE || Math.abs(ay - by) >= REPERE.hauteur + VIDE))
+
+/** Jusqu'où la carte des quatre repères peut zoomer et dézoomer. `km` : kilomètres par pixel de la projection. */
+export function zoomsDesChoix(points: readonly Point[], km: number, largeur: number, hauteur: number): Zooms {
+  const terrain = km * Math.min(largeur, hauteur)
+  const min = terrain / Math.max(TERRAIN_MAXIMAL, RECUL_MINIMAL * terrain)
+  let depart = 1
+  while (depart * 0.95 > min && terrain / (depart * 0.95) <= TERRAIN_DE_DEPART && separes(zoomes(points, depart * 0.95, largeur, hauteur))) depart *= 0.95
+  return { min, max: RAPPORT_MAX, depart }
 }
 
 /** Vrai si chaque repère se touche sans gêner les autres, même sur le plus petit écran. */
 export function bienEcartes(codes: readonly string[]): boolean {
   const projection = projectionDesChoix(codes, ...CADRE_MINIMAL)
-  const points = codes.map((c) => projection(lieuDe(c))!)
-  const separes = ([ax, ay]: Point, [bx, by]: Point) =>
-    Math.abs(ax - bx) >= REPERE.largeur + VIDE || Math.abs(ay - by) >= REPERE.hauteur + VIDE
-  return points.every((a, i) => points.slice(i + 1).every((b) => separes(a, b)))
+  return separes(codes.map((c) => projection(lieuDe(c))!))
 }
 
 /** Range les pays de gauche à droite : les lettres se lisent dans l'ordre. */

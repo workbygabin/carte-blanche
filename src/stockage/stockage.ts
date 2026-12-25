@@ -213,7 +213,16 @@ export async function ouvrirStockage({ support = supportIndexedDB(), maintenant 
       const { joueur, seance } = etat
       if (!joueur || !questions.length) throw new Error('Il faut un joueur et au moins une question')
       const partie: Partie = { id: nouvelId(), joueur: joueur.id, ...infos, debut: maintenant(), close: false, reponses: [], v: 1 }
-      modifier([...(seance ? clore(seance) : []), { table: 'seances', cle: joueur.id, valeur: { partie, questions } }])
+      // Le défi du jour n'a qu'un essai : on le laisse ouvert, pour le finir plus tard.
+      const avant = seance && seance.partie.type !== 'defi' ? clore(seance) : []
+      modifier([...avant, { table: 'seances', cle: joueur.id, valeur: { partie, questions } }])
+    },
+
+    /** Reprend une partie laissée ouverte. Celle qui était en cours est close telle quelle. */
+    reprendre(partie: Partie, questions: Question[]) {
+      const { seance } = etat
+      if (seance?.partie.id === partie.id) return
+      modifier([...(seance ? clore(seance) : []), { table: 'seances', cle: partie.joueur, valeur: { partie, questions } }])
     },
 
     /** Enregistre la réponse à la question en cours, et rend la partie à jour. Après la dernière, elle est close. */

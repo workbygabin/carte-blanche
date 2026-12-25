@@ -2,13 +2,19 @@ import { useEffect, useState } from 'react'
 import { CONTINENTS } from '../../donnees/perimetre.ts'
 import { aller } from '../adresse.ts'
 import type { Ami } from '../compte/compte.ts'
+import { classer, xpDUnAmi } from '../compte/classement.ts'
 import { useCompte } from '../compte/contexte.tsx'
 import type { Invitation } from '../compte/nuage.ts'
 import type { Resume } from '../compte/resume.ts'
 import { SITE } from '../config/site.ts'
-import { useSite } from '../etat.tsx'
+import { usePalmares, useSite } from '../etat.tsx'
+import { BADGES, lireNiveaux } from '../jeux/badges.ts'
+import { defiDuJour, QUESTIONS_DU_DEFI } from '../jeux/defi.ts'
+import { XP_MAX_PAR_JOUR, xpDeLaSemaine } from '../jeux/palmares.ts'
+import { semaineDe } from '../moteur/serie.ts'
 import { Avancement, detailEnPays } from '../ui/Avancement.tsx'
 import { Icone } from '../ui/Icone.tsx'
+import { Medaille, niveauDit } from '../ui/Medaille.tsx'
 import { useDemande } from '../ui/useDemande.ts'
 import { Entrer } from './Compte.tsx'
 
@@ -41,6 +47,74 @@ function Avancee({ resume, decouverts }: { resume: Resume; decouverts: number })
   )
 }
 
+const MOI = 'moi'
+
+/** L'XP de la semaine. Celle du joueur se lit sur l'appareil : elle est toujours à jour. */
+function Classement({ amis }: { amis: readonly Ami[] }) {
+  const { etat, jour } = useSite()
+  const palmares = usePalmares()
+  const semaine = semaineDe(jour)
+  const places = classer([
+    { uid: MOI, pseudo: etat.joueur?.pseudo ?? 'Toi', xp: xpDeLaSemaine(palmares, semaine) },
+    ...amis.map(({ uid, resume }) => ({ uid, pseudo: resume?.pseudo ?? 'Ton ami', xp: xpDUnAmi(resume, semaine) })),
+  ])
+  return (
+    <section className="classement">
+      <h2>Classement de la semaine</h2>
+      <ol>
+        {places.map(({ uid, pseudo, xp, rang }) => (
+          <li key={uid} aria-current={uid === MOI || undefined}>
+            <span className={`rang${rang === 1 && xp > 0 ? ' rang--1' : ''}`}>{rang}</span>
+            <span className="nom">
+              {pseudo}
+              {uid === MOI && ' (toi)'}
+            </span>
+            <strong>{xp}&nbsp;XP</strong>
+          </li>
+        ))}
+      </ol>
+      <p>Il repart de zéro chaque lundi, et compte {XP_MAX_PAR_JOUR}&nbsp;XP par jour au plus.</p>
+    </section>
+  )
+}
+
+/** Série, défi du jour et badges d'un ami. Rien si son site date d'avant la V3. */
+function Elan({ resume }: { resume: Resume }) {
+  const { etat, jour } = useSite()
+  if (resume.badges === undefined) return null
+  const serie = (resume.serieJusqua ?? 0) >= jour ? (resume.serie ?? 0) : 0
+  const defiFait = resume.defiJour === jour && resume.defi !== undefined
+  // Son score ne se voit qu'après avoir fait le sien.
+  const lesDeux = defiFait && defiDuJour(etat.parties, jour)?.close
+  const niveaux = lireNiveaux(resume.badges)
+  const badges = BADGES.filter((b) => niveaux.has(b.id))
+  return (
+    <>
+      {serie > 1 && <p>{serie} jours d’affilée</p>}
+      {defiFait && <p>{lesDeux ? `Défi du jour : ${resume.defi} sur ${QUESTIONS_DU_DEFI}` : 'Défi du jour fait. Fais le tien pour voir son score.'}</p>}
+      {badges.length > 0 && (
+        <details>
+          <summary>
+            {badges.length} badge{badges.length > 1 ? 's' : ''}
+          </summary>
+          <ul className="badges">
+            {badges.map((badge) => (
+              <li key={badge.id}>
+                <Medaille badge={badge} niveau={niveaux.get(badge.id)!} />
+                <div>
+                  <h3>{badge.nom}</h3>
+                  <p>{badge.but(badge.paliers[niveaux.get(badge.id)! - 1]!)}</p>
+                  {niveauDit(badge, niveaux.get(badge.id)!) && <p className="avancee">{niveauDit(badge, niveaux.get(badge.id)!)}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </>
+  )
+}
+
 function Fiche({ ami: { uid, resume } }: { ami: Ami }) {
   const { compte } = useCompte()
   const { jour } = useSite()
@@ -55,6 +129,7 @@ function Fiche({ ami: { uid, resume } }: { ami: Ami }) {
       {resume ? (
         <>
           <p className={parties ? 'actif' : undefined}>{parties ? `${parties} partie${parties > 1 ? 's' : ''} aujourd’hui` : 'Pas encore joué aujourd’hui'}</p>
+          <Elan resume={resume} />
           {resume.decouverts === undefined ? (
             <p>Le détail de sa progression arrivera à sa prochaine visite.</p>
           ) : (
@@ -145,6 +220,7 @@ export function Amis() {
             <p className="aide aide--alerte" role="alert">
               {erreur}
             </p>
+            {!!etat.amis?.length && <Classement amis={etat.amis} />}
             <ul className="fiches">{etat.amis?.map((ami) => <Fiche key={ami.uid} ami={ami} />)}</ul>
             <Inviter />
           </>
@@ -152,7 +228,7 @@ export function Amis() {
           <p role="status">{etat.synchro === 'ratee' ? 'Pas de connexion à Internet. Tes amis reviendront avec elle.' : 'Un instant…'}</p>
         ) : (
           <>
-            <p>Avec un compte, tu vois combien de parties tes amis ont faites aujourd’hui et ce qu’ils connaissent du monde. Eux voient la même chose de toi, et rien d’autre.</p>
+            <p>Avec un compte, tu te mesures à tes amis dans un classement qui repart de zéro chaque lundi. Vous voyez vos parties du jour, votre série, vos badges, votre score au défi du jour et ce que vous connaissez du monde. Rien d’autre.</p>
             <Entrer dejaUnCompte={etat.statut === 'perdu'} />
           </>
         )}
@@ -196,7 +272,7 @@ export function Invitation({ code }: { code: string }) {
         ) : invitation ? (
           <>
             <p>
-              <strong>{invitation.pseudo}</strong> veut t’ajouter. Vous verrez chacun le pseudo de l’autre, ses parties du jour et sa progression. Accepte seulement si tu sais qui c’est.
+              <strong>{invitation.pseudo}</strong> veut t’ajouter. Vous verrez chacun le pseudo de l’autre, ses parties du jour, son XP de la semaine, sa série, ses badges, son score au défi du jour et sa progression. Accepte seulement si tu sais qui c’est.
             </p>
             <div className="boutons">
               <button type="button" className="bouton" disabled={occupe} onClick={() => void accepter(invitation.de)}>

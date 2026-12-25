@@ -14,6 +14,7 @@ import { usePret } from '../ui/usePret.ts'
 import { useTouches } from '../ui/useTouches.ts'
 import { Barre } from './Barre.tsx'
 import { Correction } from './Correction.tsx'
+import { graineDe } from './defi.ts'
 import { enonceDe } from './enonces.ts'
 import { aSavoir, direAussi } from './explications.ts'
 import type { PropsQuestion } from './Intitule.tsx'
@@ -60,7 +61,7 @@ export function Partie() {
       seance.questions.slice(rang).flatMap((q) => {
         const { jeu, code } = lireCle(q.cle)
         // Après une erreur, le drapeau choisi s'affiche à côté du bon.
-        const choix = q.guidee && jeu !== 'localisation' ? enonceDe(q, seance.partie.id).choix : []
+        const choix = q.guidee && jeu !== 'localisation' ? enonceDe(q, graineDe(seance.partie)).choix : []
         return [code, ...choix.map((c) => c.code)]
       }),
     )
@@ -69,7 +70,7 @@ export function Partie() {
   const etape = `${id} ${rang} ${retour ? 'retour' : 'question'}`
   const pret = usePret(etape)
 
-  const enonce = seance && question && enonceDe(question, seance.partie.id)
+  const enonce = seance && question && enonceDe(question, graineDe(seance.partie))
   const verdict = retour?.verdict
   const aCorriger = !!verdict && verdict.type !== 'juste'
   // Chaque question et chaque correction s'ouvrent en haut de la page. Entre deux réponses écrites, le clavier reste
@@ -111,7 +112,7 @@ export function Partie() {
     if (!apres) return
     setRetour({ seance: apres, verdict: v })
     const suivante = questionCourante(apres)
-    const seraEcrite = suivante && enonceDe(suivante, apres.partie.id).forme === 'ecrit'
+    const seraEcrite = suivante && enonceDe(suivante, graineDe(apres.partie)).forme === 'ecrit'
     if (enonce.forme !== 'ecrit' && seraEcrite && sansPause(v) && !surOrdinateur()) relais.current?.focus({ preventScroll: true })
   }
 

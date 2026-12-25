@@ -4,8 +4,14 @@
  * L'appareil reste la référence pendant le jeu : une partie s'enregistre toujours ici d'abord, et part ensuite.
  * Sans Internet ou sans compte, le jeu ne change pas.
  */
+import { faitsProuves, lireNiveaux } from '../jeux/badges.ts'
+import { palmaresDe, xpDeLaSemaine } from '../jeux/palmares.ts'
+import { jourDe } from '../moteur/jours.ts'
+import { semaineDe } from '../moteur/serie.ts'
+import { lireFaits, noterFaits } from '../stockage/faits.ts'
 import { versFichier } from '../stockage/fichier.ts'
 import type { Stockage } from '../stockage/stockage.ts'
+import { finiPremier, xpDUnAmi } from './classement.ts'
 import type { Invitation, Nuage } from './nuage.ts'
 import { type Resume, resumer } from './resume.ts'
 
@@ -22,6 +28,8 @@ interface Lien {
   connues: string[]
   /** Dernier résumé envoyé, pour ne pas le renvoyer à l'identique. */
   resume?: string
+  /** Dernière semaine où l'on a regardé qui avait fini premier. */
+  semaine?: number
 }
 
 export interface Ami {
@@ -111,6 +119,15 @@ export function creerCompte(stockage: Stockage, charger: () => Promise<Module>, 
     void synchroniser(true)
   }
 
+  /** Lit les amis, et note au passage ce qu'ils font gagner comme badges. */
+  async function lireAmis(nuage: Nuage, uid: string, joueur: string): Promise<Ami[]> {
+    const amis = await nuage.lireAmis(uid)
+    const semaine = semaineDe(jourDe(maintenant()))
+    const moi = xpDeLaSemaine(palmaresDe(stockage.partiesDe(joueur), maintenant()), semaine - 1)
+    noterFaits(stockage, joueur, { amis: amis.length, premier: finiPremier(moi, amis.map((a) => xpDUnAmi(a.resume, semaine - 1))) })
+    return amis
+  }
+
   async function echanger(recevoir: boolean) {
     await demander(async (nuage) => {
       if (!lien?.actif) return
@@ -131,11 +148,20 @@ export function creerCompte(stockage: Stockage, charger: () => Promise<Module>, 
       if (aEnvoyer.length) await nuage.envoyerParties(uid, aEnvoyer)
       for (const { id } of aEnvoyer) connues.add(id)
       const pseudo = stockage.etat().profils.find((p) => p.id === joueur)?.pseudo ?? 'Joueur'
-      const resume = resumer(pseudo, siennes, maintenant())
-      const texte = JSON.stringify(resume)
-      if (texte !== lien.resume) await nuage.envoyerResume(uid, resume)
+      noterFaits(stockage, joueur, { compte: true })
+      const semaine = semaineDe(jourDe(maintenant()))
+      // Le lundi, le classement de la semaine passée est complet : c'est le moment de voir qui l'a gagné.
+      if (recevoir && lien.semaine !== semaine) changer({ amis: await lireAmis(nuage, uid, joueur) })
+      const ecrire = () => resumer(pseudo, siennes, maintenant(), lireFaits(stockage, joueur))
+      let resume = ecrire()
+      if (JSON.stringify(resume) !== lien.resume) {
+        // Un autre appareil a pu gagner un badge que les parties ne disent pas : on le garde avant d'écrire par-dessus.
+        noterFaits(stockage, joueur, faitsProuves(lireNiveaux((await nuage.lireResume(uid))?.badges)))
+        resume = ecrire()
+        await nuage.envoyerResume(uid, resume)
+      }
       // La déconnexion a pu arriver pendant l'échange.
-      if (lien?.uid === uid) garderLien({ ...lien, depuis, connues: [...connues], resume: texte })
+      if (lien?.uid === uid) garderLien({ ...lien, depuis, connues: [...connues], resume: JSON.stringify(resume), ...(recevoir ? { semaine } : {}) })
     })
   }
 
@@ -235,7 +261,12 @@ export function creerCompte(stockage: Stockage, charger: () => Promise<Module>, 
         oublierLAppareil()
       }),
 
-    chargerAmis: () => demander(async (nuage) => changer({ amis: await nuage.lireAmis(uid(nuage)) })),
+    async chargerAmis() {
+      const avant = lien && JSON.stringify(lireFaits(stockage, lien.joueur))
+      await demander(async (nuage) => changer({ amis: lien ? await lireAmis(nuage, uid(nuage), lien.joueur) : await nuage.lireAmis(uid(nuage)) }))
+      // Un badge gagné ici se montre aussi aux amis.
+      if (lien && JSON.stringify(lireFaits(stockage, lien.joueur)) !== avant) void synchroniser()
+    },
     inviter: () => demander((nuage) => nuage.inviter(uid(nuage), pseudo())),
     lireInvitation: (code: string): Promise<(Invitation & { soi: boolean }) | undefined> =>
       demander(async (nuage) => {

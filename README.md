@@ -44,6 +44,14 @@ Chaque partie est composée pour toi : ce qu’il est temps de réviser, ce que
   <img src="docs/images/parcours.png" width="880" alt="Trois écrans du jeu. Se tromper : la capitale de l’Australie est Canberra, pas Sydney. Avancer : en fin de partie, neuf pays ont avancé, dont trois sont connus. Faire le point : la page Progrès, avec la part du monde découverte et une couleur par étape.">
 </p>
 
+## De quoi revenir demain
+
+- **Une carte à conquérir.** Elle est blanche au départ. Un pays est conquis quand tu connais son drapeau, sa capitale et sa place.
+- **De l’XP.** Tu en gagnes quand un pays avance d’une étape, ou quand tu réussis une révision. Rejouer tout de suite ce que tu sais déjà ne rapporte rien.
+- **Une série.** Elle compte les jours joués d’affilée, et pardonne un jour manqué par semaine.
+- **Trente badges**, de « Première conquête » à « Carte blanche », pour qui connaît les 195 pays.
+- **Un défi du jour.** Dix questions, les mêmes pour tout le monde, et un seul essai.
+
 <br>
 <img src="docs/images/barre-3.png" width="260" alt="">
 
@@ -74,7 +82,8 @@ Sans compte, le jeu ne demande qu’un pseudo, et ta progression reste sur ton a
 Un compte est gratuit, et facultatif. Il demande un pseudo, une adresse e-mail et un mot de passe.
 
 - **Ta progression te suit** sur tous tes appareils.
-- **Tu ajoutes un ami avec un lien.** Chacun voit les parties que l’autre a faites aujourd’hui, ses pays découverts et connus, et son avancée par continent. Rien d’autre : ni l’adresse e-mail, ni les erreurs.
+- **Tu ajoutes un ami avec un lien.** Chacun voit les parties que l’autre a faites aujourd’hui, son XP de la semaine, sa série, ses badges, son score au défi du jour, et son avancée par continent. Rien d’autre : ni l’adresse e-mail, ni les erreurs.
+- **Un classement** entre amis repart de zéro chaque lundi. Il compte 150 XP par jour au plus : jouer souvent y vaut mieux que jouer longtemps.
 - **Avant 15 ans**, il faut l’accord d’un parent. Il n’y a ni messagerie, ni photo, ni recherche de joueurs.
 - **Tu effaces tout quand tu veux**, depuis la page de ton compte.
 
@@ -99,6 +108,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V3](https://github.com/workbygabin/carte-blanche/releases/tag/v3)** | 25/12/2026 | Une carte à conquérir, de l’XP, des badges, un défi chaque jour et un classement entre amis. |
 | **[V2.1](https://github.com/workbygabin/carte-blanche/releases/tag/v2.1)** | 25/12/2026 | Tes progrès se voient dès le premier jour, et la première page explique la différence avec ou sans compte. |
 | **[V2](https://github.com/workbygabin/carte-blanche/releases/tag/v2)** | 25/12/2026 | Un compte facultatif : ta progression sur tous tes appareils, et celle de tes amis. |
 | **[V1.3](https://github.com/workbygabin/carte-blanche/releases/tag/v1.3)** | 25/12/2026 | Une nouvelle adresse, et ta progression qui te suit. |

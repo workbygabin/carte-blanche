@@ -6,6 +6,7 @@ import { lireFond } from '../../src/carte/lire.ts'
 import { sceneDeZone } from '../../src/carte/scene.ts'
 import { type Zone, ZONES } from '../../src/carte/zones.ts'
 import { SITE } from '../../src/config/site.ts'
+import { graineDe } from '../../src/jeux/defi.ts'
 import { type Enonce, enonceDe } from '../../src/jeux/enonces.ts'
 import type { Question } from '../../src/moteur/composer.ts'
 import type { Partie } from '../../src/moteur/journal.ts'
@@ -67,8 +68,8 @@ export async function lireQuestion(page: Page): Promise<Enonce & { zone: Zone }>
       return seance && affichee === `${seance.partie.reponses.length} sur ${seance.questions.length}`
     })
     .toBe(true)
-  const { id, reponses, filtre } = seance!.partie
-  const enonce = enonceDe(seance!.questions[reponses.length]!, id)
+  const { reponses, filtre } = seance!.partie
+  const enonce = enonceDe(seance!.questions[reponses.length]!, graineDe(seance!.partie))
   return { ...enonce, zone: filtre && filtre in ZONES ? (filtre as Zone) : (continentDe(enonce.pays.code) ?? 'monde') }
 }
 
@@ -147,14 +148,14 @@ export async function repondre(page: Page, juste = true): Promise<Enonce & { zon
 
 /** Passe à la suite, que le site attende un toucher ou enchaîne tout seul. */
 export async function continuer(page: Page): Promise<void> {
-  const { seances, parties } = await lireSauvegarde(page)
+  const { seances } = await lireSauvegarde(page)
   const faites = seances[0]?.partie.reponses.length
   const bouton = page.getByRole('button', { name: 'Continuer' })
   if (await bouton.isVisible()) {
     await page.waitForTimeout(350)
     await bouton.click()
   }
-  if (faites === undefined) await page.waitForURL(new RegExp(`#/fin/${parties.at(-1)?.id ?? ''}`))
+  if (faites === undefined) await page.waitForURL(/#\/fin\//)
   else await page.waitForFunction((n) => document.querySelectorAll('.question').length === 1 && !document.querySelector('.bravo') && n >= 0, faites)
 }
 

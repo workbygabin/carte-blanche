@@ -374,7 +374,28 @@
   color: var(--revoir-encre);
 }
 
-/* Quatre pays, quatre lettres. */
+/* Quatre pays, quatre lettres. Un doigt déplace la carte, pas la page. */
+.carte--choix {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.carte--choix path {
+  vector-effect: non-scaling-stroke;
+}
+
+.commandes--choix {
+  align-items: center;
+}
+
+.commandes--choix p {
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
 .carte--choix .propose {
   fill: #bdb4f7;
   stroke: var(--surface);
@@ -423,6 +444,11 @@
   height: 15px;
   margin-left: -13px;
   background: var(--surface);
+}
+
+.lettre--serree {
+  scale: 0.6;
+  transform-origin: 50% calc(100% + 9px);
 }
 
 .lettre--juste {

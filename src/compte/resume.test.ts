@@ -53,3 +53,14 @@ it('ne compte que les vraies parties du jour', () => {
   const parties = [partie(0, cinq), partie(0, cinq, 1), partie(0, cinq.slice(1), 2), partie(1, cinq), { ...partie(0, cinq, 3), close: false }]
   expect(resumer('Zoé', parties, MIDI).parties).toBe(2)
 })
+
+it('l’XP, la série, les badges et le défi du jour partent aussi', () => {
+  const cinq = ['drapeau:FR', 'drapeau:ES', 'drapeau:IT', 'drapeau:DE', 'drapeau:PT']
+  const defi = (n: number): Partie => ({ ...partie(0, [...cinq, ...cinq].slice(0, n)), id: 'defi', type: 'defi' })
+  // Le 25 décembre 2026 est un vendredi : cinq jours plus tôt, c'était la semaine d'avant.
+  // Le lundi manqué a déjà pris le jour pardonné de la semaine.
+  const parties = [partie(5, cinq), partie(1, cinq), partie(0, cinq)]
+  const jour = jourDe(MIDI)
+  expect(resumer('Zoé', [...parties, defi(10)], MIDI)).toMatchObject({ xp: 120, xpAvant: 50, serie: 2, serieJusqua: jour + 1, badges: 'journee:1 lecons:1 drapeau-europe:1', defi: 10, defiJour: jour })
+  expect(resumer('Zoé', [...parties, defi(9)], MIDI)).not.toHaveProperty('defi')
+})

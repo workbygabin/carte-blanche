@@ -9,7 +9,7 @@ import type { Nuage } from './nuage.ts'
 type Recue = { partie: Omit<Partie, 'joueur'>; recu: number }
 
 /** Un faux serveur, partagé par plusieurs appareils. `coupe` : plus d'Internet. */
-const serveur = { heure: 0, parties: new Map<string, Recue>(), pseudos: new Map<string, string>(), resumes: [] as unknown[], envois: 0, coupe: false }
+const serveur = { heure: 0, parties: new Map<string, Recue>(), pseudos: new Map<string, string>(), resumes: [] as unknown[], amis: [] as unknown[], envois: 0, coupe: false }
 
 const fauxNuage = (connecte?: string) => {
   let uid = connecte
@@ -39,6 +39,8 @@ const fauxNuage = (connecte?: string) => {
       const lues = [...serveur.parties].filter(([cle, p]) => cle.startsWith(`${u}/`) && p.recu > depuis).map(([, p]) => p)
       return { parties: lues.map((p) => p.partie), depuis: Math.max(depuis, ...lues.map((p) => p.recu)) }
     },
+    lireResume: async () => serveur.resumes.at(-1),
+    lireAmis: async () => serveur.amis,
     envoyerResume: async (_: string, resume: unknown) => {
       reseau()
       serveur.resumes.push(resume)
@@ -60,7 +62,7 @@ const jouer = (s: Stockage) => {
 const nombre = (s: Stockage) => s.etat().parties.length
 
 beforeEach(() => {
-  Object.assign(serveur, { heure: 0, parties: new Map(), pseudos: new Map(), resumes: [], envois: 0, coupe: false })
+  Object.assign(serveur, { heure: 0, parties: new Map(), pseudos: new Map(), resumes: [], amis: [], envois: 0, coupe: false })
 })
 
 it('sans compte, Firebase n’est jamais chargé', async () => {
@@ -146,4 +148,21 @@ it('en rouvrant le site, l’appareil reste connecté, ou demande le mot de pass
   await a.stockage.enregistrement()
   expect((await appareil(a.nom, 'zoe')).compte.etat().statut).toBe('connecte')
   expect((await appareil(a.nom)).compte.etat().statut).toBe('perdu')
+})
+
+it('les badges du compte et des amis passent d’un appareil à l’autre', async () => {
+  serveur.amis = [{ uid: 'max', resume: undefined }]
+  const a = await appareil()
+  a.stockage.creerJoueur('Zoé')
+  await a.compte.inscrire('zoe@example.com', 'secret-secret', 'Zoé', false)
+  await a.compte.synchroniser(true)
+  expect(serveur.resumes.at(-1)).toMatchObject({ badges: 'compte:1 amis:1' })
+
+  // L'ami est parti : le badge reste, même sur un appareil qui ne l'a jamais vu.
+  serveur.amis = []
+  const b = await appareil()
+  await b.compte.connecter('zoe@example.com', 'secret-secret', true)
+  jouer(b.stockage)
+  await b.compte.synchroniser(true)
+  expect(serveur.resumes.at(-1)).toMatchObject({ badges: 'compte:1 amis:1', xp: 10 })
 })

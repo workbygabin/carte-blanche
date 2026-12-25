@@ -15,6 +15,19 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '3',
+    date: '2026-12-25',
+    titre: 'Une carte à conquérir',
+    changements: [
+      'La carte de l’accueil se colore avec ce que tu apprends. Touche-la pour voir chaque continent, et les pays bientôt conquis.',
+      'Tu gagnes de l’XP quand tu avances, et ta série compte les jours joués d’affilée. Tu peux sauter un jour par semaine sans la perdre.',
+      'Il y a 30 badges à gagner, dont beaucoup à plusieurs niveaux. Tes anciennes parties comptent déjà.',
+      'Chaque jour, un défi de dix questions, les mêmes pour tout le monde. Tu n’as qu’un essai.',
+      'Avec un compte, un classement entre amis repart de zéro chaque lundi. Vous voyez aussi vos séries, vos badges et vos scores au défi.',
+      'En Localisation, quand quatre pays sont proposés, tu peux enfin zoomer, dézoomer et déplacer la carte pour te repérer.',
+    ],
+  },
+  {
     numero: '2.1',
     date: '2026-12-25',
     titre: 'Tes progrès dès le premier jour',

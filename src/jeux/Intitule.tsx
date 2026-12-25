@@ -56,7 +56,7 @@ export function Intitule({ enonce, rang, crans, champ }: Pick<PropsQuestion, 'en
       </h1>
       <div className="enjeu">
         {/* Un rappel ou une question reposée entraîne, sans rien faire gagner ni perdre. */}
-        {role === 'rappel' ? 'Pour t’entraîner' : role === 'retour' ? 'Deuxième chance' : <Crans crans={crans} nom />}
+        {role === 'defi' ? 'Défi du jour' : role === 'rappel' ? 'Pour t’entraîner' : role === 'retour' ? 'Deuxième chance' : <Crans crans={crans} nom />}
       </div>
     </div>
   )

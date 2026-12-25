@@ -3,6 +3,7 @@ import { useSite } from './etat.tsx'
 import { Partie } from './jeux/Partie.tsx'
 import { Accueil } from './pages/Accueil.tsx'
 import { Amis, Invitation } from './pages/Amis.tsx'
+import { Badges } from './pages/Badges.tsx'
 import { Bienvenue } from './pages/Bienvenue.tsx'
 import { Compte } from './pages/Compte.tsx'
 import { Conquete } from './pages/Conquete.tsx'
@@ -26,6 +27,7 @@ export function App() {
   if (page === 'partie') return <Partie />
   if (page === 'fin') return <FinDePartie id={id} />
   if (page === 'amis') return <Amis />
+  if (page === 'badges') return <Badges />
   if (page === 'carte') return <Conquete />
   if (page === 'progres') return <Progres />
   return <Accueil />

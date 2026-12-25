@@ -1,7 +1,9 @@
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { aller } from './adresse.ts'
 import { type Selection } from './jeux/avancee.ts'
+import { defiDuJour, questionsDuDefi } from './jeux/defi.ts'
 import { notionsDe } from './jeux/jeux.ts'
+import { type Palmares, palmaresDe } from './jeux/palmares.ts'
 import { composer } from './moteur/composer.ts'
 import type { Partie } from './moteur/journal.ts'
 import { jourDe } from './moteur/jours.ts'
@@ -52,6 +54,12 @@ export function useSite(): Site {
   return site
 }
 
+/** XP, série et de quoi donner les badges : seules quelques pages en ont besoin. */
+export function usePalmares(): Palmares {
+  const { etat, jour } = useSite()
+  return useMemo(() => palmaresDe(etat.parties, Date.now()), [etat.parties, jour])
+}
+
 /** Compose une partie, la commence et ouvre l'écran de jeu. */
 export function useLancer() {
   const { stockage, etat, suivis } = useSite()
@@ -68,5 +76,14 @@ export function useLancer() {
     choisir: ({ jeu, zone }: Selection) => commencer(notionsDe(jeu, zone), { type: 'normale', jeu, filtre: zone, choisie: true }),
     /** Une partie sur quelques notions choisies, tous jeux mélangés. */
     entrainer: (notions: readonly Notion[]) => commencer(notions, { type: 'entrainement' }),
+    /** Le défi du jour : un seul essai, à finir quand on veut dans la journée. */
+    defier: () => {
+      const jour = jourDe(Date.now())
+      const commence = defiDuJour(etat.parties, jour)
+      if (commence?.close) return aller(`fin/${commence.id}`)
+      if (commence) stockage.reprendre(commence, questionsDuDefi(jour))
+      else if (etat.seance?.partie.type !== 'defi') stockage.commencer(questionsDuDefi(jour), { type: 'defi' })
+      aller('partie')
+    },
   }
 }

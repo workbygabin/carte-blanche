@@ -39,13 +39,22 @@ service cloud.firestore {
           && pourcent(c, 'asie') && pourcent(c, 'europe') && pourcent(c, 'oceanie');
       }
       function nombre(n) { return n is int && n >= 0 && n <= 250; }
-      // Un site resté ouvert depuis la V2 envoie encore un résumé sans « presque » ni « découverts ».
+      // XP d'une semaine : 150 par jour au plus.
+      function xp(n) { return n is int && n >= 0 && n <= 1050; }
+      // « serie:2 compte:1 » : des noms de badges et leur niveau, rien d'autre.
+      function badges(b) { return b is string && b.size() <= 800 && b.matches('([a-z-]+:[0-9]+( [a-z-]+:[0-9]+)*)?'); }
+      // Un site resté ouvert depuis la V2 ou la V2.1 envoie encore un résumé plus court.
       function valide(d) {
-        return d.keys().hasOnly(['pseudo', 'connus', 'presque', 'decouverts', 'continents', 'continentsPresque', 'continentsDecouverts', 'jour', 'parties'])
+        return d.keys().hasOnly(['pseudo', 'connus', 'presque', 'decouverts', 'continents', 'continentsPresque', 'continentsDecouverts', 'jour', 'parties',
+            'semaine', 'xp', 'xpAvant', 'serie', 'serieJusqua', 'badges', 'defiJour', 'defi'])
           && pseudoValide(d.pseudo)
           && nombre(d.connus) && nombre(d.get('presque', 0)) && nombre(d.get('decouverts', 0))
           && d.jour is int
           && d.parties is int && d.parties >= 0 && d.parties <= 1000
+          && d.get('semaine', 0) is int && xp(d.get('xp', 0)) && xp(d.get('xpAvant', 0))
+          && d.get('serie', 0) is int && d.get('serie', 0) >= 0 && d.get('serie', 0) <= 40000 && d.get('serieJusqua', 0) is int
+          && badges(d.get('badges', ''))
+          && d.get('defiJour', 0) is int && d.get('defi', 0) is int && d.get('defi', 0) >= 0 && d.get('defi', 0) <= 10
           && pourcents(d.continents)
           && pourcents(d.get('continentsPresque', d.continents))
           && pourcents(d.get('continentsDecouverts', d.continents));

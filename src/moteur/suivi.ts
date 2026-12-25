@@ -58,17 +58,17 @@ function programmer(sens: Sens, jour: number) {
   sens.echeance = jour + INTERVALLES[sens.palier]!
 }
 
-/** Ajoute une réponse au suivi. Les réponses doivent arriver dans l'ordre. */
-export function appliquer(suivis: Suivis, { cle, forme, resultat, heure }: Reponse): void {
+/** Ajoute une réponse au suivi. Les réponses doivent arriver dans l'ordre. Vrai si elle a fait gagner une étape, ou réussi une révision à temps. */
+export function appliquer(suivis: Suivis, { cle, forme, resultat, heure }: Reponse): boolean {
   const jour = jourDe(heure)
   const id = notionDe(cle)
   const suivi: Suivi = suivis.get(id) ?? { jour: -Infinity, sens: new Map() }
-  if (suivi.jour === jour) return
+  if (suivi.jour === jour) return false
 
   const sens: Sens = suivi.sens.get(cle) ?? { ...NEUF }
   // Une bonne réponse parmi quatre choix ne prouve plus rien ensuite : elle ne compte pas, et n'empêche pas d'écrire la réponse le même jour.
   const guidee = forme === 'qcm' || forme === 'carte4'
-  if (guidee && resultat === 'juste' && sens.crans > 0) return
+  if (guidee && resultat === 'juste' && sens.crans > 0) return false
 
   suivis.set(id, suivi)
   suivi.sens.set(cle, sens)
@@ -79,7 +79,12 @@ export function appliquer(suivis: Suivis, { cle, forme, resultat, heure }: Repon
     if (sens.crans < 3) {
       sens.crans++
       if (sens.crans === 3) programmer(sens, jour)
-    } else if (jour >= sens.echeance) programmer(sens, jour)
+      return true
+    }
+    if (jour >= sens.echeance) {
+      programmer(sens, jour)
+      return true
+    }
   } else if (resultat === 'faux') {
     sens.rates++
     if (sens.crans === 3) {
@@ -93,6 +98,7 @@ export function appliquer(suivis: Suivis, { cle, forme, resultat, heure }: Repon
       sens.palier = -1
     } else if (sens.crans === 2) sens.crans = 1
   }
+  return false
 }
 
 /** Rejoue tout le journal. */

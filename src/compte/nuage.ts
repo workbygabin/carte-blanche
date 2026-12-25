@@ -121,6 +121,10 @@ export async function ouvrirNuage() {
       return { parties: lues, depuis: Math.max(depuis, (docs.at(-1)?.data().recu as Timestamp | undefined)?.toMillis() ?? 0) }
     },
 
+    /** Le résumé en ligne du joueur : un autre de ses appareils a pu y mettre des badges. */
+    async lireResume(uid: string): Promise<Resume | undefined> {
+      return (await getDoc(doc(base, 'resumes', uid))).data() as Resume | undefined
+    },
     envoyerResume: (uid: string, resume: Resume) => setDoc(doc(base, 'resumes', uid), { ...resume }),
     async lireAmis(uid: string): Promise<{ uid: string; resume: Resume | undefined }[]> {
       const uids = (await amitiesDe(uid)).map((d) => (d.data().membres as string[]).find((m) => m !== uid)!)

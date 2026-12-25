@@ -13,7 +13,7 @@ const MESUREES = 40
 /** Nombre de questions qui tiennent dans une partie, au rythme du joueur dans ce jeu. */
 export function tailleDePartie(parties: readonly Partie[], jeu: string | undefined): number {
   const temps = parties
-    .filter((p) => p.jeu === jeu)
+    .filter((p) => p.jeu === jeu && p.type !== 'defi')
     .sort((a, b) => a.debut - b.debut)
     .flatMap(({ debut, reponses }) => reponses.map((r, i) => Math.min(PAUSE, Math.max(0, r.heure - (reponses[i - 1]?.heure ?? debut)))))
     .slice(-MESUREES)

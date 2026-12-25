@@ -22,7 +22,8 @@ export function repondre(seance: Seance, forme: Forme, resultat: Resultat, heure
 
   const questions = [...seance.questions]
   const memeNotion = (q: Question) => notionDe(q.cle) === notionDe(question.cle)
-  if (resultat === 'faux' && !questions.slice(0, rang).some(memeNotion)) {
+  // Un défi a dix questions pour tout le monde : une erreur n'y revient pas.
+  if (partie.type !== 'defi' && resultat === 'faux' && !questions.slice(0, rang).some(memeNotion)) {
     // Le retour prend la place du rappel déjà prévu pour cette notion, sinon de la dernière question.
     const prevues = questions.splice(rang + 1)
     const aRetirer = prevues.findIndex(memeNotion)

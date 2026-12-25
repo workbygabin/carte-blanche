@@ -65,7 +65,7 @@ export function Correction({ enonce, verdict, seance: { partie, questions }, pre
         <CarteSituation code={pays.code} nom={pays.nom} {...(surLaCarte && confusion ? { montre: confusion } : {})} />
       </div>
       <div className="suite">
-        <p>{revient ? 'Cette question revient un peu plus loin.' : 'Ce pays reviendra bientôt.'}</p>
+        <p>{partie.type === 'defi' ? 'Dans le défi, chaque question ne vient qu’une fois.' : revient ? 'Cette question revient un peu plus loin.' : 'Ce pays reviendra bientôt.'}</p>
         <button type="button" className="bouton" ref={bouton} disabled={!pret} onClick={surContinuer}>
           Continuer
         </button>

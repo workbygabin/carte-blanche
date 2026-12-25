@@ -3,12 +3,15 @@ import { paysDeCode } from '../../donnees/pays.ts'
 import { aller } from '../adresse.ts'
 import { useLancer, useSite } from '../etat.tsx'
 import { nomDe, partieARelancer, partieSuivante, paysEnAttente, resultatsDe, selectionDe } from '../jeux/avancee.ts'
+import type { Partie } from '../moteur/journal.ts'
 import { Crans, NOMS_DES_ETATS } from '../ui/Crans.tsx'
 import { Drapeau } from '../ui/Drapeau.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
 import { prendreLeFocus } from '../ui/prendreLeFocus.ts'
 import { usePret } from '../ui/usePret.ts'
+import { FinDeDefi } from './FinDeDefi.tsx'
+import { Gains } from './Gains.tsx'
 
 function Liste({ codes }: { codes: string[] }) {
   return (
@@ -24,13 +27,18 @@ function Liste({ codes }: { codes: string[] }) {
 }
 
 export function FinDePartie({ id }: { id: string }) {
-  const { etat, suivis, jour } = useSite()
-  const { jouer } = useLancer()
-  const partie = etat.parties.find((p) => p.id === id)
-  const resultats = useMemo(() => partie && resultatsDe(partie, etat.parties, Date.now()), [partie, etat.parties])
+  const partie = useSite().etat.parties.find((p) => p.id === id)
   useEffect(() => {
     if (!partie) aller('', { remplacer: true })
   }, [partie])
+  if (!partie) return null
+  return partie.type === 'defi' ? <FinDeDefi partie={partie} /> : <Bilan partie={partie} />
+}
+
+function Bilan({ partie }: { partie: Partie }) {
+  const { etat, suivis, jour } = useSite()
+  const { jouer } = useLancer()
+  const resultats = useMemo(() => resultatsDe(partie, etat.parties, Date.now()), [partie, etat.parties])
   // Un double toucher sur le dernier « Continuer » lancerait une autre partie, sans avoir vu ce bilan.
   const pret = usePret('fin')
   // Pour les lecteurs d'écran : le résultat est annoncé en arrivant.
@@ -38,7 +46,6 @@ export function FinDePartie({ id }: { id: string }) {
   useEffect(() => {
     prendreLeFocus(annonce.current)
   }, [])
-  if (!partie || !resultats) return null
 
   const { justes, total, avances, retenus, aRevoir } = resultats
   const nombre = avances[1].length + avances[2].length + avances[3].length
@@ -65,8 +72,10 @@ export function FinDePartie({ id }: { id: string }) {
             <p>
               {justes} bonne{justes > 1 ? 's' : ''} réponse{justes > 1 ? 's' : ''} sur {total}
             </p>
+            <Gains.Resume partie={partie} />
           </div>
           <div className="groupes">
+            <Gains.Badges partie={partie} />
             {([3, 2, 1] as const).map(
               (n) =>
                 avances[n].length > 0 && (

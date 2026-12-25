@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { ANCRES } from '../../donnees/ancres.ts'
 import { TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
 import { enonceDe } from '../jeux/enonces.ts'
-import { projectionDesChoix, REPERE } from './choix.ts'
+import { projectionDesChoix, REPERE, separes, zoomsDesChoix } from './choix.ts'
+import { kmParPixel } from './projections.ts'
 
 /** Petit téléphone, téléphone, téléphone couché, tablette, ordinateur. */
 const CADRES: [number, number][] = [[288, 280], [328, 460], [560, 300], [708, 760], [1080, 600]]
@@ -37,6 +38,21 @@ describe('quatre repères sur la carte', () => {
       }
     })
   }
+
+  it('on peut toujours dézoomer, et la carte part d’un peu plus loin quand les repères le permettent', () => {
+    let recules = 0
+    for (const { choix, pays } of enonces) {
+      const projection = projectionDesChoix(choix.map((c) => c.code), 328, 460)
+      const points = choix.map((c) => projection(ANCRES[c.code]!.lieux[0]!)!)
+      const { min, max, depart } = zoomsDesChoix(points, kmParPixel(projection), 328, 460)
+      expect(min, pays.nom).toBeLessThan(0.75)
+      expect(depart, pays.nom).toBeGreaterThanOrEqual(min)
+      expect(max).toBeGreaterThan(1)
+      expect(separes(points.map(([x, y]) => [164 + (x - 164) * depart, 230 + (y - 230) * depart])), pays.nom).toBe(true)
+      if (depart < 1) recules++
+    }
+    expect(recules).toBeGreaterThan(enonces.length / 10)
+  })
 
   it('la bonne réponse n’a ni place ni lettre préférée', () => {
     const lettres = [0, 0, 0, 0]

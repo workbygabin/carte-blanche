@@ -43,6 +43,10 @@ export function reunir(a: Partie | undefined, b: Partie): Partie {
   return { ...(a.reponses.length > b.reponses.length ? a : b), close: a.close || b.close }
 }
 
+/** Une partie quittée après deux questions n'est pas une leçon. */
+const REPONSES_MIN = 5
+export const estUneLecon = (p: Partie): boolean => p.close && p.reponses.length >= REPONSES_MIN
+
 /** Une horloge peut avancer un peu ; au-delà, la réponse attend son heure. */
 const MARGE_HORLOGE = 10 * 60_000
 

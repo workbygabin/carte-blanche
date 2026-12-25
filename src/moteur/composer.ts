@@ -34,8 +34,8 @@ export interface Question {
   cle: string
   /** Vrai : quatre choix proposés. Faux : réponse écrite ou carte muette. */
   guidee: boolean
-  /** `rappel` : pour s'entraîner, sans gain ni perte. `retour` : une erreur de cette partie, reposée. */
-  role: 'revision' | 'encours' | 'nouveau' | 'rappel' | 'retour'
+  /** `rappel` : pour s'entraîner, sans gain ni perte. `retour` : une erreur de cette partie, reposée. `defi` : le défi du jour. */
+  role: 'revision' | 'encours' | 'nouveau' | 'rappel' | 'retour' | 'defi'
 }
 
 /**
