@@ -32,6 +32,7 @@ test('une copie se garde, puis se retrouve sur un autre appareil sans rien compt
 
   await ouvrir(autre, copie)
   await expect(autre.locator('.copie li')).toHaveText(['Zoé rien de nouveau'])
+  await expect(autre.locator('.copie .bouton')).toBeInViewport({ ratio: 1 })
   await autre.goto('./#/progres')
   await expect(autre.locator('.rates li')).toHaveCount(1)
   await autreAppareil.close()

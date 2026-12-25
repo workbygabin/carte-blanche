@@ -280,9 +280,28 @@
 }
 
 .conseil {
+  display: grid;
+  gap: 8px;
   padding: 14px 16px;
   border-radius: var(--rayon);
   background: var(--principal-pale);
+}
+
+.conseil ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 0 1.4em;
+}
+
+.conseil li::marker {
+  color: var(--principal-fonce);
+  font-weight: 800;
+}
+
+/* Une tortue plus petite laisse voir le champ du pseudo. */
+.bienvenue:where(:has(.conseil)) .mascotte {
+  width: 120px;
 }
 
 .nouveau-joueur {
@@ -491,6 +510,8 @@
 
 .copie {
   margin-top: 16px;
+  /* La barre flottante de Safari cache le bas de l'écran. */
+  scroll-margin-bottom: 110px;
   padding: 16px;
   border-radius: var(--rayon);
   background: var(--principal-pale);

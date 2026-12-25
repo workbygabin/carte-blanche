@@ -69,7 +69,8 @@ export async function lireQuestion(page: Page): Promise<Enonce & { zone: Zone }>
 }
 
 export const toucher = async (page: Page, x: number, y: number) =>
-  (await page.evaluate(() => navigator.maxTouchPoints > 0)) ? page.touchscreen.tap(x, y) : page.mouse.click(x, y)
+  // Le Safari de test ne remplit pas `maxTouchPoints`.
+  (await page.evaluate(() => 'ontouchstart' in window)) ? page.touchscreen.tap(x, y) : page.mouse.click(x, y)
 
 /** Attend la fin du zoom : d3 range l'animation en cours dans `__transition`. */
 const attendreLaCarte = (page: Page) => page.waitForFunction(() => !('__transition' in document.querySelector('.carte--jouable svg')!))

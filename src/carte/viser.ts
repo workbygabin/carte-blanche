@@ -101,33 +101,49 @@ export function viser(scene: Scene, vue: Vue, point: Point, pointeur: Pointeur):
   return { type: 'rien' }
 }
 
-/** Comment signaler les pays trop petits pour être vus : leur épaisseur maximale à l'écran, la taille du signe et l'écart entre deux. */
+/** Épaisseur à l'écran en dessous de laquelle un pays ne se voit pas, et rayon du signe qui le montre. */
 const SIGNES = {
-  rond: { epaisseur: 6, rayon: 5.5, ecart: 14 },
+  rond: { epaisseur: 6, rayon: 5.5 },
   /** Sur un monde entier dans un téléphone, des ronds cacheraient la carte. */
-  point: { epaisseur: 1.5, rayon: 2, ecart: 6 },
+  point: { epaisseur: 1.5, rayon: 2 },
 }
 const LOIN_DE_TOUT = 45
+/** Un pays plus fin que cela, en kilomètres, se confond avec les îles voisines même une fois agrandi : il garde un cercle… */
+const TRES_PETIT = 60
+/** … tant qu'il n'a pas cette épaisseur à l'écran. */
+const BIEN_VISIBLE = 14
 
-export interface Pastille {
+interface Signe {
+  signe: keyof typeof SIGNES | 'cercle'
+  rayon: number
+}
+
+function signeDe(scene: Scene, { epaisseur }: Lieu, k: number): Signe | undefined {
+  const signe = scene.km / k > LOIN_DE_TOUT ? 'point' : 'rond'
+  if (epaisseur * k < SIGNES[signe].epaisseur) return { signe, rayon: SIGNES[signe].rayon }
+  if (epaisseur * scene.km < TRES_PETIT && epaisseur * k < BIEN_VISIBLE) return { signe: 'cercle', rayon: (epaisseur * k) / 2 + 5 }
+  return undefined
+}
+
+/** Un pays choisi se voit toujours : par un gros point s'il est minuscule, sinon comme avant. */
+export const signeDuChoix = (scene: Scene, lieu: Lieu, k: number): Signe | undefined =>
+  lieu.epaisseur * k < SIGNES.rond.epaisseur ? { signe: 'rond', rayon: 8 } : signeDe(scene, lieu, k)
+
+export interface Pastille extends Signe {
   lieu: Lieu
   point: Point
-  signe: keyof typeof SIGNES
-  rayon: number
 }
 
 /** Les signes qui montrent les plus petits pays. Ceux qui se chevauchent attendent le zoom suivant. */
 export function pastilles(scene: Scene, k: number): Pastille[] {
-  const signe = scene.km / k > LOIN_DE_TOUT ? 'point' : 'rond'
-  const { epaisseur, rayon, ecart } = SIGNES[signe]
   const posees: Pastille[] = []
   for (const lieu of scene.lieux) {
-    if (!lieu.interroge || lieu.epaisseur * k >= epaisseur) continue
-    for (const point of lieu.points)
-      if (posees.every((p) => Math.hypot(p.point[0] - point[0], p.point[1] - point[1]) * k >= ecart)) posees.push({ lieu, point, signe, rayon })
+    const signe = lieu.interroge && signeDe(scene, lieu, k)
+    if (!signe) continue
+    for (const point of lieu.points) {
+      const libre = posees.every((p) => Math.hypot(p.point[0] - point[0], p.point[1] - point[1]) * k >= p.rayon + signe.rayon + 3)
+      if (libre) posees.push({ lieu, point, ...signe })
+    }
   }
   return posees
 }
-
-/** Vrai si un pays choisi a besoin d'un rond pour qu'on le voie. */
-export const minuscule = (lieu: Lieu, k: number): boolean => lieu.epaisseur * k < SIGNES.rond.epaisseur

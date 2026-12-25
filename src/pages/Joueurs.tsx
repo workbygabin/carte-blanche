@@ -1,4 +1,4 @@
-import { type ChangeEvent, useRef, useState } from 'react'
+import { type ChangeEvent, useEffect, useRef, useState } from 'react'
 import { aller } from '../adresse.ts'
 import { SITE } from '../config/site.ts'
 import { useSite } from '../etat.tsx'
@@ -32,6 +32,12 @@ function Sauvegarde() {
   const [copie, setCopie] = useState<{ texte: string; contenu: Import }>()
   const [message, setMessage] = useState<{ texte: string; erreur?: boolean }>()
   const champ = useRef<HTMLInputElement>(null)
+  const apercu = useRef<HTMLDivElement>(null)
+
+  // Sur téléphone, le bouton « Ajouter » arrive sous le bas de l'écran.
+  useEffect(() => {
+    apercu.current?.scrollIntoView({ block: 'nearest' })
+  }, [copie])
 
   const lire = async (e: ChangeEvent<HTMLInputElement>) => {
     const fichier = e.target.files?.[0]
@@ -72,7 +78,7 @@ function Sauvegarde() {
         <input ref={champ} type="file" accept=".json,application/json" className="discret" tabIndex={-1} aria-label="Fichier de sauvegarde" onChange={lire} />
       </div>
       {copie && (
-        <div className="copie">
+        <div ref={apercu} className="copie">
           <p>Cette copie contient :</p>
           <ul>
             {copie.contenu.joueurs.map(({ pseudo, parties: n }) => (

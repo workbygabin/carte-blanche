@@ -24,7 +24,9 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
     setAide(undefined)
     setSecondEssai(false)
   }
-  useEffect(() => champ.current?.focus({ preventScroll: true }), [rang])
+  useEffect(() => {
+    champ.current?.focus({ preventScroll: true })
+  }, [rang])
 
   const envoyer = (e: FormEvent) => {
     e.preventDefault()
@@ -56,9 +58,14 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
           value={reussite ? reussite.nom : saisie}
           onChange={(e) => reussite || setSaisie(e.target.value)}
           placeholder={cherche === 'capitale' ? 'Nom de la ville' : 'Nom du pays'}
+          // Sans ce nom, Safari propose de remplir le champ avec une fiche de contact.
+          name="search"
+          autoComplete="off"
           autoCapitalize="words"
           autoCorrect="off"
           spellCheck={false}
+          // Le clavier ne doit pas finir le mot à la place du joueur.
+          {...{ writingsuggestions: 'false' }}
           enterKeyHint="done"
           aria-describedby={`${id}-aide`}
         />

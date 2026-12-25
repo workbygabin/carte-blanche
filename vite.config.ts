@@ -63,7 +63,8 @@ function identiteDuSite(): Plugin {
 export default defineConfig({
   // Chemins relatifs : renommer le repo ne demande aucun changement ici.
   base: './',
-  plugins: [react(), identiteDuSite()],
+  // Le JSX passe par src/ui/francais, qui rend insécables les espaces de la ponctuation française.
+  plugins: [react({ jsxImportSource: '#francais' }), identiteDuSite()],
   // La liste des licences des logiciels embarqués est citée dans la page Crédits.
   build: { target: 'es2022', license: { fileName: 'licences/logiciels.md' } },
   test: {

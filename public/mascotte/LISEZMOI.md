@@ -6,9 +6,9 @@ exactement les mêmes noms. Aucun code à modifier.
 | Fichier | Quand elle apparaît |
 |---|---|
 | `neutre.png` | sur l'accueil |
-| `contente.png` | en fin de partie |
+| `contente.png` | à la première visite, dans Progrès et en fin de partie |
 | `encourage.png` | après une erreur |
-| `fete.png` | quand un pays devient « Connu » |
+| `fete.png` | en fin de partie, quand un pays devient « Connu » |
 
 ## Format
 

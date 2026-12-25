@@ -18,11 +18,11 @@ function chercher(scene: Scene, code: string, [dx, dy]: Point, pointeur: Pointeu
   for (let touchers = 1; touchers <= 5; touchers++) {
     const [x, y] = aLEcran(vue, repere)
     const visee = viser(scene, vue, [x + dx, y + dy], pointeur)
-    if (visee.type === 'choisir') return { touchers, choisi: visee.lieu.code }
-    if (visee.type === 'rien') return { touchers, choisi: 'rien' }
+    if (visee.type === 'choisir') return { touchers, choisi: visee.lieu.code, k: vue.k }
+    if (visee.type === 'rien') return { touchers, choisi: 'rien', k: vue.k }
     vue = visee.vue
   }
-  return { touchers: Infinity, choisi: 'aucun' }
+  return { touchers: Infinity, choisi: 'aucun', k: vue.k }
 }
 
 const autour = (rayon: number): Point[] => [[rayon, 0], [-rayon, 0], [0, rayon], [0, -rayon]]
@@ -134,6 +134,22 @@ describe('zoom', () => {
         expect(vue.k).toBeLessThanOrEqual(zoomMaximal(scene))
       }
     }
+  })
+
+  it('un très petit pays reste signalé jusqu’au moment où on le choisit', () => {
+    const perdus: string[] = []
+    for (const [[largeur, hauteur], pointeur] of [[TELEPHONE, 'doigt'], [ORDINATEUR, 'souris']] as const) {
+      for (const code of TOUS_LES_PAYS) {
+        for (const zone of ['monde', continentDe(code)!] as const) {
+          const scene = sceneDeZone(fond, zone, largeur, hauteur)
+          const { epaisseur } = scene.parCode.get(code)!
+          const { k } = chercher(scene, code, [0, 0], pointeur)
+          const petit = epaisseur * scene.km < 60 && epaisseur * k < 14
+          if (petit && !pastilles(scene, k).some((p) => p.lieu.code === code)) perdus.push(`${code}, ${zone}, ${pointeur}`)
+        }
+      }
+    }
+    expect(perdus).toEqual([])
   })
 
   it('chaque pays trop petit pour être vu finit par avoir son rond', () => {

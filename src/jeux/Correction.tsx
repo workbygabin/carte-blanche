@@ -6,6 +6,7 @@ import type { Verdict } from '../reponses/corriger.ts'
 import { Drapeau } from '../ui/Drapeau.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
+import { surOrdinateur } from '../ui/surOrdinateur.ts'
 import { paysDeCode } from '../../donnees/pays.ts'
 import { bonneReponse, type Enonce } from './enonces.ts'
 import { expliquer, fiches } from './explications.ts'
@@ -24,7 +25,8 @@ export function Correction({ enonce, verdict, seance: { partie, questions }, pre
   const { pays, question } = enonce
   const bouton = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (pret) bouton.current?.focus({ preventScroll: true })
+    // Au doigt, le cadre du focus n'apprend rien au joueur : il reste invisible.
+    if (pret) bouton.current?.focus({ preventScroll: true, ...(surOrdinateur() ? {} : { focusVisible: false }) })
   }, [pret])
   const neutre = verdict.type === 'neutre'
   const explication = expliquer(enonce, verdict)

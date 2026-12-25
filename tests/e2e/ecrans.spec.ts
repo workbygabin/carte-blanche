@@ -20,6 +20,15 @@ async function controler(page: Page, ecran: string) {
   expect.soft(deborde, `${ecran} : dépasse de l'écran`).toEqual([])
   expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${ecran} : défilement horizontal`).toBe(0)
 
+  // Un « ? » ou un guillemet ne doit jamais se retrouver seul au début d'une ligne.
+  const seuls = await page.locator('main').evaluate((main) => {
+    const textes = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+    const trouves: string[] = []
+    while (textes.nextNode()) if (/ [?!:;»]|« /.test(textes.currentNode.nodeValue ?? '')) trouves.push(textes.currentNode.nodeValue!)
+    return trouves
+  })
+  expect.soft(seuls, `${ecran} : ponctuation qui peut se détacher`).toEqual([])
+
   const petits = await page.locator('main button:visible, main a.pastille:visible, main a.bouton-rond:visible').evaluateAll((boutons) =>
     boutons.filter((b) => b.getBoundingClientRect().height < 40 || b.getBoundingClientRect().width < 40).map((b) => b.getAttribute('aria-label') ?? b.textContent),
   )
@@ -28,7 +37,10 @@ async function controler(page: Page, ecran: string) {
 
 async function visiter(page: Page) {
   test.slow()
+  // Comme Safari sur iPhone, où s'affiche le conseil d'installation.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: false }))
   await page.goto('./')
+  await page.locator('.conseil').waitFor()
   await page.locator('.bienvenue').waitFor()
   await controler(page, 'bienvenue')
   await commencer(page, 'Pseudo-de-20-lettres')

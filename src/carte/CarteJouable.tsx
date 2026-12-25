@@ -3,11 +3,12 @@ import 'd3-transition'
 import { zoom as creerZoom, type ZoomBehavior, zoomIdentity } from 'd3-zoom'
 import { type KeyboardEvent, memo, type MouseEvent, type PointerEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { Icone } from '../ui/Icone.tsx'
+import { surOrdinateur } from '../ui/surOrdinateur.ts'
 import { useTaille } from '../ui/useTaille.ts'
 import { Chargement } from './Chargement.tsx'
 import { useFond } from './fond.ts'
 import { type Lieu, type Point, type Scene, sceneDeZone } from './scene.ts'
-import { minuscule, pastilles, type Pointeur, reporter, viser, type Vue, VUE_ENTIERE, zoomerSur, zoomMaximal } from './viser.ts'
+import { pastilles, type Pointeur, reporter, signeDuChoix, viser, type Vue, VUE_ENTIERE, zoomerSur, zoomMaximal } from './viser.ts'
 import type { Zone } from './zones.ts'
 
 interface Props {
@@ -116,7 +117,7 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
     allerA(avant?.rang === rang ? reporter(avant.scene, vue.current, scene) : VUE_ENTIERE, false)
     setViseur(undefined)
     // Au clavier, on joue tout de suite, sans devoir chercher la carte.
-    if (document.activeElement === document.body) svg.current?.focus({ preventScroll: true })
+    if (surOrdinateur() && document.activeElement === document.body) svg.current?.focus({ preventScroll: true })
   }, [scene, rang])
 
   const toucher = (point: Point, avec: Pointeur) => {
@@ -183,7 +184,7 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
 
   const ronds = useMemo(() => (scene ? pastilles(scene, k) : []), [scene, k])
   const [ancre] = choisi?.points ?? []
-  const rondsDuChoix = choisi && minuscule(choisi, k) ? choisi.points : []
+  const signeChoisi = scene && choisi && signeDuChoix(scene, choisi, k)
 
   return (
     <>
@@ -209,11 +210,17 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
                 ({ lieu, point, signe, rayon }) =>
                   lieu !== choisi && <circle key={`${lieu.a3}${point[0]}`} className={signe} r={rayon} style={position(point)} />,
               )}
-              {rondsDuChoix.map((point) => (
-                <circle key={point[0]} className={trouve ? 'rond choisi trouve' : 'rond choisi'} r={8} style={position(point)} />
-              ))}
+              {signeChoisi &&
+                choisi.points.map((point) => (
+                  <circle
+                    key={point[0]}
+                    className={`${signeChoisi.signe} ${trouve ? 'choisi trouve' : 'choisi'}`}
+                    r={signeChoisi.rayon}
+                    style={position(point)}
+                  />
+                ))}
               {trouve && choisi && ancre && (
-                <text className="etiquette etiquette--juste" style={position(ancre)} y={rondsDuChoix.length ? 30 : 6}>
+                <text className="etiquette etiquette--juste" style={position(ancre)} y={signeChoisi ? signeChoisi.rayon + 22 : 6}>
                   {choisi.nom}
                 </text>
               )}

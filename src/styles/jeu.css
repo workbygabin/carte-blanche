@@ -292,6 +292,21 @@
   fill: var(--principal);
 }
 
+/* Agrandi, un très petit pays montre sa forme, mais reste entouré. */
+.plan .cercle {
+  fill: none;
+  stroke: var(--principal);
+  stroke-width: 2;
+}
+
+.plan .cercle.choisi {
+  stroke-width: 3;
+}
+
+.plan .cercle.trouve {
+  stroke: var(--juste-encre);
+}
+
 .plan .rond.choisi {
   fill: var(--principal);
   stroke: var(--surface);
