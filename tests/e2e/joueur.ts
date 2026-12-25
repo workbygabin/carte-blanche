@@ -2,9 +2,12 @@
 import { readFileSync } from 'node:fs'
 import { expect, type Page } from '@playwright/test'
 import { continentDe } from '../../donnees/perimetre.ts'
+import { typeDeLieu } from '../../donnees/france.ts'
+import { formesDeFrance } from '../../src/carte/formes-de-france.ts'
+import { sceneDeFrance } from '../../src/carte/france.ts'
 import { lireFond } from '../../src/carte/lire.ts'
 import { sceneDeZone } from '../../src/carte/scene.ts'
-import { type Zone, ZONES } from '../../src/carte/zones.ts'
+import { enFrance, type Terrain, type Zone, ZONES } from '../../src/carte/zones.ts'
 import { SITE } from '../../src/config/site.ts'
 import { graineDe } from '../../src/jeux/defi.ts'
 import { type Enonce, enonceDe } from '../../src/jeux/enonces.ts'
@@ -13,7 +16,11 @@ import type { Partie } from '../../src/moteur/journal.ts'
 import type { Seance } from '../../src/moteur/seance.ts'
 import { versFichier } from '../../src/stockage/fichier.ts'
 
-const fond = lireFond(JSON.parse(readFileSync(new URL('../../donnees/carte-monde.json', import.meta.url), 'utf8')))
+const lireCarte = (nom: string) => JSON.parse(readFileSync(new URL(`../../donnees/${nom}.json`, import.meta.url), 'utf8'))
+const fond = lireFond(lireCarte('carte-monde'))
+const france = formesDeFrance(lireCarte('carte-france'))
+const sceneDe = (terrain: Terrain, largeur: number, hauteur: number) =>
+  enFrance(terrain) ? sceneDeFrance(france, terrain, largeur, hauteur) : sceneDeZone(fond, terrain, largeur, hauteur)
 
 /** Tout ce que le site a enregistré sur l'appareil. Les parties vont de la plus ancienne à la plus récente. */
 export const lireSauvegarde = (page: Page): Promise<{ seances: Seance[]; parties: Partie[] }> =>
@@ -58,7 +65,7 @@ export async function poser(page: Page, cles: readonly string[], guidee: boolean
 }
 
 /** La question affichée, sa bonne réponse, et la zone de la carte. */
-export async function lireQuestion(page: Page): Promise<Enonce & { zone: Zone }> {
+export async function lireQuestion(page: Page): Promise<Enonce & { zone: Terrain }> {
   // L'écran change tout de suite, l'enregistrement suit : on attend qu'ils soient au même point.
   let seance: Seance | undefined
   await expect
@@ -70,7 +77,8 @@ export async function lireQuestion(page: Page): Promise<Enonce & { zone: Zone }>
     .toBe(true)
   const { reponses, filtre } = seance!.partie
   const enonce = enonceDe(seance!.questions[reponses.length]!, graineDe(seance!.partie))
-  return { ...enonce, zone: filtre && filtre in ZONES ? (filtre as Zone) : (continentDe(enonce.pays.code) ?? 'monde') }
+  if (enonce.jeu === 'france') return { ...enonce, zone: typeDeLieu(enonce.cible.code) }
+  return { ...enonce, zone: filtre && filtre in ZONES ? (filtre as Zone) : (continentDe(enonce.cible.code) ?? 'monde') }
 }
 
 export const toucher = async (page: Page, x: number, y: number) =>
@@ -81,7 +89,7 @@ export const toucher = async (page: Page, x: number, y: number) =>
 const attendreLaCarte = (page: Page) => page.waitForFunction(() => !('__transition' in document.querySelector('.carte--jouable svg')!))
 
 /** Où se trouve un lieu à l'écran, avec le zoom du moment. `code` : à deux lettres pour un pays, à trois pour un territoire. */
-export async function situerALEcran(page: Page, code: string, zone: Zone): Promise<[number, number]> {
+export async function situerALEcran(page: Page, code: string, zone: Terrain): Promise<[number, number]> {
   await page.locator('.plan path').first().waitFor()
   await attendreLaCarte(page)
   const { x, y, largeur, hauteur, vue } = await page.locator('.carte--jouable').evaluate((carte) => {
@@ -89,7 +97,7 @@ export async function situerALEcran(page: Page, code: string, zone: Zone): Promi
     const matrice = carte.querySelector<SVGGElement>('.plan')!.transform.baseVal.consolidate()?.matrix
     return { x, y, largeur: carte.clientWidth, hauteur: carte.clientHeight, vue: { k: matrice?.a ?? 1, x: matrice?.e ?? 0, y: matrice?.f ?? 0 } }
   })
-  const lieu = sceneDeZone(fond, zone, largeur, hauteur).lieux.find((l) => l.code === code || l.a3 === code)
+  const lieu = sceneDe(zone, largeur, hauteur).lieux.find((l) => l.code === code || l.a3 === code)
   if (!lieu) throw new Error(`${code} n'est pas sur la carte`)
   // Un territoire n'a pas de repère : on vise le milieu de son tracé.
   const milieu = () => page.locator(`.plan path[d="${lieu.trace}"]`).evaluate((trace: SVGPathElement) => {
@@ -104,7 +112,7 @@ export async function situerALEcran(page: Page, code: string, zone: Zone): Promi
  * Touche un lieu sur la carte muette, autant de fois qu'il faut pour le choisir.
  * `ecart` : de combien de pixels le doigt tombe à côté. Renvoie le nombre de touchers.
  */
-export async function montrerPays(page: Page, code: string, zone: Zone, ecart: [number, number] = [0, 0]): Promise<number> {
+export async function montrerPays(page: Page, code: string, zone: Terrain, ecart: [number, number] = [0, 0]): Promise<number> {
   await page.locator('.plan path').first().waitFor()
   // Le site ignore les touchers trop rapprochés.
   await page.waitForTimeout(350)
@@ -125,22 +133,23 @@ export async function montrerPays(page: Page, code: string, zone: Zone, ecart: [
 }
 
 /** Répond à la question affichée. `juste` : faux pour se tromper volontairement. */
-export async function repondre(page: Page, juste = true): Promise<Enonce & { zone: Zone }> {
+export async function repondre(page: Page, juste = true): Promise<Enonce & { zone: Terrain }> {
   await page.locator('.question').waitFor()
   const question = await lireQuestion(page)
-  const { forme, choix, pays, cherche, zone } = question
+  const { forme, jeu, choix, cible, cherche, zone } = question
   // Le site ignore les touchers trop rapprochés.
   await page.waitForTimeout(350)
   if (forme === 'ecrit') {
     const champ = page.getByRole('textbox')
-    await champ.fill(!juste ? 'zzzzzzzzzz' : cherche === 'capitale' ? pays.capitales[0]!.nom : pays.nom)
+    await champ.fill(!juste ? 'zzzzzzzzzz' : cherche === 'capitale' ? cible.capitales![0]!.nom : cible.nom)
     await champ.press('Enter')
   } else if (forme === 'carteMuette') {
-    const code = juste ? pays.code : pays.code === 'DZ' ? 'EG' : 'DZ'
+    const [autre, encore] = jeu === 'france' ? (zone === 'regions' ? ['R84', 'R75'] : ['D33', 'D51']) : ['DZ', 'EG']
+    const code = juste ? cible.code : cible.code === autre ? encore! : autre!
     await montrerPays(page, code, zone)
     await page.getByRole('button', { name: 'Valider' }).click()
   } else {
-    const rang = choix.findIndex((c) => (c.code === pays.code) === juste)
+    const rang = choix.findIndex((c) => (c.code === cible.code) === juste)
     await page.locator(forme === 'carte4' ? '.lettre' : '.reponse').nth(rang).click()
   }
   return question

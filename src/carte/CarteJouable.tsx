@@ -6,14 +6,15 @@ import { Icone } from '../ui/Icone.tsx'
 import { surOrdinateur } from '../ui/surOrdinateur.ts'
 import { useTaille } from '../ui/useTaille.ts'
 import { Chargement } from './Chargement.tsx'
-import { useFond } from './fond.ts'
+import { Decor } from './Decor.tsx'
 import { pointsDe, rayonDesPoints, rayonDuChoix } from './points.ts'
-import { type Lieu, type Point, type Scene, sceneDeZone } from './scene.ts'
+import type { Lieu, Point, Scene } from './scene.ts'
+import { useScene } from './useScene.ts'
 import { type Pointeur, reporter, viser, type Vue, VUE_ENTIERE, zoomerSur, zoomMaximal } from './viser.ts'
-import type { Zone } from './zones.ts'
+import type { Terrain } from './zones.ts'
 
 interface Props {
-  zone: Zone
+  terrain: Terrain
   /** Change à chaque question : la carte revient alors à la vue entière. */
   rang: number
   choisi: Lieu | undefined
@@ -39,6 +40,7 @@ const mouvementsReduits = () => matchMedia('(prefers-reduced-motion: reduce)').m
 const Terres = memo(function Terres({ scene }: { scene: Scene }) {
   return (
     <>
+      {scene.decor && <Decor decor={scene.decor} />}
       <g className="hors-jeu">
         {scene.lieux.map((l) => !l.interroge && <path key={l.a3} d={l.trace} />)}
       </g>
@@ -53,11 +55,10 @@ const Terres = memo(function Terres({ scene }: { scene: Scene }) {
 const position = ([x, y]: Point) => ({ transform: `translate(${x}px, ${y}px) scale(calc(1 / var(--zoom)))` })
 
 /** Carte muette : on déplace, on zoome, et on touche un pays pour le choisir. */
-export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surChoix, surZoom, surValider, children }: Props) {
-  const fond = useFond('detaillee')
+export function CarteJouable({ terrain, rang, choisi: retenu, trouve, actif, surChoix, surZoom, surValider, children }: Props) {
   const cadre = useRef<HTMLDivElement>(null)
   const [largeur, hauteur] = useTaille(cadre)
-  const scene = useMemo(() => (fond && largeur && hauteur ? sceneDeZone(fond, zone, largeur, hauteur) : undefined), [fond, zone, largeur, hauteur])
+  const scene = useScene(terrain, largeur, hauteur)
 
   // Si l'écran a changé de taille, le pays choisi se retrouve sur la nouvelle carte.
   const choisi = retenu && scene?.lieux.find((l) => l.a3 === retenu.a3)

@@ -9,7 +9,7 @@ import { jourDe } from '../moteur/jours.ts'
 import { semaineDe, type Serie, serieDe } from '../moteur/serie.ts'
 import { appliquer, cransDe, notionDe, type Suivis } from '../moteur/suivi.ts'
 import { defiDuJour, defiFini } from './defi.ts'
-import { type Jeu, JEUX_DE_CONQUETE, lireCle, notionDeCle, notionsDe, ORDRE_DES_JEUX } from './jeux.ts'
+import { type Jeu, JEUX_DE_CONQUETE, lireCle, notionDeCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
 
 /** Une étape gagnée, ou une révision réussie à temps. */
 export const XP_PAR_PROGRES = 10
@@ -64,6 +64,7 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
   /** Ce que rapporte chaque partie, jour par jour : elle peut passer minuit. */
   const parPartie = new Map<string, { jour: number; xp: number }>()
 
+  const existantes = new Set(toutesLesNotions().map((n) => n.id))
   const suivis: Suivis = new Map()
   const actuels = parJeu(parContinent)
   const connus = parJeu(parContinent)
@@ -78,8 +79,8 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
   for (const reponse of reponsesQuiComptent(parties, maintenant)) {
     const { jeu, code } = lireCle(reponse.cle)
     const continent = continentDe(code)
-    // Un pays ou un jeu retiré depuis : ses réponses ne rapportent plus rien.
-    if (!continent || !actuels[jeu]) continue
+    // Un élément ou un jeu retiré depuis : ses réponses ne rapportent plus rien.
+    if (!existantes.has(notionDe(reponse.cle))) continue
     const notion = notionDeCle(reponse.cle)
     const avant = cransDe(notion, suivis.get(notionDe(reponse.cle))) === 3
     const progres = appliquer(suivis, reponse)
@@ -89,7 +90,8 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
     rapport.xp += progres ? XP_PAR_PROGRES : reponse.resultat === 'faux' ? -XP_PAR_ERREUR : 0
     parPartie.set(cle, rapport)
     const apres = cransDe(notion, suivis.get(notion.id)) === 3
-    if (avant === apres) continue
+    // Les régions et les départements font gagner des kilomètres, sans rien conquérir du monde.
+    if (avant === apres || !continent) continue
 
     const ecart = apres ? 1 : -1
     actuels[jeu][continent] += ecart

@@ -307,6 +307,33 @@
   stroke: var(--juste-fonce);
 }
 
+/* Autour de la France : les pays voisins, puis l'outre-mer dans ses cadres. */
+.decor .voisins {
+  fill: var(--terre-loin);
+  /* Un trait épais comble l'espace entre deux cartes qui ne suivent pas tout à fait la même frontière. */
+  stroke: var(--terre-loin);
+}
+
+.decor .frontieres {
+  fill: none;
+  stroke: var(--frontiere-loin);
+}
+
+.decor rect {
+  fill: var(--mer);
+}
+
+.decor .bord {
+  fill: none;
+  stroke: var(--frontiere);
+  stroke-width: calc(1.5px / var(--zoom, 1));
+}
+
+.decor text {
+  fill: var(--encre-douce);
+  font: 700 11px var(--police);
+}
+
 /* Un point signale un petit pays, à tous les zooms. Son liseré le détache des frontières. */
 .point {
   fill: var(--accent);

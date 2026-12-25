@@ -4,14 +4,14 @@ import { VERSIONS } from '../../donnees/versions.ts'
 import { aller } from '../adresse.ts'
 import { CarteConquise } from '../carte/CarteConquise.tsx'
 import { Silhouette } from '../carte/Silhouette.tsx'
-import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
+import { nomDuTerrain } from '../carte/zones.ts'
 import { useCompte } from '../compte/contexte.tsx'
 import { useLancer, usePalmares, useSite } from '../etat.tsx'
 import { nomDe, partieARelancer, paysEnAttente, selectionDe } from '../jeux/avancee.ts'
 import { niveauxDe } from '../jeux/badges.ts'
 import { compterEtapes, conquetes } from '../jeux/conquete.ts'
 import { defiDuJour, QUESTIONS_DU_DEFI, scoreDe } from '../jeux/defi.ts'
-import { JEUX, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
+import { compter, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, terrainsDe, toutesLesNotions } from '../jeux/jeux.ts'
 import { XP_DU_DEFI } from '../jeux/palmares.ts'
 import { useProchaine } from '../jeux/useProchaine.ts'
 import { bilan } from '../moteur/bilan.ts'
@@ -27,8 +27,8 @@ const MODES = [
   { id: 'consolidation', nom: 'Consolidation', icone: 'revoir', quoi: 'Seulement ce que tu as déjà vu, pour ne pas l’oublier.' },
 ] as const
 
-/** L'interrupteur entre les deux modes. La pastille dit combien de pays attendent d'être revus aujourd'hui. */
-function Modes({ attente }: { attente: number }) {
+/** L'interrupteur entre les deux modes. La pastille dit combien de pays et de lieux attendent d'être revus aujourd'hui. */
+function Modes({ attente }: { attente: ReadonlySet<string> }) {
   const { mode } = useSite()
   const { changerDeMode } = useLancer()
   return (
@@ -38,10 +38,10 @@ function Modes({ attente }: { attente: number }) {
           <button key={id} type="button" aria-pressed={id === mode} onClick={() => changerDeMode(id)}>
             <Icone nom={icone} />
             {nom}
-            {id === 'consolidation' && attente > 0 && (
+            {id === 'consolidation' && attente.size > 0 && (
               <span className="attente">
-                {attente}
-                <span className="discret"> pays en attente</span>
+                {attente.size}
+                <span className="discret"> {compter(attente).replace(/^\d+ /, '')} en attente</span>
               </span>
             )}
           </button>
@@ -52,16 +52,17 @@ function Modes({ attente }: { attente: number }) {
   )
 }
 
-function useAnnonce(attente: number): string {
+function useAnnonce(attente: ReadonlySet<string>): string {
   const { suivis, jour, mode } = useSite()
   return useMemo(() => {
     if (mode === 'consolidation') {
-      if (attente) return `${attente} pays à consolider aujourd’hui`
+      if (attente.size) return `${compter(attente)} à consolider aujourd’hui`
       return suivis.size ? 'Tout est consolidé pour aujourd’hui !' : 'Découvre d’abord quelques pays'
     }
     if (!suivis.size) return `${notionsDe('drapeau').length} pays à découvrir`
-    const { aGagner, enAttente } = bilan(toutesLesNotions(), suivis, jour)
-    return aGagner > enAttente ? 'De nouveaux pays t’attendent' : 'Tu as tout découvert !'
+    const reste = toutesLesNotions().filter((n) => !suivis.has(n.id))
+    if (!reste.length) return 'Tu as tout découvert !'
+    return reste.every((n) => lireCle(n.id).jeu === 'france') ? 'La France t’attend' : 'De nouveaux pays t’attendent'
   }, [suivis, jour, mode, attente])
 }
 
@@ -116,7 +117,7 @@ export function Accueil() {
   const { etat: compte } = useCompte()
   const { joueur, parties, seance, enregistre } = etat
   const [jeu, setJeu] = useState(() => partieARelancer(parties, suivis, jour).jeu)
-  const attente = useMemo(() => paysEnAttente(suivis, jour).size, [suivis, jour])
+  const attente = useMemo(() => paysEnAttente(suivis, jour), [suivis, jour])
   const annonce = useAnnonce(attente)
   const prochaine = useProchaine()
   // Un double toucher en fin de partie tomberait sur une zone, ou sur « Jouer » après « Qui joue ? ».
@@ -192,8 +193,8 @@ export function Accueil() {
               </button>
             ))}
           </div>
-          <ul className="zones">
-            {ORDRE_DES_ZONES.map((zone) => {
+          <ul className={jeu === 'france' ? 'zones zones--france' : 'zones'}>
+            {terrainsDe(jeu).map((zone) => {
               const { aGagner, enAttente, parCrans, total } = bilan(notionsDe(jeu, zone), suivis, jour)
               const consolider = mode === 'consolidation'
               const nombre = consolider ? enAttente : aGagner - enAttente
@@ -202,7 +203,7 @@ export function Accueil() {
                 <li key={zone}>
                   <button type="button" className="zone" disabled={!pret || jamaisVu} onClick={() => choisir({ jeu, zone })}>
                     <Silhouette zone={zone} />
-                    <strong>{ZONES[zone].nom}</strong>
+                    <strong>{nomDuTerrain(zone)}</strong>
                     {jamaisVu ? (
                       <span>Pas encore découvert</span>
                     ) : nombre > 0 ? (

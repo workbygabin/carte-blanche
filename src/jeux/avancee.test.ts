@@ -189,3 +189,22 @@ it('l’avancement ne cache pas les premiers progrès et n’annonce 100 % qu’
   // « Découvert » compte tout ce qui a commencé, « Presque » et « Connu » compris.
   expect(avancement({ parCrans: [60, 25, 10, 5], total: 100 })).toEqual({ decouvert: 40, presque: 10, connu: 5 })
 })
+
+describe('la France', () => {
+  it('se reprend comme une autre partie, mais pas avec une zone du monde', () => {
+    expect(selectionDe(partie([], { jeu: 'france', filtre: 'departements' }))).toEqual({ jeu: 'france', zone: 'departements' })
+    expect(selectionDe(partie([], { jeu: 'france', filtre: 'europe' }))).toBeUndefined()
+    expect(selectionDe(partie([], { jeu: 'drapeau', filtre: 'regions' }))).toBeUndefined()
+  })
+
+  it('après les régions viennent les départements, puis le monde', () => {
+    const regions = notionsDe('france', 'regions').map((n) => rep(n.id, 0))
+    expect(partieSuivante({ jeu: 'france', zone: 'regions' }, suivre(regions), jour(0))).toEqual({ jeu: 'france', zone: 'departements' })
+    const tout = notionsDe('france').map((n) => rep(n.id, 0))
+    expect(partieSuivante({ jeu: 'france', zone: 'regions' }, suivre(tout), jour(0)).jeu).not.toBe('france')
+  })
+
+  it('ne s’invite pas dans une partie du monde tant qu’il reste des pays', () => {
+    expect(partieSuivante({ jeu: 'drapeau', zone: 'europe' }, suivre([]), jour(0)).jeu).not.toBe('france')
+  })
+})

@@ -62,7 +62,7 @@ test('chaque joueur d’un appareil garde sa propre progression', async ({ page 
   await commencer(page, 'Zoé')
   await page.getByRole('button', { name: /^Jouer/ }).click()
   await repondre(page)
-  const { pays } = await lireQuestion(page)
+  const { cible } = await lireQuestion(page)
   await page.goto('./#/joueurs')
   await ouvrir(page, versFichier({ profils: [{ id: 'max', pseudo: 'Max', cree: Date.now(), v: 1 }], parties: [] }))
   await page.getByRole('button', { name: 'Ajouter', exact: true }).click()
@@ -73,7 +73,7 @@ test('chaque joueur d’un appareil garde sa propre progression', async ({ page 
   await page.getByRole('button', { name: 'Zoé' }).click()
   await page.getByRole('button', { name: /^Reprendre/ }).click()
   await page.locator('.question').waitFor()
-  expect((await lireQuestion(page)).pays.code).toBe(pays.code)
+  expect((await lireQuestion(page)).cible.code).toBe(cible.code)
 })
 
 test('ce qui attend se consolide depuis Progrès', async ({ page }) => {
@@ -85,6 +85,6 @@ test('ce qui attend se consolide depuis Progrès', async ({ page }) => {
   await expect(page.getByText('2 pays à revoir aujourd’hui')).toBeVisible()
   await page.getByRole('button', { name: 'Consolider' }).click()
   const question = await lireQuestion(page)
-  expect(['FR', 'JP']).toContain(question.pays.code)
+  expect(['FR', 'JP']).toContain(question.cible.code)
   expect(question.forme).toBe('ecrit')
 })

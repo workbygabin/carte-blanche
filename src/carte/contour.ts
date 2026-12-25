@@ -1,6 +1,7 @@
 import { geoAzimuthalEqualArea, geoCentroid, geoPath } from 'd3-geo'
-import type { Position } from 'geojson'
-import type { Forme } from './lire.ts'
+import type { Feature, MultiPolygon, Polygon, Position } from 'geojson'
+
+type Forme = Feature<Polygon | MultiPolygon>
 
 /** Côté du carré où tient chaque forme : le Luxembourg y paraît aussi grand que la Russie. */
 export const COTE = 200

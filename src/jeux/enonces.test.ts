@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { drapeauxProches, JUMEAUX } from '../../donnees/drapeaux-proches.ts'
 import { paysDeCode } from '../../donnees/pays.ts'
 import { continentDe, PAYS_INTERROGES } from '../../donnees/perimetre.ts'
+import { bienEcartesEnFrance } from '../carte/france.ts'
 import type { Question } from '../moteur/composer.ts'
 import { bonneReponse, type Enonce, enonceDe } from './enonces.ts'
 import { type Jeu, lireCle, notionsDe, notionsDeConquete, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
@@ -23,7 +24,11 @@ describe('catalogue', () => {
     expect(notionsDeConquete()).toHaveLength(583)
     // Les silhouettes, sauf 29 pays trop petits.
     expect(notionsDe('silhouette')).toHaveLength(166)
-    expect(toutesLesNotions()).toHaveLength(749)
+    // 18 régions et 101 départements.
+    expect(notionsDe('france')).toHaveLength(119)
+    expect(toutesLesNotions()).toHaveLength(868)
+    expect(notionsDe('france', 'europe')).toEqual([])
+    expect(notionsDe('drapeau', 'regions')).toEqual([])
   })
 
   it('suit l’ordre de découverte, et range chaque pays dans son continent', () => {
@@ -84,11 +89,11 @@ describe('questions', () => {
 describe('questions à choix', () => {
   it('propose quatre réponses différentes, dont la bonne', () => {
     for (const jeu of ['drapeau', 'capitale', 'silhouette'] as const)
-      for (const { choix, pays, question } of qcm(jeu)) {
+      for (const { choix, cible, question } of qcm(jeu)) {
         expect(choix, question.cle).toHaveLength(4)
         expect(new Set(choix.map((c) => c.code)).size, question.cle).toBe(4)
         expect(new Set(choix.map((c) => c.texte)).size, question.cle).toBe(4)
-        expect(choix.map((c) => c.code)).toContain(pays.code)
+        expect(choix.map((c) => c.code)).toContain(cible.code)
       }
   })
 
@@ -98,10 +103,10 @@ describe('questions à choix', () => {
   })
 
   it('choisit des pays du même continent ou des drapeaux ressemblants', () => {
-    for (const { choix, pays, jeu } of ORDRE_DES_JEUX.filter((j) => j !== 'localisation').flatMap((j) => qcm(j)))
+    for (const { choix, cible, jeu } of ORDRE_DES_JEUX.filter((j) => j !== 'localisation' && j !== 'france').flatMap((j) => qcm(j)))
       for (const { code } of choix) {
-        const credible = continentDe(code) === continentDe(pays.code) || (jeu === 'drapeau' && drapeauxProches(pays.code).includes(code))
-        expect(credible, `${jeu} ${pays.nom} : ${paysDeCode(code).nom}`).toBe(true)
+        const credible = continentDe(code) === continentDe(cible.code) || (jeu === 'drapeau' && drapeauxProches(cible.code).includes(code))
+        expect(credible, `${jeu} ${cible.nom} : ${paysDeCode(code).nom}`).toBe(true)
       }
   })
 
@@ -118,5 +123,27 @@ describe('questions à choix', () => {
 
   it('ne change pas si on recharge la page', () => {
     expect(enonceDe(q('capitale:ZA:retour', true), 'x:3')).toEqual(enonceDe(q('capitale:ZA:retour', true), 'x:3'))
+  })
+})
+
+describe('la France', () => {
+  it('demande où se trouve une région ou un département, avec le bon article', () => {
+    expect(phrase('france:R53')).toBe('Où est la Bretagne ?')
+    expect(phrase('france:R52')).toBe('Où sont les Pays de la Loire ?')
+    expect(phrase('france:D30')).toBe('Où est le Gard ?')
+    expect(phrase('france:D974')).toBe('Où est La Réunion ?')
+    expect(phrase('france:D75')).toBe('Où est Paris ?')
+    expect(bonneReponse(enonceDe(q('france:D13'), 'g'))).toBe('Les Bouches-du-Rhône sont ici')
+  })
+
+  it('propose quatre lieux du même type, dont le bon, sans que les lettres se gênent', () => {
+    for (const { choix, cible, forme } of qcm('france', 12)) {
+      const codes = choix.map((c) => c.code)
+      expect(forme).toBe('carte4')
+      expect(new Set(codes).size, cible.nom).toBe(4)
+      expect(codes, cible.nom).toContain(cible.code)
+      expect(new Set(codes.map((c) => c[0])).size, cible.nom).toBe(1)
+      expect(bienEcartesEnFrance(codes), `${cible.nom} : ${codes.join(' ')}`).toBe(true)
+    }
   })
 })

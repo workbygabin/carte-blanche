@@ -80,8 +80,8 @@ test('les quatre repères : on dézoome un peu, on zoome, et chaque lettre reste
   await page.waitForTimeout(400)
   await page.keyboard.press('+')
   await page.waitForTimeout(400)
-  const { choix, pays } = await lireQuestion(page)
-  await page.keyboard.press(String(choix.findIndex((c) => c.code === pays.code) + 1))
+  const { choix, cible } = await lireQuestion(page)
+  await page.keyboard.press(String(choix.findIndex((c) => c.code === cible.code) + 1))
   await expect(page.locator('.bravo')).toBeVisible()
 })
 

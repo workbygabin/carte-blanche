@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { paysDeCode } from '../../donnees/pays.ts'
+import { lieuDeFrance } from '../../donnees/france.ts'
 import { aller } from '../adresse.ts'
+import { Contour } from '../carte/Contour.tsx'
 import { useSite } from '../etat.tsx'
 import { paysEnAttente, resultatsDe, selectionDe } from '../jeux/avancee.ts'
+import { compter, elementDe } from '../jeux/jeux.ts'
 import { useProchaine } from '../jeux/useProchaine.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { Crans, NOMS_DES_ETATS } from '../ui/Crans.tsx'
@@ -19,8 +21,8 @@ function Liste({ codes }: { codes: string[] }) {
     <ul className="pays">
       {codes.map((code) => (
         <li key={code}>
-          <Drapeau code={code} />
-          {paysDeCode(code).nom}
+          {lieuDeFrance(code) ? <Contour code={code} /> : <Drapeau code={code} />}
+          {elementDe(code).nom}
         </li>
       ))}
     </ul>
@@ -48,16 +50,16 @@ function Bilan({ partie }: { partie: Partie }) {
   }, [])
 
   const { justes, total, avances, retenus, aRevoir } = resultats
-  const nombre = avances[1].length + avances[2].length + avances[3].length
-  const demain = paysEnAttente(suivis, jour + 1).size
+  const avancees = [...avances[1], ...avances[2], ...avances[3]]
+  const demain = paysEnAttente(suivis, jour + 1)
   // La règle s'explique tant qu'aucun pays n'est arrivé au bout.
   const debutant = ![...suivis.values()].some(({ sens }) => [...sens.values()].some(({ crans }) => crans === 3))
   const suite = useProchaine(selectionDe(partie))
   const titre =
-    nombre > 0
-      ? `${nombre} pays ${nombre > 1 ? 'ont' : 'a'} avancé`
+    avancees.length > 0
+      ? `${compter(avancees)} ${avancees.length > 1 ? 'ont' : 'a'} avancé`
       : retenus.length > 0
-        ? `${retenus.length} pays bien retenu${retenus.length > 1 ? 's' : ''}`
+        ? `${compter(retenus)} bien retenu${retenus.length > 1 ? 's' : ''}`
         : 'Partie terminée'
   return (
     <div className="ecran">
@@ -105,10 +107,10 @@ function Bilan({ partie }: { partie: Partie }) {
                 <Liste codes={aRevoir} />
               </section>
             )}
-            {demain > 0 && (
+            {demain.size > 0 && (
               <p className="demain">
-                Demain, {demain > 1 ? `${demain} pays pourront` : '1 pays pourra'} encore avancer.
-                {debutant && ' Un pays est « Connu » après trois bonnes réponses, trois jours différents.'}
+                Demain, {compter(demain)} {demain.size > 1 ? 'pourront' : 'pourra'} encore avancer.
+                {debutant && ' On est « Connu » après trois bonnes réponses, trois jours différents.'}
               </p>
             )}
           </div>

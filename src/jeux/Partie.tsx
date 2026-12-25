@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { aller } from '../adresse.ts'
+import { typeDeLieu } from '../../donnees/france.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
 import { chargerFond } from '../carte/fond.ts'
-import { estZone } from '../carte/zones.ts'
+import { estZone, type Terrain } from '../carte/zones.ts'
 import { useSite } from '../etat.tsx'
 import { questionCourante, type Seance } from '../moteur/seance.ts'
 import { cransDe } from '../moteur/suivi.ts'
@@ -56,10 +57,12 @@ export function Partie() {
   useEffect(() => {
     if (!seance) return
     chargerFond('detaillee').catch(() => {})
+    if (seance.questions.some((q) => lireCle(q.cle).jeu === 'france')) chargerFond('france').catch(() => {})
     preparerMascotte()
     preparerDrapeaux(
       seance.questions.slice(rang).flatMap((q) => {
         const { jeu, code } = lireCle(q.cle)
+        if (jeu === 'france') return []
         // Après une erreur, le drapeau choisi s'affiche à côté du bon.
         const choix = q.guidee && (jeu === 'drapeau' || jeu === 'capitale') ? enonceDe(q, graineDe(seance.partie)).choix : []
         return [code, ...choix.map((c) => c.code)]
@@ -116,9 +119,11 @@ export function Partie() {
     if (enonce.forme !== 'ecrit' && seraEcrite && sansPause(v) && !surOrdinateur()) relais.current?.focus({ preventScroll: true })
   }
 
-  // Un entraînement mélange les zones : la carte se cadre alors sur le continent du pays.
+  // Un entraînement mélange les zones : la carte se cadre alors sur le continent du pays, ou sur les lieux du même type en France.
   const { filtre } = seance.partie
-  const zone = estZone(filtre) ? filtre : (continentDe(enonce.pays.code) ?? 'monde')
+  const { code } = enonce.cible
+  const surLaCarte = enonce.jeu === 'localisation' || enonce.jeu === 'france'
+  const terrain: Terrain = enonce.jeu === 'france' ? typeDeLieu(code) : estZone(filtre) ? filtre : (continentDe(code) ?? 'monde')
   const notion = notionDeCle(enonce.question.cle)
   const props: PropsQuestion & { surReponse: typeof repondre } = {
     enonce,
@@ -152,8 +157,8 @@ export function Partie() {
         <input ref={relais} className="relais" inputMode="none" tabIndex={-1} aria-hidden="true" autoComplete="off" />
         {aCorriger ? (
           <Correction enonce={enonce} verdict={verdict} seance={seance} pret={pret} surContinuer={continuer} />
-        ) : enonce.jeu === 'localisation' ? (
-          <QuestionCarte zone={zone} {...props} />
+        ) : surLaCarte ? (
+          <QuestionCarte terrain={terrain} {...props} />
         ) : enonce.forme === 'ecrit' ? (
           <QuestionEcrite {...props} />
         ) : (

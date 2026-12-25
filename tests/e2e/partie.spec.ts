@@ -19,8 +19,8 @@ test('première visite : un pseudo, un clic, et la première question est là', 
 test('un jeu puis une zone : la partie commence en deux clics', async ({ page }) => {
   await commencer(page)
   await lancer(page, 'Capitales', 'Afrique')
-  const { jeu, pays } = await lireQuestion(page)
-  expect([jeu, continentDe(pays.code)]).toEqual(['capitale', 'afrique'])
+  const { jeu, cible } = await lireQuestion(page)
+  expect([jeu, continentDe(cible.code)]).toEqual(['capitale', 'afrique'])
 })
 
 test('une partie entière : une erreur revient plus loin, puis vient le bilan', async ({ page }) => {
@@ -31,13 +31,13 @@ test('une partie entière : une erreur revient plus loin, puis vient le bilan', 
 
   const ratee = await repondre(page, false)
   await expect(page.getByText('Pas tout à fait')).toBeVisible()
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(ratee.pays.nom)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(ratee.cible.nom)
   await expect(page.getByText('Cette question revient un peu plus loin.')).toBeVisible()
   await continuer(page)
 
   const posees = await finir(page)
   expect(posees).toHaveLength(9)
-  expect(posees.map((q) => q.pays.code)).toContain(ratee.pays.code)
+  expect(posees.map((q) => q.cible.code)).toContain(ratee.cible.code)
   expect(new Set(posees.map((q) => q.forme))).toEqual(new Set(['qcm', 'ecrit']))
 
   await expect(page.getByText('9 bonnes réponses sur 10')).toBeVisible()
@@ -228,16 +228,16 @@ test('une partie interrompue reprend à la même question', async ({ page }) => 
     await repondre(page)
     await continuer(page)
   }
-  const { pays } = await lireQuestion(page)
+  const { cible } = await lireQuestion(page)
   await page.reload()
   await page.locator('.question').waitFor()
-  expect((await lireQuestion(page)).pays.code).toBe(pays.code)
+  expect((await lireQuestion(page)).cible.code).toBe(cible.code)
 
   await page.getByRole('button', { name: 'Quitter la partie' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ta partie t’attend')
   await page.getByRole('button', { name: /^Reprendre.*question 3 sur 10/ }).click()
   await page.locator('.question').waitFor()
-  expect((await lireQuestion(page)).pays.code).toBe(pays.code)
+  expect((await lireQuestion(page)).cible.code).toBe(cible.code)
 })
 
 test('« Connu » demande trois jours et des réponses écrites', async ({ page }) => {
@@ -254,7 +254,7 @@ test('« Connu » demande trois jours et des réponses écrites', async ({ page 
     if (jour === '04') await poser(page, ['drapeau:FR'], true)
 
     const question = await repondre(page)
-    expect([question.pays.code, question.forme]).toEqual(['FR', forme])
+    expect([question.cible.code, question.forme]).toEqual(['FR', forme])
     await expect.poll(async () => (await lireSauvegarde(page)).parties.at(-1)?.reponses.length).toBe(1)
     await page.goto('./#/progres')
     await expect(page.locator('.etats li', { hasText: 'Connu' }).locator('strong')).toHaveText(connus)
@@ -266,11 +266,11 @@ test('« Connu » demande trois jours et des réponses écrites', async ({ page 
 test('ce qui a été raté se retrouve dans Progrès, avec une partie pour s’y entraîner', async ({ page }) => {
   await commencer(page)
   await jouer(page)
-  const { pays } = await repondre(page, false)
+  const { cible } = await repondre(page, false)
   await page.goto('./#/progres')
-  await expect(page.locator('.rates li')).toHaveText([`${pays.nom}Drapeau, 1 erreur`])
+  await expect(page.locator('.rates li')).toHaveText([`${cible.nom}Drapeau, 1 erreur`])
   await page.getByRole('button', { name: 'M’entraîner dessus' }).click()
-  expect((await lireQuestion(page)).pays.code).toBe(pays.code)
+  expect((await lireQuestion(page)).cible.code).toBe(cible.code)
 })
 
 test('une coupure de réseau n’arrête pas la partie', async ({ page, context }) => {

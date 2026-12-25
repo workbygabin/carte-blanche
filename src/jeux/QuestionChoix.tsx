@@ -9,7 +9,7 @@ import { Sujet } from './Sujet.tsx'
 /** Quatre réponses proposées : la première rencontre avec un pays. */
 export function QuestionChoix({ surReponse, ...props }: PropsQuestion & { surReponse: (verdict: Verdict) => void }) {
   const { enonce, pret, reussite } = props
-  const { choix, jeu, pays } = enonce
+  const { choix, jeu, cible } = enonce
   const actif = pret && !reussite
 
   // La seule bonne réponse qui attend un toucher : sur un petit téléphone, son bouton arrive sous le bas de l'écran.
@@ -25,26 +25,26 @@ export function QuestionChoix({ surReponse, ...props }: PropsQuestion & { surRep
 
   const choisir = (rang: number) => {
     const { code, texte } = choix[rang]!
-    if (actif) surReponse(code === pays.code ? { type: 'juste', nom: texte, faute: false } : { type: 'faux', confusion: code })
+    if (actif) surReponse(code === cible.code ? { type: 'juste', nom: texte, faute: false } : { type: 'faux', confusion: code })
   }
   useTouches({ 1: () => choisir(0), 2: () => choisir(1), 3: () => choisir(2), 4: () => choisir(3) })
 
   return (
     <div className="question question--choix" ref={question}>
       <Intitule {...props} />
-      <Sujet jeu={jeu} code={pays.code} />
+      <Sujet jeu={jeu} code={cible.code} />
       <ul className="reponses">
         {choix.map(({ code, texte }, i) => (
           <li key={code}>
             <button
               type="button"
-              className={reussite && code === pays.code ? 'reponse reponse--juste' : 'reponse'}
+              className={reussite && code === cible.code ? 'reponse reponse--juste' : 'reponse'}
               disabled={!actif}
               onClick={() => choisir(i)}
             >
               <kbd aria-hidden="true">{i + 1}</kbd>
               {texte}
-              {reussite && code === pays.code && <Icone nom="valide" />}
+              {reussite && code === cible.code && <Icone nom="valide" />}
             </button>
           </li>
         ))}

@@ -8,21 +8,18 @@
  * conviendrait pas : celui de la Croatie tombe en Bosnie, celui de Kiribati en pleine mer.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { geoArea, geoAzimuthalEqualArea, geoCentroid, geoDistance } from 'd3-geo'
+import { resolve } from 'node:path'
+import { geoDistance } from 'd3-geo'
 import type { FeatureCollection, MultiPolygon, Polygon } from 'geojson'
-import polylabel from 'polylabel'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import type { Ancre } from '../../donnees/ancres.ts'
 import { TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
 import CODES from '../../src/carte/codes.ts'
+import { arrondi, mesurer, type Point, RACINE } from './topologie.ts'
 
-const DONNEES = resolve(dirname(fileURLToPath(import.meta.url)), '../../donnees')
+const DONNEES = resolve(RACINE, 'donnees')
 const RAYON = 6371
-
-type Point = [number, number]
 
 /** Pays montrés ailleurs qu'en leur point le plus large, pour tomber là où on les cherche. */
 const LIEUX_CHOISIS: Record<string, { lieu: Point; exact?: true; raison: string }> = {
@@ -41,17 +38,6 @@ const carte = feature(topo, topo.objects.pays as GeometryCollection<{ a3: string
 const parCode = new Map(carte.features.map((f) => [f.properties.a3, f.geometry]))
 
 const km = (a: Point, b: Point) => geoDistance(a, b) * RAYON
-const arrondi = (n: number, decimales: number) => Number(n.toFixed(decimales))
-
-function mesurer(coordinates: number[][][]) {
-  const morceau: Polygon = { type: 'Polygon', coordinates }
-  const [lon, lat] = geoCentroid(morceau)
-  // Projection locale en kilomètres : elle garde les surfaces, et presque les distances.
-  const projection = geoAzimuthalEqualArea().rotate([-lon, -lat]).scale(RAYON).translate([0, 0]).precision(0)
-  const plan = coordinates.map((anneau) => anneau.map((p) => projection(p as Point)!))
-  const pole = polylabel(plan, 0.2) as unknown as number[] & { distance: number }
-  return { lieu: projection.invert!([pole[0]!, pole[1]!])! as Point, epaisseur: 2 * pole.distance, km2: geoArea(morceau) * RAYON ** 2 }
-}
 
 const ancres: Record<string, Ancre> = {}
 for (const code of TOUS_LES_PAYS) {

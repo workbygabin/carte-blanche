@@ -1,12 +1,15 @@
 /** Transforme une question du moteur en ce qu'on affiche : la phrase, les choix, la bonne réponse. */
+import { geoDistance } from 'd3-geo'
 import { drapeauxProches, jumeauDe, JUMEAUX } from '../../donnees/drapeaux-proches.ts'
 import { avecArticle, type Capitale, deArticle, majuscule, nomsDesCapitales, type Pays, paysDeCode } from '../../donnees/pays.ts'
+import { lieuDeFrance, LIEUX_DE_FRANCE, typeDeLieu } from '../../donnees/france.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
 import { bienEcartes, deGaucheADroite } from '../carte/choix.ts'
+import { bienEcartesEnFrance, deGaucheADroiteEnFrance } from '../carte/france.ts'
 import type { Question } from '../moteur/composer.ts'
 import { hasard, melanger } from '../moteur/hasard.ts'
 import type { Forme } from '../moteur/journal.ts'
-import { type Jeu, lireCle, notionsDe } from './jeux.ts'
+import { type Element, elementDe, type Jeu, lireCle, notionsDe } from './jeux.ts'
 
 export interface Choix {
   code: string
@@ -17,7 +20,8 @@ export interface Choix {
 export interface Enonce {
   question: Question
   jeu: Jeu
-  pays: Pays
+  /** Le pays ou le lieu demandé. */
+  cible: Element
   forme: Forme
   /** Ce que le joueur doit donner. */
   cherche: 'pays' | 'capitale' | 'lieu'
@@ -57,12 +61,20 @@ function mauvaisChoix(code: string, jeu: Jeu, tirer: () => number): string[] {
   return retenus
 }
 
-/** Trois autres pays de la même région, dont les repères ne se gênent pas sur la carte. */
-function autresLieux(code: string, tirer: () => number): string[] {
-  let voisins = voisinsDe(code, 'localisation', tirer)
+/** Les autres régions ou départements : les plus proches d'abord, avec un peu de hasard. */
+function voisinsEnFrance(code: string, tirer: () => number): string[] {
+  const { lieu } = lieuDeFrance(code)!
+  const autres = LIEUX_DE_FRANCE[typeDeLieu(code)].filter((l) => l.code !== code)
+  const rangs = new Map(autres.map((l) => [l.code, geoDistance(lieu, l.lieu) * (1 + tirer())]))
+  return [...rangs.keys()].sort((a, b) => rangs.get(a)! - rangs.get(b)!)
+}
+
+/** Trois de ces voisins, dont les repères ne se gênent pas sur la carte. */
+function autresLieux(code: string, tousLesVoisins: readonly string[], ecartes: (codes: readonly string[]) => boolean): string[] {
+  let voisins = tousLesVoisins
   for (;;) {
     const retenus: string[] = []
-    for (const c of voisins) if (retenus.length < 3 && bienEcartes([code, ...retenus, c])) retenus.push(c)
+    for (const c of voisins) if (retenus.length < 3 && ecartes([code, ...retenus, c])) retenus.push(c)
     if (retenus.length === 3 || voisins.length <= 3) return retenus
     // Deux pays trop proches, comme les deux Corées, ne laissent de place à aucun autre : on se passe du premier.
     voisins = voisins.filter((c) => c !== (retenus[0] ?? c))
@@ -75,18 +87,23 @@ function autresLieux(code: string, tirer: () => number): string[] {
  */
 export function enonceDe(question: Question, partie: string): Enonce {
   const { jeu, code, sens } = lireCle(question.cle)
-  const pays = paysDeCode(code)
+  const cible = elementDe(code)
   const tirer = hasard(`${partie}:${question.cle}:${question.role}`)
-  const pluriel = pays.article === 'les'
-  const base = { question, jeu, pays, choix: [] }
+  const pluriel = cible.article === 'les'
+  const base = { question, jeu, cible, choix: [] }
 
-  if (jeu === 'localisation') {
-    const phrase = [pluriel ? 'Où sont ' : 'Où est ', avecArticle(pays), ' ?'] as const
+  if (jeu === 'localisation' || jeu === 'france') {
+    const phrase = [pluriel ? 'Où sont ' : 'Où est ', avecArticle(cible), ' ?'] as const
     if (!question.guidee) return { ...base, cherche: 'lieu', phrase, forme: 'carteMuette' }
-    const choix = deGaucheADroite([code, ...autresLieux(code, tirer)]).map((c, i) => ({ code: c, texte: 'ABCD'[i]! }))
+    const lieux =
+      jeu === 'france'
+        ? deGaucheADroiteEnFrance([code, ...autresLieux(code, voisinsEnFrance(code, tirer), bienEcartesEnFrance)])
+        : deGaucheADroite([code, ...autresLieux(code, voisinsDe(code, 'localisation', tirer), bienEcartes)])
+    const choix = lieux.map((c, i) => ({ code: c, texte: 'ABCD'[i]! }))
     return { ...base, cherche: 'lieu', phrase, forme: 'carte4', choix }
   }
 
+  const pays = paysDeCode(code)
   const forme = question.guidee ? 'qcm' : 'ecrit'
   const cherche = sens === 'aller' ? 'capitale' : 'pays'
   const capitale = melanger(demandees(pays), tirer)[0]
@@ -108,9 +125,10 @@ export function enonceDe(question: Question, partie: string): Enonce {
 }
 
 /** La bonne réponse : « C’est la Côte d’Ivoire », « Ce sont Sucre et La Paz », « Le Kenya est ici ». */
-export function bonneReponse({ cherche, pays }: Pick<Enonce, 'cherche' | 'pays'>): string {
-  const pluriel = pays.article === 'les'
-  if (cherche === 'lieu') return `${majuscule(avecArticle(pays))} ${pluriel ? 'sont' : 'est'} ici`
-  if (cherche === 'pays') return `${pluriel ? 'Ce sont' : 'C’est'} ${avecArticle(pays)}`
+export function bonneReponse({ cherche, cible }: Pick<Enonce, 'cherche' | 'cible'>): string {
+  const pluriel = cible.article === 'les'
+  if (cherche === 'lieu') return `${majuscule(avecArticle(cible))} ${pluriel ? 'sont' : 'est'} ici`
+  if (cherche === 'pays') return `${pluriel ? 'Ce sont' : 'C’est'} ${avecArticle(cible)}`
+  const pays = paysDeCode(cible.code)
   return pays.capitales.length > 1 ? `Ce sont ${nomsDesCapitales(pays)}` : `C’est ${nomComplet(pays.capitales[0]!)}`
 }

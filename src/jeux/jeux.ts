@@ -1,12 +1,13 @@
 import { EXCLUS_PAR_JEU, PAYS_INTERROGES, TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
-import { PAYS } from '../../donnees/pays.ts'
-import type { Zone } from '../carte/zones.ts'
+import { lieuDeFrance, LIEUX_DE_FRANCE } from '../../donnees/france.ts'
+import { PAYS, type Pays, paysDeCode } from '../../donnees/pays.ts'
+import { enFrance, ORDRE_DES_ZONES, type Terrain, TERRAINS_DE_FRANCE, type Zone } from '../carte/zones.ts'
 import type { Notion } from '../moteur/suivi.ts'
 import type { NomIcone } from '../ui/Icone.tsx'
 
 /** Les jeux qui colorent un pays sur la carte, et qui font les pourcentages et les badges. */
 export type JeuDeConquete = 'drapeau' | 'capitale' | 'localisation'
-export type Jeu = JeuDeConquete | 'silhouette'
+export type Jeu = JeuDeConquete | 'silhouette' | 'france'
 
 /** Les jeux, dans l'ordre où l'accueil les présente. */
 export const JEUX: Record<Jeu, { nom: string; icone: NomIcone }> = {
@@ -14,6 +15,7 @@ export const JEUX: Record<Jeu, { nom: string; icone: NomIcone }> = {
   capitale: { nom: 'Capitales', icone: 'capitale' },
   localisation: { nom: 'Localisation', icone: 'localisation' },
   silhouette: { nom: 'Silhouettes', icone: 'silhouette' },
+  france: { nom: 'France', icone: 'france' },
 }
 export const ORDRE_DES_JEUX = Object.keys(JEUX) as Jeu[]
 /** Un jeu ajouté plus tard n'entre pas ici : il ferait perdre leur couleur à des pays déjà conquis, et baisser les pourcentages. */
@@ -25,7 +27,24 @@ export const estJeu = (x: string | undefined): x is Jeu => x !== undefined && Ob
 export type Sens = 'aller' | 'retour'
 const SENS: Partial<Record<Jeu, readonly Sens[]>> = { capitale: ['aller', 'retour'] }
 
-/** « capitale:KE:aller » → le jeu, le pays et le sens. */
+/** Les parties qu'un jeu propose : le monde et ses continents, ou les régions et les départements. */
+export const terrainsDe = (jeu: Jeu): readonly Terrain[] => (jeu === 'france' ? TERRAINS_DE_FRANCE : ORDRE_DES_ZONES)
+
+/** Ce qu'on apprend : un pays, une région ou un département. Seuls les pays ont une capitale, un drapeau… */
+export type Element = Pick<Pays, 'code' | 'nom' | 'article'> & Partial<Pays>
+
+export function elementDe(code: string): Element {
+  const lieu = lieuDeFrance(code)
+  return lieu ? { code, nom: lieu.nom, article: lieu.article } : paysDeCode(code)
+}
+
+/** « 3 pays », ou « 3 lieux » dès qu'il y a une région ou un département. */
+export function compter(codes: Iterable<string>): string {
+  const liste = [...codes]
+  return `${liste.length} ${liste.some(lieuDeFrance) ? (liste.length > 1 ? 'lieux' : 'lieu') : 'pays'}`
+}
+
+/** « capitale:KE:aller » → le jeu, l'élément et le sens. */
 export function lireCle(cle: string) {
   const [jeu, code, sens] = cle.split(':') as [Jeu, string, Sens | undefined]
   return { jeu, code, sens }
@@ -44,14 +63,24 @@ export function notionDeCle(cle: string): Notion {
 
 const catalogue = new Map<string, readonly Notion[]>()
 
-/** Ce qu'un jeu fait apprendre dans une zone, du pays le plus connu au moins connu. */
-export function notionsDe(jeu: Jeu, zone: Zone = 'monde'): readonly Notion[] {
-  const nom = `${jeu}:${zone}`
+/** Les éléments d'un jeu, du plus connu au moins connu. Tout le jeu France est dans le monde, aucun de ses lieux dans un continent. */
+function codesDe(jeu: Jeu, terrain: Terrain): readonly string[] {
+  if (jeu === 'france') {
+    const types = terrain === 'monde' ? TERRAINS_DE_FRANCE : TERRAINS_DE_FRANCE.filter((t) => t === terrain)
+    return types.flatMap((t) => LIEUX_DE_FRANCE[t].map((l) => l.code))
+  }
+  if (enFrance(terrain)) return []
+  const codes = new Set(terrain === 'monde' ? TOUS_LES_PAYS : PAYS_INTERROGES[terrain])
+  const exclus = EXCLUS_PAR_JEU[jeu] ?? {}
+  return PAYS.map((p) => p.code).filter((code) => codes.has(code) && !(code in exclus))
+}
+
+/** Ce qu'un jeu fait apprendre sur un terrain, du plus connu au moins connu. */
+export function notionsDe(jeu: Jeu, terrain: Terrain = 'monde'): readonly Notion[] {
+  const nom = `${jeu}:${terrain}`
   let notions = catalogue.get(nom)
   if (!notions) {
-    const codes = new Set(zone === 'monde' ? TOUS_LES_PAYS : PAYS_INTERROGES[zone])
-    const exclus = EXCLUS_PAR_JEU[jeu] ?? {}
-    notions = PAYS.filter((p) => codes.has(p.code) && !(p.code in exclus)).map((p) => notion(jeu, p.code))
+    notions = codesDe(jeu, terrain).map((code) => notion(jeu, code))
     catalogue.set(nom, notions)
   }
   return notions

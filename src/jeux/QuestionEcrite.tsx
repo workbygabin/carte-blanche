@@ -11,7 +11,7 @@ import { enImage, Sujet } from './Sujet.tsx'
  */
 export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surReponse: (verdict: Verdict) => void }) {
   const { enonce, rang, pret, reussite } = props
-  const { jeu, pays, cherche, indice } = enonce
+  const { jeu, cible, cherche, indice } = enonce
   const [saisie, setSaisie] = useState('')
   const [aide, setAide] = useState<string>()
   /** Le premier essai, presque juste. Le valider encore, par un double toucher, ne compte pas comme le second. */
@@ -33,7 +33,7 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
   const envoyer = (e: FormEvent) => {
     e.preventDefault()
     if (reussite) return pret ? reussite.continuer() : undefined
-    const verdict = jeu === 'drapeau' ? corrigerDrapeau(saisie, pays.code) : corriger(saisie, { nature: cherche === 'capitale' ? 'capitale' : 'pays', code: pays.code })
+    const verdict = jeu === 'drapeau' ? corrigerDrapeau(saisie, cible.code) : corriger(saisie, { nature: cherche === 'capitale' ? 'capitale' : 'pays', code: cible.code })
     if (verdict.type === 'vide') return
     if (verdict.type === 'preciser') setAide(verdict.message)
     else if (verdict.type === 'presque' && (premier === undefined || premier === normaliser(saisie))) {
@@ -48,7 +48,7 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
   return (
     <form className="question question--ecrite" onSubmit={envoyer} autoComplete="off">
       <div className={enImage(jeu) ? 'sujet sujet--image' : 'sujet'}>
-        <Sujet jeu={jeu} code={pays.code} />
+        <Sujet jeu={jeu} code={cible.code} />
         <Intitule {...props} champ={id} />
       </div>
       <div className={reussite ? 'saisie saisie--juste' : 'saisie'}>

@@ -53,16 +53,16 @@ test('une partie entière de drapeaux se joue sans souris, dès la première vis
 
   for (let rang = 0; rang < 10; rang++) {
     await page.locator('.question').waitFor()
-    const { forme, choix, pays } = await lireQuestion(page)
+    const { forme, choix, cible } = await lireQuestion(page)
     await page.waitForTimeout(350)
     if (rang === 0) {
       // Une erreur, puis Entrée pour continuer.
-      await page.keyboard.press(String(choix.findIndex((c) => c.code !== pays.code) + 1))
+      await page.keyboard.press(String(choix.findIndex((c) => c.code !== cible.code) + 1))
       await expect(page.getByRole('button', { name: 'Continuer' })).toBeFocused()
       await page.keyboard.press('Enter')
-    } else if (forme === 'qcm') await page.keyboard.press(String(choix.findIndex((c) => c.code === pays.code) + 1))
+    } else if (forme === 'qcm') await page.keyboard.press(String(choix.findIndex((c) => c.code === cible.code) + 1))
     else {
-      await page.keyboard.type(pays.nom)
+      await page.keyboard.type(cible.nom)
       await page.keyboard.press('Enter')
     }
     await expect.poll(async () => (await lireSauvegarde(page)).parties[0]?.reponses.length).toBe(rang + 1)

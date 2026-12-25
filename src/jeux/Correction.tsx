@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Contour } from '../carte/Contour.tsx'
 import { CarteSituation } from '../carte/CarteSituation.tsx'
+import { SituationDeFrance } from '../carte/SituationDeFrance.tsx'
 import type { Seance } from '../moteur/seance.ts'
 import { notionDe } from '../moteur/suivi.ts'
 import type { Verdict } from '../reponses/corriger.ts'
@@ -8,9 +9,9 @@ import { Drapeau } from '../ui/Drapeau.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
 import { prendreLeFocus } from '../ui/prendreLeFocus.ts'
-import { paysDeCode } from '../../donnees/pays.ts'
 import { bonneReponse, type Enonce } from './enonces.ts'
 import { expliquer, fiches } from './explications.ts'
+import { elementDe } from './jeux.ts'
 
 interface Props {
   enonce: Enonce
@@ -23,16 +24,16 @@ interface Props {
 
 /** Après une erreur : la bonne réponse, sur la carte, sans jamais gronder. */
 export function Correction({ enonce, verdict, seance: { partie, questions }, pret, surContinuer }: Props) {
-  const { pays, question } = enonce
+  const { cible, jeu, question } = enonce
   const bouton = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (pret) prendreLeFocus(bouton.current)
   }, [pret])
   const neutre = verdict.type === 'neutre'
   const explication = expliquer(enonce, verdict)
-  const surLaCarte = enonce.jeu === 'localisation'
+  const surLaCarte = jeu === 'localisation' || jeu === 'france'
   const [bonne, autre] = fiches(enonce, verdict)
-  const confusion = verdict.type !== 'juste' && 'confusion' in verdict && verdict.confusion ? paysDeCode(verdict.confusion) : undefined
+  const confusion = verdict.type !== 'juste' && 'confusion' in verdict && verdict.confusion ? elementDe(verdict.confusion) : undefined
   const revient = questions.slice(partie.reponses.length).some((q) => notionDe(q.cle) === notionDe(question.cle))
   return (
     <div className={surLaCarte ? 'correction correction--carte' : 'correction'}>
@@ -52,7 +53,7 @@ export function Correction({ enonce, verdict, seance: { partie, questions }, pre
             <div className="comparaison">
               {[bonne!, ...(autre ? [autre] : [])].map(({ code, titre, detail }) => (
                 <figure key={code}>
-                  {enonce.jeu === 'silhouette' ? <Contour code={code} /> : <Drapeau code={code} />}
+                  {jeu === 'silhouette' ? <Contour code={code} /> : <Drapeau code={code} />}
                   <figcaption>
                     {titre}
                     <small>{detail}</small>
@@ -63,10 +64,14 @@ export function Correction({ enonce, verdict, seance: { partie, questions }, pre
           )}
           {explication && <p className="explication">{explication}</p>}
         </div>
-        <CarteSituation code={pays.code} nom={pays.nom} {...(surLaCarte && confusion ? { montre: confusion } : {})} />
+        {jeu === 'france' ? (
+          <SituationDeFrance code={cible.code} {...(confusion ? { montre: confusion.code } : {})} />
+        ) : (
+          <CarteSituation code={cible.code} nom={cible.nom} {...(surLaCarte && confusion ? { montre: confusion } : {})} />
+        )}
       </div>
       <div className="suite">
-        <p>{partie.type === 'defi' ? 'Dans le défi, chaque question ne vient qu’une fois.' : revient ? 'Cette question revient un peu plus loin.' : 'Ce pays reviendra bientôt.'}</p>
+        <p>{partie.type === 'defi' ? 'Dans le défi, chaque question ne vient qu’une fois.' : revient ? 'Cette question revient un peu plus loin.' : jeu === 'france' ? 'Ce lieu reviendra bientôt.' : 'Ce pays reviendra bientôt.'}</p>
         <button type="button" className="bouton" ref={bouton} disabled={!pret} onClick={surContinuer}>
           Continuer
         </button>

@@ -1,10 +1,10 @@
 /** Ce qu'une partie a changé, et ce qu'il reste à faire. */
-import { estZone, ORDRE_DES_ZONES, type Zone, ZONES } from '../carte/zones.ts'
+import { nomDuTerrain, type Terrain, type Zone } from '../carte/zones.ts'
 import { type Bilan, bilan } from '../moteur/bilan.ts'
 import { NOUVEAUX_MAX } from '../moteur/composer.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { cransDe, type Notion, notionDe, rejouer, type Sens, sensDe, situer, type Suivis } from '../moteur/suivi.ts'
-import { estJeu, type Jeu, JEUX, JEUX_DE_CONQUETE, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
+import { estJeu, type Jeu, JEUX, JEUX_DE_CONQUETE, lireCle, notionsDe, ORDRE_DES_JEUX, terrainsDe, toutesLesNotions } from './jeux.ts'
 
 export interface Resultats {
   justes: number
@@ -44,7 +44,7 @@ export function resultatsDe(partie: Partie, parties: readonly Partie[], maintena
   }
 }
 
-/** Pays déjà commencés qui peuvent avancer ce jour-là, tous jeux confondus. */
+/** Pays et lieux déjà commencés qui peuvent avancer ce jour-là, tous jeux confondus. */
 export function paysEnAttente(suivis: Suivis, jour: number): Set<string> {
   const enAttente = toutesLesNotions().filter((n) => ['revision', 'encours'].includes(situer(n, suivis.get(n.id), jour).etat))
   return new Set(enAttente.map((n) => lireCle(n.id).code))
@@ -69,18 +69,23 @@ export const avancement = ({ parCrans: [, encours, presque, connu], total }: Pic
 
 export interface Selection {
   jeu: Jeu
-  zone: Zone
+  /** Toujours un des terrains de ce jeu. */
+  zone: Terrain
 }
 
 /** Un nouveau joueur commence par les drapeaux les plus connus du monde. */
 const PREMIERE: Selection = { jeu: 'drapeau', zone: 'monde' }
 
 /** « Drapeaux, Afrique ». */
-export const nomDe = ({ jeu, zone }: Selection) => `${JEUX[jeu].nom}, ${ZONES[zone].nom}`
+export const nomDe = ({ jeu, zone }: Selection) => `${JEUX[jeu].nom}, ${nomDuTerrain(zone)}`
 
 /** Le jeu et la zone d'une partie. Rien si elle mélange les jeux. */
-export const selectionDe = (partie: Partie | undefined): Selection | undefined =>
-  estJeu(partie?.jeu) && estZone(partie.filtre) ? { jeu: partie.jeu, zone: partie.filtre } : undefined
+export function selectionDe(partie: Partie | undefined): Selection | undefined {
+  if (!estJeu(partie?.jeu)) return undefined
+  const { jeu, filtre } = partie
+  const zone = terrainsDe(jeu).find((t) => t === filtre)
+  return zone && { jeu, zone }
+}
 
 /** En dessous, une partie ferait trop peu avancer : les autres questions ne seraient que des rappels. */
 const UTILES_MIN = 5
@@ -106,8 +111,8 @@ function choisirParmi(possibles: readonly Selection[], suivis: Suivis, jour: num
 function autourDe({ jeu, zone }: Selection): Selection[] {
   const rang = ORDRE_DES_JEUX.indexOf(jeu) + 1
   const jeux = [...ORDRE_DES_JEUX.slice(rang), ...ORDRE_DES_JEUX.slice(0, rang)]
-  const zones = [zone, ...ORDRE_DES_ZONES.filter((z) => z !== zone)]
-  return zones.flatMap((z) => jeux.map((j) => ({ jeu: j, zone: z })))
+  const terrains = [zone, ...[...jeux].reverse().flatMap(terrainsDe).filter((t) => t !== zone)]
+  return [...new Set(terrains)].flatMap((z) => jeux.filter((j) => terrainsDe(j).includes(z)).map((j) => ({ jeu: j, zone: z })))
 }
 
 /** La partie la plus utile pour conquérir une zone. Les silhouettes n'arrivent que s'il ne reste rien d'autre à y gagner. */
@@ -116,9 +121,15 @@ export function partieDeZone(zone: Zone, suivis: Suivis, jour: number): Selectio
   return choisirParmi(possibles, suivis, jour) ?? choisirParmi([{ jeu: 'silhouette', zone }], suivis, jour) ?? possibles[0]!
 }
 
+/** Pareil, mais on finit un sujet avant de passer du monde à la France, ou l'inverse. */
+function choisirAutourDe(jouee: Selection, possibles: readonly Selection[], suivis: Suivis, jour: number): Selection | undefined {
+  const memeSujet = possibles.filter(({ jeu }) => (jeu === 'france') === (jouee.jeu === 'france'))
+  return choisirParmi(memeSujet, suivis, jour) ?? choisirParmi(possibles, suivis, jour)
+}
+
 /** La partie à proposer après celle-ci. */
 export const partieSuivante = (jouee: Selection, suivis: Suivis, jour: number): Selection =>
-  choisirParmi(autourDe(jouee), suivis, jour) ?? jouee
+  choisirAutourDe(jouee, autourDe(jouee), suivis, jour) ?? jouee
 
 /**
  * Ce que lance le gros bouton de l'accueil : le dernier choix du joueur, sinon sa dernière partie, sinon une autre.
@@ -128,5 +139,5 @@ export function partieARelancer(parties: readonly Partie[], suivis: Suivis, jour
   const normales = parties.filter((p) => p.type === 'normale' && selectionDe(p))
   const derniere = selectionDe(normales.at(-1)) ?? PREMIERE
   const choix = selectionDe(normales.findLast((p) => p.choisie)) ?? derniere
-  return choisirParmi([choix, derniere, ...autourDe(derniere)], suivis, jour) ?? choix
+  return choisirAutourDe(choix, [choix, derniere, ...autourDe(derniere)], suivis, jour) ?? choix
 }

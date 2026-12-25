@@ -1,0 +1,64 @@
+import { useRef } from 'react'
+import { typeDeLieu } from '../../donnees/france.ts'
+import { useTaille } from '../ui/useTaille.ts'
+import { Chargement } from './Chargement.tsx'
+import { Decor } from './Decor.tsx'
+import { cadrer, morceauDe } from './france.ts'
+import type { Lieu } from './scene.ts'
+import { useScene } from './useScene.ts'
+import { aLEcran } from './viser.ts'
+
+/** En dessous de cette taille à l'écran, un cercle aide à trouver le lieu. */
+const PETIT = 26
+
+/** Montre où se trouve une région ou un département. `montre` : celui que le joueur a choisi à tort. */
+export function SituationDeFrance({ code, montre }: { code: string; montre?: string }) {
+  const cadre = useRef<HTMLDivElement>(null)
+  const [largeur, hauteur] = useTaille(cadre)
+  const scene = useScene(typeDeLieu(code), largeur, hauteur)
+  const cible = scene?.parCode.get(code)
+  const autre = montre === undefined ? undefined : scene?.parCode.get(montre)
+  const vue = scene && cible && cadrer(scene, [cible, ...(autre ? [autre] : [])])
+
+  const placer = (lieu: Lieu, dessus: boolean) => {
+    const [x, y] = aLEcran(vue!, lieu.points[0]!)
+    const taille = lieu.taille * vue!.k
+    const demi = Math.min(largeur / 2, lieu.nom.length * 4.5 + 6)
+    const ecart = Math.max(PETIT, taille) / 2 + 6
+    // Un cartouche porte son nom au-dessus : celui du lieu s'écrit alors sur la mer, plus haut encore.
+    const haut = dessus || morceauDe(lieu.a3) > 0
+    const ligne = haut ? y - ecart - (morceauDe(lieu.a3) > 0 ? 24 : 0) : y + ecart + 14
+    return { x, y, petit: taille < PETIT, milieu: Math.min(largeur - demi, Math.max(demi, x)), ligne: Math.min(hauteur - 10, Math.max(22, ligne)) }
+  }
+  const auNord = !!autre && !!cible && autre.points[0]![1] <= cible.points[0]![1]
+  const places = vue && cible && { cible: placer(cible, !!autre && !auNord), autre: autre && placer(autre, auNord) }
+
+  return (
+    <div className="carte carte--france" ref={cadre}>
+      {scene && cible && places ? (
+        <svg viewBox={`0 0 ${largeur} ${hauteur}`} role="img" aria-label={`Carte de France : ${cible.nom}`}>
+          <g className="plan" transform={`translate(${vue.x},${vue.y}) scale(${vue.k})`} style={{ '--zoom': vue.k } as React.CSSProperties}>
+            {scene.decor && <Decor decor={scene.decor} />}
+            <g className="en-jeu">
+              {scene.lieux.map((l) => l !== cible && l !== autre && <path key={l.a3} d={l.trace} />)}
+            </g>
+            {autre && <path className="montre" d={autre.trace} />}
+            <path className="cible" d={cible.trace} />
+          </g>
+          {places.autre?.petit && <circle className="repere repere--montre" cx={places.autre.x} cy={places.autre.y} r={16} />}
+          {places.cible.petit && <circle className="repere" cx={places.cible.x} cy={places.cible.y} r={20} />}
+          {places.autre && (
+            <text className="etiquette etiquette--montre" x={places.autre.milieu} y={places.autre.ligne}>
+              {autre!.nom}
+            </text>
+          )}
+          <text className="etiquette" x={places.cible.milieu} y={places.cible.ligne}>
+            {cible.nom}
+          </text>
+        </svg>
+      ) : (
+        <Chargement />
+      )}
+    </div>
+  )
+}

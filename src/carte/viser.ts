@@ -25,16 +25,10 @@ const REGLAGES: Record<Pointeur, { portee: number; ecart: number; petit: number 
   souris: { portee: 9, ecart: 3, petit: 9 },
 }
 
-/** Au-delà de cette échelle, en kilomètres par pixel, un petit pays demande toujours un zoom. */
-const LOIN = 12
-/** En dessous, deux repères voisins sont assez écartés pour choisir directement. */
-const PRES = 3.5
 /** Un zoom automatique ne dépasse pas ce rapport : au-delà, on ne sait plus où on est. */
 const RAPPORT_MAX = 8
-/** Échelle la plus fine de la carte. */
-const KM_MIN = 0.7
 
-export const zoomMaximal = (scene: Scene): number => Math.max(1, scene.km / KM_MIN)
+export const zoomMaximal = (scene: Scene): number => Math.max(1, scene.km / scene.finesse.min)
 
 const surLaCarte = ({ k, x, y }: Vue, [px, py]: Point): Point => [(px - x) / k, (py - y) / k]
 export const aLEcran = ({ k, x, y }: Vue, [px, py]: Point): Point => [px * k + x, py * k + y]
@@ -81,13 +75,14 @@ export function viser(scene: Scene, vue: Vue, point: Point, pointeur: Pointeur):
   const touches = new Set(enPlein ? [] : [centre, ...bord])
   const proches = scene.lieux.filter((l) => estPetit(l) && (touches.has(l) || (distance(l) < rayon && !(enPlein && l === centre))))
   const km = scene.km / vue.k
+  const { loin, pres } = scene.finesse
   const max = vue.k >= zoomMaximal(scene) * 0.99
 
   if (proches.length > 0) {
     const seul = proches.length === 1 && (!centre || centre === proches[0])
-    if (!max && (km > LOIN || (km > PRES && !seul))) {
+    if (!max && (km > loin || (km > pres && !seul))) {
       const plusMince = Math.min(...proches.map((l) => l.epaisseur * scene.km))
-      const cible = Math.max(2, plusMince / (petit * 1.6))
+      const cible = Math.max((4 / 7) * pres, plusMince / (petit * 1.6))
       return { type: 'zoomer', vue: zoomerSur(scene, vue, point, Math.min(RAPPORT_MAX, Math.max(2, km / cible))) }
     }
     const lieu = proches.sort((a, b) => distance(a) - distance(b))[0]!

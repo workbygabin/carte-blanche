@@ -1,10 +1,12 @@
 /** Ce qu'on dit après une réponse : jamais plus d'une phrase ou deux, et seulement si c'est sûr. */
 import { differenceEntre } from '../../donnees/drapeaux-proches.ts'
+import { lieuDeFrance } from '../../donnees/france.ts'
 import { regionDOutreMer } from '../../donnees/outre-mer.ts'
 import { avecArticle, majuscule, nomsDesCapitales, paysDeCode } from '../../donnees/pays.ts'
 import type { Verdict } from '../reponses/corriger.ts'
 import { ecart, ecrire } from '../reponses/ecriture.ts'
 import type { Enonce } from './enonces.ts'
+import { elementDe } from './jeux.ts'
 
 /** Un pays montré après une erreur : son drapeau, et ce qu'il faut en retenir. */
 export interface Fiche {
@@ -14,8 +16,8 @@ export interface Fiche {
 }
 
 /** À savoir sur ce pays, que la réponse soit bonne ou non. */
-export const aSavoir = ({ jeu, pays }: Enonce): string | undefined =>
-  jeu === 'capitale' ? pays.noteCapitale : jeu === 'drapeau' ? pays.note : undefined
+export const aSavoir = ({ jeu, cible }: Enonce): string | undefined =>
+  jeu === 'capitale' ? cible.noteCapitale : jeu === 'drapeau' ? cible.note : undefined
 
 /**
  * « On dit aussi : Pékin. » Une réponse juste n'est jamais remplacée par un autre nom : on dit que les deux existent,
@@ -30,24 +32,32 @@ export function direAussi(verdict: Verdict | undefined, precision: string | unde
 export function expliquer(enonce: Enonce, verdict: Verdict): string | undefined {
   if ('message' in verdict && verdict.message) return verdict.message
   const confusion = 'confusion' in verdict ? verdict.confusion : undefined
+  if (enonce.jeu === 'france') return [confusion && montre(confusion), situer(enonce.cible.code)].filter(Boolean).join(' ') || undefined
   if (confusion && enonce.jeu === 'localisation') return montre(confusion)
-  return (confusion && enonce.jeu === 'drapeau' ? differenceEntre(enonce.pays.code, confusion) : undefined) ?? aSavoir(enonce)
+  return (confusion && enonce.jeu === 'drapeau' ? differenceEntre(enonce.cible.code, confusion) : undefined) ?? aSavoir(enonce)
+}
+
+/** « Gard : numéro 30, région Occitanie. » Rien pour une région. Outre-mer, le département et sa région ont le même nom. */
+function situer(code: string): string | undefined {
+  const { nom, region } = lieuDeFrance(code)!
+  const sienne = region && lieuDeFrance(region)!.nom
+  return sienne && `${nom} : numéro ${code.slice(1)}${sienne === nom ? '' : `, région ${sienne}`}.`
 }
 
 /** « Tu as montré le Brésil. » `position` : longitude et latitude du toucher. */
 export function montre(code: string, position?: readonly [number, number]): string {
   const region = code === 'FR' && position ? regionDOutreMer(position) : undefined
-  return region ? `Tu as montré ${region}, qui fait partie de la France.` : `Tu as montré ${avecArticle(paysDeCode(code))}.`
+  return region ? `Tu as montré ${region}, qui fait partie de la France.` : `Tu as montré ${avecArticle(elementDe(code))}.`
 }
 
 /** La bonne réponse, puis celle du joueur s'il a donné un autre pays du jeu. */
-export function fiches({ cherche, pays }: Enonce, verdict: Verdict): Fiche[] {
+export function fiches({ cherche, cible }: Enonce, verdict: Verdict): Fiche[] {
   const fiche = (code: string, role: string): Fiche => {
-    const p = paysDeCode(code)
-    return cherche === 'capitale' && p.capitales.length
-      ? { code, titre: nomsDesCapitales(p), detail: role ? `${p.nom}, ${role}` : p.nom }
+    const p = elementDe(code)
+    return cherche === 'capitale' && p.capitales?.length
+      ? { code, titre: nomsDesCapitales(paysDeCode(code)), detail: role ? `${p.nom}, ${role}` : p.nom }
       : { code, titre: p.nom, detail: majuscule(role) || 'Bonne réponse' }
   }
   const confusion = 'confusion' in verdict ? verdict.confusion : undefined
-  return [fiche(pays.code, ''), ...(confusion ? [fiche(confusion, 'ta réponse')] : [])]
+  return [fiche(cible.code, ''), ...(confusion ? [fiche(confusion, 'ta réponse')] : [])]
 }

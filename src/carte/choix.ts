@@ -8,7 +8,8 @@ export const REPERE = { largeur: 44, hauteur: 53 }
 /** Vide minimal entre deux repères. */
 const VIDE = 4
 /** Le plus petit cadre où la question doit rester jouable. */
-const CADRE_MINIMAL: [number, number] = [288, 280]
+export type Cadre = [largeur: number, hauteur: number]
+const CADRE_MINIMAL: Cadre = [288, 280]
 /** Largeur de terrain minimale, en kilomètres : assez pour reconnaître les côtes. */
 const TERRAIN_MINIMAL = 1700
 
@@ -83,6 +84,9 @@ const zoomes = (points: readonly Point[], k: number, largeur: number, hauteur: n
 /** Vrai si aucun repère n'en recouvre un autre. */
 export const separes = (points: readonly Point[]): boolean =>
   points.every(([ax, ay], i) => points.slice(i + 1).every(([bx, by]) => Math.abs(ax - bx) >= REPERE.largeur + VIDE || Math.abs(ay - by) >= REPERE.hauteur + VIDE))
+
+/** Vrai si le repère posé là tient dans la carte, à quelques pixels près. */
+export const dansLeCadre = ([x, y]: Point, largeur: number): boolean => x >= REPERE.largeur / 2 - 6 && x <= largeur - REPERE.largeur / 2 + 6 && y >= REPERE.hauteur - 8
 
 /** Jusqu'où la carte des quatre repères peut zoomer et dézoomer. `km` : kilomètres par pixel de la projection. */
 export function zoomsDesChoix(points: readonly Point[], km: number, largeur: number, hauteur: number): Zooms {

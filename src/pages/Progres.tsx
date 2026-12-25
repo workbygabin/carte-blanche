@@ -1,10 +1,9 @@
 import { type ReactNode, useMemo } from 'react'
-import { paysDeCode } from '../../donnees/pays.ts'
 import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
 import { resumer } from '../compte/resume.ts'
 import { useLancer, useSite } from '../etat.tsx'
 import { avancement, paysEnAttente } from '../jeux/avancee.ts'
-import { type Jeu, JEUX, lireCle, notionsDe, notionsDeConquete, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
+import { compter, elementDe, type Jeu, JEUX, lireCle, notionsDe, notionsDeConquete, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
 import { type Bilan, bilan, plusRatees } from '../moteur/bilan.ts'
 import { lireFaits } from '../stockage/faits.ts'
 import type { Notion } from '../moteur/suivi.ts'
@@ -18,7 +17,7 @@ import { Repartition } from '../ui/Repartition.tsx'
 /** Assez pour remplir une partie, assez peu pour tenir à l'écran. */
 const NOMBRE_DE_RATES = 8
 
-const CE_QU_ON_RATE: Record<Jeu, string> = { drapeau: 'Drapeau', capitale: 'Capitale', localisation: 'Sur la carte', silhouette: 'Silhouette' }
+const CE_QU_ON_RATE: Record<Jeu, string> = { drapeau: 'Drapeau', capitale: 'Capitale', localisation: 'Sur la carte', silhouette: 'Silhouette', france: 'Sur la carte' }
 
 /** Une ligne par jeu ou par continent : son nom, sa barre, ce qui est découvert, presque et connu. */
 function Lignes({ lignes }: { lignes: { nom: string; icone?: ReactNode; bilan: Bilan }[] }) {
@@ -50,7 +49,7 @@ export function Progres() {
       total: faire(notionsDeConquete()),
       parJeu: ORDRE_DES_JEUX.map((jeu) => ({ nom: JEUX[jeu].nom, icone: <Icone nom={JEUX[jeu].icone} />, bilan: faire(notionsDe(jeu)) })),
       parContinent: ORDRE_DES_ZONES.filter((z) => z !== 'monde').map((z) => ({ nom: ZONES[z].nom, bilan: faire(notionsDeConquete(z)) })),
-      attente: paysEnAttente(suivis, jour).size,
+      attente: paysEnAttente(suivis, jour),
       rates: plusRatees(notions, suivis, NOMBRE_DE_RATES),
     }
   }, [suivis, jour])
@@ -90,15 +89,15 @@ export function Progres() {
                 </li>
               ))}
             </ul>
-            <p>Chaque couleur est une étape. « Découvert », c’est au moins une bonne réponse. « Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens. Les silhouettes sont comptées à part, plus bas.</p>
+            <p>Chaque couleur est une étape. « Découvert », c’est au moins une bonne réponse. « Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens. Les silhouettes et la France sont comptées à part, plus bas.</p>
           </section>
 
           <section>
             <h2>À consolider</h2>
-            {attente > 0 ? (
+            {attente.size > 0 ? (
               <>
                 <p>
-                  {attente} pays à revoir aujourd’hui, pour ne pas les oublier.
+                  {compter(attente)} à revoir aujourd’hui, pour ne pas les oublier.
                 </p>
                 <button type="button" className="bouton" onClick={consolider}>
                   Consolider
@@ -130,7 +129,7 @@ export function Progres() {
                     return (
                       <li key={id}>
                         <Icone nom={JEUX[jeu].icone} />
-                        <strong>{paysDeCode(code).nom}</strong>
+                        <strong>{elementDe(code).nom}</strong>
                         <span>
                           {CE_QU_ON_RATE[jeu]}, {fois} erreur{fois > 1 ? 's' : ''}
                         </span>

@@ -28,6 +28,12 @@ export const CREDITS: readonly Credit[] = [
         licence: 'Domaine public',
         precision: 'Version 5.1.2.',
       },
+      {
+        nom: 'IGN, ADMIN EXPRESS COG CARTO PE',
+        adresse: 'https://geoservices.ign.fr/adminexpress',
+        licence: 'Licence Ouverte 2.0',
+        precision: 'Édition du 1er janvier 2026. Contours simplifiés des départements, réunis pour former les régions.',
+      },
     ],
   },
   {
@@ -52,7 +58,7 @@ export const CREDITS: readonly Credit[] = [
     ],
   },
   {
-    sujet: 'Noms des pays et capitales',
+    sujet: 'Noms des pays, des capitales, des régions et des départements',
     sources: [
       {
         nom: 'Fiches pays du ministère de l’Europe et des Affaires étrangères',
@@ -63,6 +69,12 @@ export const CREDITS: readonly Credit[] = [
         nom: 'Code officiel géographique 2026, Insee',
         adresse: 'https://www.insee.fr/fr/information/8740222',
         licence: 'Licence Ouverte 2.0',
+      },
+      {
+        nom: 'Populations de référence, Insee',
+        adresse: 'https://www.insee.fr/fr/statistiques/9178186',
+        licence: 'Licence Ouverte 2.0',
+        precision: 'Elles servent à présenter les régions et les départements les plus peuplés en premier.',
       },
       {
         nom: 'Unicode CLDR',

@@ -342,6 +342,11 @@
   grid-column: 1 / -1;
 }
 
+/* Deux parties seulement : aucune n'est plus large que l'autre. */
+.zones--france li:first-child {
+  grid-column: auto;
+}
+
 .zone strong {
   position: relative;
   font-size: 1.0625rem;
@@ -1156,7 +1161,7 @@
 
   .jeux {
     justify-self: end;
-    width: min(100%, 560px);
+    width: min(100%, 760px);
     margin: 0;
   }
 

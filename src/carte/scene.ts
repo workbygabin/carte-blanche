@@ -30,11 +30,36 @@ export interface Lieu {
   trace: string
 }
 
+/** Ce qu'on dessine autour des lieux à placer, sur la carte de France. */
+export interface Decor {
+  /** Les pays autour, puis les frontières entre eux. */
+  voisins: string
+  frontieres: string
+  /** Épaisseur du trait qui comble le vide entre les voisins et la France. */
+  raccord: number
+  /** L'outre-mer, dans des cadres à une autre échelle. */
+  cartouches: { nom: string; x: number; y: number; largeur: number; hauteur: number; voisins: string }[]
+}
+
+/** Trois échelles, en kilomètres par pixel, qui décident des zooms : voir viser.ts. */
+export interface Finesse {
+  /** Au-delà, un petit lieu demande toujours un zoom. */
+  loin: number
+  /** En dessous, deux repères voisins sont assez écartés pour choisir directement. */
+  pres: number
+  /** L'échelle la plus fine de la carte. */
+  min: number
+}
+
+const FINESSE_DU_MONDE: Finesse = { loin: 12, pres: 3.5, min: 0.7 }
+
 export interface Scene {
   largeur: number
   hauteur: number
   /** Échelle de la carte sans zoom. */
   km: number
+  finesse: Finesse
+  decor?: Decor
   lieux: Lieu[]
   /** Frontières contestées, en pointillé. */
   pointilles: string
@@ -101,6 +126,7 @@ export function construireScene(fond: Fond, projection: GeoProjection, largeur: 
     largeur,
     hauteur,
     km,
+    finesse: FINESSE_DU_MONDE,
     lieux,
     pointilles: chemin(fond.pointilles) ?? '',
     parCode: new Map(lieux.flatMap((l) => (l.code ? [[l.code, l]] : []))),
@@ -117,17 +143,22 @@ export function construireScene(fond: Fond, projection: GeoProjection, largeur: 
 /** Les dernières cartes dessinées : passer d'une question à l'autre ne les recalcule pas. */
 const gardees = new Map<string, Scene>()
 
-export function sceneDeZone(fond: Fond, zone: Zone, largeur: number, hauteur: number): Scene {
-  const nom = `${zone} ${largeur}×${hauteur}`
+export function garder(nom: string, construire: () => Scene): Scene {
   let scene = gardees.get(nom)
   if (!scene) {
-    const projection = projectionDeZone(zone, largeur, hauteur, 8)
-    if (zone !== 'monde') projection.clipExtent([[-4, -4], [largeur + 4, hauteur + 4]])
-    scene = construireScene(fond, projection, largeur, hauteur, zone)
+    scene = construire()
     if (gardees.size > 2) gardees.delete(gardees.keys().next().value!)
     gardees.set(nom, scene)
   }
   return scene
+}
+
+export function sceneDeZone(fond: Fond, zone: Zone, largeur: number, hauteur: number): Scene {
+  return garder(`${zone} ${largeur}×${hauteur}`, () => {
+    const projection = projectionDeZone(zone, largeur, hauteur, 8)
+    if (zone !== 'monde') projection.clipExtent([[-4, -4], [largeur + 4, hauteur + 4]])
+    return construireScene(fond, projection, largeur, hauteur, zone)
+  })
 }
 
 /** Pourquoi un lieu touché n'est pas une réponse possible. `position` : longitude et latitude du toucher. */
