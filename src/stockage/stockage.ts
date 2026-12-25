@@ -185,7 +185,7 @@ export async function ouvrirStockage({ support = supportIndexedDB(), maintenant 
     },
 
     /** Commence une partie. Celle qui était en cours est close telle quelle. */
-    commencer(questions: Question[], infos: Pick<Partie, 'type' | 'jeu' | 'filtre'>) {
+    commencer(questions: Question[], infos: Pick<Partie, 'type' | 'jeu' | 'filtre' | 'choisie'>) {
       const { joueur, seance } = etat
       if (!joueur || !questions.length) throw new Error('Il faut un joueur et au moins une question')
       const partie: Partie = { id: nouvelId(), joueur: joueur.id, ...infos, debut: maintenant(), close: false, reponses: [], v: 1 }

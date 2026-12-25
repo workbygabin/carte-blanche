@@ -3,7 +3,7 @@ import { aller } from '../adresse.ts'
 import { CarteMuette, Silhouette } from '../carte/CarteMuette.tsx'
 import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
 import { useLancer, useSite } from '../etat.tsx'
-import { derniereSelection, nomDe, partieARelancer, paysEnAttente, selectionDe } from '../jeux/avancee.ts'
+import { nomDe, partieARelancer, paysEnAttente, selectionDe } from '../jeux/avancee.ts'
 import { JEUX, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
 import { bilan } from '../moteur/bilan.ts'
 import type { Suivis } from '../moteur/suivi.ts'
@@ -22,11 +22,11 @@ function annoncer(suivis: Suivis, jour: number): string {
 
 export function Accueil() {
   const { etat, suivis, jour } = useSite()
-  const { jouer } = useLancer()
+  const { choisir, jouer } = useLancer()
   const { joueur, parties, seance, enregistre } = etat
-  const suite = partieARelancer(derniereSelection(parties), suivis, jour)
+  const suite = partieARelancer(parties, suivis, jour)
   const [jeu, setJeu] = useState(suite.jeu)
-  // En fin de partie, un double toucher sur « Accueil » tomberait sur une zone.
+  // Un double toucher en fin de partie tomberait sur une zone, ou sur « Jouer » après « Qui joue ? ».
   const pret = usePret('accueil')
 
   const enCours = seance && selectionDe(seance.partie)
@@ -48,7 +48,7 @@ export function Accueil() {
           <div className="appel">
             <h1>{seance ? 'Ta partie t’attend' : annoncer(suivis, jour)}</h1>
             {seance ? (
-              <button type="button" className="bouton bouton--clair" onClick={() => aller('partie')}>
+              <button type="button" className="bouton bouton--clair" disabled={!pret} onClick={() => aller('partie')}>
                 <span>
                   Reprendre
                   <small>
@@ -57,7 +57,7 @@ export function Accueil() {
                 </span>
               </button>
             ) : (
-              <button type="button" className="bouton bouton--clair" onClick={() => jouer(suite)}>
+              <button type="button" className="bouton bouton--clair" disabled={!pret} onClick={() => jouer(suite)}>
                 <span>
                   Jouer
                   <small>{nomDe(suite)}</small>
@@ -92,7 +92,7 @@ export function Accueil() {
               const { aGagner } = bilan(notionsDe(jeu, zone), suivis, jour)
               return (
                 <li key={zone}>
-                  <button type="button" className="zone" disabled={!pret} onClick={() => jouer({ jeu, zone })}>
+                  <button type="button" className="zone" disabled={!pret} onClick={() => choisir({ jeu, zone })}>
                     <Silhouette zone={zone} />
                     <strong>{ZONES[zone].nom}</strong>
                     {aGagner > 0 ? (

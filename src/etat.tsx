@@ -54,14 +54,17 @@ export function useSite(): Site {
 /** Compose une partie, la commence et ouvre l'écran de jeu. */
 export function useLancer() {
   const { stockage, suivis } = useSite()
-  const commencer = (notions: readonly Notion[], infos: Pick<Partie, 'type' | 'jeu' | 'filtre'>) => {
+  const commencer = (notions: readonly Notion[], infos: Pick<Partie, 'type' | 'jeu' | 'filtre' | 'choisie'>) => {
     const questions = composer(notions, suivis, jourDe(Date.now()), Math.random)
     if (!questions.length) return
     stockage.commencer(questions, infos)
     aller('partie')
   }
   return {
+    /** Une partie proposée par le site. */
     jouer: ({ jeu, zone }: Selection) => commencer(notionsDe(jeu, zone), { type: 'normale', jeu, filtre: zone }),
+    /** Une partie choisie par le joueur. */
+    choisir: ({ jeu, zone }: Selection) => commencer(notionsDe(jeu, zone), { type: 'normale', jeu, filtre: zone, choisie: true }),
     /** Une partie sur quelques notions choisies, tous jeux mélangés. */
     entrainer: (notions: readonly Notion[]) => commencer(notions, { type: 'entrainement' }),
   }

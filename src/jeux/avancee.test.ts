@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { PAYS_INTERROGES } from '../../donnees/perimetre.ts'
-import type { Reponse } from '../moteur/journal.ts'
+import { PAYS_INTERROGES, TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
+import { composer } from '../moteur/composer.ts'
+import { hasard } from '../moteur/hasard.ts'
+import type { Partie, Reponse } from '../moteur/journal.ts'
 import { jour, midi, partie, rep } from '../moteur/outils-de-test.ts'
 import { rejouer } from '../moteur/suivi.ts'
-import { partConnue, partieARelancer, paysEnAttente, partieSuivante, resultatsDe, selectionDe } from './avancee.ts'
+import { partConnue, partieARelancer, partieSuivante, paysEnAttente, resultatsDe, selectionDe } from './avancee.ts'
+import { notionsDe } from './jeux.ts'
 
 const suivre = (reponses: Reponse[]) => rejouer([partie(reponses)], midi(10_000))
 /** Résultats de la partie du jour `n`, après des parties plus anciennes. */
@@ -11,7 +14,9 @@ const resultats = (avant: Reponse[], pendant: Reponse[]) => {
   const p = partie(pendant)
   return resultatsDe(p, [partie(avant), p], midi(10_000))
 }
-const connu = (cle: string) => [rep(cle, 0, 'juste', 'qcm'), rep(cle, 1), rep(cle, 2)]
+/** Une notion connue le jour `n`. */
+const connuLe = (cle: string, n: number) => [rep(cle, n - 2, 'juste', 'qcm'), rep(cle, n - 1), rep(cle, n)]
+const connu = (cle: string) => connuLe(cle, 2)
 
 describe('résultats d’une partie', () => {
   it('range les pays par nouvel état', () => {
@@ -71,6 +76,8 @@ describe('pays en attente', () => {
 
 describe('partie suivante', () => {
   const afrique = { jeu: 'drapeau', zone: 'afrique' } as const
+  const dernierement = (jeu: string, filtre: string, autres = {}) => partie([], { jeu, filtre, ...autres })
+  const drapeauxAfrique = [dernierement('drapeau', 'afrique')]
   /** Tout ce qu'il y a à gagner dans un jeu et une zone, joué le jour 0. */
   const toutJouer = (jeu: string, zone: 'afrique' | 'europe') =>
     PAYS_INTERROGES[zone].map((c) => rep(jeu === 'capitale' ? `capitale:${c}:aller` : `${jeu}:${c}`, 0, 'juste', 'qcm'))
@@ -87,24 +94,77 @@ describe('partie suivante', () => {
   })
 
   it('l’accueil relance la dernière partie, sauf s’il n’y reste rien à gagner', () => {
-    expect(partieARelancer(afrique, new Map(), jour(0))).toEqual(afrique)
+    expect(partieARelancer(drapeauxAfrique, new Map(), jour(0))).toEqual(afrique)
     const fini = suivre(toutJouer('drapeau', 'afrique'))
-    expect(partieARelancer(afrique, fini, jour(0))).toEqual({ jeu: 'capitale', zone: 'afrique' })
-    expect(partieARelancer(afrique, fini, jour(1))).toEqual(afrique)
+    expect(partieARelancer(drapeauxAfrique, fini, jour(0))).toEqual({ jeu: 'capitale', zone: 'afrique' })
+    expect(partieARelancer(drapeauxAfrique, fini, jour(1))).toEqual(afrique)
   })
 
   it('l’accueil propose les pays qu’il annonce avant de nouveaux pays', () => {
     const hier = [rep('capitale:KE:aller', 0, 'juste', 'qcm'), rep('drapeau:ML', 0, 'juste', 'qcm')]
     // Les drapeaux d'abord, puisqu'un pays y attend. Puis les capitales, même s'il reste des drapeaux à découvrir.
-    expect(partieARelancer(afrique, suivre(hier), jour(1))).toEqual(afrique)
-    expect(partieARelancer(afrique, suivre([...hier, rep('drapeau:ML', 1)]), jour(1))).toEqual({ jeu: 'capitale', zone: 'afrique' })
+    expect(partieARelancer(drapeauxAfrique, suivre(hier), jour(1))).toEqual(afrique)
+    expect(partieARelancer(drapeauxAfrique, suivre([...hier, rep('drapeau:ML', 1)]), jour(1))).toEqual({ jeu: 'capitale', zone: 'afrique' })
     // Plus rien n'attend : les nouveautés de la dernière partie.
-    expect(partieARelancer(afrique, suivre([...hier, rep('drapeau:ML', 1), rep('capitale:KE:retour', 1, 'juste', 'qcm')]), jour(1))).toEqual(afrique)
+    expect(partieARelancer(drapeauxAfrique, suivre([...hier, rep('drapeau:ML', 1), rep('capitale:KE:retour', 1, 'juste', 'qcm')]), jour(1))).toEqual(afrique)
+  })
+
+  it('ne propose une partie presque vide que s’il n’y a rien de mieux', () => {
+    // En Océanie, 14 pays : tous connus sauf trois, qui attendent. En Afrique, dix capitales attendent.
+    const [a, b, c, ...connus] = PAYS_INTERROGES.oceanie
+    const presqueFinie = [...connus.flatMap((code) => connuLe(`drapeau:${code}`, 3)), ...[a, b, c].map((code) => rep(`drapeau:${code}`, 4, 'juste', 'qcm'))]
+    const capitales = PAYS_INTERROGES.afrique.slice(0, 10).map((code) => rep(`capitale:${code}:aller`, 4, 'juste', 'qcm'))
+    const oceanie = { jeu: 'drapeau', zone: 'oceanie' } as const
+    const parties = [dernierement('drapeau', 'oceanie', { choisie: true })]
+    expect(partieARelancer(parties, suivre([...presqueFinie, ...capitales]), jour(5))).toEqual({ jeu: 'capitale', zone: 'monde' })
+    // Les mêmes trois drapeaux attendent dans ceux du monde, avec des nouveautés en plus.
+    expect(partieARelancer(parties, suivre(presqueFinie), jour(5))).toEqual({ jeu: 'drapeau', zone: 'monde' })
+    expect(partieSuivante({ jeu: 'localisation', zone: 'oceanie' }, suivre(presqueFinie), jour(5))).toEqual({ jeu: 'drapeau', zone: 'monde' })
+    // Tous les autres drapeaux du monde sont connus : ces trois-là passent avant les capitales, encore à découvrir.
+    const autres = TOUS_LES_PAYS.filter((code) => !PAYS_INTERROGES.oceanie.includes(code))
+    expect(partieARelancer(parties, suivre([...autres.flatMap((code) => connuLe(`drapeau:${code}`, 3)), ...presqueFinie]), jour(5))).toEqual(oceanie)
   })
 
   it('change de zone quand la zone est finie pour aujourd’hui', () => {
     const fini = suivre(['drapeau', 'capitale', 'localisation'].flatMap((j) => toutJouer(j, 'europe')))
     expect(partieSuivante({ jeu: 'capitale', zone: 'europe' }, fini, jour(0))).toEqual({ jeu: 'localisation', zone: 'monde' })
+  })
+})
+
+describe('le point de départ de « Jouer »', () => {
+  const jouee = (jeu: string, filtre: string, autres = {}) => partie([], { jeu, filtre, ...autres })
+  const choix = jouee('localisation', 'afrique', { choisie: true })
+  const depart = (...parties: Partie[]) => partieARelancer(parties, new Map(), jour(0))
+
+  it('reste le dernier choix du joueur, même après des parties proposées par le site', () => {
+    expect(depart(jouee('capitale', 'asie', { choisie: true }), choix, jouee('drapeau', 'monde'), jouee('capitale', 'monde'))).toEqual({ jeu: 'localisation', zone: 'afrique' })
+    expect(depart(choix, partie([], { type: 'entrainement' }))).toEqual({ jeu: 'localisation', zone: 'afrique' })
+  })
+
+  it('est la dernière partie s’il n’a jamais choisi, et les drapeaux du monde au tout début', () => {
+    expect(depart(jouee('drapeau', 'monde'), jouee('capitale', 'monde'))).toEqual({ jeu: 'capitale', zone: 'monde' })
+    expect(depart()).toEqual({ jeu: 'drapeau', zone: 'monde' })
+  })
+
+  it('un joueur retrouve son jeu chaque jour, même s’il touche « Jouer » plusieurs fois', () => {
+    // Lundi, les drapeaux du monde. Mardi, il choisit la localisation en Afrique, puis « Jouer » trois fois par jour.
+    const alea = hasard(7)
+    let parties: Partie[] = []
+    const debuts: string[] = []
+    for (let j = 0; j < 15; j++)
+      for (let k = 0; k < 3; k++) {
+        const suivis = rejouer(parties, midi(j))
+        const choisie = j === 1 && k === 0
+        const { jeu, zone } = choisie ? ({ jeu: 'localisation', zone: 'afrique' } as const) : partieARelancer(parties, suivis, jour(j))
+        if (j > 1 && k === 0) debuts.push(`${jeu} ${zone}`)
+        const reponses = composer(notionsDe(jeu, zone), suivis, jour(j), alea).map(({ cle, guidee, role }, i): Reponse => ({
+          ...rep(cle, j, alea() < 0.8 ? 'juste' : 'faux', guidee ? 'qcm' : 'ecrit'),
+          heure: midi(j) + k * 600_000 + i * 9_000,
+          ...(role === 'rappel' ? { rappel: true } : {}),
+        }))
+        parties = [...parties, partie(reponses, { id: `${j}-${k}`, jeu, filtre: zone, ...(choisie ? { choisie: true } : {}) })]
+      }
+    expect(debuts).toEqual(Array(13).fill('localisation afrique'))
   })
 })
 

@@ -40,7 +40,7 @@ test('une partie entière : une erreur revient plus loin, puis vient le bilan', 
   expect(new Set(posees.map((q) => q.forme))).toEqual(new Set(['qcm', 'ecrit']))
 
   await expect(page.getByText('14 bonnes réponses sur 15')).toBeVisible()
-  await expect(page.getByRole('heading', { name: /^À revoir demain/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'À revoir', exact: true })).toBeVisible()
   await page.getByRole('button', { name: /^Encore une partie/ }).click()
   await expect(page.locator('.question')).toBeVisible()
   expect(erreurs).toEqual([])
@@ -99,7 +99,7 @@ test('une précision à lire amène « Continuer » à l’écran, et la questio
   expect(await page.evaluate(() => scrollY)).toBe(0)
 })
 
-test('la question annonce le même état que Progrès, et dit quand le pays reviendra', async ({ page }) => {
+test('la question annonce le même état que Progrès, et dit si le pays revient dans la partie', async ({ page }) => {
   // Le drapeau de la France est connu depuis deux jours. La capitale du Kenya ne l'est que dans un sens.
   await reprendre(page, { 4: ['drapeau:FR', 'capitale:KE:aller'], 3: ['drapeau:FR', 'capitale:KE:aller'], 2: ['drapeau:FR', 'capitale:KE:aller'] })
   const raterDeuxFois = async () => {
@@ -113,14 +113,48 @@ test('la question annonce le même état que Progrès, et dit quand le pays revi
   await poser(page, ['capitale:KE:aller'])
   await expect(page.locator('.enjeu')).toHaveText('En cours')
   await raterDeuxFois()
-  await expect(page.getByText('Ce pays reviendra demain.')).toBeVisible()
+  await expect(page.getByText('Ce pays reviendra bientôt.')).toBeVisible()
 
   await page.goto('./#/')
   await lancer(page, 'Drapeaux', 'Europe')
   await poser(page, ['drapeau:FR'], false, 'rappel')
   await expect(page.locator('.enjeu')).toHaveText('Pour t’entraîner')
   await raterDeuxFois()
-  await expect(page.getByText('Ce pays reviendra un autre jour.')).toBeVisible()
+  await expect(page.getByText('Ce pays reviendra bientôt.')).toBeVisible()
+})
+
+/** Deux touchers de suite : le second tombe sur ce qui vient d'apparaître. */
+const toucherDeuxFois = (page: Page, premier: string, second: string) =>
+  page.evaluate(
+    async ([premier, second]) => {
+      document.querySelector<HTMLButtonElement>(premier!)!.click()
+      while (!document.querySelector(second!)) await new Promise(requestAnimationFrame)
+      document.querySelector<HTMLButtonElement>(second!)!.click()
+    },
+    [premier, second],
+  )
+
+test('un double toucher sur le dernier « Continuer » laisse voir le bilan', async ({ page }) => {
+  await commencer(page)
+  await lancer(page, 'Drapeaux', 'Monde')
+  await poser(page, ['drapeau:FR'], true)
+  await repondre(page, false)
+  await continuer(page)
+  await repondre(page, false)
+  await expect(page.getByRole('button', { name: 'Continuer' })).toBeEnabled()
+  await toucherDeuxFois(page, '.correction .bouton', '.fin .actions .bouton:last-child')
+  await expect(page.getByRole('button', { name: /^Encore une partie/ })).toBeEnabled()
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+  expect((await lireSauvegarde(page)).seances).toEqual([])
+})
+
+test('un double toucher sur un joueur ne lance pas de partie', async ({ page }) => {
+  await commencer(page)
+  await page.goto('./#/joueurs')
+  await expect(page.getByRole('heading', { name: 'Qui joue ?' })).toBeVisible()
+  await toucherDeuxFois(page, '.liste button', '.accueil .appel .bouton')
+  await expect(page.getByRole('button', { name: /^Jouer/ })).toBeEnabled()
+  expect((await lireSauvegarde(page)).seances).toEqual([])
 })
 
 test('un double toucher sur « Accueil », en fin de partie, ne lance pas une autre partie', async ({ page }) => {
@@ -128,15 +162,24 @@ test('un double toucher sur « Accueil », en fin de partie, ne lance pas une au
   await lancer(page, 'Drapeaux', 'Monde')
   await poser(page, ['drapeau:FR'], true)
   await finir(page)
-  // Le second toucher tombe sur une zone, dès qu'elle apparaît.
-  await page.getByRole('button', { name: 'Accueil' }).evaluate(async (accueil: HTMLButtonElement) => {
-    accueil.click()
-    while (!document.querySelector('.zone')) await new Promise(requestAnimationFrame)
-    document.querySelector<HTMLButtonElement>('.zone')!.click()
-  })
+  await expect(page.getByRole('button', { name: 'Accueil' })).toBeEnabled()
+  await toucherDeuxFois(page, '.fin .actions .bouton', '.zone')
   await expect(page.locator('.zone').first()).toBeEnabled()
   await expect(page.locator('.accueil')).toBeVisible()
   expect((await lireSauvegarde(page)).seances).toEqual([])
+})
+
+test('« Jouer » revient au jeu choisi, même après une partie proposée par le site', async ({ page }) => {
+  await commencer(page)
+  await lancer(page, 'Localisation', 'Afrique')
+  await poser(page, ['localisation:KE'], true)
+  await finir(page)
+  await page.getByRole('button', { name: /^Encore une partie/ }).click()
+  await page.locator('.question').waitFor()
+  await poser(page, ['drapeau:KE'], true)
+  await finir(page)
+  await page.getByRole('button', { name: 'Accueil' }).click()
+  await expect(page.getByRole('button', { name: /^Jouer/ })).toContainText('Localisation, Afrique')
 })
 
 test('une partie interrompue reprend à la même question', async ({ page }) => {

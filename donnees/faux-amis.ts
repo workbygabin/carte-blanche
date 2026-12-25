@@ -28,6 +28,11 @@ export const A_PRECISER: readonly { nom: string; pour: readonly string[]; messag
   { nom: 'GB', pour: ['GB'], message: 'La Grande-Bretagne est la plus grande île du pays. On cherche le nom du pays entier.' },
   { nom: 'Hollande', pour: ['NL'], message: 'La Hollande n’est qu’une région du pays. On cherche le nom du pays entier.' },
   { nom: 'Amérique', pour: ['US'], message: 'L’Amérique est un continent. On cherche le nom du pays.' },
+  { nom: 'America', pour: ['US'], message: 'L’Amérique est un continent. On cherche le nom du pays.' },
+  { nom: 'Arabie', pour: ['SA'], message: 'Plusieurs pays se partagent l’Arabie. On cherche le nom complet.' },
+  { nom: 'Timor', pour: ['TL'], message: 'Deux pays se partagent l’île de Timor. On cherche le nom complet.' },
+  { nom: 'Grenadines', pour: ['VC'], message: 'Les Grenadines ne sont qu’une partie du pays. On cherche le nom complet.' },
+  { nom: 'Dominicaine', pour: ['DO'], message: 'Il manque le début du nom.' },
   { nom: 'Zaïre', pour: ['CD'], message: 'C’est l’ancien nom du pays, jusqu’en 1997. On cherche le nom actuel.' },
   { nom: 'Haute-Volta', pour: ['BF'], message: 'C’est l’ancien nom du pays, jusqu’en 1984. On cherche le nom actuel.' },
 ]

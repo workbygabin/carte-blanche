@@ -80,8 +80,8 @@ interface Situation {
 export function projectionAutour(code: string, forme: Forme, largeur: number, hauteur: number, autre?: string): Situation {
   const repere = ANCRES[code]!.lieux[0]!
   const principale = partiePrincipale(forme)
-  // Le centre d'un archipel tombe en pleine mer : son repère, lui, est sur une île.
-  const milieu = geoContains(principale, geoCentroid(principale)) ? geoCentroid(principale) : repere
+  // Le centre d'un archipel tombe en pleine mer : son repère, lui, est sur une île. La plus grande de Kiribati est à 3 300 km de sa capitale.
+  const milieu = code !== 'KI' && geoContains(principale, geoCentroid(principale)) ? geoCentroid(principale) : repere
   const distance = autre ? geoDistance(milieu, ANCRES[autre]!.lieux[0]!) : 0
   const avecAutre = distance > 0 && distance <= LOIN
   const centre = avecAutre ? geoInterpolate(milieu, ANCRES[autre!]!.lieux[0]!)(0.5) : milieu

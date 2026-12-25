@@ -387,6 +387,8 @@
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .fin .pays .drapeau {
@@ -834,8 +836,11 @@
   }
 
   .fin .bilan {
+    position: sticky;
+    top: 0;
     grid-row: 1 / 3;
     align-content: center;
+    height: var(--hauteur);
     border-radius: 0 40px 40px 0;
     padding: 32px;
   }

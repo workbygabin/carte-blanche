@@ -163,8 +163,8 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
       Enter: () => {
         if (e.repeat || enZoom.current) return
         const visee = viser(scene, vue.current, [x, y], 'souris')
-        // Le viseur désigne déjà le pays choisi : on valide.
-        if (choisi && visee.type === 'choisir' && visee.lieu === choisi) surValider()
+        // Un pays choisi à la souris, ou que le viseur désigne déjà : on valide.
+        if (choisi && (!viseur || (visee.type === 'choisir' && visee.lieu === choisi))) surValider()
         else toucher([x, y], 'souris')
       },
     }

@@ -12,6 +12,8 @@ export function useTouches(touches: Record<string, () => void>) {
   })
   useEffect(() => {
     const ecouter = (e: KeyboardEvent) => {
+      // Entrée gardée enfoncée : sans ça, elle toucherait « Continuer » avant que la correction soit lue.
+      if (e.repeat && e.key === 'Enter') e.preventDefault()
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
       const touche = nomDeTouche(e)
       const action = actuelles.current[touche]

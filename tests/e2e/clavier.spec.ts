@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { commencer, lancer, lireQuestion, lireSauvegarde, poser, situerALEcran } from './joueur.ts'
+import { commencer, lancer, lireQuestion, lireSauvegarde, montrerPays, poser, situerALEcran } from './joueur.ts'
 
 test.skip(({ hasTouch }) => hasTouch, 'Un clavier d’ordinateur')
 
@@ -43,6 +43,7 @@ test('une partie entière de drapeaux se joue sans souris, dès la première vis
   await expect(page.getByText('Écris un pseudo.')).toBeVisible()
   await page.keyboard.type('Zoé')
   await page.keyboard.press('Enter')
+  await expect(page.getByRole('button', { name: /^Jouer/ })).toBeEnabled()
   await tabuler(page, 'Jouer')
   await page.keyboard.press('Enter')
 
@@ -86,4 +87,28 @@ test('la carte se joue avec les flèches, le zoom et Entrée', async ({ page }) 
     await expect.poll(async () => (await lireSauvegarde(page)).parties[0]?.reponses.at(-1)).toMatchObject({ cle: `localisation:${code}`, resultat: 'juste' })
     await expect.poll(() => page.locator('.bravo').count()).toBe(0)
   }
+})
+
+test('un pays choisi à la souris se valide avec Entrée', async ({ page }) => {
+  await commencer(page)
+  await lancer(page, 'Localisation', 'Monde')
+  await poser(page, ['localisation:BR'])
+  await montrerPays(page, 'BR', 'monde')
+  await page.keyboard.press('Enter')
+  await expect.poll(async () => (await lireSauvegarde(page)).parties[0]?.reponses[0]).toMatchObject({ cle: 'localisation:BR', resultat: 'juste' })
+})
+
+test('Entrée gardée enfoncée ne fait pas passer la correction', async ({ page }) => {
+  await commencer(page)
+  await lancer(page, 'Drapeaux', 'Monde')
+  await poser(page, ['drapeau:FR', 'drapeau:KE'])
+  await page.getByRole('textbox').fill('zzzzzzzzzz')
+  await page.waitForTimeout(350)
+  // La touche se répète tant qu'elle n'est pas relâchée.
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.down('Enter')
+    await page.waitForTimeout(60)
+  }
+  await page.keyboard.up('Enter')
+  await expect(page.locator('.correction')).toBeVisible()
 })

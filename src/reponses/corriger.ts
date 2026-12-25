@@ -87,19 +87,26 @@ function sansVille(texte: string): Ecriture {
   return ecrire(mots.slice(debut, fin).join(' '))
 }
 
-export function corriger(texte: string, cible: Cible): Verdict {
-  const verdict = corrigerNom(sansTitre(ecrire(texte)), cible)
+/** « Au Japon », « De l'Italie », « C'est Tokyo » → « Japon », « l'Italie », « Tokyo » : la question invite à répondre ainsi. */
+const sansDebut = (reponse: string) =>
+  reponse.replace(/^\s*(?:c\s?['’]?\s?est|ce\s+sont)(?:\s+|$)/i, '').replace(/^\s*(?:(?:aux?|[àa]|en|du|des|de)(?:\s+|$)|d\s?['’]\s?)/i, '')
+
+export function corriger(reponse: string, cible: Cible): Verdict {
+  const texte = sansDebut(reponse)
+  const saisie = ecrire(texte)
+  const verdict = corrigerNom(sansTitre(saisie), cible)
   if (verdict.type === 'juste') return verdict
 
-  // Pas juste telle quelle : la réponse peut se lire autrement.
-  if (cible.nature === 'capitale') {
-    const ville = corrigerNom(sansVille(texte), cible)
-    if (ville.type === 'juste') return ville
+  // La réponse peut se lire autrement : ce qui a été retiré faisait partie du nom (« République de dominicaine », « Au Dhabi »), ou « Ville de Panama ».
+  for (const lecture of [saisie, ecrire(reponse), ...(cible.nature === 'capitale' ? [sansVille(texte)] : [])]) {
+    const v = corrigerNom(lecture, cible)
+    if (v.type === 'juste') return v
   }
-  // « Sucre et La Paz », « Birmanie (Myanmar) » : chaque nom doit être juste.
-  const noms = texte.split(/\set\s|[,;/&+()]/i).map(ecrire).filter((nom) => nom.texte)
-  const justes = noms.length > 1 ? noms.map((nom) => corrigerNom(nom, cible)).filter((v) => v.type === 'juste') : []
-  if (justes.length > 0 && justes.length === noms.length)
+  // « Sucre et La Paz », « Pays-Bas (Hollande) » : une bonne réponse, et rien qui désigne autre chose.
+  const noms = texte.split(/\s(?:et|ou|-)\s|[,;/&+()]/i).map(ecrire).filter((nom) => nom.texte)
+  const lus = noms.length > 1 ? noms.map((nom) => corrigerNom(nom, cible)) : []
+  const justes = lus.filter((v) => v.type === 'juste')
+  if (justes.length > 0 && lus.every((v) => v.type === 'juste' || v.type === 'preciser'))
     return { type: 'juste', nom: enumerer([...new Set(justes.map((v) => v.nom))]), faute: justes.some((v) => v.faute) }
   return verdict
 }
@@ -113,7 +120,8 @@ function corrigerNom(saisie: Ecriture, { nature, code }: Cible): Verdict {
   if (attendue.ecart === 0) return juste(false)
 
   if (nature === 'pays') {
-    const precision = PRECISIONS.find((p) => p.pour.includes(code) && ecart(saisie, p) <= MEME_NOM)
+    // Une faute au plus : à deux, « Mexique » passerait pour « Amérique ».
+    const precision = PRECISIONS.find((p) => p.pour.includes(code) && ecart(saisie, p) <= Math.min(1, tolerance(p)))
     if (precision) return { type: 'preciser', message: precision.message }
   }
 

@@ -37,7 +37,7 @@ function lireReponse(x: unknown): Reponse | undefined {
 
 function lirePartie(x: unknown): Partie | undefined {
   if (!estObjet(x) || x.v !== 1 || !Array.isArray(x.reponses)) return
-  const { id, joueur, type, jeu, filtre, debut, close } = x
+  const { id, joueur, type, jeu, filtre, choisie, debut, close } = x
   const reponses = x.reponses.map(lireReponse).filter((r) => r !== undefined)
   if (!estId(id) || !estId(joueur) || !parmi(type, ['normale', 'entrainement', 'defi']) || !estDate(debut)) return
   // Une seule réponse illisible fausserait la suite de la partie : on l'écarte en entier.
@@ -48,6 +48,7 @@ function lirePartie(x: unknown): Partie | undefined {
     type,
     ...(estId(jeu) ? { jeu } : {}),
     ...(estId(filtre) ? { filtre } : {}),
+    ...(choisie === true ? { choisie } : {}),
     debut,
     close: close === true,
     reponses,

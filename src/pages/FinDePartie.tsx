@@ -1,12 +1,14 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { paysDeCode } from '../../donnees/pays.ts'
 import { aller } from '../adresse.ts'
 import { useLancer, useSite } from '../etat.tsx'
-import { derniereSelection, nomDe, partieARelancer, partieSuivante, paysEnAttente, resultatsDe, selectionDe } from '../jeux/avancee.ts'
+import { nomDe, partieARelancer, partieSuivante, paysEnAttente, resultatsDe, selectionDe } from '../jeux/avancee.ts'
 import { Crans, NOMS_DES_ETATS } from '../ui/Crans.tsx'
 import { Drapeau } from '../ui/Drapeau.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { Mascotte } from '../ui/Mascotte.tsx'
+import { prendreLeFocus } from '../ui/prendreLeFocus.ts'
+import { usePret } from '../ui/usePret.ts'
 
 function Liste({ codes }: { codes: string[] }) {
   return (
@@ -29,13 +31,20 @@ export function FinDePartie({ id }: { id: string }) {
   useEffect(() => {
     if (!partie) aller('', { remplacer: true })
   }, [partie])
+  // Un double toucher sur le dernier « Continuer » lancerait une autre partie, sans avoir vu ce bilan.
+  const pret = usePret('fin')
+  // Pour les lecteurs d'écran : le résultat est annoncé en arrivant.
+  const annonce = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    prendreLeFocus(annonce.current)
+  }, [])
   if (!partie || !resultats) return null
 
   const { justes, total, avances, retenus, aRevoir } = resultats
   const nombre = avances[1].length + avances[2].length + avances[3].length
   const demain = paysEnAttente(suivis, jour + 1).size
   const jouee = selectionDe(partie)
-  const suite = jouee ? partieSuivante(jouee, suivis, jour) : partieARelancer(derniereSelection(etat.parties), suivis, jour)
+  const suite = jouee ? partieSuivante(jouee, suivis, jour) : partieARelancer(etat.parties, suivis, jour)
   const titre =
     nombre > 0
       ? `${nombre} pays ${nombre > 1 ? 'ont' : 'a'} avancé`
@@ -48,7 +57,9 @@ export function FinDePartie({ id }: { id: string }) {
         <div className="cadre">
           <div className="affiche bilan">
             <Mascotte humeur={avances[3].length > 0 ? 'fete' : 'contente'} />
-            <h1>{titre}</h1>
+            <h1 ref={annonce} tabIndex={-1}>
+              {titre}
+            </h1>
             <p>
               {justes} bonne{justes > 1 ? 's' : ''} réponse{justes > 1 ? 's' : ''} sur {total}
             </p>
@@ -78,7 +89,7 @@ export function FinDePartie({ id }: { id: string }) {
             {aRevoir.length > 0 && (
               <section className="groupe">
                 <h2>
-                  À revoir demain
+                  À revoir
                   <Icone nom="revoir" />
                 </h2>
                 <Liste codes={aRevoir} />
@@ -87,10 +98,10 @@ export function FinDePartie({ id }: { id: string }) {
             {demain > 0 && <p className="demain">Demain, {demain > 1 ? `${demain} pays pourront` : '1 pays pourra'} encore avancer.</p>}
           </div>
           <div className="actions">
-            <button type="button" className="bouton bouton--contour" onClick={() => aller('')}>
+            <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>
               Accueil
             </button>
-            <button type="button" className="bouton" onClick={() => jouer(suite)}>
+            <button type="button" className="bouton" disabled={!pret} onClick={() => jouer(suite)}>
               <span>
                 Encore une partie
                 <small>{nomDe(suite)}</small>

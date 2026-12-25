@@ -1,6 +1,7 @@
 /** Ce qu'une partie a changé, et ce qu'il reste à faire. */
 import { estZone, ORDRE_DES_ZONES, type Zone, ZONES } from '../carte/zones.ts'
 import { type Bilan, bilan } from '../moteur/bilan.ts'
+import { NOUVEAUX_MAX } from '../moteur/composer.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { cransDe, type Notion, notionDe, rejouer, type Sens, sensDe, situer, type Suivis } from '../moteur/suivi.ts'
 import { estJeu, type Jeu, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
@@ -68,35 +69,45 @@ const PREMIERE: Selection = { jeu: 'drapeau', zone: 'monde' }
 export const nomDe = ({ jeu, zone }: Selection) => `${JEUX[jeu].nom}, ${ZONES[zone].nom}`
 
 /** Le jeu et la zone d'une partie. Rien si elle mélange les jeux. */
-export const selectionDe = ({ jeu, filtre }: Partie): Selection | undefined =>
-  estJeu(jeu) && estZone(filtre) ? { jeu, zone: filtre } : undefined
+export const selectionDe = (partie: Partie | undefined): Selection | undefined =>
+  estJeu(partie?.jeu) && estZone(partie.filtre) ? { jeu: partie.jeu, zone: partie.filtre } : undefined
 
-/** La dernière partie choisie par le joueur, sans compter les entraînements. */
-export function derniereSelection(parties: readonly Partie[]): Selection {
-  const derniere = parties.findLast((p) => p.type === 'normale' && selectionDe(p))
-  return (derniere && selectionDe(derniere)) ?? PREMIERE
+/** En dessous, une partie ferait trop peu avancer : les autres questions ne seraient que des rappels. */
+const UTILES_MIN = 5
+
+/** La première de ces parties qui vaut le coup aujourd'hui. Ce qui est déjà commencé passe avant les nouveautés. */
+function choisirParmi(possibles: readonly Selection[], suivis: Suivis, jour: number): Selection | undefined {
+  const utiles = ({ enAttente, aGagner }: Bilan) => enAttente + Math.min(NOUVEAUX_MAX, aGagner - enAttente)
+  const criteres: ((b: Bilan) => boolean)[] = [
+    (b) => b.enAttente > 0 && utiles(b) >= UTILES_MIN,
+    (b) => b.enAttente > 0,
+    (b) => utiles(b) >= UTILES_MIN,
+    (b) => b.aGagner > 0,
+  ]
+  const bilans = possibles.map(({ jeu, zone }) => bilan(notionsDe(jeu, zone), suivis, jour))
+  const rang = criteres.map((critere) => bilans.findIndex(critere)).find((i) => i >= 0)
+  return rang === undefined ? undefined : possibles[rang]
 }
 
-/** La partie à proposer après celle-ci : un autre jeu sur la même zone, puis une autre zone. */
-export function partieSuivante({ jeu, zone }: Selection, suivis: Suivis, jour: number): Selection {
+/** Toutes les parties, en partant de celle-ci : les autres jeux sur la même zone, puis elle, puis les autres zones. */
+function autourDe({ jeu, zone }: Selection): Selection[] {
   const rang = ORDRE_DES_JEUX.indexOf(jeu) + 1
   const jeux = [...ORDRE_DES_JEUX.slice(rang), ...ORDRE_DES_JEUX.slice(0, rang)]
   const zones = [zone, ...ORDRE_DES_ZONES.filter((z) => z !== zone)]
-  const possibles = zones
-    .flatMap((z) => jeux.map((j) => ({ jeu: j, zone: z })))
-    .map((selection) => ({ selection, bilan: bilan(notionsDe(selection.jeu, selection.zone), suivis, jour) }))
-  // Ce qui est déjà commencé passe avant les nouveautés.
-  const choisie = possibles.find((p) => p.bilan.enAttente > 0) ?? possibles.find((p) => p.bilan.aGagner > 0)
-  return choisie?.selection ?? { jeu, zone }
+  return zones.flatMap((z) => jeux.map((j) => ({ jeu: j, zone: z })))
 }
 
+/** La partie à proposer après celle-ci. */
+export const partieSuivante = (jouee: Selection, suivis: Suivis, jour: number): Selection =>
+  choisirParmi(autourDe(jouee), suivis, jour) ?? jouee
+
 /**
- * Ce que lance le gros bouton de l'accueil : la dernière partie. Si elle n'a plus rien de commencé
- * à faire avancer aujourd'hui, une autre qui en a encore, sinon ses nouveautés.
+ * Ce que lance le gros bouton de l'accueil : le dernier choix du joueur, sinon sa dernière partie, sinon une autre.
+ * Sans ce choix, les parties proposées par le site prendraient sa place, et il ne retrouverait plus son jeu.
  */
-export function partieARelancer(derniere: Selection, suivis: Suivis, jour: number): Selection {
-  const reste = ({ jeu, zone }: Selection) => bilan(notionsDe(jeu, zone), suivis, jour)
-  if (reste(derniere).enAttente > 0) return derniere
-  const suite = partieSuivante(derniere, suivis, jour)
-  return reste(suite).enAttente > 0 || !reste(derniere).aGagner ? suite : derniere
+export function partieARelancer(parties: readonly Partie[], suivis: Suivis, jour: number): Selection {
+  const normales = parties.filter((p) => p.type === 'normale' && selectionDe(p))
+  const derniere = selectionDe(normales.at(-1)) ?? PREMIERE
+  const choix = selectionDe(normales.findLast((p) => p.choisie)) ?? derniere
+  return choisirParmi([choix, derniere, ...autourDe(derniere)], suivis, jour) ?? choix
 }

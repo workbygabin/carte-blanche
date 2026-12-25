@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { FAUX_AMIS } from '../../donnees/faux-amis.ts'
 import { JUMEAUX } from '../../donnees/drapeaux-proches.ts'
-import { PAYS, paysDeCode } from '../../donnees/pays.ts'
+import { avecArticle, PAYS, paysDeCode } from '../../donnees/pays.ts'
 import insee from '../../donnees/sources/insee-pays-2026.json' with { type: 'json' }
 import { type Cible, corriger, corrigerDrapeau } from './corriger.ts'
 import { distance, ecart, ecartMinimal, ecrire, normaliser, prononcer } from './ecriture.ts'
@@ -48,6 +48,24 @@ describe('critères du brief', () => {
   it.each([
     ['Bresil', 'BR'], ['BRÉSIL', 'BR'], ['le brésil', 'BR'], ['USA', 'US'], ['RDC', 'CD'], ['etats unis', 'US'], ['Pays bas', 'NL'],
   ])('accepte %s (%s)', (saisie, code) => expect(corriger(saisie, { nature: 'pays', code })).toEqual({ type: 'juste', nom: paysDeCode(code).nom, faute: false }))
+
+  it('accepte la réponse comme la question y invite : « Au Japon », « Du Japon », « C’est le Japon »', () => {
+    const contracter = (p: (typeof PAYS)[number], mot: string, le: string, les: string) =>
+      p.article === 'le' ? `${le} ${p.nom}` : p.article === 'les' ? `${les} ${p.nom}` : `${mot} ${avecArticle(p)}`
+    for (const p of PAYS) {
+      const phrases = [
+        contracter(p, 'À', 'Au', 'Aux'), contracter(p, 'a', 'au', 'aux'), contracter(p, 'De', 'Du', 'Des'), `En ${p.nom}`, `D’${p.nom}`, `d' ${p.nom}`,
+        `C’est ${avecArticle(p)}`, `c'est ${p.nom}`, `cest ${avecArticle(p)}`, `Ce sont ${avecArticle(p)}`, `C’est au ${p.nom}`,
+      ]
+      for (const saisie of phrases) expect(corriger(saisie, { nature: 'pays', code: p.code }), saisie).toEqual({ type: 'juste', nom: p.nom, faute: false })
+    }
+    for (const p of avecCapitale) for (const { nom } of p.capitales) expect(corriger(`C’est ${nom}`, { nature: 'capitale', code: p.code }), nom).toMatchObject({ type: 'juste', faute: false })
+    // Ce qui suit est corrigé comme d'habitude.
+    expect(corriger('Au Nigeria', { nature: 'pays', code: 'NE' })).toEqual({ type: 'faux', confusion: 'NG' })
+    expect(corrigerDrapeau('Aux Pays-Bas', 'LU')).toMatchObject({ type: 'neutre', confusion: 'NL' })
+    expect(verdict('Au Dhabi', 'capitale', 'AE')).toBe('juste')
+    for (const saisie of ['au', 'C’est', 'de la ', 'à']) expect(verdict(saisie, 'pays', 'JP'), saisie).toBe('vide')
+  })
 
   it.each([
     ['Nigeria', 'NE'], ['Niger', 'NG'], ['Iran', 'IQ'], ['Irak', 'IR'], ['Slovaquie', 'SI'], ['Slovénie', 'SK'],
@@ -202,6 +220,15 @@ describe('noms longs', () => {
     expect(verdict('République populaire de Corée', 'pays', 'KP')).toBe('preciser')
   })
 
+  it('accepte un petit mot en trop dans un nom qui commence par un titre', () => {
+    for (const [saisie, code] of [
+      ['République de dominicaine', 'DO'], ['République de la Dominicaine', 'DO'], ['République de centrafricaine', 'CF'], ['Royaume d’Uni', 'GB'], ['Etats d’Unis', 'US'], ['Timor de l’Est', 'TL'],
+    ] as const) {
+      expect(verdict(saisie, 'pays', code), saisie).toBe('juste')
+      for (const p of PAYS) if (p.code !== code) expect(verdict(saisie, 'pays', p.code), `${saisie} pour ${p.nom}`).not.toBe('juste')
+    }
+  })
+
   it('ne prend aucun nom officiel pour celui d’un autre pays', () => {
     const officiels = insee.filter(({ code, long }) => long && PAYS.some((p) => p.code === code))
     for (const { code, long } of officiels)
@@ -219,6 +246,17 @@ describe('capitales écrites autrement', () => {
   it.each([
     ['Ville de Managua', 'PA'], ['Ville de Monaco', 'MX'], ['Hô Chi Minh-Ville', 'VN'], ['Ciudad de la Paz', 'BO'], ['la pas', 'BO'], ['Manama City', 'PA'],
   ])('refuse %s pour %s', (saisie, code) => expect(verdict(saisie, 'capitale', code)).toBe('faux'))
+
+  it('accepte une bonne réponse suivie d’une précision sur le même pays', () => {
+    for (const [saisie, nature, code, nom] of [
+      ['Pays-Bas (Hollande)', 'pays', 'NL', 'Pays-Bas'], ['Royaume-Uni / Angleterre', 'pays', 'GB', 'Royaume-Uni'],
+      ['Sucre ou La Paz', 'capitale', 'BO', 'Sucre et La Paz'], ['La Paz - Sucre', 'capitale', 'BO', 'La Paz et Sucre'],
+    ] as const)
+      expect(corriger(saisie, { nature, code }), saisie).toMatchObject({ type: 'juste', nom })
+    for (const [saisie, code] of [['Pays-Bas (Belgique)', 'NL'], ['Pays-Bas ou Luxembourg', 'NL'], ['Hollande (Angleterre)', 'NL'], ['Niger ou Nigeria', 'NE'], ['Corée - Japon', 'KR']] as const)
+      expect(verdict(saisie, 'pays', code), saisie).not.toBe('juste')
+    expect(corrigerDrapeau('Pays-Bas (Hollande)', 'LU')).toMatchObject({ type: 'neutre', confusion: 'NL' })
+  })
 
   it('accepte plusieurs noms ensemble, si chacun est juste', () => {
     for (const [saisie, nature, code, nom] of [
@@ -255,6 +293,16 @@ describe('pièges', () => {
     for (const [saisie, code] of [['Congo', 'CD'], ['le congo', 'CG'], ['Corée', 'KR'], ['Angleterre', 'GB'], ['GB', 'GB'], ['Hollande', 'NL'], ['Amérique', 'US'], ['Zaïre', 'CD']] as const)
       expect(verdict(saisie, 'pays', code), saisie).toBe('preciser')
     expect(verdict('Corée', 'pays', 'JP')).toBe('faux')
+  })
+
+  it('reconnaît ces noms avec une faute, et les noms écrits à moitié', () => {
+    for (const [saisie, code] of [
+      ['Grand Bretagne', 'GB'], ['Grande Bretange', 'GB'], ['Anglaterre', 'GB'], ['Hollade', 'NL'], ['America', 'US'],
+      ['Arabie', 'SA'], ['Timor', 'TL'], ['Les Grenadines', 'VC'], ['dominicaine', 'DO'],
+    ] as const)
+      expect(corriger(saisie, { nature: 'pays', code }), saisie).toMatchObject({ type: 'preciser', message: expect.stringMatching(/\.$/) })
+    expect(verdict('Mexique', 'pays', 'US')).toBe('faux')
+    expect(verdict('Trinité', 'pays', 'TT')).toBe('juste')
   })
 
   it('signale une confusion entre le pays et sa capitale', () => {
