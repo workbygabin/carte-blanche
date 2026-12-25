@@ -1155,7 +1155,13 @@
   accent-color: var(--principal);
 }
 
+a.bouton {
+  text-decoration: none;
+}
+
 .accord {
+  display: grid;
+  gap: 8px;
   padding: 14px 16px;
   border-radius: var(--rayon);
   background: var(--principal-pale);

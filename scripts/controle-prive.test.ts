@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { chercher, lireMots } from './controle-prive.ts'
 
@@ -54,4 +55,10 @@ describe('contrôle avant publication', () => {
   it('laisse passer un texte ordinaire', () => {
     expect(chercher('README.md', 'Un jeu pour apprendre les capitales.', mots)).toEqual([])
   })
+})
+
+it('laisse passer les coordonnées des mentions légales, mais aucune autre', () => {
+  expect(chercher('editeur.ts', readFileSync(new URL('../src/config/editeur.ts', import.meta.url), 'utf8'), [])).toEqual([])
+  expect(chercher('a.ts', ['quelqu.un', 'gmail.com'].join('@'), [])).toHaveLength(1)
+  expect(chercher('a.ts', ['+33 6', '12 34 56 78'].join(' '), [])).toHaveLength(1)
 })

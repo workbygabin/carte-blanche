@@ -1,3 +1,4 @@
+import { EDITEUR } from '../config/editeur.ts'
 import { SITE } from '../config/site.ts'
 import { CREDITS } from '../../donnees/credits.ts'
 import { Icone } from '../ui/Icone.tsx'
@@ -24,7 +25,8 @@ export function Credits() {
             problème, et ne les donne ni ne les vend à personne. <a href="https://firebase.google.com/support/privacy">Les règles de Firebase</a>
           </p>
           <p>
-            Tu peux tout effacer quand tu veux : ouvre <a href="#/compte">ton compte</a>, puis « Supprimer mon compte ». Un parent peut le faire aussi, avec le mot de passe. En cas de problème, tu peux écrire à la{' '}
+            Tu peux tout effacer quand tu veux : ouvre <a href="#/compte">ton compte</a>, puis « Supprimer mon compte ». Un parent peut le faire aussi, avec le mot de passe. Pour une question sur tes données, écris à{' '}
+            <a href={`mailto:${EDITEUR.email}`}>{EDITEUR.email}</a>. En cas de problème, tu peux aussi prévenir la{' '}
             <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.
           </p>
           <p>Il n’y a ni publicité, ni suivi.</p>
@@ -37,9 +39,16 @@ export function Credits() {
         <section>
           <h2>Mentions légales</h2>
           <p>
-            {SITE.nom} est créé et édité par Gabin Stiff Tartereau. <a href="https://workbygabin.com/">Son site, work by Gabin</a>
+            Éditeur et directeur de la publication : {EDITEUR.nom}. <a href={EDITEUR.site}>Son site, work by Gabin</a>
           </p>
-          <p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</p>
+          <p>Adresse : {EDITEUR.adresse}</p>
+          <p>
+            E-mail : <a href={`mailto:${EDITEUR.email}`}>{EDITEUR.email}</a>
+          </p>
+          <p>
+            Téléphone : <a href={`tel:${EDITEUR.telephone.replaceAll(' ', '')}`}>{EDITEUR.telephone}</a>
+          </p>
+          <p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820.</p>
         </section>
         {CREDITS.map(({ sujet, sources }) => (
           <section key={sujet}>
