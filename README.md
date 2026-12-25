@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://workbygabin.github.io/carte-blanche/"><img src="docs/images/banniere.png" width="880" alt="Carte Blanche. Le monde à conquérir, pays par pays. Jouer."></a>
+  <a href="https://carteblanche.workbygabin.com/"><img src="docs/images/banniere.png" width="880" alt="Carte Blanche. Le monde à conquérir, pays par pays. Jouer."></a>
 </p>
 
 Carte Blanche est un jeu gratuit pour connaître les 195 pays du monde : leur drapeau, leur capitale et leur place sur la carte.
 Une partie dure quelques minutes, sur téléphone, tablette ou ordinateur.
 
-Pas de publicité, pas de compte à créer, rien à installer : **[ouvre le jeu](https://workbygabin.github.io/carte-blanche/)**, choisis un pseudo et joue.
+Pas de publicité, pas de compte à créer, rien à installer : **[ouvre le jeu](https://carteblanche.workbygabin.com/)**, choisis un pseudo et joue.
 
 <br>
 <img src="docs/images/barre-1.png" width="260" alt="">
@@ -88,12 +88,13 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V1.3](https://github.com/workbygabin/carte-blanche/releases/tag/v1.3)** | 25/12/2026 | Une nouvelle adresse, et ta progression qui te suit. |
 | **[V1.2](https://github.com/workbygabin/carte-blanche/releases/tag/v1.2)** | 25/12/2026 | Ouvert à tout le monde : le jeu n’est plus caché aux moteurs de recherche, et la première page le présente. |
 | **[V1.1](https://github.com/workbygabin/carte-blanche/releases/tag/v1.1)** | 25/12/2026 | Les premiers retours : le clavier s’ouvre seul, une réponse juste reste comme tu l’as écrite, chaque étape a sa couleur. |
 | **[V1](https://github.com/workbygabin/carte-blanche/releases/tag/v1)** | 25/12/2026 | La première version jouable : trois jeux et 195 pays. |
 
-Le second numéro change à chaque mise à jour, le premier à chaque grande étape. Dans le jeu, la page [Nouveautés](https://workbygabin.github.io/carte-blanche/#/nouveautes) donne le détail.
+Le second numéro change à chaque mise à jour, le premier à chaque grande étape. Dans le jeu, la page [Nouveautés](https://carteblanche.workbygabin.com/#/nouveautes) donne le détail.
 
 ## Crédits
 
-Cartes de Visionscarto et Natural Earth, drapeaux de country-flags et Wikimedia Commons, police Gabarito. Toutes les sources et leurs licences sont dans la page [Crédits](https://workbygabin.github.io/carte-blanche/#/credits) du jeu.
+Cartes de Visionscarto et Natural Earth, drapeaux de country-flags et Wikimedia Commons, police Gabarito. Toutes les sources et leurs licences sont dans la page [Crédits](https://carteblanche.workbygabin.com/#/credits) du jeu.

@@ -15,6 +15,16 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '1.3',
+    date: '2026-12-25',
+    titre: 'Une nouvelle adresse',
+    changements: [
+      'Le jeu a sa propre adresse : carteblanche.workbygabin.com.',
+      'Ta progression te suit : sur la première page, touche « J’ai joué à l’ancienne adresse ».',
+      'Les mentions légales disent qui a créé le jeu.',
+    ],
+  },
+  {
     numero: '1.2',
     date: '2026-12-25',
     titre: 'Ouvert à tout le monde',

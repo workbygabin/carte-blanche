@@ -3,6 +3,7 @@ import { aller } from '../adresse.ts'
 import { SITE } from '../config/site.ts'
 import { useSite } from '../etat.tsx'
 import type { Import } from '../stockage/stockage.ts'
+import { lireTransfert } from '../stockage/transfert.ts'
 import { Icone } from '../ui/Icone.tsx'
 import { FormulaireJoueur } from './FormulaireJoueur.tsx'
 
@@ -27,7 +28,7 @@ async function donner(texte: string) {
   setTimeout(() => URL.revokeObjectURL(lien.href), 60_000)
 }
 
-function Sauvegarde() {
+function Sauvegarde({ transfert }: { transfert?: string | undefined }) {
   const { stockage, etat } = useSite()
   const [copie, setCopie] = useState<{ texte: string; contenu: Import }>()
   const [message, setMessage] = useState<{ texte: string; erreur?: boolean }>()
@@ -38,6 +39,19 @@ function Sauvegarde() {
   useEffect(() => {
     apercu.current?.scrollIntoView({ block: 'nearest' })
   }, [copie])
+
+  // Montré comme un fichier, jamais ajouté d'office : n'importe qui peut fabriquer un lien.
+  useEffect(() => {
+    if (transfert === undefined) return
+    setCopie(undefined)
+    setMessage(undefined)
+    try {
+      const texte = lireTransfert(transfert)
+      setCopie({ texte, contenu: stockage.apercu(texte) })
+    } catch (e) {
+      setMessage({ texte: (e as Error).message, erreur: true })
+    }
+  }, [transfert, stockage])
 
   const lire = async (e: ChangeEvent<HTMLInputElement>) => {
     const fichier = e.target.files?.[0]
@@ -56,6 +70,7 @@ function Sauvegarde() {
   const ajouter = () => {
     if (!copie) return
     const { joueurs } = stockage.importer(copie.texte)
+    if (transfert !== undefined) aller('joueurs', { remplacer: true })
     const total = joueurs.reduce((n, j) => n + j.parties, 0)
     setCopie(undefined)
     setMessage({ texte: total ? `C’est fait : ${parties(total)} en plus.` : joueurs.some((j) => j.nouveau) ? 'C’est fait.' : 'C’est fait : tout était déjà là.' })
@@ -105,8 +120,8 @@ function Sauvegarde() {
   )
 }
 
-/** Qui joue, et où est gardée sa progression. */
-export function Joueurs() {
+/** Qui joue, et où est gardée sa progression. `transfert` : celle rapportée de l'ancienne adresse. */
+export function Joueurs({ transfert }: { transfert?: string }) {
   const { stockage, etat } = useSite()
   const { profils, joueur } = etat
   return (
@@ -144,7 +159,7 @@ export function Joueurs() {
           </ul>
         )}
         {profils.length > 0 && <FormulaireJoueur question="Ajouter un joueur" bouton="Ajouter" surFait={() => aller('')} />}
-        <Sauvegarde />
+        <Sauvegarde transfert={transfert} />
       </main>
     </div>
   )

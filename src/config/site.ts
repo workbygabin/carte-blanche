@@ -12,7 +12,10 @@ export const SITE = {
   presentation: 'Jeu de géographie gratuit : apprends les drapeaux, les capitales et la place des 195 pays du monde. Quelques minutes par jour, sans pub et sans compte.',
 
   /** Adresse publique. L'aperçu d'un lien partagé demande des adresses complètes. */
-  adresse: 'https://workbygabin.github.io/carte-blanche/',
+  adresse: 'https://carteblanche.workbygabin.com/',
+
+  /** Page restée à l'ancienne adresse, qui rapporte la progression ici. Son code est dans `transfert/`. */
+  transfert: 'https://workbygabin.github.io/carte-blanche-transfert/',
 
   /**
    * Nom technique de la sauvegarde sur l'appareil. À ne JAMAIS changer, même si

@@ -22,7 +22,9 @@ export function Credits() {
         </section>
         <section>
           <h2>Mentions légales</h2>
-          <p>Ce site est fait par un particulier, à titre non professionnel.</p>
+          <p>
+            {SITE.nom} est créé et édité par Gabin Stiff Tartereau. <a href="https://workbygabin.com/">Son site, work by Gabin</a>
+          </p>
           <p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</p>
         </section>
         {CREDITS.map(({ sujet, sources }) => (

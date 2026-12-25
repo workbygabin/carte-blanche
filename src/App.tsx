@@ -15,6 +15,7 @@ export function App() {
   if (page === 'credits') return <Credits />
   if (page === 'nouveautes') return <Nouveautes />
   if (page === 'joueurs') return <Joueurs />
+  if (page === 'transfert') return <Joueurs transfert={id} />
   // Une copie avec plusieurs joueurs vient d'être ouverte : chacun choisit son nom.
   if (!joueur) return profils.length ? <Joueurs /> : <Bienvenue />
   if (page === 'partie') return <Partie />

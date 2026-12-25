@@ -63,6 +63,7 @@ export function Bienvenue() {
           <Presentation />
           <p className="liens">
             <a href="#/joueurs">J’ai déjà une sauvegarde</a>
+            <a href={SITE.transfert}>J’ai joué à l’ancienne adresse</a>
             <a href="#/credits">Crédits et mentions légales</a>
           </p>
         </div>
