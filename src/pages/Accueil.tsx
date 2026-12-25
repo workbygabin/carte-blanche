@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { VERSIONS } from '../../donnees/versions.ts'
 import { aller } from '../adresse.ts'
 import { CarteMuette, Silhouette } from '../carte/CarteMuette.tsx'
 import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
@@ -110,6 +111,7 @@ export function Accueil() {
           </ul>
         </section>
         <footer className="pied">
+          <a href="#/nouveautes">Nouveautés de la V{VERSIONS[0].numero}</a>
           <a href="#/credits">Crédits</a>
         </footer>
       </main>

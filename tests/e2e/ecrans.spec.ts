@@ -84,7 +84,7 @@ async function visiter(page: Page) {
   await page.getByRole('button', { name: 'Continuer' }).waitFor()
   await controler(page, 'correction sur la carte')
 
-  for (const [adresse, attendu] of [['progres', '.rates li'], ['joueurs', '.liste li'], ['credits', 'h1']] as const) {
+  for (const [adresse, attendu] of [['progres', '.rates li'], ['joueurs', '.liste li'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
     await page.goto(`./#/${adresse}`)
     await page.locator(attendu).first().waitFor()
     await controler(page, adresse)
@@ -170,7 +170,7 @@ test('téléphone couché, rien ne passe sous l’encoche', async ({ page, conte
   await lancer(page, 'Localisation', 'Monde')
   await poser(page, ['localisation:VC'])
   await verifier('.commandes')
-  for (const [adresse, attendu] of [['progres', '.etats'], ['joueurs', '.liste'], ['credits', 'h1']] as const) {
+  for (const [adresse, attendu] of [['progres', '.etats'], ['joueurs', '.liste'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
     await page.goto(`./#/${adresse}`)
     await verifier(attendu)
   }

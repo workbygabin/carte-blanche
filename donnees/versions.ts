@@ -1,0 +1,49 @@
+/**
+ * L'historique du site, de la version la plus récente à la plus ancienne.
+ *
+ * Une mise à jour en ligne = une version. Le premier numéro change avec une grande étape (un nouveau jeu, les comptes),
+ * le second avec chaque mise à jour. La page Nouveautés et les fiches publiques de GitHub se lisent ici.
+ */
+export interface Version {
+  /** « 1 », « 1.1 », « 1.2 », puis « 2 ». */
+  numero: string
+  /** Jour de la mise en ligne. */
+  date: string
+  titre: string
+  changements: string[]
+}
+
+export const VERSIONS: readonly [Version, ...Version[]] = [
+  {
+    numero: '1.1',
+    date: '2026-12-25',
+    titre: 'Les premiers retours',
+    changements: [
+      'Sur téléphone, le clavier s’ouvre tout seul quand il faut écrire.',
+      'Un autre nom juste reste tel que tu l’as écrit : « Beijing » n’est plus remplacé par « Pékin ».',
+      'Les pays à écrire n’arrivent plus dans l’ordre où tu viens de les choisir.',
+      'Le nombre de questions s’adapte à ton rythme : de 12 à 25 par partie.',
+      'Sur la carte, les points des petits pays restent en place quand tu zoomes.',
+      'Le marqueur d’une bonne réponse se détache du pays trouvé, et son nom ne le cache plus.',
+      'Dans Progrès, chaque étape a sa couleur.',
+      'Dans la barre d’une partie, une erreur est un triangle rouge plein.',
+    ],
+  },
+  {
+    numero: '1',
+    date: '2026-12-25',
+    titre: 'La première version jouable',
+    changements: [
+      'Trois jeux : Drapeaux, Capitales et Localisation, sur le monde entier ou un seul continent.',
+      '195 pays, et une carte où même les plus petits se touchent du doigt.',
+      'Un pays est « Connu » après trois bonnes réponses, trois jours différents. Ensuite, il revient en révision.',
+      'Une page Progrès, et plusieurs joueurs sur le même appareil.',
+      'Une copie de ta progression, à garder ou à ouvrir sur un autre appareil.',
+    ],
+  },
+]
+
+const jourEntier = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' })
+
+/** « 25 décembre 2026 ». */
+export const dateDe = ({ date }: Version) => jourEntier.format(new Date(date))

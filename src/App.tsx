@@ -6,12 +6,14 @@ import { Bienvenue } from './pages/Bienvenue.tsx'
 import { Credits } from './pages/Credits.tsx'
 import { FinDePartie } from './pages/FinDePartie.tsx'
 import { Joueurs } from './pages/Joueurs.tsx'
+import { Nouveautes } from './pages/Nouveautes.tsx'
 import { Progres } from './pages/Progres.tsx'
 
 export function App() {
   const [page, id = ''] = useAdresse()
   const { joueur, profils } = useSite().etat
   if (page === 'credits') return <Credits />
+  if (page === 'nouveautes') return <Nouveautes />
   if (page === 'joueurs') return <Joueurs />
   // Une copie de toute la famille vient d'être ouverte : chacun choisit son nom.
   if (!joueur) return profils.length ? <Joueurs /> : <Bienvenue />

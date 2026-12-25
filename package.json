@@ -1,7 +1,7 @@
 {
   "name": "carte-blanche",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.1.0",
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -17,6 +17,8 @@
     "test": "vitest run",
     "donnees": "node scripts/donnees/verifier.ts",
     "icones": "node scripts/icones/dessiner.ts",
+    "images": "node scripts/readme/images.ts",
+    "version:publier": "node scripts/versions/publier.ts",
     "test:e2e": "playwright test",
     "controle": "node scripts/controle-prive.ts --tout",
     "controle:installer": "git config core.hooksPath .githooks"
