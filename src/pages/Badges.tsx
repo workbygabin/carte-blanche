@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
 import { usePalmares, useSite } from '../etat.tsx'
 import { type Badge, BADGES, FAMILLES, type Famille, type Faits, niveauxDe } from '../jeux/badges.ts'
-import { type Palmares, XP_DU_DEFI, XP_MAX_PAR_JOUR, XP_PAR_PROGRES } from '../jeux/palmares.ts'
+import { type Palmares, XP_DU_DEFI, XP_MAX_PAR_JOUR, XP_PAR_ERREUR, XP_PAR_PROGRES } from '../jeux/palmares.ts'
 import { lireFaits } from '../stockage/faits.ts'
 import { Icone } from '../ui/Icone.tsx'
-import { Medaille, niveauDit } from '../ui/Medaille.tsx'
+import { Echelle, Medaille, niveauDit } from '../ui/Medaille.tsx'
 
 const jours = (n: number) => `${n} jour${n > 1 ? 's' : ''}`
 
@@ -24,11 +24,16 @@ function Ligne({ badge, niveau, valeur }: { badge: Badge; niveau: number; valeur
           ) : (
             <>
               <progress max={suivant} value={Math.min(valeur, suivant)} aria-label={`${nom}, prochain palier`} />
-              {valeur} sur {suivant}
+              {valeur.toLocaleString('fr-FR')} sur {suivant.toLocaleString('fr-FR')}
             </>
           )}
-          {detail && <span>{detail}</span>}
         </p>
+        {detail && (
+          <p className="avancee">
+            <Echelle badge={badge} niveau={niveau} />
+            {detail}
+          </p>
+        )}
       </div>
     </li>
   )
@@ -86,7 +91,7 @@ export function Badges() {
           </li>
           <li>
             <Icone nom="eclair" />
-            <strong>{palmares.xp}</strong> XP
+            <strong>{palmares.xp.toLocaleString('fr-FR')}</strong> XP
           </li>
           <li>
             <Icone nom="medaille" />
@@ -102,6 +107,9 @@ export function Badges() {
             </li>
             <li>
               <strong>+{XP_PAR_PROGRES}</strong> Ce que tu connais revient pour une révision, et tu le sais toujours.
+            </li>
+            <li className="perte">
+              <strong>−{XP_PAR_ERREUR}</strong> Tu te trompes. Une partie ne descend jamais sous zéro.
             </li>
             <li>
               <strong>+{XP_DU_DEFI}</strong> Tu finis le défi du jour, quel que soit ton score.

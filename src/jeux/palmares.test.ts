@@ -1,8 +1,9 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PAYS_INTERROGES } from '../../donnees/perimetre.ts'
 import { jour, midi, partie, rep } from '../moteur/outils-de-test.ts'
 import { semaineDe } from '../moteur/serie.ts'
-import { AUCUN_FAIT, BADGES, ecrireNiveaux, faitsProuves, lireNiveaux, niveauxDe, nouveauxBadges, reunirFaits } from './badges.ts'
+import { AUCUN_FAIT, BADGES, ecrireNiveaux, faitsProuves, lireNiveaux, MATIERES, matieresDe, niveauxDe, nouveauxBadges, reunirFaits } from './badges.ts'
 import { questionsDuDefi } from './defi.ts'
 import { notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
 import { palmaresDe, xpDeLaSemaine } from './palmares.ts'
@@ -22,6 +23,19 @@ describe('l’XP', () => {
     const parties = [0, 1, 2].map((n) => jouer(n, ['drapeau:FR']))
     expect(palmaresDe([...parties, jouer(4, ['drapeau:FR'])], midi(4)).xp).toBe(30)
     expect(palmaresDe([...parties, jouer(9, ['drapeau:FR'])], midi(9)).xp).toBe(40)
+  })
+  it('une erreur en retire 5, sans jamais passer sous zéro pour la partie', () => {
+    const [a, b, c, ...reste] = CINQ as [string, string, string, string, string]
+    const melee = partie([rep(a, 0), rep(b, 0), rep(c, 0, 'faux')])
+    expect(palmaresDe([melee], midi(0)).xp).toBe(15)
+    const ratee = partie([a, b, c].map((cle) => rep(cle, 1, 'faux')))
+    expect(palmaresDe([melee, ratee], midi(1)).xp).toBe(15)
+    expect(palmaresDe([melee, ratee, jouer(1, reste)], midi(1)).xp).toBe(35)
+  })
+  it('répondre au hasard ne paie pas', () => {
+    const cles = notionsDe('drapeau').slice(0, 100).map((n) => n.id)
+    const hasard = partie(cles.map((cle, i) => rep(cle, 0, i % 4 ? 'faux' : 'juste', 'qcm')))
+    expect(palmaresDe([hasard], midi(0)).xp).toBe(0)
   })
   it('20 pour un défi fini, même raté, une fois par jour', () => {
     expect(palmaresDe([defi(0), defi(0)], midi(0)).xp).toBe(20)
@@ -44,9 +58,19 @@ describe('les badges', () => {
     expect(new Set(BADGES.map((b) => b.nom)).size).toBe(BADGES.length)
     for (const { paliers, nom } of BADGES) expect(paliers.every((p, i) => p > (paliers[i - 1] ?? 0)), nom).toBe(true)
   })
-  it('un nouveau joueur n’en a aucun, une première partie en donne deux', () => {
+  it('ont une image, et une matière différente par niveau, jusqu’au diamant', () => {
+    for (const badge of BADGES) {
+      const matieres = matieresDe(badge)
+      expect(existsSync(`public/badges/${badge.id}.webp`), badge.id).toBe(true)
+      expect(new Set(matieres).size, badge.id).toBe(badge.paliers.length)
+      if (matieres.length > 1) expect(matieres.at(-1)).toBe('diamant')
+    }
+    for (const matiere of Object.keys(MATIERES)) expect(existsSync(`public/badges/ecaille-${matiere}.webp`), matiere).toBe(true)
+  })
+
+  it('un nouveau joueur n’en a aucun, une première partie en donne trois', () => {
     expect(niveaux([], 0).size).toBe(0)
-    expect([...niveaux([jouer(0, CINQ)], 0)]).toEqual([['journee', 1], ['lecons', 1]])
+    expect([...niveaux([jouer(0, CINQ)], 0)]).toEqual([['journee', 1], ['lecons', 1], ['xp', 1]])
   })
   it('un continent se gagne par paliers, et un oubli ne retire rien', () => {
     const codes = PAYS_INTERROGES['amerique-sud'].map((c) => `drapeau:${c}`)

@@ -301,8 +301,10 @@ def enregistrer_modele(chemin):
     bpy.ops.wm.save_as_mainfile(filepath=str(chemin), compress=False, relative_remap=True)
 
 
-if POSES == ["modele"]:
-    enregistrer_modele(SORTIE / "mascotte.blend")
-else:
-    for p in POSES:
-        scene(p)
+# Les badges reprennent ses matières et son modèle : ils importent ce fichier sans rien rendre.
+if __name__ == "__main__":
+    if POSES == ["modele"]:
+        enregistrer_modele(SORTIE / "mascotte.blend")
+    else:
+        for p in POSES:
+            scene(p)

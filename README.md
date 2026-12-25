@@ -47,9 +47,9 @@ Chaque partie est composée pour toi : ce qu’il est temps de réviser, ce que
 ## De quoi revenir demain
 
 - **Une carte à conquérir.** Elle est blanche au départ. Un pays est conquis quand tu connais son drapeau, sa capitale et sa place.
-- **De l’XP.** Tu en gagnes quand un pays avance d’une étape, ou quand tu réussis une révision. Rejouer tout de suite ce que tu sais déjà ne rapporte rien.
+- **De l’XP.** Tu en gagnes quand un pays avance d’une étape, ou quand tu réussis une révision. Une erreur en retire un peu, et rejouer tout de suite ce que tu sais déjà ne rapporte rien.
 - **Une série.** Elle compte les jours joués d’affilée, et pardonne un jour manqué par semaine.
-- **Trente badges**, de « Première conquête » à « Carte blanche », pour qui connaît les 195 pays.
+- **Trente et un badges modélisés en 3D**, de « Première conquête » à « Carte blanche », pour qui connaît les 195 pays. Leur matière change à chaque niveau, du bronze au diamant.
 - **Un défi du jour.** Dix questions, les mêmes pour tout le monde, et un seul essai.
 
 <br>

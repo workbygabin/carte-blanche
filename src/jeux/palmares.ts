@@ -12,6 +12,11 @@ import { type Jeu, lireCle, notionDeCle, ORDRE_DES_JEUX, notionsDe } from './jeu
 
 /** Une étape gagnée, ou une révision réussie à temps. */
 export const XP_PAR_PROGRES = 10
+/**
+ * Une erreur en retire. Entre quatre réponses, répondre au hasard fait alors perdre plus que gagner.
+ * Une partie ne descend jamais sous zéro : on n'a rien à craindre d'un jeu qu'on découvre.
+ */
+export const XP_PAR_ERREUR = 5
 /** Le défi du jour fini, quel que soit le score. */
 export const XP_DU_DEFI = 20
 /** Ce qui compte au plus par jour dans le classement : jouer souvent y vaut mieux que jouer longtemps. */
@@ -52,6 +57,10 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
   const parJour = new Map<number, number>()
   const gagner = (jour: number, xp: number) => parJour.set(jour, (parJour.get(jour) ?? 0) + xp)
 
+  const partieDe = new Map(parties.flatMap((p) => p.reponses.map((r) => [r, p.id] as const)))
+  /** Ce que rapporte chaque partie, jour par jour : elle peut passer minuit. */
+  const parPartie = new Map<string, { jour: number; xp: number }>()
+
   const suivis: Suivis = new Map()
   const actuels = parJeu(parContinent)
   const connus = parJeu(parContinent)
@@ -68,7 +77,12 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
     if (!continent || !actuels[jeu]) continue
     const notion = notionDeCle(reponse.cle)
     const avant = cransDe(notion, suivis.get(notionDe(reponse.cle))) === 3
-    if (appliquer(suivis, reponse)) gagner(jourDe(reponse.heure), XP_PAR_PROGRES)
+    const progres = appliquer(suivis, reponse)
+    const jour = jourDe(reponse.heure)
+    const cle = `${partieDe.get(reponse)}:${jour}`
+    const rapport = parPartie.get(cle) ?? { jour, xp: 0 }
+    rapport.xp += progres ? XP_PAR_PROGRES : reponse.resultat === 'faux' ? -XP_PAR_ERREUR : 0
+    parPartie.set(cle, rapport)
     const apres = cransDe(notion, suivis.get(notion.id)) === 3
     if (avant === apres) continue
 
@@ -85,6 +99,8 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
       continents.add(continent)
     }
   }
+
+  for (const { jour, xp } of parPartie.values()) if (xp > 0) gagner(jour, xp)
 
   const uniques = [...new Map(parties.map((p) => [p.id, p])).values()].filter((p) => p.debut <= maintenant)
   const joursDeDefi = new Set(uniques.filter((p) => p.type === 'defi').map((p) => jourDe(p.debut)))

@@ -64,7 +64,7 @@ function Elan() {
       </span>
       <span>
         <Icone nom="eclair" />
-        <strong>{palmares.xp}</strong> XP
+        <strong>{palmares.xp.toLocaleString('fr-FR')}</strong> XP
       </span>
       <span>
         <Icone nom="medaille" />

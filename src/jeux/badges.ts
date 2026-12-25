@@ -103,13 +103,15 @@ const pays = ORDRE_DES_JEUX.flatMap((jeu): Badge[] => [
   },
 ])
 
-const lecons = (n: number) => `${n} partie${n > 1 ? 's' : ''}`
+const enChiffres = (n: number) => n.toLocaleString('fr-FR')
+const lecons = (n: number) => `${enChiffres(n)} partie${n > 1 ? 's' : ''}`
 
 /** Ne jamais changer un `id` : il est gardé en ligne. */
 export const BADGES: readonly Badge[] = [
   { id: 'serie', famille: 'regularite', nom: 'Au long cours', but: (n) => `Jouer ${n} jours d’affilée`, paliers: [7, 15, 30, 50, 75, 100, 200, 300, 365, 1000], valeur: (p) => p.serie.record },
   { id: 'journee', famille: 'regularite', nom: 'Grande étape', but: (n) => `Faire ${lecons(n)} en une journée`, paliers: [1, 3, 5, 10, 25, 50], valeur: (p) => p.leconsEnUnJour },
   { id: 'lecons', famille: 'regularite', nom: 'Globe-trotteur', but: (n) => `Faire ${lecons(n)} en tout`, paliers: [1, 10, 100, 1000], valeur: (p) => p.lecons },
+  { id: 'xp', famille: 'regularite', nom: 'Soif d’horizons', but: (n) => `Gagner ${enChiffres(n)} XP en tout`, paliers: [10, 100, 1000, 10_000, 100_000, 1_000_000], valeur: (p) => p.xp },
   { id: 'pays', famille: 'conquete', nom: 'Première conquête', but: () => 'Connaître un pays entièrement : drapeau, capitale et place', paliers: [1], valeur: (p) => p.conquis },
   { id: 'continents', famille: 'conquete', nom: 'Un pied partout', but: () => 'Connaître entièrement un pays dans chaque continent', paliers: [CONTINENTS.length], valeur: (p) => p.continentsConquis },
   { id: 'tout', famille: 'conquete', nom: 'Carte blanche', but: (n) => `Connaître entièrement les ${n} pays du monde`, paliers: [TOUS_LES_PAYS.length], valeur: (p) => p.conquis },
@@ -118,6 +120,35 @@ export const BADGES: readonly Badge[] = [
   { id: 'amis', famille: 'amis', nom: 'Compagnons de route', but: (n) => `Ajouter ${n} ami${n > 1 ? 's' : ''}`, paliers: [1, 3, 5, 10], valeur: (_, f) => f.amis },
   { id: 'premier', famille: 'amis', nom: 'Tête de cordée', but: () => 'Finir une semaine premier du classement entre amis', paliers: [1], valeur: (_, f) => Number(f.premier) },
 ]
+
+/** Les matières des badges, de la plus simple à la plus rare. */
+export const MATIERES = {
+  bronze: 'bronze',
+  argent: 'argent',
+  or: 'or',
+  emeraude: 'émeraude',
+  saphir: 'saphir',
+  rubis: 'rubis',
+  amethyste: 'améthyste',
+  obsidienne: 'obsidienne',
+  opale: 'opale',
+  diamant: 'diamant',
+} as const
+export type Matiere = keyof typeof MATIERES
+
+/** Selon le nombre de niveaux. Le dernier est toujours en diamant. */
+const ECHELLES: Record<number, readonly Matiere[]> = {
+  1: ['diamant'],
+  4: ['bronze', 'argent', 'or', 'diamant'],
+  5: ['bronze', 'argent', 'or', 'rubis', 'diamant'],
+  6: ['bronze', 'argent', 'or', 'saphir', 'rubis', 'diamant'],
+  10: Object.keys(MATIERES) as Matiere[],
+}
+/** Les badges d'un seul niveau qui se gagnent vite. */
+const FACILES: Partial<Record<string, Matiere>> = { compte: 'argent', pays: 'argent', continents: 'or' }
+
+/** Une matière par niveau. */
+export const matieresDe = ({ id, paliers }: Badge): readonly Matiere[] => (FACILES[id] ? [FACILES[id]] : ECHELLES[paliers.length]!)
 
 /** Le niveau atteint pour chaque badge gagné. */
 export type Niveaux = ReadonlyMap<string, number>

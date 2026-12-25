@@ -164,5 +164,5 @@ it('les badges du compte et des amis passent d’un appareil à l’autre', asyn
   await b.compte.connecter('zoe@example.com', 'secret-secret', true)
   jouer(b.stockage)
   await b.compte.synchroniser(true)
-  expect(serveur.resumes.at(-1)).toMatchObject({ badges: 'compte:1 amis:1', xp: 10 })
+  expect(serveur.resumes.at(-1)).toMatchObject({ badges: 'xp:1 compte:1 amis:1', xp: 10 })
 })

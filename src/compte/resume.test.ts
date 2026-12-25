@@ -61,6 +61,6 @@ it('l’XP, la série, les badges et le défi du jour partent aussi', () => {
   // Le lundi manqué a déjà pris le jour pardonné de la semaine.
   const parties = [partie(5, cinq), partie(1, cinq), partie(0, cinq)]
   const jour = jourDe(MIDI)
-  expect(resumer('Zoé', [...parties, defi(10)], MIDI)).toMatchObject({ xp: 120, xpAvant: 50, serie: 2, serieJusqua: jour + 1, badges: 'journee:1 lecons:1 drapeau-europe:1', defi: 10, defiJour: jour })
+  expect(resumer('Zoé', [...parties, defi(10)], MIDI)).toMatchObject({ xp: 120, xpAvant: 50, serie: 2, serieJusqua: jour + 1, badges: 'journee:1 lecons:1 xp:2 drapeau-europe:1', defi: 10, defiJour: jour })
   expect(resumer('Zoé', [...parties, defi(9)], MIDI)).not.toHaveProperty('defi')
 })

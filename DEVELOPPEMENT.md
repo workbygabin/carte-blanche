@@ -40,6 +40,7 @@ Chaque envoi sur `main` relance les tests, puis met le site en ligne s'ils passe
 | Les jours avant chaque révision | `src/moteur/suivi.ts` |
 | L'XP gagnée, et ce que le classement compte par jour | `src/jeux/palmares.ts` |
 | Les badges, leurs noms et leurs paliers | `src/jeux/badges.ts` (ne jamais changer un `id`) |
+| Les images des badges | `public/badges/` (mode d'emploi : `outils/badges/LISEZMOI.md`) |
 | Les questions du défi du jour | `src/jeux/defi.ts` |
 
 Après un changement dans `donnees/`, lancer `npm test` : les contrôles signalent un pays sans nom, sans drapeau,

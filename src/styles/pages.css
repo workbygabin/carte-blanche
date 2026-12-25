@@ -1494,6 +1494,10 @@ a.bouton {
   font-weight: 900;
 }
 
+.gains .perte strong {
+  color: var(--revoir-encre);
+}
+
 .badges {
   display: grid;
   width: 100%;
@@ -1533,10 +1537,6 @@ a.bouton {
   color: var(--principal-fonce);
 }
 
-.badges .avancee span {
-  margin-left: auto;
-}
-
 .badges progress {
   width: 84px;
   height: 10px;
@@ -1559,26 +1559,94 @@ a.bouton {
   background: var(--principal);
 }
 
-/* Une écaille de la carapace. */
+/* L'écaille et l'objet, l'un sur l'autre. */
 .medaille {
   display: grid;
   flex: none;
-  place-items: center;
-  width: 58px;
-  height: 52px;
-  background: var(--principal);
-  color: #fff;
+  width: 104px;
+  height: 104px;
+}
+
+.medaille img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pas encore gagné : on devine l'objet. */
+.medaille--vide {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.echelle {
+  display: flex;
+  gap: 3px;
+}
+
+.echelle i {
+  width: 13px;
+  height: 11px;
+  background: var(--matiere);
   clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
 }
 
-.medaille--vide {
-  background: var(--nouveau);
-  color: var(--encre-douce);
+.echelle i:not(.atteint) {
+  opacity: 0.28;
 }
 
-.medaille--or {
-  background: var(--bonus);
-  color: var(--encre);
+.echelle [data-matiere='bronze'] {
+  --matiere: #c9793f;
+}
+
+.echelle [data-matiere='argent'] {
+  --matiere: #b3bdd2;
+}
+
+.echelle [data-matiere='or'] {
+  --matiere: #ffb52e;
+}
+
+.echelle [data-matiere='emeraude'] {
+  --matiere: #28ba7a;
+}
+
+.echelle [data-matiere='saphir'] {
+  --matiere: #4180ee;
+}
+
+.echelle [data-matiere='rubis'] {
+  --matiere: #dc3155;
+}
+
+.echelle [data-matiere='amethyste'] {
+  --matiere: #9849e0;
+}
+
+.echelle [data-matiere='obsidienne'] {
+  --matiere: #352e4c;
+}
+
+.echelle [data-matiere='opale'] {
+  --matiere: #f6b8dc;
+}
+
+.echelle [data-matiere='diamant'] {
+  --matiere: #8ddcf6;
+}
+
+/* En fin de partie, un nouveau badge se pose. */
+.groupe .medaille {
+  width: 132px;
+  height: 132px;
+  animation: gagner 0.6s 0.25s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes gagner {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-14deg);
+  }
 }
 
 .gagne {

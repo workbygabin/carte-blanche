@@ -45,7 +45,7 @@ test('l’XP, la série et les badges se gagnent en jouant', async ({ page }) =>
   await expect(page.getByRole('heading', { name: 'Croix et rayures' })).toBeVisible()
   await page.goto('./#/badges')
   await expect(page.locator('.badges li', { hasText: 'Croix et rayures' })).toContainText('Niveau 1 sur 5')
-  await expect(page.locator('.badges li')).toHaveCount(30)
+  await expect(page.locator('.badges li')).toHaveCount(31)
 })
 
 test('les quatre repères : on dézoome un peu, on zoome, et chaque lettre reste au bon endroit', async ({ page }) => {
