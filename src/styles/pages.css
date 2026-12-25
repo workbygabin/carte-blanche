@@ -1187,7 +1187,7 @@ a.bouton {
 }
 
 .ami .actif {
-  color: var(--juste-fonce);
+  color: var(--principal-fonce);
   font-weight: 800;
 }
 
