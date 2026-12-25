@@ -15,6 +15,20 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '2',
+    date: '2026-12-25',
+    titre: 'Les comptes et les amis',
+    changements: [
+      'Tu peux créer un compte, avec un pseudo, une adresse e-mail et un mot de passe. Le jeu reste complet sans compte.',
+      'Avec un compte, ta progression te suit sur tous tes appareils.',
+      'Un lien suffit pour ajouter un ami : vous voyez vos parties du jour, vos pays connus et votre avancée par continent.',
+      'Avant 15 ans, il faut l’accord d’un parent.',
+      'Un compte s’efface quand tu veux, avec tout ce qu’il contient.',
+      'Chacun joue sur son appareil : on n’y ajoute plus de joueurs, mais ceux qui y sont restent.',
+      'La page Crédits dit ce que deviennent tes données, et comment écrire à l’auteur.',
+    ],
+  },
+  {
     numero: '1.3',
     date: '2026-12-25',
     titre: 'Une nouvelle adresse',

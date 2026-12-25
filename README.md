@@ -5,7 +5,7 @@
 Carte Blanche est un jeu gratuit pour connaître les 195 pays du monde : leur drapeau, leur capitale et leur place sur la carte.
 Une partie dure quelques minutes, sur téléphone, tablette ou ordinateur.
 
-Pas de publicité, pas de compte à créer, rien à installer : **[ouvre le jeu](https://carteblanche.workbygabin.com/)**, choisis un pseudo et joue.
+Pas de publicité, pas de compte obligatoire, rien à installer : **[ouvre le jeu](https://carteblanche.workbygabin.com/)**, choisis un pseudo et joue.
 
 <br>
 <img src="docs/images/barre-1.png" width="260" alt="">
@@ -67,14 +67,25 @@ Ajouté à l’écran d’accueil, le jeu s’ouvre comme une application.
 - **iPhone et iPad** : dans Safari, touche « Partager », puis « Sur l’écran d’accueil ». Fais-le avant ta première partie, car cette version garde sa propre progression.
 - **Android** : dans le menu de Chrome, touche « Ajouter à l’écran d’accueil ».
 
-Ta progression reste sur ton appareil. Le jeu ne demande qu’un pseudo, n’envoie rien et ne te suit pas. Plusieurs joueurs peuvent partager le même appareil. Pour en changer, « Garder une copie » puis « Ouvrir une copie » suffisent : rien n’est écrasé.
+Sans compte, le jeu ne demande qu’un pseudo, et ta progression reste sur ton appareil. Pour en changer, « Garder une copie » puis « Ouvrir une copie » suffisent : rien n’est écrasé.
+
+## Avec tes amis
+
+Un compte est gratuit, et facultatif. Il demande un pseudo, une adresse e-mail et un mot de passe.
+
+- **Ta progression te suit** sur tous tes appareils.
+- **Tu ajoutes un ami avec un lien.** Chacun voit les parties que l’autre a faites aujourd’hui, ses pays connus et son avancée par continent. Rien d’autre : ni l’adresse e-mail, ni les erreurs.
+- **Avant 15 ans**, il faut l’accord d’un parent. Il n’y a ni messagerie, ni photo, ni recherche de joueurs.
+- **Tu effaces tout quand tu veux**, depuis la page de ton compte.
+
+Il n’y a ni publicité ni suivi, avec ou sans compte.
 
 <br>
 <img src="docs/images/barre-5.png" width="260" alt="">
 
 ## Comment c’est fait
 
-- **Le site** est écrit avec React et TypeScript, sans serveur. Avant chaque mise en ligne, des centaines de tests vérifient les règles et rejouent des parties entières, aux formats téléphone, tablette et ordinateur.
+- **Le site** est écrit avec React et TypeScript. Les comptes passent par Firebase, qui n’est chargé que si tu en as un ou que tu en ouvres la page. Avant chaque mise en ligne, des centaines de tests vérifient les règles et rejouent des parties entières, aux formats téléphone, tablette et ordinateur.
 - **La carte** est tracée avec D3, dans une projection qui respecte la taille réelle des pays.
 - **Les noms et les capitales** sont comparés entre plusieurs sources, dont le ministère des Affaires étrangères et l’Insee.
 - **La tortue** est modélisée en 3D dans Blender. Sa carapace est un globe.
@@ -88,6 +99,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V2](https://github.com/workbygabin/carte-blanche/releases/tag/v2)** | 25/12/2026 | Un compte facultatif : ta progression sur tous tes appareils, et celle de tes amis. |
 | **[V1.3](https://github.com/workbygabin/carte-blanche/releases/tag/v1.3)** | 25/12/2026 | Une nouvelle adresse, et ta progression qui te suit. |
 | **[V1.2](https://github.com/workbygabin/carte-blanche/releases/tag/v1.2)** | 25/12/2026 | Ouvert à tout le monde : le jeu n’est plus caché aux moteurs de recherche, et la première page le présente. |
 | **[V1.1](https://github.com/workbygabin/carte-blanche/releases/tag/v1.1)** | 25/12/2026 | Les premiers retours : le clavier s’ouvre seul, une réponse juste reste comme tu l’as écrite, chaque étape a sa couleur. |

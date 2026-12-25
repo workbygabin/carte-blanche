@@ -51,6 +51,15 @@ Une mise à jour en ligne est une version. Le second numéro change à chaque fo
 3. Envoyer sur `main`, et attendre que le site soit en ligne.
 4. Lancer `npm run version:publier` : la version apparaît dans les « Releases » de GitHub. Il faut l'outil `gh`.
 
+## Les comptes
+
+Tout ce qui parle à Firebase est dans `src/compte/nuage.ts`, chargé seulement quand un compte est utile. `src/compte/compte.ts` décide quand envoyer et recevoir les parties.
+
+`firebase/firestore.rules` dit qui peut lire et écrire quoi. Après un changement, il faut coller le fichier dans la console Firebase
+(Firestore Database, onglet Règles), **avant** de mettre le site en ligne.
+
+`npm run test:comptes` essaie les règles et les comptes sur un faux Firebase. Il faut Java 21 ou plus ; GitHub Actions le lance à chaque fois.
+
 ## Remettre les données à jour
 
 À faire une fois par an environ, car un pays peut changer de nom, de capitale ou de drapeau.

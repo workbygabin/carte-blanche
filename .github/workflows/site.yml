@@ -34,19 +34,32 @@ jobs:
         run: npx playwright install --with-deps chromium webkit
       - name: Parcours sur téléphone, tablette, ordinateur et iPhone
         run: npm run test:e2e
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 25
-      - name: Comptes et règles, sur un faux Firebase
-        run: npm run test:comptes
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: dist
 
+  comptes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: npm ci
+      - name: Navigateurs de test
+        run: npx playwright install --with-deps chromium webkit
+      - name: Comptes et règles, sur un faux Firebase
+        run: npm run test:comptes
+
   publier:
-    needs: verifier
+    needs: [verifier, comptes]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
