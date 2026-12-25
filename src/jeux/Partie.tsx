@@ -9,12 +9,13 @@ import { cransDe } from '../moteur/suivi.ts'
 import type { Verdict } from '../reponses/corriger.ts'
 import { preparerDrapeaux } from '../ui/Drapeau.tsx'
 import { preparerMascotte } from '../ui/Mascotte.tsx'
+import { surOrdinateur } from '../ui/surOrdinateur.ts'
 import { usePret } from '../ui/usePret.ts'
 import { useTouches } from '../ui/useTouches.ts'
 import { Barre } from './Barre.tsx'
 import { Correction } from './Correction.tsx'
 import { enonceDe } from './enonces.ts'
-import { aSavoir } from './explications.ts'
+import { aSavoir, direAussi } from './explications.ts'
 import type { PropsQuestion } from './Intitule.tsx'
 import { lireCle, notionDeCle } from './jeux.ts'
 import { QuestionCarte } from './QuestionCarte.tsx'
@@ -23,6 +24,8 @@ import { QuestionEcrite } from './QuestionEcrite.tsx'
 
 /** Le temps de voir qu'une réponse est juste, sans casser le rythme. */
 const DUREE_BRAVO = 1000
+/** Le temps de lire « On dit aussi : Pékin. » Entrée ou un toucher passe tout de suite à la suite. */
+const DUREE_AUTRE_NOM = 2000
 
 /** Ce qui s'affiche après une réponse. La réponse, elle, est déjà enregistrée. */
 interface Retour {
@@ -72,11 +75,14 @@ export function Partie() {
   // Chaque question et chaque correction s'ouvrent en haut de la page. Entre deux réponses écrites, le clavier reste
   // ouvert et Safari a déjà placé le champ : on n'y touche pas.
   useLayoutEffect(() => {
-    if (document.activeElement?.tagName !== 'INPUT') scrollTo(0, 0)
+    if (!document.activeElement?.matches('.champ')) scrollTo(0, 0)
   }, [rang, aCorriger])
 
   const note = enonce && aSavoir(enonce)
-  const enchainer = verdict?.type === 'juste' && !verdict.faute && !note
+  /** Rien à lire : la question suivante arrive toute seule. */
+  const sansPause = (v: Verdict | undefined) => v?.type === 'juste' && !v.faute && !note
+  const enchainer = sansPause(verdict)
+  const aussi = direAussi(verdict, note)
 
   const continuer = () => {
     if (!retour) return
@@ -85,10 +91,16 @@ export function Partie() {
   }
   useEffect(() => {
     if (!enchainer) return
-    const minuteur = setTimeout(continuer, DUREE_BRAVO)
+    const minuteur = setTimeout(continuer, aussi ? DUREE_AUTRE_NOM : DUREE_BRAVO)
     return () => clearTimeout(minuteur)
   }, [enchainer, etape])
   useTouches(retour ? { Enter: () => pret && continuer() } : {})
+
+  /**
+   * Un champ invisible, sans clavier. L'iPhone n'ouvre le clavier que pendant un toucher, ou si un champ avait déjà
+   * le focus : celui-ci le prend au toucher, puis le passe à la question écrite qui arrive toute seule.
+   */
+  const relais = useRef<HTMLInputElement>(null)
 
   if (!seance || !enonce) return null
 
@@ -96,7 +108,11 @@ export function Partie() {
     if (retour) return
     const resultat = v.type === 'juste' || v.type === 'neutre' ? v.type : 'faux'
     const apres = stockage.repondre(enonce.forme, resultat)
-    if (apres) setRetour({ seance: apres, verdict: v })
+    if (!apres) return
+    setRetour({ seance: apres, verdict: v })
+    const suivante = questionCourante(apres)
+    const seraEcrite = suivante && enonceDe(suivante, apres.partie.id).forme === 'ecrit'
+    if (enonce.forme !== 'ecrit' && seraEcrite && sansPause(v) && !surOrdinateur()) relais.current?.focus({ preventScroll: true })
   }
 
   // Un entraînement mélange les zones : la carte se cadre alors sur le continent du pays.
@@ -115,6 +131,7 @@ export function Partie() {
       ? {
           reussite: {
             nom: verdict.nom,
+            ...(aussi ? { aussi } : {}),
             continuer,
             aLire: (verdict.faute || note) && (
               <>
@@ -131,6 +148,7 @@ export function Partie() {
     <div className="ecran">
       <main className="jeu">
         <Barre seance={seance} surQuitter={() => aller('')} />
+        <input ref={relais} className="relais" inputMode="none" tabIndex={-1} aria-hidden="true" autoComplete="off" />
         {aCorriger ? (
           <Correction enonce={enonce} verdict={verdict} seance={seance} pret={pret} surContinuer={continuer} />
         ) : enonce.jeu === 'localisation' ? (

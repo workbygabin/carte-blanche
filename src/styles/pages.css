@@ -5,7 +5,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  padding: 8px var(--marge) 0;
+  padding: calc(8px + var(--sous-l-heure)) var(--marge) 0;
 }
 
 .logo {
@@ -252,7 +252,7 @@
   display: grid;
   justify-items: center;
   gap: 4px;
-  padding: 14px var(--marge) 26px;
+  padding: calc(14px + var(--sous-l-heure)) var(--marge) 26px;
   border-radius: 0 0 32px 32px;
   background: var(--principal);
   color: #fff;
@@ -333,7 +333,7 @@
   display: grid;
   justify-items: center;
   gap: 4px;
-  padding: 14px var(--marge) 22px;
+  padding: calc(14px + var(--sous-l-heure)) var(--marge) 22px;
   border-radius: 0 0 32px 32px;
   background: var(--principal);
   color: #fff;
@@ -426,7 +426,7 @@
   gap: 12px;
   max-width: 640px;
   margin: 0 auto;
-  padding: 16px var(--marge) 40px;
+  padding: calc(16px + var(--sous-l-heure)) var(--marge) 40px;
 }
 
 .credits .bouton-rond,
@@ -462,6 +462,47 @@
 .credits small {
   color: var(--encre-douce);
   font-size: 0.9375rem;
+}
+
+/* ===== Nouveautés ===== */
+.nouveautes h2 {
+  margin-bottom: 2px;
+  color: var(--principal);
+  font-size: 1.5rem;
+}
+
+.nouveautes h2 span {
+  color: var(--encre);
+}
+
+.nouveautes time {
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.nouveautes ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Une facette devant chaque changement. */
+.nouveautes li {
+  position: relative;
+  padding-left: 26px;
+  text-wrap: pretty;
+}
+
+.nouveautes li::before {
+  content: '';
+  position: absolute;
+  top: 0.32em;
+  left: 0;
+  width: 16px;
+  height: 0.8em;
+  background: var(--juste);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 /* ===== Joueurs ===== */
@@ -538,7 +579,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 0 4px;
-  padding: 6px var(--marge) 24px 6px;
+  padding: calc(6px + var(--sous-l-heure)) var(--marge) 24px 6px;
   border-radius: 0 0 32px 32px;
   background: var(--principal);
   color: #fff;
@@ -601,8 +642,7 @@
 }
 
 .ensemble .repartition {
-  height: 18px;
-  border-radius: 9px;
+  height: 22px;
 }
 
 /* Deux colonnes, ou une seule si le texte est trop grand pour elles. */
@@ -626,17 +666,6 @@
   font-weight: 800;
 }
 
-/* Les facettes prennent la couleur de leur état : elles servent de légende aux barres. */
-.etats .cle-1 .acquis {
-  fill: var(--encours);
-  stroke: var(--encours);
-}
-
-.etats .cle-2 .acquis {
-  fill: var(--presque);
-  stroke: var(--presque);
-}
-
 .lignes {
   display: grid;
   gap: 14px;
@@ -653,6 +682,12 @@
   align-items: center;
   gap: 8px;
   font-weight: 700;
+}
+
+.lignes small {
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 .lignes .icone,
@@ -696,7 +731,7 @@
 /* ===== Tablette et ordinateur ===== */
 @container ecran (min-width: 720px) {
   .entete {
-    padding: 18px 40px 0;
+    padding: calc(18px + var(--sous-l-heure)) 40px 0;
   }
 
   .logo {

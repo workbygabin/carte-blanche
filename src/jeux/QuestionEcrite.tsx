@@ -56,7 +56,7 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
           id={id}
           ref={champ}
           className="champ"
-          // Après une bonne réponse, le nom bien écrit remplace la saisie.
+          // Après une bonne réponse, les accents et les majuscules se corrigent tout seuls.
           value={reussite ? reussite.nom : saisie}
           onChange={(e) => reussite || setSaisie(e.target.value)}
           placeholder={cherche === 'capitale' ? 'Nom de la ville' : 'Nom du pays'}
@@ -77,7 +77,7 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
         {reussite?.aLire ? 'Continuer' : 'Valider'}
       </button>
       <p className={aide ? 'aide aide--alerte' : 'aide'} id={`${id}-aide`} role="status">
-        {!reussite && (aide ?? indice)}
+        {reussite ? reussite.aussi : (aide ?? indice)}
       </p>
       <Suite {...props} />
       {!reussite && <p className="astuce">Touche Entrée pour valider</p>}

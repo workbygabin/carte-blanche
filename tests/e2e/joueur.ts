@@ -33,8 +33,11 @@ export const lireSauvegarde = (page: Page): Promise<{ seances: Seance[]; parties
   }, SITE.cleDeStockage)
 
 /** Remplace les questions de la partie en cours, pour arriver tout de suite à celles qu'on veut essayer. */
-export async function poser(page: Page, cles: readonly string[], guidee = false, role: Question['role'] = guidee ? 'nouveau' : 'encours'): Promise<void> {
-  const questions = cles.map((cle): Question => ({ cle, guidee, role }))
+export async function poser(page: Page, cles: readonly string[], guidee: boolean | readonly boolean[] = false, role?: Question['role']): Promise<void> {
+  const questions = cles.map((cle, i): Question => {
+    const choix = typeof guidee === 'boolean' ? guidee : guidee[i]!
+    return { cle, guidee: choix, role: role ?? (choix ? 'nouveau' : 'encours') }
+  })
   await page.evaluate(
     async ([nom, questions]) => {
       const base = await new Promise<IDBDatabase>((resoudre) => {

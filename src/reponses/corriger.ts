@@ -16,8 +16,11 @@ export interface Cible {
 }
 
 export type Verdict =
-  /** `nom` : le nom du pays ou de la capitale, bien écrit. `faute` : il fallait l'écrire autrement. */
-  | { type: 'juste'; nom: string; faute: boolean }
+  /**
+   * `nom` : la réponse du joueur, bien écrite. `faute` : il fallait l'écrire autrement.
+   * `nomDuJeu` : « Pékin » pour « Beijing ». Absent si le joueur a donné ce nom-là.
+   */
+  | { type: 'juste'; nom: string; faute: boolean; nomDuJeu?: string }
   /** Rien à corriger, par exemple « La » seul. */
   | { type: 'vide' }
   /** Une faute de trop : second essai. */
@@ -41,7 +44,10 @@ const forme = (nature: Forme['nature'], nom: string, code?: string, usuel = nom)
 const FORMES: readonly Forme[] = [
   ...PAYS.flatMap((p) => [
     ...[p.nom, ...(p.variantes ?? [])].map((nom) => forme('pays', nom, p.code, p.nom)),
-    ...p.capitales.flatMap((c) => [c.nom, ...(c.variantes ?? [])].map((nom) => forme('capitale', nom, p.code, c.nom))),
+    ...p.capitales.flatMap((c) => [
+      ...[c.nom, ...(c.variantes ?? [])].map((nom) => forme('capitale', nom, p.code, c.nom)),
+      ...(c.fautes ?? []).map((faute) => ({ ...forme('capitale', c.nom, p.code), ...ecrire(faute) })),
+    ]),
     ...[...(p.villes ?? []), ...Object.keys(p.refus ?? {}), ...Object.keys(p.neutres ?? {})].map((nom) => forme('ville', nom, p.code)),
   ]),
   ...FAUX_AMIS.map(({ nom }) => forme('fauxami', nom)),
@@ -70,6 +76,11 @@ function laPlusProche(saisie: Ecriture, formes: readonly Forme[], limite = Infin
     if (e < meilleure.ecart) meilleure = { forme: f, ecart: e }
   }
   return meilleure
+}
+
+function nomDuJeuPour({ nom, usuel }: Forme): string | undefined {
+  const principal = usuel.replace(/ \(.*/, '') // « Kyiv (Kiev) »
+  return nom === usuel || nom === principal ? undefined : principal
 }
 
 /** « Royaume de Belgique » → « Belgique », mais « République du Congo » est déjà un nom complet. */
@@ -116,7 +127,8 @@ function corrigerNom(saisie: Ecriture, { nature, code }: Cible): Verdict {
 
   const attendues = FORMES.filter((f) => f.nature === nature && f.code === code)
   const attendue = laPlusProche(saisie, attendues)
-  const juste = (faute: boolean): Verdict => ({ type: 'juste', nom: attendue.forme.usuel, faute })
+  const nomDuJeu = nomDuJeuPour(attendue.forme)
+  const juste = (faute: boolean): Verdict => ({ type: 'juste', nom: attendue.forme.nom, faute, ...(nomDuJeu ? { nomDuJeu } : {}) })
   if (attendue.ecart === 0) return juste(false)
 
   if (nature === 'pays') {

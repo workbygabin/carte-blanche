@@ -115,16 +115,15 @@
   stroke: var(--juste);
 }
 
-/* Une erreur est un contour vide : on la reconnaît sans voir les couleurs. */
 .facettes .faux {
-  fill: var(--surface);
-  stroke: var(--revoir-fonce);
+  fill: var(--revoir);
+  stroke: var(--revoir);
 }
 
-/* Ni gagné, ni perdu : le contour d'une question faite, sans couleur de réussite ni d'erreur. */
+/* Ni gagné, ni perdu : une question faite, sans couleur de réussite ni d'erreur. */
 .facettes .neutre {
-  fill: var(--surface);
-  stroke: #8478d8;
+  fill: #a89df3;
+  stroke: #a89df3;
 }
 
 .facettes .encours {
@@ -146,28 +145,34 @@
 }
 
 .crans .acquis {
-  fill: var(--principal);
-  stroke: var(--principal);
+  fill: var(--etat);
+  stroke: var(--etat);
 }
 
-.crans .gagne {
-  fill: var(--juste);
-  stroke: var(--juste);
+.crans--1 {
+  --etat: var(--encours);
 }
 
-/* --- Une barre partagée entre les états --- */
+.crans--2 {
+  --etat: var(--presque);
+}
+
+.crans--3 {
+  --etat: var(--connu);
+}
+
+/* --- Une barre partagée entre les états : des blocs séparés, pour ne pas la prendre pour une jauge --- */
 .repartition {
   display: flex;
-  gap: 2px;
-  height: 12px;
-  overflow: hidden;
-  border-radius: 6px;
+  gap: 3px;
+  height: 14px;
 }
 
 .repartition > span {
   flex: 0 1 0;
   /* Les tout premiers progrès restent visibles. */
-  min-width: 5px;
+  min-width: 7px;
+  border-radius: 4px;
 }
 
 .etat-0 {

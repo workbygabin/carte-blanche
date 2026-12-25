@@ -7,8 +7,9 @@ import { surOrdinateur } from '../ui/surOrdinateur.ts'
 import { useTaille } from '../ui/useTaille.ts'
 import { Chargement } from './Chargement.tsx'
 import { useFond } from './fond.ts'
+import { pointsDe, rayonDesPoints, rayonDuChoix } from './points.ts'
 import { type Lieu, type Point, type Scene, sceneDeZone } from './scene.ts'
-import { pastilles, type Pointeur, reporter, signeDuChoix, viser, type Vue, VUE_ENTIERE, zoomerSur, zoomMaximal } from './viser.ts'
+import { type Pointeur, reporter, viser, type Vue, VUE_ENTIERE, zoomerSur, zoomMaximal } from './viser.ts'
 import type { Zone } from './zones.ts'
 
 interface Props {
@@ -69,7 +70,7 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
   /** La carte zoome toute seule : un toucher tomberait à côté de ce que le joueur a vu, on l'ignore. */
   const enZoom = useRef(false)
   const aIgnorer = useRef(false)
-  /** Zoom pour lequel les ronds sont placés : il suit la carte avec un temps de retard. */
+  /** Zoom pour lequel les points sont placés : il suit la carte avec un temps de retard. */
   const [k, setK] = useState(1)
   const [viseur, setViseur] = useState<Point>()
 
@@ -100,7 +101,7 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
     if (!svg.current || !comportement.current) return
     const transformation = zoomIdentity.translate(cible.x, cible.y).scale(cible.k)
     const selection = select(svg.current).interrupt()
-    // Les ronds se placent tout de suite pour le zoom d'arrivée.
+    // Les points se placent tout de suite pour le zoom d'arrivée.
     setK(cible.k)
     if (!anime || mouvementsReduits()) return void selection.call(comportement.current.transform, transformation)
     enZoom.current = true
@@ -182,9 +183,11 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
     toucher([e.clientX - bords.left, e.clientY - bords.top], pointeur.current)
   }
 
-  const ronds = useMemo(() => (scene ? pastilles(scene, k) : []), [scene, k])
+  const points = useMemo(() => (scene ? pointsDe(scene, k) : []), [scene, k])
   const [ancre] = choisi?.points ?? []
-  const signeChoisi = scene && choisi && signeDuChoix(scene, choisi, k)
+  const rayonChoisi = choisi && rayonDuChoix(choisi, k)
+  // Le nom s'écrit au milieu d'un grand pays, et sous un petit : il le cacherait.
+  const placeDuNom = choisi && choisi.epaisseur * k < 40 ? Math.max(rayonChoisi ?? 0, (choisi.taille * k) / 2) + 22 : 6
 
   return (
     <>
@@ -206,21 +209,16 @@ export function CarteJouable({ zone, rang, choisi: retenu, trouve, actif, surCho
             <g ref={plan} className="plan">
               <Terres scene={scene} />
               {choisi && <path className={trouve ? 'choisi trouve' : 'choisi'} d={choisi.trace} />}
-              {ronds.map(
-                ({ lieu, point, signe, rayon }) =>
-                  lieu !== choisi && <circle key={`${lieu.a3}${point[0]}`} className={signe} r={rayon} style={position(point)} />,
+              {points.map(
+                ({ lieu, point }) =>
+                  lieu !== choisi && <circle key={`${lieu.a3}${point[0]}`} className="point" r={rayonDesPoints(scene, k)} style={position(point)} />,
               )}
-              {signeChoisi &&
+              {rayonChoisi &&
                 choisi.points.map((point) => (
-                  <circle
-                    key={point[0]}
-                    className={`${signeChoisi.signe} ${trouve ? 'choisi trouve' : 'choisi'}`}
-                    r={signeChoisi.rayon}
-                    style={position(point)}
-                  />
+                  <circle key={point[0]} className={trouve ? 'point choisi trouve' : 'point choisi'} r={rayonChoisi} style={position(point)} />
                 ))}
               {trouve && choisi && ancre && (
-                <text className="etiquette etiquette--juste" style={position(ancre)} y={signeChoisi ? signeChoisi.rayon + 22 : 6}>
+                <text className="etiquette etiquette--juste" style={position(ancre)} y={placeDuNom}>
                   {choisi.nom}
                 </text>
               )}

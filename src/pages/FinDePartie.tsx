@@ -71,7 +71,7 @@ export function FinDePartie({ id }: { id: string }) {
                   <section key={n} className="groupe">
                     <h2>
                       {NOMS_DES_ETATS[n]}
-                      <Crans crans={n} gagne />
+                      <Crans crans={n} />
                     </h2>
                     <Liste codes={avances[n]} />
                   </section>

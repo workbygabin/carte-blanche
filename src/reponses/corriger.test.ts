@@ -8,7 +8,7 @@ import { distance, ecart, ecartMinimal, ecrire, normaliser, prononcer } from './
 
 const verdict = (saisie: string, nature: Cible['nature'], code: string) => corriger(saisie, { nature, code }).type
 const formesPays = (code: string) => [paysDeCode(code).nom, ...(paysDeCode(code).variantes ?? [])]
-const formesCapitales = (code: string) => paysDeCode(code).capitales.flatMap((c) => [c.nom, ...(c.variantes ?? [])])
+const formesCapitales = (code: string) => paysDeCode(code).capitales.flatMap((c) => [c.nom, ...(c.variantes ?? []), ...(c.fautes ?? [])])
 const avecCapitale = PAYS.filter((p) => p.capitales.length)
 
 describe('outils', () => {
@@ -47,7 +47,7 @@ describe('outils', () => {
 describe('critères du brief', () => {
   it.each([
     ['Bresil', 'BR'], ['BRÉSIL', 'BR'], ['le brésil', 'BR'], ['USA', 'US'], ['RDC', 'CD'], ['etats unis', 'US'], ['Pays bas', 'NL'],
-  ])('accepte %s (%s)', (saisie, code) => expect(corriger(saisie, { nature: 'pays', code })).toEqual({ type: 'juste', nom: paysDeCode(code).nom, faute: false }))
+  ])('accepte %s (%s)', (saisie, code) => expect(corriger(saisie, { nature: 'pays', code })).toMatchObject({ type: 'juste', faute: false }))
 
   it('accepte la réponse comme la question y invite : « Au Japon », « Du Japon », « C’est le Japon »', () => {
     const contracter = (p: (typeof PAYS)[number], mot: string, le: string, les: string) =>
@@ -82,7 +82,7 @@ describe('toutes les paires', () => {
   it('chaque nom de pays est accepté pour lui, et refusé pour les 194 autres', () => {
     for (const p of PAYS)
       for (const nom of formesPays(p.code)) {
-        expect(corriger(nom, { nature: 'pays', code: p.code }), nom).toEqual({ type: 'juste', nom: p.nom, faute: false })
+        expect(corriger(nom, { nature: 'pays', code: p.code }), nom).toMatchObject({ type: 'juste', faute: false })
         for (const autre of PAYS) if (autre !== p) expect(verdict(nom, 'pays', autre.code), `${nom} pour ${autre.nom}`).toBe('faux')
       }
   })
@@ -90,8 +90,7 @@ describe('toutes les paires', () => {
   it('chaque capitale est acceptée pour son pays, et refusée pour les autres', () => {
     for (const p of avecCapitale)
       for (const nom of formesCapitales(p.code)) {
-        const usuel = p.capitales.find((c) => [c.nom, ...(c.variantes ?? [])].includes(nom))!.nom
-        expect(corriger(nom, { nature: 'capitale', code: p.code }), nom).toEqual({ type: 'juste', nom: usuel, faute: false })
+        expect(corriger(nom, { nature: 'capitale', code: p.code }), nom).toMatchObject({ type: 'juste', faute: false })
         for (const autre of avecCapitale) if (autre !== p) expect(verdict(nom, 'capitale', autre.code), `${nom} pour ${autre.nom}`).toBe('faux')
       }
   })
@@ -182,11 +181,25 @@ YE sana, YE sanna, ZW hararre, TG lommé, TD n'djamena, TD ndjamena, TD jamena, 
 const lire = (texte: string) => texte.trim().split(/,\s*/).map((l) => [l.slice(0, 2), l.slice(3).trim()] as const)
 
 describe('fautes réalistes', () => {
-  it('rend le nom bien écrit', () => {
+  it('rend la réponse bien écrite', () => {
+    expect(corriger('bresil', { nature: 'pays', code: 'BR' })).toEqual({ type: 'juste', nom: 'Brésil', faute: false })
     expect(corriger('kirgistan', { nature: 'pays', code: 'KG' })).toEqual({ type: 'juste', nom: 'Kirghizstan', faute: true })
-    expect(corriger('usa', { nature: 'pays', code: 'US' })).toEqual({ type: 'juste', nom: 'États-Unis', faute: false })
     expect(corriger('pretorria', { nature: 'capitale', code: 'ZA' })).toEqual({ type: 'juste', nom: 'Pretoria', faute: true })
-    expect(corriger('Beijing', { nature: 'capitale', code: 'CN' })).toEqual({ type: 'juste', nom: 'Pékin', faute: false })
+    for (const [saisie, faute] of [['lapaz', false], ['la paze', false], ['la pase', true]] as const)
+      expect(corriger(saisie, { nature: 'capitale', code: 'BO' }), saisie).toEqual({ type: 'juste', nom: 'La Paz', faute })
+  })
+
+  it('ne remplace pas un autre nom juste par celui du jeu', () => {
+    expect(corriger('beijing', { nature: 'capitale', code: 'CN' })).toEqual({ type: 'juste', nom: 'Beijing', faute: false, nomDuJeu: 'Pékin' })
+    expect(corriger('bejing', { nature: 'capitale', code: 'CN' })).toEqual({ type: 'juste', nom: 'Beijing', faute: true, nomDuJeu: 'Pékin' })
+    expect(corriger('usa', { nature: 'pays', code: 'US' })).toEqual({ type: 'juste', nom: 'USA', faute: false, nomDuJeu: 'États-Unis' })
+    expect(corriger('kiev', { nature: 'capitale', code: 'UA' })).toEqual({ type: 'juste', nom: 'Kiev', faute: false, nomDuJeu: 'Kyiv' })
+    expect(corriger('kyiv', { nature: 'capitale', code: 'UA' })).toEqual({ type: 'juste', nom: 'Kyiv', faute: false })
+    // Le nom rendu est toujours celui du joueur, aux accents, majuscules et espaces près.
+    for (const p of PAYS) {
+      for (const nom of formesPays(p.code)) expect(normaliser((corriger(nom.toLowerCase(), { nature: 'pays', code: p.code }) as { nom: string }).nom), nom).toBe(normaliser(nom))
+      for (const c of p.capitales) for (const nom of [c.nom, ...(c.variantes ?? [])]) expect(normaliser((corriger(nom.toLowerCase(), { nature: 'capitale', code: p.code }) as { nom: string }).nom), nom).toBe(normaliser(nom))
+    }
   })
 
   it.each([
@@ -261,7 +274,7 @@ describe('capitales écrites autrement', () => {
   it('accepte plusieurs noms ensemble, si chacun est juste', () => {
     for (const [saisie, nature, code, nom] of [
       ['Sucre et La Paz', 'capitale', 'BO', 'Sucre et La Paz'], ['Le Cap, Pretoria et Bloemfontein', 'capitale', 'ZA', 'Le Cap, Pretoria et Bloemfontein'],
-      ['Tegucigalpa et Comayagüela', 'capitale', 'HN', 'Tegucigalpa'], ['Birmanie (Myanmar)', 'pays', 'MM', 'Birmanie'],
+      ['Tegucigalpa et Comayagüela', 'capitale', 'HN', 'Tegucigalpa et Comayagüela'], ['Birmanie (Myanmar)', 'pays', 'MM', 'Birmanie et Myanmar'],
     ] as const)
       expect(corriger(saisie, { nature, code }), saisie).toEqual({ type: 'juste', nom, faute: false })
     for (const [saisie, code] of [['Pretoria et Johannesburg', 'ZA'], ['Sucre et Lima', 'BO'], ['Amsterdam et La Haye', 'NL']] as const) expect(verdict(saisie, 'capitale', code), saisie).toBe('faux')

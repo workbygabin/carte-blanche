@@ -1,5 +1,5 @@
 /** Une facette de la bande : à venir, en cours, juste, à revoir… */
-export type EtatFacette = 'avenir' | 'encours' | 'juste' | 'faux' | 'neutre' | 'acquis' | 'gagne'
+export type EtatFacette = 'avenir' | 'encours' | 'juste' | 'faux' | 'neutre' | 'acquis'
 
 const LARGEUR = 25
 const HAUTEUR = 19

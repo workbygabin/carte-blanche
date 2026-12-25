@@ -25,6 +25,8 @@ export interface Lieu {
   points: Point[]
   /** Diamètre du plus grand cercle qui tient dedans. */
   epaisseur: number
+  /** Diamètre du cercle de même surface : le Japon est grand, même s'il est mince. */
+  taille: number
   trace: string
 }
 
@@ -89,6 +91,7 @@ export function construireScene(fond: Fond, projection: GeoProjection, largeur: 
         return p && p[0] >= 0 && p[0] <= largeur && p[1] >= 0 && p[1] <= hauteur ? [p] : []
       }),
       epaisseur: (ancre?.epaisseur ?? 0) / km,
+      taille: 2 * Math.sqrt(chemin.area(forme) / Math.PI),
       trace,
     })
   }

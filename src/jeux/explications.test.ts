@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest'
+import { paysDeCode } from '../../donnees/pays.ts'
+import { type Cible, corriger } from '../reponses/corriger.ts'
+import { direAussi } from './explications.ts'
+
+const dire = (saisie: string, nature: Cible['nature'], code: string, precision?: string) => direAussi(corriger(saisie, { nature, code }), precision)
+
+describe('un autre nom, juste lui aussi', () => {
+  it('donne celui du jeu', () => {
+    expect(dire('Beijing', 'capitale', 'CN')).toBe('On dit aussi : Pékin.')
+    expect(dire('usa', 'pays', 'US')).toBe('On dit aussi : États-Unis.')
+    expect(dire('Iraq', 'pays', 'IQ')).toBe('On écrit aussi : Irak.')
+    expect(dire('Kabul', 'capitale', 'AF')).toBe('On écrit aussi : Kaboul.')
+  })
+
+  it('ne dit rien pour un accent, une majuscule, un espace ou une faute', () => {
+    for (const [saisie, nature, code] of [
+      ['pekin', 'capitale', 'CN'], ['pequin', 'capitale', 'CN'], ['le bresil', 'pays', 'BR'], ['lapaz', 'capitale', 'BO'], ['viet nam', 'pays', 'VN'], ['nigeria', 'pays', 'NE'],
+    ] as const)
+      expect(dire(saisie, nature, code), saisie).toBeUndefined()
+  })
+
+  it('ne répète pas une précision qui donne déjà les deux noms', () => {
+    expect(dire('Kiev', 'capitale', 'UA', paysDeCode('UA').noteCapitale)).toBeUndefined()
+    expect(dire('Swaziland', 'pays', 'SZ', paysDeCode('SZ').noteCapitale)).toBe('On dit aussi : Eswatini.')
+  })
+})

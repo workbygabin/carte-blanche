@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { continentDe, TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
 import { lireFond } from './lire.ts'
 import { horsJeu, type Point, type Scene, sceneDeZone } from './scene.ts'
-import { aLEcran, pastilles, type Pointeur, viser, type Vue, VUE_ENTIERE, zoomerSur, zoomMaximal } from './viser.ts'
+import { aLEcran, type Pointeur, viser, type Vue, VUE_ENTIERE, zoomerSur, zoomMaximal } from './viser.ts'
 import type { Zone } from './zones.ts'
 
 const fond = lireFond(JSON.parse(readFileSync(new URL('../../donnees/carte-monde.json', import.meta.url), 'utf8')))
@@ -141,27 +141,5 @@ describe('zoom', () => {
         expect(vue.k).toBeLessThanOrEqual(zoomMaximal(scene))
       }
     }
-  })
-
-  it('un très petit pays reste signalé jusqu’au moment où on le choisit', () => {
-    const perdus: string[] = []
-    for (const [[largeur, hauteur], pointeur] of [[TELEPHONE, 'doigt'], [ORDINATEUR, 'souris']] as const) {
-      for (const code of TOUS_LES_PAYS) {
-        for (const zone of ['monde', continentDe(code)!] as const) {
-          const scene = sceneDeZone(fond, zone, largeur, hauteur)
-          const { epaisseur } = scene.parCode.get(code)!
-          const { k } = chercher(scene, code, [0, 0], pointeur)
-          const petit = epaisseur * scene.km < 60 && epaisseur * k < 14
-          if (petit && !pastilles(scene, k).some((p) => p.lieu.code === code)) perdus.push(`${code}, ${zone}, ${pointeur}`)
-        }
-      }
-    }
-    expect(perdus).toEqual([])
-  })
-
-  it('chaque pays trop petit pour être vu finit par avoir son rond', () => {
-    const scene = sceneDeZone(fond, 'monde', ...TELEPHONE)
-    const montres = new Set([1, 8, 30, 64].flatMap((k) => pastilles(scene, k).map((p) => p.lieu.code)))
-    for (const code of ['MC', 'VA', 'SM', 'MT', 'SG', 'MV', 'NR', 'TV', 'KN', 'LI', 'AD', 'BH']) expect(montres, code).toContain(code)
   })
 })

@@ -11,8 +11,10 @@ export interface Capitale {
   nom: string
   /** Pour « la Cité du Vatican ». Les autres noms n'en ont pas besoin, ou l'ont déjà : « Le Caire ». */
   article?: 'la'
-  /** Autres écritures acceptées. */
+  /** Autres noms acceptés. */
   variantes?: string[]
+  /** Fautes acceptées : le nom bien écrit les remplace. */
+  fautes?: string[]
   /** `false` : réponse acceptée, mais on ne demande jamais « Bujumbura est la capitale de quel pays ? ». */
   demandee?: false
 }

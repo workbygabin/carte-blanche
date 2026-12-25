@@ -7,8 +7,10 @@ import type { Enonce } from './enonces.ts'
 
 /** Une bonne réponse vient d'être donnée : la question reste à l'écran un instant. */
 export interface Reussite {
-  /** La réponse, bien écrite. */
+  /** La réponse du joueur, bien écrite. */
   nom: string
+  /** « On dit aussi : Pékin. » */
+  aussi?: string
   /** À lire avant de continuer : l'orthographe exacte, ou une précision sur le pays. */
   aLire?: ReactNode
   continuer: () => void
@@ -29,7 +31,7 @@ export interface PropsQuestion {
 const BRAVOS = ['Exact !', 'C’est ça !', 'Bien vu !', 'Bravo !', 'Oui !']
 
 /** La question, et les crans en jeu. */
-export function Intitule({ enonce, rang, crans, reussite, champ }: Pick<PropsQuestion, 'enonce' | 'rang' | 'crans' | 'reussite'> & { champ?: string }) {
+export function Intitule({ enonce, rang, crans, champ }: Pick<PropsQuestion, 'enonce' | 'rang' | 'crans'> & { champ?: string }) {
   // Pour les lecteurs d'écran. Après quatre choix, le bouton touché disparaît : le focus passe à la nouvelle question.
   // Le champ et la carte muette, eux, gardent le leur : la question s'annonce en changeant.
   const titre = useRef<HTMLHeadingElement>(null)
@@ -54,7 +56,7 @@ export function Intitule({ enonce, rang, crans, reussite, champ }: Pick<PropsQue
       </h1>
       <div className="enjeu">
         {/* Un rappel ou une question reposée entraîne, sans rien faire gagner ni perdre. */}
-        {role === 'rappel' ? 'Pour t’entraîner' : role === 'retour' ? 'Deuxième chance' : <Crans crans={crans} gagne={!!reussite} nom />}
+        {role === 'rappel' ? 'Pour t’entraîner' : role === 'retour' ? 'Deuxième chance' : <Crans crans={crans} nom />}
       </div>
     </div>
   )

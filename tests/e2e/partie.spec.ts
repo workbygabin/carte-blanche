@@ -35,11 +35,11 @@ test('une partie entière : une erreur revient plus loin, puis vient le bilan', 
   await continuer(page)
 
   const posees = await finir(page)
-  expect(posees).toHaveLength(14)
+  expect(posees).toHaveLength(15)
   expect(posees.map((q) => q.pays.code)).toContain(ratee.pays.code)
   expect(new Set(posees.map((q) => q.forme))).toEqual(new Set(['qcm', 'ecrit']))
 
-  await expect(page.getByText('14 bonnes réponses sur 15')).toBeVisible()
+  await expect(page.getByText('15 bonnes réponses sur 16')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'À revoir', exact: true })).toBeVisible()
   await page.getByRole('button', { name: /^Encore une partie/ }).click()
   await expect(page.locator('.question')).toBeVisible()
@@ -75,6 +75,42 @@ test('valider deux fois de suite une réponse presque juste n’est pas une erre
   await champ.fill('Vietnam')
   await champ.press('Enter')
   await expect.poll(async () => (await lireSauvegarde(page)).parties[0]?.reponses[0]?.resultat).toBe('juste')
+})
+
+test('un autre nom juste reste tel que le joueur l’a écrit, un accent oublié se corrige', async ({ page }) => {
+  await commencer(page)
+  await lancer(page, 'Capitales', 'Asie')
+  await poser(page, ['capitale:CN:aller', 'capitale:BR:retour', 'capitale:JP:aller'])
+  const champ = page.getByRole('textbox')
+  const ecrire = async (texte: string) => {
+    await champ.fill(texte)
+    await page.waitForTimeout(350)
+    await champ.press('Enter')
+  }
+  await ecrire('beijing')
+  await expect(page.getByText('On dit aussi : Pékin.')).toBeVisible()
+  await expect(champ).toHaveValue('Beijing')
+  // La suite arrive toute seule.
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Brasilia')
+  await ecrire('bresil')
+  await expect(champ).toHaveValue('Brésil')
+  await expect(page.getByText(/On (dit|écrit)/)).toHaveCount(0)
+})
+
+test('au doigt, le clavier s’ouvre seul pour une réponse à écrire', async ({ page, hasTouch }) => {
+  test.skip(!hasTouch, 'Un ordinateur a déjà son clavier')
+  await commencer(page)
+  await lancer(page, 'Drapeaux', 'Monde')
+  await poser(page, ['drapeau:FR', 'drapeau:IT', 'drapeau:JP'], [true, true, false])
+  await repondre(page)
+  // Encore quatre choix : pas de clavier.
+  await expect(page.locator('.bravo')).toBeVisible()
+  await expect(page.locator('.relais')).not.toBeFocused()
+  await continuer(page)
+  // L'iPhone n'ouvre le clavier que pendant un toucher : un champ invisible prend le focus, puis le passe.
+  await repondre(page)
+  await expect(page.locator('.relais')).toBeFocused()
+  await expect(page.locator('.champ')).toBeFocused()
 })
 
 test('une précision à lire amène « Continuer » à l’écran, et la question suivante s’ouvre en haut', async ({ page, hasTouch }) => {
@@ -196,7 +232,7 @@ test('une partie interrompue reprend à la même question', async ({ page }) => 
 
   await page.getByRole('button', { name: 'Quitter la partie' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ta partie t’attend')
-  await page.getByRole('button', { name: /^Reprendre.*question 3 sur 15/ }).click()
+  await page.getByRole('button', { name: /^Reprendre.*question 3 sur 16/ }).click()
   await page.locator('.question').waitFor()
   expect((await lireQuestion(page)).pays.code).toBe(pays.code)
 })
@@ -257,7 +293,7 @@ test('une coupure de réseau n’arrête pas la partie', async ({ page, context 
     await repondre(page)
     await continuer(page)
   }
-  await expect(page.getByText('14 bonnes réponses sur 15')).toBeVisible()
+  await expect(page.getByText('15 bonnes réponses sur 16')).toBeVisible()
   await visible('.fin .drapeau img')
   expect(plantages).toEqual([])
 })

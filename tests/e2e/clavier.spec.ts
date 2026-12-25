@@ -47,7 +47,7 @@ test('une partie entière de drapeaux se joue sans souris, dès la première vis
   await tabuler(page, 'Jouer')
   await page.keyboard.press('Enter')
 
-  for (let rang = 0; rang < 15; rang++) {
+  for (let rang = 0; rang < 16; rang++) {
     await page.locator('.question').waitFor()
     const { forme, choix, pays } = await lireQuestion(page)
     await page.waitForTimeout(350)
@@ -67,9 +67,9 @@ test('une partie entière de drapeaux se joue sans souris, dès la première vis
       await page.waitForTimeout(350)
       await page.keyboard.press('Enter')
     }
-    if (rang < 14) await expect.poll(() => page.locator('.bravo, .correction').count()).toBe(0)
+    if (rang < 15) await expect.poll(() => page.locator('.bravo, .correction').count()).toBe(0)
   }
-  await expect(page.getByText('14 bonnes réponses sur 15')).toBeVisible()
+  await expect(page.getByText('15 bonnes réponses sur 16')).toBeVisible()
 })
 
 test('la carte se joue avec les flèches, le zoom et Entrée', async ({ page }) => {

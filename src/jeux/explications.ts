@@ -3,6 +3,7 @@ import { differenceEntre } from '../../donnees/drapeaux-proches.ts'
 import { regionDOutreMer } from '../../donnees/outre-mer.ts'
 import { avecArticle, majuscule, nomsDesCapitales, paysDeCode } from '../../donnees/pays.ts'
 import type { Verdict } from '../reponses/corriger.ts'
+import { ecart, ecrire } from '../reponses/ecriture.ts'
 import type { Enonce } from './enonces.ts'
 
 /** Un pays montré après une erreur : son drapeau, et ce qu'il faut en retenir. */
@@ -15,6 +16,16 @@ export interface Fiche {
 /** À savoir sur ce pays, que la réponse soit bonne ou non. */
 export const aSavoir = ({ jeu, pays }: Enonce): string | undefined =>
   jeu === 'capitale' ? pays.noteCapitale : jeu === 'drapeau' ? pays.note : undefined
+
+/**
+ * « On dit aussi : Pékin. » Une réponse juste n'est jamais remplacée par un autre nom : on dit que les deux existent,
+ * sauf si la précision sur le pays l'explique déjà.
+ */
+export function direAussi(verdict: Verdict | undefined, precision: string | undefined): string | undefined {
+  if (verdict?.type !== 'juste' || !verdict.nomDuJeu || precision?.includes(verdict.nomDuJeu)) return undefined
+  const memeMot = ecart(ecrire(verdict.nom), ecrire(verdict.nomDuJeu)) <= 1 // « Iraq » et « Irak »
+  return `On ${memeMot ? 'écrit' : 'dit'} aussi : ${verdict.nomDuJeu}.`
+}
 
 export function expliquer(enonce: Enonce, verdict: Verdict): string | undefined {
   if ('message' in verdict && verdict.message) return verdict.message

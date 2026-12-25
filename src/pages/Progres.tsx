@@ -27,7 +27,9 @@ function Lignes({ lignes }: { lignes: { nom: string; icone?: ReactNode; bilan: B
             {nom}
           </span>
           <Repartition bilan={bilan} />
-          <strong>{partConnue(bilan)}</strong>
+          <strong>
+            {partConnue(bilan)} <small>connu</small>
+          </strong>
         </li>
       ))}
     </ul>
@@ -66,18 +68,19 @@ export function Progres() {
         </header>
 
         <div className="tableau">
-          <section className="ensemble" aria-label="Nombre par état">
+          <section className="ensemble">
+            <h2>Où tu en es</h2>
             <Repartition bilan={total} />
             <ul className="etats">
               {([3, 2, 1, 0] as const).map((n) => (
-                <li key={n} className={`cle-${n}`}>
+                <li key={n}>
                   <Crans crans={n} />
                   <strong>{total.parCrans[n]}</strong>
                   {NOMS_DES_ETATS[n]}
                 </li>
               ))}
             </ul>
-            <p>« Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens.</p>
+            <p>Chaque couleur est une étape. « Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens.</p>
           </section>
 
           <section>

@@ -5,6 +5,7 @@ import { notionsDe } from './jeux/jeux.ts'
 import { composer } from './moteur/composer.ts'
 import type { Partie } from './moteur/journal.ts'
 import { jourDe } from './moteur/jours.ts'
+import { tailleDePartie } from './moteur/rythme.ts'
 import { type Notion, rejouer, type Suivis } from './moteur/suivi.ts'
 import type { Etat, Stockage } from './stockage/stockage.ts'
 
@@ -53,9 +54,9 @@ export function useSite(): Site {
 
 /** Compose une partie, la commence et ouvre l'écran de jeu. */
 export function useLancer() {
-  const { stockage, suivis } = useSite()
+  const { stockage, etat, suivis } = useSite()
   const commencer = (notions: readonly Notion[], infos: Pick<Partie, 'type' | 'jeu' | 'filtre' | 'choisie'>) => {
-    const questions = composer(notions, suivis, jourDe(Date.now()), Math.random)
+    const questions = composer(notions, suivis, jourDe(Date.now()), Math.random, tailleDePartie(etat.parties, infos.jeu))
     if (!questions.length) return
     stockage.commencer(questions, infos)
     aller('partie')

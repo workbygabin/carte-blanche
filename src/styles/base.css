@@ -27,10 +27,10 @@
   --bonus: #ffc52e;
   --bonus-fonce: #b97f00;
 
-  /* Les états d'un élément, du plus clair au plus foncé. « Connu » est la couleur principale. */
-  --nouveau: #ddd7fb;
-  --encours: #a89df3;
-  --presque: #8072ec;
+  /* Les états d'un élément : une couleur chacun, de plus en plus foncée. « Connu » est la couleur principale. */
+  --nouveau: #dfdaf7;
+  --encours: #ffc02e;
+  --presque: var(--juste);
   --connu: var(--principal);
 
   --police: 'Gabarito Variable', 'Trebuchet MS', system-ui, sans-serif;
@@ -38,6 +38,17 @@
   --marge: 16px;
   /* Hauteur d'un écran de jeu : celle de la fenêtre, moins le clavier du téléphone. */
   --hauteur: 100dvh;
+  --sous-l-heure: 0px;
+}
+
+/* Ouvert depuis l'écran d'accueil, le site passe sous l'heure, et iOS floute jusqu'à 35 px plus bas :
+   les écrans commencent en dessous. Un téléphone couché n'affiche pas l'heure. */
+@media (display-mode: standalone) and (min-height: 500px) {
+  @supports (-webkit-touch-callout: none) {
+    :root {
+      --sous-l-heure: 24px;
+    }
+  }
 }
 
 *,

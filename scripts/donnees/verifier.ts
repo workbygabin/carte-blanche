@@ -77,7 +77,7 @@ export function verifier(): Rapport {
   uniques(
     'La ville',
     PAYS.flatMap((p) => [
-      ...p.capitales.flatMap((c) => [c.nom, ...(c.variantes ?? [])]).map((n): [string, string] => [n, p.nom]),
+      ...p.capitales.flatMap((c) => [c.nom, ...(c.variantes ?? []), ...(c.fautes ?? [])]).map((n): [string, string] => [n, p.nom]),
       ...[...(p.villes ?? []), ...Object.keys(p.refus ?? {}), ...Object.keys(p.neutres ?? {})].map((n): [string, string] => [n, `${p.nom} (pas la capitale)`]),
     ]),
   )

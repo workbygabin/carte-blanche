@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { composer, NOUVEAUX_MAX, type Question, REVISIONS_MAX, TAILLE } from './composer.ts'
+import { composer, NOUVEAUX_MAX, type Question, TAILLE } from './composer.ts'
 import { hasard } from './hasard.ts'
 import type { Reponse } from './journal.ts'
 import { capitale, drapeau, jour, midi, partie, rep } from './outils-de-test.ts'
+import { TAILLE_MAX, TAILLE_MIN } from './rythme.ts'
 import { appliquer, notionDe, rejouer, situer, type Suivis } from './suivi.ts'
 
 const codes = (n: number, prefixe = 'A') => Array.from({ length: n }, (_, i) => `${prefixe}${i}`)
@@ -17,8 +18,7 @@ describe('première partie', () => {
   const questions = composer(notions, new Map(), jour(0), hasard(1))
 
   it('propose les 8 éléments les plus connus en QCM, puis les fait écrire', () => {
-    expect(questions).toHaveLength(TAILLE)
-    expect(roles(questions)).toEqual({ nouveau: NOUVEAUX_MAX, rappel: TAILLE - NOUVEAUX_MAX })
+    expect(roles(questions)).toEqual({ nouveau: NOUVEAUX_MAX, rappel: NOUVEAUX_MAX })
     const nouveaux = questions.slice(0, NOUVEAUX_MAX)
     expect(nouveaux.every((q) => q.guidee)).toBe(true)
     expect(new Set(nouveaux.map((q) => q.cle))).toEqual(new Set(codes(8).map((c) => `drapeau:${c}`)))
@@ -27,28 +27,40 @@ describe('première partie', () => {
 
   it('laisse du temps entre une question et son rappel', () => {
     for (const [i, q] of questions.entries())
-      for (const [k, r] of questions.entries()) if (k > i && r.cle === q.cle) expect(k - i).toBeGreaterThanOrEqual(3)
+      for (const [k, r] of questions.entries()) if (k > i && r.cle === q.cle) expect(k - i).toBeGreaterThanOrEqual(4)
+  })
+
+  it('fait écrire dans un autre ordre : la suite des réponses ne se retient pas', () => {
+    const ordres = new Set<string>()
+    for (let graine = 0; graine < 300; graine++) {
+      const posees = composer(notions, new Map(), jour(0), hasard(graine)).map((q) => q.cle)
+      const [choix, ecrits] = [posees.slice(0, NOUVEAUX_MAX), posees.slice(NOUVEAUX_MAX)]
+      ordres.add(ecrits.map((cle) => choix.indexOf(cle)).join(' '))
+      // Deux pays choisis l'un après l'autre ne s'écrivent pas l'un après l'autre.
+      for (const [i, cle] of ecrits.entries()) if (i > 0) expect(choix.indexOf(cle)).not.toBe(choix.indexOf(ecrits[i - 1]!) + 1)
+    }
+    expect(ordres.size).toBeGreaterThan(200)
   })
 })
 
 describe('priorités', () => {
-  it('place les révisions d’abord, 10 au plus, les plus en retard en premier', () => {
+  it('place les révisions d’abord, deux tiers au plus, les plus en retard en premier', () => {
     const anciens = codes(6, 'V')
     const recents = codes(8, 'R')
     const suivis = suivre([...connus(anciens), ...connus(recents, 3)].sort((a, b) => a.heure - b.heure))
     const enCours = codes(3, 'C')
     for (const c of enCours) appliquer(suivis, rep(`drapeau:${c}`, 20))
     const notions = [...codes(9, 'N'), ...enCours, ...recents, ...anciens].map(drapeau)
-    const questions = composer(notions, suivis, jour(21), hasard(2))
+    const questions = composer(notions, suivis, jour(21), hasard(2), 15)
 
-    expect(roles(questions)).toEqual({ revision: REVISIONS_MAX, encours: 3, nouveau: 2 })
+    expect(roles(questions)).toEqual({ revision: 10, encours: 3, nouveau: 2 })
     const revisees = questions.filter((q) => q.role === 'revision').map((q) => q.cle)
     for (const c of anciens) expect(revisees).toContain(`drapeau:${c}`)
     // Les nouveautés suivent l'ordre de notoriété.
     expect(questions.filter((q) => q.role === 'nouveau').map((q) => q.cle).sort()).toEqual(['drapeau:N0', 'drapeau:N1'])
   })
 
-  it('dépasse 10 révisions seulement s’il n’y a rien d’autre à apprendre', () => {
+  it('dépasse ces deux tiers seulement s’il n’y a rien d’autre à apprendre', () => {
     const liste = codes(14, 'V')
     const questions = composer(liste.map(drapeau), suivre(connus(liste)), jour(9), hasard(3))
     expect(roles(questions)).toEqual({ revision: 14 })
@@ -61,7 +73,7 @@ describe('priorités', () => {
       ...codes(4, 'X').map((c) => rep(`drapeau:${c}`, 1, 'faux', 'qcm')),
     ])
     const notions = [...codes(10, 'R'), ...codes(4, 'X'), ...codes(10, 'V')].map(drapeau)
-    const cles = composer(notions, suivis, jour(2), hasard(4)).map((q) => q.cle[8])
+    const cles = composer(notions, suivis, jour(2), hasard(4), 15).map((q) => q.cle[8])
     expect(cles.filter((c) => c === 'X')).toHaveLength(4)
     expect(cles.filter((c) => c === 'V')).toHaveLength(10)
     expect(cles.filter((c) => c === 'R')).toHaveLength(1)
@@ -69,8 +81,23 @@ describe('priorités', () => {
 
   it('écrit d’abord, choisit ensuite', () => {
     const suivis = suivre(codes(6, 'C').map((c) => rep(`drapeau:${c}`, 0)))
-    const questions = composer([...codes(6, 'C'), ...codes(20, 'N')].map(drapeau), suivis, jour(1), hasard(5))
+    const questions = composer([...codes(6, 'C'), ...codes(20, 'N')].map(drapeau), suivis, jour(1), hasard(5), 15)
     expect(questions.map((q) => q.guidee)).toEqual([...Array(6).fill(false), ...Array(8).fill(true), false])
+  })
+})
+
+describe('longueur', () => {
+  const notions = codes(60).map(drapeau)
+
+  it('suit le rythme du joueur quand il y a beaucoup à gagner', () => {
+    const suivis = suivre(codes(40).map((c) => rep(`drapeau:${c}`, 0, 'juste', 'qcm')))
+    for (const taille of [TAILLE_MIN, 20, TAILLE_MAX]) expect(roles(composer(notions, suivis, jour(1), hasard(1), taille))).toEqual({ encours: taille })
+  })
+
+  it('ne remplit pas une longue partie de questions qui ne rapportent rien', () => {
+    const suivis = suivre(codes(30).map((c) => rep(`drapeau:${c}`, 0, 'juste', 'qcm')))
+    expect(roles(composer(notions, suivis, jour(0), hasard(1), TAILLE_MAX))).toEqual({ nouveau: 8, rappel: TAILLE - 8 })
+    expect(roles(composer(notions, suivis, jour(0), hasard(1), TAILLE_MIN))).toEqual({ nouveau: 8, rappel: 4 })
   })
 })
 
@@ -94,9 +121,9 @@ describe('quand il reste peu à apprendre', () => {
   it('remplit la partie même s’il n’y a pas la place de faire écrire ce qu’on vient de choisir', () => {
     const [enCours, finies] = [codes(11, 'A'), codes(5, 'B')]
     const suivis = suivre([...enCours.map((c) => rep(`drapeau:${c}`, 0, 'juste', 'qcm')), ...finies.map((c) => rep(`drapeau:${c}`, 1, 'juste', 'qcm'))])
-    const questions = composer([...enCours, ...finies, ...codes(2, 'C')].map(drapeau), suivis, jour(1), hasard(3))
+    const questions = composer([...enCours, ...finies, ...codes(2, 'C')].map(drapeau), suivis, jour(1), hasard(3), 15)
     expect(questions.map((q) => q.role).filter((r) => r !== 'encours')).toEqual(['nouveau', 'nouveau', 'rappel', 'rappel'])
-    expect(questions).toHaveLength(TAILLE)
+    expect(questions).toHaveLength(15)
   })
 
   it('renvoie une partie vide si on ne lui donne rien', () => {
@@ -124,14 +151,15 @@ it('respecte ses règles dans vingt mille situations au hasard', () => {
           appliquer(suivis, rep(s.cle, n, alea() < 0.75 ? 'juste' : 'faux', s.sens.crans === 0 ? 'qcm' : 'ecrit'))
         }
     const aujourdhui = jour(Math.floor(alea() * 3) + 24)
-    const questions = composer(notions, suivis, aujourdhui, alea)
+    const taille = TAILLE_MIN + Math.floor(alea() * (TAILLE_MAX - TAILLE_MIN + 1))
+    const questions = composer(notions, suivis, aujourdhui, alea, taille)
     const enjeu = questions.filter((q) => q.role !== 'rappel')
     const gagnables = notions.filter((n) => situer(n, suivis.get(n.id), aujourdhui).etat !== 'fini')
 
-    expect(questions.length).toBeLessThanOrEqual(TAILLE)
+    expect(questions.length).toBeLessThanOrEqual(taille)
     // Aucune place perdue tant qu'il y a quelque chose à gagner.
     const nouveaux = gagnables.filter((n) => !suivis.has(n.id)).length
-    expect(enjeu.length).toBe(Math.min(TAILLE, gagnables.length - Math.max(0, nouveaux - NOUVEAUX_MAX)))
+    expect(enjeu.length).toBe(Math.min(taille, gagnables.length - Math.max(0, nouveaux - NOUVEAUX_MAX)))
     expect(enjeu.filter((q) => q.role === 'nouveau').length).toBeLessThanOrEqual(NOUVEAUX_MAX)
     // Une question à enjeu par notion, un seul rappel, jamais deux sens de la même capitale.
     expect(new Set(enjeu.map((q) => notionDe(q.cle))).size).toBe(enjeu.length)
