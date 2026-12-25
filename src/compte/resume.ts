@@ -4,7 +4,7 @@ import { avancement } from '../jeux/avancee.ts'
 import { AUCUN_FAIT, ecrireNiveaux, type Faits, niveauxDe } from '../jeux/badges.ts'
 import { compterEtapes, conquetes } from '../jeux/conquete.ts'
 import { defiDuJour, defiFini, scoreDe } from '../jeux/defi.ts'
-import { toutesLesNotions } from '../jeux/jeux.ts'
+import { notionsDeConquete } from '../jeux/jeux.ts'
 import { palmaresDe, xpDeLaSemaine } from '../jeux/palmares.ts'
 import { estUneLecon, type Partie } from '../moteur/journal.ts'
 import { bilan } from '../moteur/bilan.ts'
@@ -49,7 +49,7 @@ export function resumer(pseudo: string, parties: readonly Partie[], maintenant: 
   const suivis = rejouer(parties, maintenant)
   const jour = jourDe(maintenant)
   const [, encours, presque, connus] = compterEtapes(TOUS_LES_PAYS, conquetes(suivis))
-  const parts = CONTINENTS.map(({ id }) => [id, avancement(bilan(toutesLesNotions(id), suivis, jour))] as const)
+  const parts = CONTINENTS.map(({ id }) => [id, avancement(bilan(notionsDeConquete(id), suivis, jour))] as const)
   const parContinent = (quoi: 'connu' | 'presque' | 'decouvert') => Object.fromEntries(parts.map(([id, p]) => [id, p[quoi]])) as ParContinent
   const palmares = palmaresDe(parties, maintenant)
   const semaine = semaineDe(jour)

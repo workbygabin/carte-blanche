@@ -49,12 +49,19 @@ export const PAYS_INTERROGES: Record<Continent, readonly string[]> = {
  */
 export const AFFICHES_SEULEMENT = ['XK', 'TW', 'EH'] as const
 
+/** Sur notre carte, leur contour n'a que quelques points : on n'y reconnaîtrait rien. Vérifié par `src/carte/contour.test.ts`. */
+const SANS_FORME = [
+  'MC', 'NR', 'TV', 'MV', 'VA', 'LI', 'MT', 'SM', 'SC', 'AG', 'SG', 'BB', 'DM', 'GD', 'LC',
+  'VC', 'MH', 'AD', 'ST', 'FM', 'PW', 'BH', 'CV', 'KM', 'WS', 'TO', 'KI', 'KN', 'MU',
+]
+
 /** Pays retirés d'un jeu précis, avec la raison. */
 export const EXCLUS_PAR_JEU: Record<string, Record<string, string>> = {
   capitale: {
     IL: 'Capitale disputée : le statut de Jérusalem ne fait pas l’objet d’un accord international.',
     PS: 'Capitale disputée : le statut de Jérusalem ne fait pas l’objet d’un accord international.',
   },
+  silhouette: Object.fromEntries(SANS_FORME.map((code) => [code, 'Trop petit : sa forme est illisible sur la carte.'])),
 }
 
 export const TOUS_LES_PAYS: readonly string[] = Object.values(PAYS_INTERROGES).flat()

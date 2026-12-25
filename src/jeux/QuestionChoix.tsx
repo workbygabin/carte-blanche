@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { Drapeau } from '../ui/Drapeau.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { prendreLeFocus } from '../ui/prendreLeFocus.ts'
 import { useTouches } from '../ui/useTouches.ts'
 import type { Verdict } from '../reponses/corriger.ts'
 import { Intitule, type PropsQuestion, Suite } from './Intitule.tsx'
+import { Sujet } from './Sujet.tsx'
 
 /** Quatre réponses proposées : la première rencontre avec un pays. */
 export function QuestionChoix({ surReponse, ...props }: PropsQuestion & { surReponse: (verdict: Verdict) => void }) {
@@ -32,7 +32,7 @@ export function QuestionChoix({ surReponse, ...props }: PropsQuestion & { surRep
   return (
     <div className="question question--choix" ref={question}>
       <Intitule {...props} />
-      {jeu === 'drapeau' && <Drapeau code={pays.code} texte="Drapeau à trouver" />}
+      <Sujet jeu={jeu} code={pays.code} />
       <ul className="reponses">
         {choix.map(({ code, texte }, i) => (
           <li key={code}>

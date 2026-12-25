@@ -5,7 +5,7 @@ import { ORDRE_DES_ZONES, type Zone, ZONES } from '../carte/zones.ts'
 import { useLancer, useSite } from '../etat.tsx'
 import { nomDe, partieDeZone } from '../jeux/avancee.ts'
 import { compterEtapes, type Conquete as Etat, conquetes, paysDe, presqueConquis } from '../jeux/conquete.ts'
-import { type Jeu, JEUX, ORDRE_DES_JEUX } from '../jeux/jeux.ts'
+import { JEUX, JEUX_DE_CONQUETE } from '../jeux/jeux.ts'
 import { Crans } from '../ui/Crans.tsx'
 import { Drapeau } from '../ui/Drapeau.tsx'
 import { Icone } from '../ui/Icone.tsx'
@@ -26,7 +26,7 @@ function Prochain({ code, jeux }: { code: string; jeux: Etat['jeux'] }) {
     <li>
       <strong>{paysDeCode(code).nom}</strong>
       <ul>
-        {ORDRE_DES_JEUX.filter((jeu: Jeu) => jeux[jeu] !== undefined).map((jeu) => (
+        {JEUX_DE_CONQUETE.filter((jeu) => jeux[jeu] !== undefined).map((jeu) => (
           <li key={jeu}>
             <span>{JEUX[jeu].nom}</span>
             <Crans crans={jeux[jeu]!} />
@@ -71,7 +71,7 @@ export function Conquete() {
             </li>
           ))}
         </ul>
-        <p>Un pays est conquis quand tu connais son drapeau, sa capitale et sa place sur la carte.</p>
+        <p>Un pays est conquis quand tu connais son drapeau, sa capitale et sa place sur la carte. Si tu reconnais aussi sa silhouette, son contour devient doré.</p>
         <button type="button" className="bouton" onClick={() => choisir(suite, 'decouverte')}>
           <span>
             Jouer

@@ -4,7 +4,7 @@ import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
 import { resumer } from '../compte/resume.ts'
 import { useLancer, useSite } from '../etat.tsx'
 import { avancement, paysEnAttente } from '../jeux/avancee.ts'
-import { type Jeu, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
+import { type Jeu, JEUX, lireCle, notionsDe, notionsDeConquete, ORDRE_DES_JEUX, toutesLesNotions } from '../jeux/jeux.ts'
 import { type Bilan, bilan, plusRatees } from '../moteur/bilan.ts'
 import { lireFaits } from '../stockage/faits.ts'
 import type { Notion } from '../moteur/suivi.ts'
@@ -18,7 +18,7 @@ import { Repartition } from '../ui/Repartition.tsx'
 /** Assez pour remplir une partie, assez peu pour tenir à l'écran. */
 const NOMBRE_DE_RATES = 8
 
-const CE_QU_ON_RATE: Record<Jeu, string> = { drapeau: 'Drapeau', capitale: 'Capitale', localisation: 'Sur la carte' }
+const CE_QU_ON_RATE: Record<Jeu, string> = { drapeau: 'Drapeau', capitale: 'Capitale', localisation: 'Sur la carte', silhouette: 'Silhouette' }
 
 /** Une ligne par jeu ou par continent : son nom, sa barre, ce qui est découvert, presque et connu. */
 function Lignes({ lignes }: { lignes: { nom: string; icone?: ReactNode; bilan: Bilan }[] }) {
@@ -47,9 +47,9 @@ export function Progres() {
     const notions = toutesLesNotions()
     const faire = (liste: readonly Notion[]) => bilan(liste, suivis, jour)
     return {
-      total: faire(notions),
+      total: faire(notionsDeConquete()),
       parJeu: ORDRE_DES_JEUX.map((jeu) => ({ nom: JEUX[jeu].nom, icone: <Icone nom={JEUX[jeu].icone} />, bilan: faire(notionsDe(jeu)) })),
-      parContinent: ORDRE_DES_ZONES.filter((z) => z !== 'monde').map((z) => ({ nom: ZONES[z].nom, bilan: faire(toutesLesNotions(z)) })),
+      parContinent: ORDRE_DES_ZONES.filter((z) => z !== 'monde').map((z) => ({ nom: ZONES[z].nom, bilan: faire(notionsDeConquete(z)) })),
       attente: paysEnAttente(suivis, jour).size,
       rates: plusRatees(notions, suivis, NOMBRE_DE_RATES),
     }
@@ -90,7 +90,7 @@ export function Progres() {
                 </li>
               ))}
             </ul>
-            <p>Chaque couleur est une étape. « Découvert », c’est au moins une bonne réponse. « Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens.</p>
+            <p>Chaque couleur est une étape. « Découvert », c’est au moins une bonne réponse. « Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens. Les silhouettes sont comptées à part, plus bas.</p>
           </section>
 
           <section>

@@ -166,6 +166,16 @@
   fill: var(--connu);
 }
 
+/* Conquis, et reconnu à sa forme. Le contour passe au-dessus des pays voisins. */
+.conquise .dore {
+  stroke: var(--bonus);
+  stroke-width: 1.8;
+}
+
+.conquise path.dore {
+  fill: none;
+}
+
 .conquise .voisins {
   fill: var(--trait);
 }

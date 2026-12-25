@@ -1,7 +1,7 @@
 /** Les badges. Presque tous se recalculent depuis les parties ; les autres viennent des `Faits`, gardés à part. */
 import { CONTINENTS, type Continent, TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
 import { DRAPEAUX_RESSEMBLANTS } from '../../donnees/drapeaux-proches.ts'
-import { type Jeu, JEUX, notionsDe, ORDRE_DES_JEUX } from './jeux.ts'
+import { JEUX, JEUX_DE_CONQUETE, type JeuDeConquete, notionsDe } from './jeux.ts'
 import type { Palmares } from './palmares.ts'
 
 /** Ce que les parties ne disent pas. Une fois vrai, c'est pour toujours : perdre un ami ne retire pas un badge. */
@@ -14,11 +14,11 @@ export interface Faits {
 }
 export const AUCUN_FAIT: Faits = { compte: false, amis: 0, premier: false }
 
-export type Famille = 'regularite' | 'conquete' | 'amis' | Jeu
+export type Famille = 'regularite' | 'conquete' | 'amis' | JeuDeConquete
 export const FAMILLES: Record<Famille, string> = {
   regularite: 'Au fil des jours',
   conquete: 'Conquête',
-  ...(Object.fromEntries(ORDRE_DES_JEUX.map((jeu) => [jeu, JEUX[jeu].nom])) as Record<Jeu, string>),
+  ...(Object.fromEntries(JEUX_DE_CONQUETE.map((jeu) => [jeu, JEUX[jeu].nom])) as Record<JeuDeConquete, string>),
   amis: 'Entre amis',
 }
 
@@ -35,7 +35,7 @@ export interface Badge {
 
 const POURCENTS = [10, 25, 50, 75, 100]
 
-const NOMS: Record<Jeu, Record<Continent | 'monde', string>> = {
+const NOMS: Record<JeuDeConquete, Record<Continent | 'monde', string>> = {
   drapeau: {
     afrique: 'Crinière au vent',
     'amerique-nord': 'Plumes et étoiles',
@@ -78,13 +78,13 @@ const DANS: Record<Continent | 'monde', string> = {
 const enPart = (total: number) => POURCENTS.map((p) => Math.ceil((total * p) / 100))
 
 /** « 14 drapeaux d'Afrique » : un nombre se compte, un pourcentage non. */
-const buts: Record<Jeu, (n: number | string, ou: string) => string> = {
+const buts: Record<JeuDeConquete, (n: number | string, ou: string) => string> = {
   drapeau: (n, ou) => `Connaître ${n} drapeau${n === 1 ? '' : 'x'} ${ou}`,
   capitale: (n, ou) => `Connaître ${n} capitale${n === 1 ? '' : 's'} ${ou}`,
   localisation: (n, ou) => `Savoir placer ${n} pays ${ou}`,
 }
 
-const pays = ORDRE_DES_JEUX.flatMap((jeu): Badge[] => [
+const pays = JEUX_DE_CONQUETE.flatMap((jeu): Badge[] => [
   ...CONTINENTS.map(({ id }): Badge => {
     const total = notionsDe(jeu, id).length
     return {

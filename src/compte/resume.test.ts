@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { PAYS_INTERROGES } from '../../donnees/perimetre.ts'
-import { toutesLesNotions } from '../jeux/jeux.ts'
+import { notionsDeConquete } from '../jeux/jeux.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { jourDe } from '../moteur/jours.ts'
 import { resumer } from './resume.ts'
@@ -28,13 +28,14 @@ it('un nouveau joueur n’a rien à montrer, mais ses continents existent', () =
 
 it('un pays compte quand tous ses jeux sont connus, et 100 veut dire tout le continent', () => {
   // Un sens de capitale par jour : six jours suffisent pour tout connaître.
-  const cles = toutesLesNotions('amerique-sud').map((n) => n.cles)
+  const cles = notionsDeConquete('amerique-sud').map((n) => n.cles)
   const parties = [6, 5, 4, 3, 2, 1].map((j) => partie(j, cles.map((c) => c[j % c.length]!)))
   const tout = resumer('Zoé', parties, MIDI)
   expect(tout.connus).toBe(PAYS_INTERROGES['amerique-sud'].length)
   expect(tout.continents['amerique-sud']).toBe(100)
   expect(tout.continents.europe).toBe(0)
   expect(tout).toMatchObject({ presque: 0, decouverts: tout.connus })
+  // Aucune silhouette n'a été jouée : les pourcentages ne les attendent pas.
   const sansUn = resumer('Zoé', parties.map((p) => ({ ...p, reponses: p.reponses.filter((r) => r.cle !== 'drapeau:BR') })), MIDI)
   expect(sansUn.connus).toBe(tout.connus - 1)
   expect(sansUn.decouverts).toBe(tout.connus)

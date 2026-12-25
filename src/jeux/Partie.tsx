@@ -61,7 +61,7 @@ export function Partie() {
       seance.questions.slice(rang).flatMap((q) => {
         const { jeu, code } = lireCle(q.cle)
         // Après une erreur, le drapeau choisi s'affiche à côté du bon.
-        const choix = q.guidee && jeu !== 'localisation' ? enonceDe(q, graineDe(seance.partie)).choix : []
+        const choix = q.guidee && (jeu === 'drapeau' || jeu === 'capitale') ? enonceDe(q, graineDe(seance.partie)).choix : []
         return [code, ...choix.map((c) => c.code)]
       }),
     )

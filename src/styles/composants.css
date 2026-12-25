@@ -215,6 +215,14 @@
   filter: drop-shadow(0 0 1px var(--lisere-libre));
 }
 
+/* La forme d'un pays prend la place d'un drapeau. */
+.contour svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--accent);
+}
+
 .mascotte {
   height: auto;
   aspect-ratio: 1;

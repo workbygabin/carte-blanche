@@ -2,27 +2,28 @@
 import { TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
 import { type Crans, cransDe, type Suivis } from '../moteur/suivi.ts'
 import type { Zone } from '../carte/zones.ts'
-import { type Jeu, lireCle, notionsDe } from './jeux.ts'
-
-/** Ce qui colore un pays. Un jeu ajouté plus tard n'entre pas ici : il ferait perdre leur couleur à des pays déjà conquis. */
-const JEUX_DE_CONQUETE: readonly Jeu[] = ['drapeau', 'capitale', 'localisation']
+import { type Jeu, JEUX_DE_CONQUETE, lireCle, notionsDe } from './jeux.ts'
 
 export interface Conquete {
   /** 0 : à découvrir. 1 : au moins une bonne réponse. 2 : tout est au moins « Presque ». 3 : tout est « Connu ». */
   etape: Crans
   /** L'étape de chaque jeu qui existe pour ce pays. */
   jeux: Partial<Record<Jeu, Crans>>
+  /** Un pays conquis dont on connaît aussi la forme : un contour doré, en plus de sa couleur. */
+  dore: boolean
 }
 
 /** Pour chaque pays, par son code. Une capitale disputée n'est jamais demandée : elle ne compte pas. */
 export function conquetes(suivis: Suivis): Map<string, Conquete> {
   const jeux = new Map<string, Conquete['jeux']>(TOUS_LES_PAYS.map((code) => [code, {}]))
   for (const jeu of JEUX_DE_CONQUETE) for (const n of notionsDe(jeu)) jeux.get(lireCle(n.id).code)![jeu] = cransDe(n, suivis.get(n.id))
+  const formes = new Set(notionsDe('silhouette').filter((n) => cransDe(n, suivis.get(n.id)) === 3).map((n) => lireCle(n.id).code))
   return new Map(
     [...jeux].map(([code, parJeu]) => {
       const crans = Object.values(parJeu)
       const moindre = Math.min(...crans) as Crans
-      return [code, { jeux: parJeu, etape: moindre >= 2 ? moindre : crans.some((n) => n > 0) ? 1 : 0 }]
+      const etape = moindre >= 2 ? moindre : crans.some((n) => n > 0) ? 1 : 0
+      return [code, { jeux: parJeu, etape, dore: etape === 3 && formes.has(code) }]
     }),
   )
 }

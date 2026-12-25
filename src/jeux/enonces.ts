@@ -98,6 +98,7 @@ export function enonceDe(question: Question, partie: string): Enonce {
     const indice = question.guidee ? undefined : JUMEAUX.find((j) => j.codes.includes(code))?.indices[code]
     return { ...base, cherche, forme, choix, phrase: ['À quel pays appartient ce drapeau ?', '', ''], ...(indice ? { indice } : {}) }
   }
+  if (jeu === 'silhouette') return { ...base, cherche, forme, choix, phrase: ['Quel pays a cette forme ?', '', ''] }
   const plusieurs = pays.capitales.length > 1
   const phrase: Enonce['phrase'] =
     cherche === 'capitale'

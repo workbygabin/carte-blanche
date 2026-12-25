@@ -5,7 +5,7 @@ import { hasard } from '../moteur/hasard.ts'
 import type { Partie, Reponse } from '../moteur/journal.ts'
 import { jour, midi, partie, rep } from '../moteur/outils-de-test.ts'
 import { rejouer } from '../moteur/suivi.ts'
-import { avancement, partieARelancer, partieSuivante, paysEnAttente, resultatsDe, selectionDe } from './avancee.ts'
+import { avancement, partieARelancer, partieDeZone, partieSuivante, paysEnAttente, resultatsDe, selectionDe } from './avancee.ts'
 import { notionsDe } from './jeux.ts'
 
 const suivre = (reponses: Reponse[]) => rejouer([partie(reponses)], midi(10_000))
@@ -84,7 +84,14 @@ describe('partie suivante', () => {
 
   it('change de jeu sans changer de zone', () => {
     expect(partieSuivante(afrique, new Map(), jour(0))).toEqual({ jeu: 'capitale', zone: 'afrique' })
-    expect(partieSuivante({ jeu: 'localisation', zone: 'asie' }, new Map(), jour(0))).toEqual({ jeu: 'drapeau', zone: 'asie' })
+    expect(partieSuivante({ jeu: 'localisation', zone: 'asie' }, new Map(), jour(0))).toEqual({ jeu: 'silhouette', zone: 'asie' })
+    expect(partieSuivante({ jeu: 'silhouette', zone: 'asie' }, new Map(), jour(0))).toEqual({ jeu: 'drapeau', zone: 'asie' })
+  })
+
+  it('la carte propose d’abord ce qui conquiert un pays, puis les silhouettes', () => {
+    expect(partieDeZone('europe', new Map(), jour(0))).toEqual({ jeu: 'drapeau', zone: 'europe' })
+    const fini = suivre(['drapeau', 'capitale', 'localisation'].flatMap((j) => toutJouer(j, 'europe')))
+    expect(partieDeZone('europe', fini, jour(0))).toEqual({ jeu: 'silhouette', zone: 'europe' })
   })
 
   it('préfère ce qui attend déjà aujourd’hui aux nouveautés', () => {
@@ -126,7 +133,7 @@ describe('partie suivante', () => {
   })
 
   it('change de zone quand la zone est finie pour aujourd’hui', () => {
-    const fini = suivre(['drapeau', 'capitale', 'localisation'].flatMap((j) => toutJouer(j, 'europe')))
+    const fini = suivre(['drapeau', 'capitale', 'localisation', 'silhouette'].flatMap((j) => toutJouer(j, 'europe')))
     expect(partieSuivante({ jeu: 'capitale', zone: 'europe' }, fini, jour(0))).toEqual({ jeu: 'localisation', zone: 'monde' })
   })
 })

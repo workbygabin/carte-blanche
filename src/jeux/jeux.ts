@@ -4,15 +4,20 @@ import type { Zone } from '../carte/zones.ts'
 import type { Notion } from '../moteur/suivi.ts'
 import type { NomIcone } from '../ui/Icone.tsx'
 
-export type Jeu = 'drapeau' | 'capitale' | 'localisation'
+/** Les jeux qui colorent un pays sur la carte, et qui font les pourcentages et les badges. */
+export type JeuDeConquete = 'drapeau' | 'capitale' | 'localisation'
+export type Jeu = JeuDeConquete | 'silhouette'
 
 /** Les jeux, dans l'ordre où l'accueil les présente. */
 export const JEUX: Record<Jeu, { nom: string; icone: NomIcone }> = {
   drapeau: { nom: 'Drapeaux', icone: 'drapeau' },
   capitale: { nom: 'Capitales', icone: 'capitale' },
   localisation: { nom: 'Localisation', icone: 'localisation' },
+  silhouette: { nom: 'Silhouettes', icone: 'silhouette' },
 }
 export const ORDRE_DES_JEUX = Object.keys(JEUX) as Jeu[]
+/** Un jeu ajouté plus tard n'entre pas ici : il ferait perdre leur couleur à des pays déjà conquis, et baisser les pourcentages. */
+export const JEUX_DE_CONQUETE: readonly JeuDeConquete[] = ['drapeau', 'capitale', 'localisation']
 
 export const estJeu = (x: string | undefined): x is Jeu => x !== undefined && Object.hasOwn(JEUX, x)
 
@@ -54,3 +59,6 @@ export function notionsDe(jeu: Jeu, zone: Zone = 'monde'): readonly Notion[] {
 
 /** Tout ce qu'il y a à apprendre dans une zone, tous jeux confondus. */
 export const toutesLesNotions = (zone: Zone = 'monde'): Notion[] => ORDRE_DES_JEUX.flatMap((jeu) => notionsDe(jeu, zone))
+
+/** Ce qui compte pour conquérir une zone. */
+export const notionsDeConquete = (zone: Zone = 'monde'): Notion[] => JEUX_DE_CONQUETE.flatMap((jeu) => notionsDe(jeu, zone))

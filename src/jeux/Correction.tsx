@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Contour } from '../carte/Contour.tsx'
 import { CarteSituation } from '../carte/CarteSituation.tsx'
 import type { Seance } from '../moteur/seance.ts'
 import { notionDe } from '../moteur/suivi.ts'
@@ -51,7 +52,7 @@ export function Correction({ enonce, verdict, seance: { partie, questions }, pre
             <div className="comparaison">
               {[bonne!, ...(autre ? [autre] : [])].map(({ code, titre, detail }) => (
                 <figure key={code}>
-                  <Drapeau code={code} />
+                  {enonce.jeu === 'silhouette' ? <Contour code={code} /> : <Drapeau code={code} />}
                   <figcaption>
                     {titre}
                     <small>{detail}</small>

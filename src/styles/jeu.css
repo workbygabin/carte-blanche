@@ -195,7 +195,7 @@
   margin-bottom: 10px;
 }
 
-.sujet--drapeau {
+.sujet--image {
   display: grid;
   /* Le drapeau rétrécit sur un très petit téléphone : la question garde la place de ses mots. */
   grid-template-columns: min(200px, 100% - 128px) minmax(0, 1fr);
@@ -203,11 +203,11 @@
   align-items: center;
 }
 
-.sujet--drapeau .drapeau {
+.sujet--image .drapeau {
   height: 130px;
 }
 
-.sujet--drapeau h1 {
+.sujet--image h1 {
   font-size: 1.1875rem;
   line-height: 1.12;
 }
@@ -645,7 +645,7 @@
     margin-bottom: 26px;
   }
 
-  .sujet--drapeau .drapeau {
+  .sujet--image .drapeau {
     order: 2;
     width: 100%;
     height: 290px;
@@ -828,7 +828,7 @@
     margin: 0 10px 0 0;
   }
 
-  .sujet--drapeau {
+  .sujet--image {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -844,7 +844,7 @@
     margin-top: 4px;
   }
 
-  .sujet--drapeau .drapeau {
+  .sujet--image .drapeau {
     order: 0;
     height: 96px;
   }

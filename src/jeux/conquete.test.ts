@@ -18,7 +18,7 @@ describe('carte à conquérir', () => {
 
   it('découvre un pays dès la première bonne réponse', () => {
     const carte = carteDe(reussir('drapeau:KE', 1))
-    expect(carte.get('KE')).toEqual({ etape: 1, jeux: { drapeau: 1, capitale: 0, localisation: 0 } })
+    expect(carte.get('KE')).toEqual({ etape: 1, jeux: { drapeau: 1, capitale: 0, localisation: 0 }, dore: false })
     expect(compterEtapes(paysDe('afrique'), carte)).toEqual([53, 1, 0, 0])
   })
 
@@ -27,6 +27,14 @@ describe('carte à conquérir', () => {
     expect(carteDe(...sansRetour).get('KE')!.etape).toBe(1)
     expect(carteDe(...sansRetour, reussir('capitale:KE:retour', 2, 10)).get('KE')!.etape).toBe(2)
     expect(carteDe(...sansRetour, reussir('capitale:KE:retour', 3, 10)).get('KE')!.etape).toBe(3)
+  })
+
+  it('une silhouette n’enlève ni n’ajoute de couleur : elle dore un pays déjà conquis', () => {
+    const conquis = [reussir('drapeau:KE', 3), reussir('localisation:KE', 3), reussir('capitale:KE:aller', 3), reussir('capitale:KE:retour', 3, 10)]
+    expect(carteDe(...conquis).get('KE')).toMatchObject({ etape: 3, dore: false })
+    expect(carteDe(...conquis, reussir('silhouette:KE', 2)).get('KE')).toMatchObject({ etape: 3, dore: false })
+    expect(carteDe(...conquis, reussir('silhouette:KE', 3)).get('KE')).toMatchObject({ etape: 3, dore: true })
+    expect(carteDe(reussir('silhouette:KE', 3)).get('KE')).toMatchObject({ etape: 0, dore: false })
   })
 
   it('n’attend pas une capitale disputée, jamais demandée', () => {

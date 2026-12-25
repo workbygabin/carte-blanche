@@ -4,7 +4,7 @@ import { paysDeCode } from '../../donnees/pays.ts'
 import { continentDe, PAYS_INTERROGES } from '../../donnees/perimetre.ts'
 import type { Question } from '../moteur/composer.ts'
 import { bonneReponse, type Enonce, enonceDe } from './enonces.ts'
-import { type Jeu, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
+import { type Jeu, lireCle, notionsDe, notionsDeConquete, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
 
 const q = (cle: string, guidee = false): Question => ({ cle, guidee, role: 'encours' })
 const phrase = (cle: string, graine = 'g') => enonceDe(q(cle), graine).phrase.join('')
@@ -20,7 +20,10 @@ describe('catalogue', () => {
     const capitales = notionsDe('capitale').map((n) => lireCle(n.id).code)
     expect(capitales).not.toContain('IL')
     expect(capitales).not.toContain('PS')
-    expect(toutesLesNotions()).toHaveLength(583)
+    expect(notionsDeConquete()).toHaveLength(583)
+    // Les silhouettes, sauf 29 pays trop petits.
+    expect(notionsDe('silhouette')).toHaveLength(166)
+    expect(toutesLesNotions()).toHaveLength(749)
   })
 
   it('suit l’ordre de découverte, et range chaque pays dans son continent', () => {
@@ -44,6 +47,7 @@ describe('questions', () => {
     ['capitale:HT:aller', 'Quelle est la capitale d’Haïti ?'],
     ['capitale:BO:aller', 'Cite une capitale de la Bolivie.'],
     ['capitale:VA:retour', 'La Cité du Vatican est la capitale de quel pays ?'],
+    ['silhouette:KE', 'Quel pays a cette forme ?'],
     ['localisation:KE', 'Où est le Kenya ?'],
     ['localisation:CU', 'Où est Cuba ?'],
     ['localisation:MH', 'Où sont les îles Marshall ?'],
@@ -79,7 +83,7 @@ describe('questions', () => {
 
 describe('questions à choix', () => {
   it('propose quatre réponses différentes, dont la bonne', () => {
-    for (const jeu of ['drapeau', 'capitale'] as const)
+    for (const jeu of ['drapeau', 'capitale', 'silhouette'] as const)
       for (const { choix, pays, question } of qcm(jeu)) {
         expect(choix, question.cle).toHaveLength(4)
         expect(new Set(choix.map((c) => c.code)).size, question.cle).toBe(4)

@@ -71,6 +71,18 @@ async function visiter(page: Page) {
   await controler(page, 'fin de partie')
 
   await page.goto('./#/')
+  await lancer(page, 'Silhouettes', 'Monde')
+  await poser(page, ['silhouette:CF', 'silhouette:CL'], true)
+  await page.locator('.question .contour path').waitFor()
+  await controler(page, 'quatre choix, silhouette')
+  await repondre(page, false)
+  await page.getByRole('button', { name: 'Continuer' }).waitFor()
+  await controler(page, 'correction, silhouette')
+  await poser(page, ['silhouette:CF', 'silhouette:CL'])
+  await page.locator('.question .contour path').waitFor()
+  await controler(page, 'réponse écrite, silhouette')
+
+  await page.goto('./#/')
   await lancer(page, 'Capitales', 'Monde')
   await poser(page, ['capitale:LK:aller', 'capitale:ZA:retour'])
   await page.locator('.question').waitFor()
@@ -149,6 +161,14 @@ for (const viewport of [{ width: 740, height: 360 }, { width: 667, height: 375 }
       // Le clavier d'un téléphone couché ne laisse voir que le haut de l'écran.
       await enEntier('.question .drapeau, .champ, .question .bouton', 160)
       await controler(page, 'réponse écrite')
+
+      await page.goto('./#/')
+      await lancer(page, 'Silhouettes', 'Monde')
+      await poser(page, ['silhouette:CL'], true)
+      await enEntier('.question .contour')
+      await enEntier('.reponse')
+      await poser(page, ['silhouette:CF', 'silhouette:CL'])
+      await enEntier('.question .contour, .champ, .question .bouton', 160)
 
       await page.goto('./#/')
       await lancer(page, 'Localisation', 'Monde')

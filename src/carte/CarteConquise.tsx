@@ -51,11 +51,12 @@ export function CarteConquise({ carte, zone = 'monde', titre }: Props) {
           {ETAPES.map((n) => (
             <path key={n} className={`pays-${n}`} d={[...dessin.traces].filter(([code]) => carte.get(code)!.etape === n).map(([, d]) => d).join('')} />
           ))}
+          <path className="dore" d={[...dessin.traces].filter(([code]) => carte.get(code)!.dore).map(([, d]) => d).join('')} />
           {/* Sur le monde entier, seuls les petits pays déjà découverts ont un point : les Caraïbes en seraient couvertes. */}
           {dessin.points
             .filter(({ code }) => zone !== 'monde' || carte.get(code)!.etape > 0)
             .map(({ code, x, y }) => (
-              <circle key={code} className={`pays-${carte.get(code)!.etape}`} cx={x.toFixed(1)} cy={y.toFixed(1)} r={dessin.rayon} />
+              <circle key={code} className={`pays-${carte.get(code)!.etape}${carte.get(code)!.dore ? ' dore' : ''}`} cx={x.toFixed(1)} cy={y.toFixed(1)} r={dessin.rayon} />
             ))}
         </>
       )}

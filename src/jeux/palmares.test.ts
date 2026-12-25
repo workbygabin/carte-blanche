@@ -5,7 +5,7 @@ import { jour, midi, partie, rep } from '../moteur/outils-de-test.ts'
 import { semaineDe } from '../moteur/serie.ts'
 import { AUCUN_FAIT, BADGES, ecrireNiveaux, faitsProuves, lireNiveaux, MATIERES, matieresDe, niveauxDe, nouveauxBadges, reunirFaits } from './badges.ts'
 import { questionsDuDefi } from './defi.ts'
-import { notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
+import { JEUX_DE_CONQUETE, notionsDe, notionsDeConquete } from './jeux.ts'
 import { palmaresDe, xpDeLaSemaine } from './palmares.ts'
 
 const CINQ = ['FR', 'ES', 'IT', 'DE', 'PT'].map((c) => `drapeau:${c}`)
@@ -92,10 +92,18 @@ describe('les badges', () => {
     expect(palmaresDe([...oubli, partie([rep('drapeau:NZ', 9, 'faux')])], midi(9)).sosies).toBe(2)
   })
   it('tout connaître donne tous ceux des pays, y compris là où la capitale n’est pas demandée', () => {
-    const cles = toutesLesNotions().map((n) => n.cles)
+    const cles = notionsDeConquete().map((n) => n.cles)
     const obtenus = niveaux([0, 1, 2, 3, 4, 5].map((n) => jouer(n, cles.map((c) => c[n % c.length]!))), 5)
-    for (const jeu of ORDRE_DES_JEUX) expect(obtenus.get(`${jeu}-monde`)).toBe(1)
+    for (const jeu of JEUX_DE_CONQUETE) expect(obtenus.get(`${jeu}-monde`)).toBe(1)
     expect([obtenus.get('tout'), obtenus.get('pays'), obtenus.get('continents')]).toEqual([1, 1, 1])
+  })
+  it('un pays est conquis sans sa silhouette, qui fait seulement gagner des kilomètres', () => {
+    const cles = ['drapeau:KE', 'localisation:KE', 'capitale:KE:aller', 'capitale:KE:retour']
+    const parties = [0, 1, 2].flatMap((n) => [jouer(n, cles.slice(0, 3)), jouer(n + 3, cles.slice(3))])
+    const sans = palmaresDe(parties, midi(5))
+    const avec = palmaresDe([...parties, ...[0, 1, 2].map((n) => jouer(n, ['silhouette:KE'], 1))], midi(5))
+    expect([sans.conquis, avec.conquis]).toEqual([1, 1])
+    expect(avec.xp).toBe(sans.xp + 30)
   })
   it('passent par le serveur sans rien perdre, et un texte truqué est ignoré', () => {
     const gagnes = niveaux([jouer(0, CINQ)], 0, { compte: true, amis: 6, premier: true })

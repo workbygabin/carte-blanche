@@ -1,9 +1,9 @@
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
 import { corriger, corrigerDrapeau, type Verdict } from '../reponses/corriger.ts'
 import { normaliser } from '../reponses/ecriture.ts'
-import { Drapeau } from '../ui/Drapeau.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { Intitule, type PropsQuestion, Suite } from './Intitule.tsx'
+import { enImage, Sujet } from './Sujet.tsx'
 
 /**
  * Réponse tapée au clavier. Le champ reste le même d'une question écrite à la suivante :
@@ -47,8 +47,8 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
 
   return (
     <form className="question question--ecrite" onSubmit={envoyer} autoComplete="off">
-      <div className={jeu === 'drapeau' ? 'sujet sujet--drapeau' : 'sujet'}>
-        {jeu === 'drapeau' && <Drapeau code={pays.code} texte="Drapeau à trouver" />}
+      <div className={enImage(jeu) ? 'sujet sujet--image' : 'sujet'}>
+        <Sujet jeu={jeu} code={pays.code} />
         <Intitule {...props} champ={id} />
       </div>
       <div className={reussite ? 'saisie saisie--juste' : 'saisie'}>

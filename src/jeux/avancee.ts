@@ -4,7 +4,7 @@ import { type Bilan, bilan } from '../moteur/bilan.ts'
 import { NOUVEAUX_MAX } from '../moteur/composer.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { cransDe, type Notion, notionDe, rejouer, type Sens, sensDe, situer, type Suivis } from '../moteur/suivi.ts'
-import { estJeu, type Jeu, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
+import { estJeu, type Jeu, JEUX, JEUX_DE_CONQUETE, lireCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
 
 export interface Resultats {
   justes: number
@@ -110,10 +110,10 @@ function autourDe({ jeu, zone }: Selection): Selection[] {
   return zones.flatMap((z) => jeux.map((j) => ({ jeu: j, zone: z })))
 }
 
-/** La partie la plus utile dans une zone, tous jeux confondus. */
+/** La partie la plus utile pour conquérir une zone. Les silhouettes n'arrivent que s'il ne reste rien d'autre à y gagner. */
 export function partieDeZone(zone: Zone, suivis: Suivis, jour: number): Selection {
-  const possibles = ORDRE_DES_JEUX.map((jeu) => ({ jeu, zone }))
-  return choisirParmi(possibles, suivis, jour) ?? possibles[0]!
+  const possibles = JEUX_DE_CONQUETE.map((jeu) => ({ jeu, zone }))
+  return choisirParmi(possibles, suivis, jour) ?? choisirParmi([{ jeu: 'silhouette', zone }], suivis, jour) ?? possibles[0]!
 }
 
 /** La partie à proposer après celle-ci. */

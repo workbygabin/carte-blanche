@@ -108,7 +108,7 @@ export function Badges() {
           <p>Ce que tu apprends te fait avancer sur la route. Le tour de la Terre fait {enKm(TOUR_DE_LA_TERRE)}.</p>
           <ul className="gains">
             <li>
-              <strong>+{enKm(XP_PAR_PROGRES)}</strong> Un drapeau, une capitale ou une place monte d’une étape : En cours, Presque, puis Connu.
+              <strong>+{enKm(XP_PAR_PROGRES)}</strong> Un drapeau, une capitale, une place ou une silhouette monte d’une étape : En cours, Presque, puis Connu.
             </li>
             <li>
               <strong>+{enKm(XP_PAR_PROGRES)}</strong> Ce que tu connais revient pour une révision, et tu le sais toujours.

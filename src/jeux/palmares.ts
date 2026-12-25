@@ -9,7 +9,7 @@ import { jourDe } from '../moteur/jours.ts'
 import { semaineDe, type Serie, serieDe } from '../moteur/serie.ts'
 import { appliquer, cransDe, notionDe, type Suivis } from '../moteur/suivi.ts'
 import { defiDuJour, defiFini } from './defi.ts'
-import { type Jeu, lireCle, notionDeCle, ORDRE_DES_JEUX, notionsDe } from './jeux.ts'
+import { type Jeu, JEUX_DE_CONQUETE, lireCle, notionDeCle, notionsDe, ORDRE_DES_JEUX } from './jeux.ts'
 
 /** Une étape gagnée, ou une révision réussie à temps. */
 export const XP_PAR_PROGRES = 10
@@ -45,12 +45,12 @@ export interface Palmares {
 const parJeu = <T>(valeur: () => T) => Object.fromEntries(ORDRE_DES_JEUX.map((jeu) => [jeu, valeur()])) as Record<Jeu, T>
 const parContinent = () => Object.fromEntries(CONTINENTS.map(({ id }) => [id, 0])) as Record<Continent, number>
 
-/** Le nombre de jeux qui existent pour chaque pays : une capitale disputée n'est jamais demandée. */
+/** Le nombre de jeux à connaître pour conquérir chaque pays : une capitale disputée n'est jamais demandée. */
 let jeuxParPays: Map<string, number> | undefined
 const nombreDeJeux = (code: string) => {
   if (!jeuxParPays) {
     jeuxParPays = new Map()
-    for (const jeu of ORDRE_DES_JEUX) for (const { id } of notionsDe(jeu)) jeuxParPays.set(lireCle(id).code, (jeuxParPays.get(lireCle(id).code) ?? 0) + 1)
+    for (const jeu of JEUX_DE_CONQUETE) for (const { id } of notionsDe(jeu)) jeuxParPays.set(lireCle(id).code, (jeuxParPays.get(lireCle(id).code) ?? 0) + 1)
   }
   return jeuxParPays.get(code)
 }
@@ -102,6 +102,8 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
         sosies = Math.max(sosies, new Set(departages.flat()).size)
       }
     }
+    // Une silhouette connue ne conquiert rien.
+    if (!JEUX_DE_CONQUETE.some((j) => j === jeu)) continue
     const total = nombreDeJeux(code)
     const nombre = jeuxConnus.get(code) ?? 0
     jeuxConnus.set(code, nombre + ecart)
