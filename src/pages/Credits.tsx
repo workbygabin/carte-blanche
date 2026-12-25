@@ -41,6 +41,7 @@ export function Credits() {
           <p>
             Éditeur et directeur de la publication : {EDITEUR.nom}. <a href={EDITEUR.site}>Son site, work by Gabin</a>
           </p>
+          <p>SIREN : {EDITEUR.siren}</p>
           <p>Adresse : {EDITEUR.adresse}</p>
           <p>
             E-mail : <a href={`mailto:${EDITEUR.email}`}>{EDITEUR.email}</a>
