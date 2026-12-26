@@ -40,12 +40,12 @@ export const MERS: readonly (Choisi & { sources: readonly string[]; reperes: rea
 ]
 
 /**
- * Les 25 communes les plus peuplées de métropole, sans les banlieues de Paris et de Lyon, puis le chef-lieu de chaque région
- * d'outre-mer. Codes de l'Insee.
+ * Les 25 communes les plus peuplées de métropole, sans les banlieues de Paris et de Lyon, puis les trois capitales
+ * de région qui n'y sont pas, puis le chef-lieu de chaque région d'outre-mer. Codes de l'Insee.
  */
 export const VILLES: readonly string[] = [
   '75056', '13055', '31555', '69123', '06088', '44109', '34172', '67482', '33063', '59350', '35238', '51454', '83137', '42218', '76351',
-  '49007', '21231', '38185', '13001', '30189', '72181', '63113', '29019', '80021', '37261',
+  '49007', '21231', '38185', '13001', '30189', '72181', '63113', '29019', '80021', '37261', '45234', '76540', '2A004',
   '97411', '97611', '97209', '97302', '97105',
 ]
 

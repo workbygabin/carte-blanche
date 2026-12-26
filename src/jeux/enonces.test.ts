@@ -25,10 +25,10 @@ describe('catalogue', () => {
     expect(notionsDeConquete()).toHaveLength(583)
     // Les silhouettes, sauf 29 pays trop petits.
     expect(notionsDe('silhouette')).toHaveLength(166)
-    // 30 villes, 18 régions, 101 départements, 8 massifs et 14 fleuves.
-    expect(notionsDe('france')).toHaveLength(171)
+    // 33 villes, 18 régions, 101 départements, 8 massifs et 14 fleuves.
+    expect(notionsDe('france')).toHaveLength(174)
     expect(notionsDe('mers')).toHaveLength(20)
-    expect(toutesLesNotions()).toHaveLength(940)
+    expect(toutesLesNotions()).toHaveLength(943)
     expect(notionsDe('france', 'europe')).toEqual([])
     expect(notionsDe('drapeau', 'regions')).toEqual([])
   })
