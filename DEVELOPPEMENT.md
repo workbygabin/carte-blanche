@@ -35,7 +35,7 @@ Chaque envoi sur `main` relance les tests, puis met le site en ligne s'ils passe
 | Les pays sans silhouette, car trop petits | `SANS_FORME`, dans `donnees/perimetre.ts` |
 | Les régions et les départements, le tracé des massifs et des fleuves | `scripts/donnees/construire-france.ts`, qui écrit `donnees/france.json` et `donnees/carte-france.json` |
 | Les mers, les villes, les massifs et les fleuves à placer, avec leur phrase d'aide | `donnees/lieux-choisis.ts`, puis relancer `construire-france.ts` et `construire-mers.ts` |
-| Les contours des mers | `scripts/donnees/construire-mers.ts`, qui écrit `donnees/mers.json` et `donnees/carte-mers.json` |
+| Les contours des mers | `scripts/donnees/construire-mers.ts`, qui écrit `donnees/mers.json` et `donnees/carte-mers.json`. Leurs formes en dégradé : `scripts/donnees/degrades-des-mers.ts` |
 | Les cadres de l'outre-mer | `src/carte/france.ts` |
 | Un drapeau | `public/drapeaux/`, une image par code de pays, faite par `scripts/donnees/recuperer-drapeaux.ts` |
 | La mascotte | `public/mascotte/` (mode d'emploi : `outils/mascotte/LISEZMOI.md`) |

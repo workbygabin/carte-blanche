@@ -8,7 +8,7 @@ import { surOrdinateur } from '../ui/surOrdinateur.ts'
 import { useTaille } from '../ui/useTaille.ts'
 import { Chargement } from './Chargement.tsx'
 import { Decor } from './Decor.tsx'
-import { Degrades, FormeDuLieu } from './FormeDuLieu.tsx'
+import { FormeDuLieu } from './FormeDuLieu.tsx'
 import { Redessin } from './Redessin.tsx'
 import { pointsDe, rayonDesPoints, rayonDuChoix } from './points.ts'
 import type { Lieu, Point, Scene } from './scene.ts'
@@ -39,8 +39,8 @@ const PAS_DU_VISEUR = 24
 
 const mouvementsReduits = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Les pays ne changent jamais pendant une question : ils ne sont dessinés qu'une fois. */
-const Terres = memo(function Terres({ scene }: { scene: Scene }) {
+/** Les pays ne changent jamais pendant une question : ils ne sont dessinés qu'une fois. `sans` : une mer choisie, dont les deux dégradés s'ajouteraient. */
+const Terres = memo(function Terres({ scene, sans }: { scene: Scene; sans?: string | undefined }) {
   return (
     <>
       {scene.decor && <Decor decor={scene.decor} />}
@@ -48,7 +48,7 @@ const Terres = memo(function Terres({ scene }: { scene: Scene }) {
         {scene.lieux.map((l) => !l.interroge && l.trace && <path key={l.a3} d={l.trace} />)}
       </g>
       <g className="en-jeu">
-        {scene.lieux.map((l) => l.interroge && <FormeDuLieu key={l.a3} lieu={l} etat="en-jeu" classe={undefined} />)}
+        {scene.lieux.map((l) => l.interroge && l.a3 !== sans && <FormeDuLieu key={l.a3} lieu={l} etat="en-jeu" classe={undefined} />)}
       </g>
       {scene.pointilles && <path className="pointilles" d={scene.pointilles} />}
     </>
@@ -216,9 +216,8 @@ export function CarteJouable({ terrain, rang, choisi: retenu, trouve, actif, sur
             onKeyDown={clavier}
           >
             <Redessin pour={`${choisi?.a3} ${trouve} ${rang}`} />
-            {scene.terres && <Degrades />}
             <g ref={plan} className={`plan plan--${terrain}`}>
-              <Terres scene={scene} />
+              <Terres scene={scene} sans={choisi?.degrade && choisi.a3} />
               {choisi && <FormeDuLieu lieu={choisi} etat={trouve ? 'trouve' : 'choisi'} classe={trouve ? 'choisi trouve' : 'choisi'} />}
               {scene.terres && <path className="terres" d={scene.terres} />}
               {points.map(

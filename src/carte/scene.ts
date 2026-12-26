@@ -7,19 +7,16 @@ import { majuscule, PAYS } from '../../donnees/pays.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
 import { TERRITOIRES } from '../../donnees/territoires.ts'
 import a3 from './codes.ts'
+import type { DegradeDeMer } from './formes-des-mers.ts'
 import type { Fond, Forme } from './lire.ts'
 import { kmParPixel, projectionDeZone } from './projections.ts'
 import { type Zone, ZONES } from './zones.ts'
 
 export type Point = [number, number]
 
-/** Une mer se dessine en ovales : leur centre, leurs demi-axes et leur inclinaison, en pixels et en degrés. */
-export interface Ovale {
-  x: number
-  y: number
-  rx: number
-  ry: number
-  angle: number
+/** Le dégradé d'une mer, et comment le poser sur la carte. */
+export interface Degrade extends DegradeDeMer {
+  place: string
 }
 
 /** Un pays ou un territoire. Les positions sont en pixels, sur la carte sans zoom. */
@@ -37,8 +34,8 @@ export interface Lieu {
   /** Diamètre du cercle de même surface : le Japon est grand, même s'il est mince. */
   taille: number
   trace: string
-  /** Une mer n'a pas de contour net : ses ovales remplacent `trace`. */
-  ovales?: Ovale[]
+  /** Une mer n'a pas de contour net : son dégradé remplace `trace`. */
+  degrade?: Degrade
   /** Un fleuve se touche tout le long de son cours. */
   ligne?: Point[]
   /** Le rectangle qui l'entoure, si son repère n'en donne pas une bonne idée. */

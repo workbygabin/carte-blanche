@@ -12,14 +12,14 @@ import { Chargement } from './Chargement.tsx'
 import { projectionDesChoix, rassembler, REPERE, separes, type Zooms, zoomsDesChoix } from './choix.ts'
 import a3 from './codes.ts'
 import { Decor } from './Decor.tsx'
-import { Degrades, FormeDuLieu } from './FormeDuLieu.tsx'
+import { FormeDuLieu } from './FormeDuLieu.tsx'
 import { Redessin } from './Redessin.tsx'
 import { useFond } from './fond.ts'
 import { TERRAIN_EN_FRANCE } from './france.ts'
 import { TERRAIN_DES_MERS } from './mers.ts'
 import { kmParPixel } from './projections.ts'
 import type { Fond } from './lire.ts'
-import type { Decor as Autour, Ovale, Point, Scene } from './scene.ts'
+import type { Decor as Autour, Degrade, Point, Scene } from './scene.ts'
 import { useScene } from './useScene.ts'
 import { aLEcran, type Vue, VUE_ENTIERE, zoomMaximal } from './viser.ts'
 import { enFrance, estTypeDeLieu, type Terrain } from './zones.ts'
@@ -47,7 +47,7 @@ interface Dessin {
   /** La vue de départ, si elle n'est pas centrée. */
   vue?: Vue
   pointilles: string
-  reperes: { code: string; texte: string; point: Point; trace: string; ovales?: Ovale[] | undefined }[]
+  reperes: { code: string; texte: string; point: Point; trace: string; degrade?: Degrade | undefined }[]
   zooms: Zooms
   /** Ce qui est dessiné au-delà du cadre, en nombre de cadres. */
   debord: number
@@ -86,8 +86,8 @@ function dessinerLaScene(scene: Scene, choix: readonly Choix[]): Dessin {
     terres: scene.lieux.filter((l) => !montres.has(l.a3)).map((l) => l.trace).join(''),
     pointilles: '',
     reperes: choix.map(({ code, texte }) => {
-      const { points, trace, ovales } = scene.parCode.get(code)!
-      return { code, texte, point: points[0]!, trace, ovales }
+      const { points, trace, degrade } = scene.parCode.get(code)!
+      return { code, texte, point: points[0]!, trace, degrade }
     }),
   }
 }
@@ -98,8 +98,8 @@ const Terres = memo(function Terres({ dessin, terrain, trouve }: { dessin: Dessi
     <g className={`plan--${terrain}`}>
       {dessin.decor && <Decor decor={dessin.decor} />}
       {!dessin.dessus && <path className="terres" d={dessin.terres} />}
-      {dessin.reperes.map(({ code, trace, ovales }) => (
-        <FormeDuLieu key={code} lieu={{ trace, ...(ovales ? { ovales } : {}) }} etat={code === trouve ? 'trouve' : 'propose'} classe={code === trouve ? 'propose trouve' : 'propose'} />
+      {dessin.reperes.map(({ code, trace, degrade }) => (
+        <FormeDuLieu key={code} lieu={{ trace, ...(degrade ? { degrade } : {}) }} etat={code === trouve ? 'trouve' : 'propose'} classe={code === trouve ? 'propose trouve' : 'propose'} />
       ))}
       {dessin.dessus && <path className="terres" d={dessin.dessus} />}
       <path className="pointilles" d={dessin.pointilles} />
@@ -167,7 +167,6 @@ export function CarteChoix({ terrain, quoi, choix, trouve, actif, surChoix }: Pr
           <>
             <svg viewBox={`0 0 ${largeur} ${hauteur}`} aria-hidden="true">
               <Redessin pour={`${pays} ${trouve}`} />
-              {dessin.dessus && <Degrades />}
               <g transform={`translate(${vue.x},${vue.y}) scale(${vue.k})`} style={{ '--zoom': vue.k } as CSSProperties}>
                 <Terres dessin={dessin} terrain={terrain} trouve={trouve} />
               </g>

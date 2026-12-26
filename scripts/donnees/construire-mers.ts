@@ -6,7 +6,7 @@
  * Contours : Natural Earth, à la même échelle que la carte du monde. Les mers choisies sont dans `donnees/lieux-choisis.ts`.
  * Les autres gardent leur nom : on dit au joueur ce qu'il a touché, sans compter de faute.
  */
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { geoContains, geoDistance } from 'd3-geo'
 import type { FeatureCollection, Position } from 'geojson'
@@ -15,6 +15,9 @@ import { topology } from 'topojson-server'
 import type { Topology } from 'topojson-specification'
 import { MERS } from '../../donnees/lieux-choisis.ts'
 import type { LieuAPlacer } from '../../donnees/lieux.ts'
+import { formesDesMers } from '../../src/carte/formes-des-mers.ts'
+import { lireFond } from '../../src/carte/lire.ts'
+import { degradesDesMers } from './degrades-des-mers.ts'
 import { alleger, arrondi, multiple, RACINE, source, type Surface, surfaces } from './topologie.ts'
 
 const NATURAL_EARTH = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson'
@@ -49,7 +52,8 @@ const features = [...groupes].map(([id, { nom, morceaux }]) => ({
 }))
 const topo = topology({ mers: { type: 'FeatureCollection', features } as FeatureCollection }, 1e5) as unknown as Topology
 const [avant, apres] = alleger(topo, { seuil: 0.01, pointsMinimum: 4, pasMaximal: 2 })
-const texte = JSON.stringify(topo)
+const { pays } = lireFond(JSON.parse(readFileSync(resolve(RACINE, 'donnees/carte-monde.json'), 'utf8')) as Topology)
+const texte = JSON.stringify({ ...topo, degrades: degradesDesMers(formesDesMers(topo), pays) })
 writeFileSync(resolve(RACINE, 'donnees/carte-mers.json'), `${texte}\n`)
 console.log(`carte-mers : ${features.length} mers dont ${MERS.length} à placer, ${avant} → ${apres} points, ${(texte.length / 1024).toFixed(0)} Ko`)
 

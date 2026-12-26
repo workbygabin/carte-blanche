@@ -1,32 +1,21 @@
 import type { Lieu } from './scene.ts'
 
-/** Ce qu'une mer peut être sur la carte : à chaque état son dégradé. */
-const ETATS = ['en-jeu', 'propose', 'choisi', 'trouve', 'cible', 'montre'] as const
-export type Etat = (typeof ETATS)[number]
+/** Ce qu'une mer peut être sur la carte : à chaque état sa couleur, dans jeu.css. */
+type Etat = 'en-jeu' | 'propose' | 'choisi' | 'trouve' | 'cible' | 'montre'
 
-/** Les dégradés des mers : pleins au centre, transparents au bord. Leurs couleurs sont dans jeu.css. */
-export function Degrades() {
-  return (
-    <defs>
-      {ETATS.map((etat) => (
-        <radialGradient key={etat} id={`mer-${etat}`} className={`degrade degrade--${etat}`}>
-          <stop offset="0" />
-          <stop offset="0.45" stopOpacity="0.9" />
-          <stop offset="0.75" stopOpacity="0.5" />
-          <stop offset="1" stopOpacity="0" />
-        </radialGradient>
-      ))}
-    </defs>
-  )
-}
+/** La couleur visible sur la couche `k` : rien au bord, presque pleine au centre. */
+const force = (k: number, n: number) => (k < 0 ? 0 : 0.96 * Math.sin((((k + 0.5) / n) * Math.PI) / 2) ** 1.25)
+/** Les couches s'empilent : chacune n'ajoute que ce qui manque à celles du dessous. */
+const opacite = (k: number, n: number) => (1 - (1 - force(k, n)) / (1 - force(k - 1, n))).toFixed(4)
 
-/** Un lieu dessiné par son contour, ou une mer par ses ovales en dégradé. */
-export function FormeDuLieu({ lieu, etat, classe = etat }: { lieu: Pick<Lieu, 'trace' | 'ovales'>; etat: Etat; classe?: string | undefined }) {
-  if (!lieu.ovales) return <path className={classe} d={lieu.trace} />
+/** Un lieu dessiné par son contour, ou une mer par son dégradé. */
+export function FormeDuLieu({ lieu, etat, classe = etat }: { lieu: Pick<Lieu, 'trace' | 'degrade'>; etat: Etat; classe?: string | undefined }) {
+  if (!lieu.degrade) return <path className={classe} d={lieu.trace} />
+  const { n, couches, place } = lieu.degrade
   return (
-    <g className={classe ? `mer ${classe}` : 'mer'}>
-      {lieu.ovales.map(({ x, y, rx, ry, angle }) => (
-        <ellipse key={x} rx={rx} ry={ry} transform={`translate(${x},${y}) rotate(${angle})`} style={{ fill: `url(#mer-${etat})` }} />
+    <g className={`mer mer--${etat} ${classe ?? ''}`} transform={place}>
+      {couches.map((d, k) => (
+        <path key={k} d={d} fillOpacity={opacite(k, n)} />
       ))}
     </g>
   )

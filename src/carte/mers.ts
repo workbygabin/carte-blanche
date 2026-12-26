@@ -2,10 +2,10 @@
 import { type GeoProjection, geoBounds, geoContains, geoEqualEarth, geoPath } from 'd3-geo'
 import { lieuDe, LIEUX } from '../../donnees/lieux.ts'
 import { type Cadre, dansLeCadre, rassembler, REPERE, separes } from './choix.ts'
-import type { FormeDeMer } from './formes-des-mers.ts'
+import { ECHELLE_DES_FORMES, type FormeDeMer, toursDe } from './formes-des-mers.ts'
 import type { Fond } from './lire.ts'
 import { kmParPixel } from './projections.ts'
-import { AUTRE_MER, type Lieu, type Ovale, type Point, type Scene } from './scene.ts'
+import { AUTRE_MER, type Lieu, type Point, type Scene } from './scene.ts'
 import { aLEcran } from './viser.ts'
 import { ZONES } from './zones.ts'
 
@@ -39,31 +39,30 @@ export const mersDeGaucheADroite = (codes: readonly string[]): string[] => {
   return [...codes].sort((a, b) => x(a) - x(b))
 }
 
-/** Jusqu'où un ovale se voit bien : là, un toucher choisit cette mer, même si l'eau appartient à une voisine. */
-const COEUR = 0.7
+/** Vrai si le point est dans la forme, trous compris. */
+const contient = (tours: readonly Point[][], [x, y]: Point): boolean =>
+  tours.reduce((dedans, tour) => tour.reduce((d, [xa, ya], i) => {
+    const [xb, yb] = tour.at(i - 1)!
+    return ya > y !== yb > y && x < xa + ((y - ya) / (yb - ya)) * (xb - xa) ? !d : d
+  }, dedans), false)
 
-/** Zéro au centre de l'ovale, un sur son bord. */
-function eloignement({ x, y, rx, ry, angle }: Ovale, [px, py]: Point): number {
-  const a = (angle * Math.PI) / 180
-  const [dx, dy] = [px - x, py - y]
-  return Math.hypot((dx * Math.cos(a) + dy * Math.sin(a)) / rx, (dy * Math.cos(a) - dx * Math.sin(a)) / ry)
-}
+const aire = (tour: readonly Point[]) => tour.reduce((somme, [x, y], i) => somme + tour.at(i - 1)![0] * y - x * tour.at(i - 1)![1], 0) / 2
 
 /** Le monde entier, avec chaque océan et chaque mer à toucher. Les terres sont posées par-dessus. */
 export function sceneDesMers(fond: Fond, formes: readonly FormeDeMer[], largeur: number, hauteur: number, lettres = false): Scene {
   const projection = projectionDesMers(largeur, hauteur, lettres)
   const chemin = geoPath(projection).digits(2)
   const km = kmParPixel(projection)
-  /** Un degré d'équateur, en pixels. */
-  const degre = projection([ZONES.monde.centre[0] + 1, 0])![0] - projection([ZONES.monde.centre[0], 0])![0]
+  // Les formes sont dessinées dans la même projection : il suffit de les agrandir et de les déplacer.
+  const echelle = projection.scale() / ECHELLE_DES_FORMES
+  const [gauche, haut] = projection.translate()
+  const place = `translate(${gauche},${haut}) scale(${echelle})`
   const rangs = new Map(LIEUX.mers.map((l, i) => [l.code, i]))
   const boites = formes.map((forme) => {
     const { code, nom } = forme.properties
     const mer = code === undefined ? undefined : lieuDe(code)
-    const ovales = mer?.ovales?.map(([lon, lat, rx, ry, angle]): Ovale => {
-      const [x, y] = projection([lon, lat])!
-      return { x, y, rx: rx * degre, ry: ry * degre, angle }
-    })
+    const { degrade } = forme.properties
+    const tours = degrade ? toursDe(degrade.couches[0]!) : []
     const lieu: Lieu = {
       a3: code ?? `${AUTRE_MER}${nom}`,
       nom: mer?.nom ?? nom!,
@@ -71,12 +70,12 @@ export function sceneDesMers(fond: Fond, formes: readonly FormeDeMer[], largeur:
       interroge: mer !== undefined,
       points: mer ? [mer.lieu, ...(mer.aussi ? [mer.aussi] : [])].map((p) => projection(p)!) : [],
       epaisseur: (mer?.epaisseur ?? 0) / km,
-      taille: ovales ? 2 * Math.sqrt(ovales.reduce((somme, { rx, ry }) => somme + rx * ry, 0)) : 0,
-      ...(ovales ? { ovales } : {}),
+      taille: 2 * echelle * Math.sqrt(Math.abs(tours.reduce((somme, tour) => somme + aire(tour), 0)) / Math.PI),
+      ...(degrade ? { degrade: { ...degrade, place } } : {}),
       trace: '',
       cadre: chemin.bounds(forme) as [Point, Point],
     }
-    return { lieu, forme, bornes: geoBounds(forme) }
+    return { lieu, tours, forme, bornes: geoBounds(forme) }
   })
   const lieux = boites.map((b) => b.lieu).sort((a, b) => (rangs.get(a.a3) ?? 99) - (rangs.get(b.a3) ?? 99))
   const geographie = (point: Point) => {
@@ -100,17 +99,16 @@ export function sceneDesMers(fond: Fond, formes: readonly FormeDeMer[], largeur:
     lieuEn(point) {
       const endroit = geographie(point)
       if (!endroit) return undefined
+      const sur: Point = [(point[0] - gauche) / echelle, (point[1] - haut) / echelle]
+      const vue = boites.find(({ tours }) => contient(tours, sur))?.lieu
+      if (vue) return vue
+      // Entre deux formes, c'est la vraie limite entre les mers qui décide.
       const [lon, lat] = endroit
-      const touchee = boites.find(({ forme, bornes: [[ouest, sud], [est, nord]] }) => {
+      return boites.find(({ forme, bornes: [[ouest, sud], [est, nord]] }) => {
         if (lat < sud - 0.01 || lat > nord + 0.01) return false
         if (!(ouest <= est ? lon >= ouest && lon <= est : lon >= ouest || lon <= est)) return false
         return geoContains(forme, endroit)
       })?.lieu
-      // Sur la terre, les ovales sont cachés.
-      if (!touchee) return undefined
-      const proches = lieux.flatMap((lieu) => (lieu.ovales ?? []).map((o) => ({ lieu, loin: eloignement(o, point) })).filter(({ loin }) => loin < COEUR))
-      // Ailleurs dans l'eau, c'est la vraie limite entre les mers qui décide.
-      return proches.sort((a, b) => a.loin - b.loin)[0]?.lieu ?? touchee
     },
   }
 }

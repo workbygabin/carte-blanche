@@ -57,7 +57,7 @@ const AU_POLE: Record<string, { pole: [number, number]; rayon: number }> = {
   Oaustral: { pole: [0, -90], rayon: 46 },
 }
 
-/** Un océan ou une mer, sur le globe tourné vers elle. Même dégradé que sur la carte du jeu. */
+/** Un océan ou une mer, sur le globe tourné vers elle. En petit, un ovale se repère mieux que sa vraie forme. */
 function Globe({ code, texte, lieu: { lieu, ovales } }: Props & { lieu: LieuAPlacer }) {
   const degrade = useId()
   const monde = useFond('legere')
@@ -75,7 +75,7 @@ function Globe({ code, texte, lieu: { lieu, ovales } }: Props & { lieu: LieuAPla
     return (
       <>
         <circle className="eau" cx={COTE / 2} cy={COTE / 2} r={COTE / 2 - 4} />
-        <radialGradient id={degrade} className="degrade degrade--cible">
+        <radialGradient id={degrade} className="degrade">
           <stop offset="0" />
           <stop offset="0.6" stopOpacity="0.9" />
           <stop offset="1" stopOpacity="0" />

@@ -18,7 +18,7 @@ interface Choisi {
 }
 
 /** `sources` : les noms dans Natural Earth. `reperes` : où montrer cette mer, dans l'eau. Le Pacifique est coupé en deux par le bord de la carte.
-    `ovales` : ce qu'on dessine, un dégradé sans frontière qui passe sous les continents. */
+    `ovales` : ce qu'on dessine sur les petits globes. Sur la carte, voir `scripts/donnees/degrades-des-mers.ts`. */
 export const MERS: readonly (Choisi & { sources: readonly string[]; reperes: readonly Point[]; ovales: readonly Ovale[] })[] = [
   { code: 'Opacifique', nom: 'océan Pacifique', article: 'l’', note: 'le plus vaste des océans, entre l’Asie, l’Océanie et l’Amérique.', reperes: [[-135, 0], [170, 25]], ovales: [[-120, -5, 50, 62, 0], [170, 4, 27, 60, 0]], sources: ['North Pacific Ocean', 'South Pacific Ocean', 'Gulf of Alaska', 'Cook Inlet', 'Golfo de Panamá', 'Columbia River', 'Bay of Plenty'] },
   { code: 'Oatlantique', nom: 'océan Atlantique', article: 'l’', note: 'entre l’Amérique, l’Europe et l’Afrique.', reperes: [[-35, 25]], ovales: [[-31, 4, 35, 72, -20]], sources: ['North Atlantic Ocean', 'South Atlantic Ocean', 'Bay of Biscay', 'Gulf of Guinea', 'Sargasso Sea', 'Gulf of Maine', 'Bay of Fundy', 'Chesapeake Bay', 'Río de la Plata', 'Golfo San Jorge', 'Amazon River'] },

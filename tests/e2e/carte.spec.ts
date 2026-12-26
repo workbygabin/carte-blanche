@@ -108,5 +108,5 @@ test('choisir un lieu fait redessiner toute la carte', async ({ page }) => {
   await montrerPays(page, 'Opacifique', 'mers')
   // Safari, sur iPhone, ne colore sinon qu'un morceau d'une grande forme.
   expect(await opacite()).not.toBe(avant)
-  await expect(page.locator('.choisi ellipse')).toHaveCount(2)
+  await expect(page.locator('.choisi path').first()).toBeVisible()
 })

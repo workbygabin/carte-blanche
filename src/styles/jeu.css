@@ -313,31 +313,31 @@
   stroke: var(--frontiere);
 }
 
-/* Une mer se colore comme un pays, mais au repos elle garde la couleur de l'eau. Les terres sont posées dessus. */
-/* Les mers n'ont pas de frontière : un dégradé, plein au centre et clair au bord. */
-.mer ellipse {
+/* Une mer n'a pas de frontière : un dégradé, de la couleur de l'eau au bord à la couleur pleine au centre. Les terres sont posées dessus. */
+.mer path {
+  fill: var(--pleine-mer);
   stroke: none;
 }
 
+.mer--choisi path,
+.mer--cible path {
+  fill: var(--accent);
+}
+
+.mer--trouve path {
+  fill: var(--juste);
+}
+
+.mer--montre path {
+  fill: var(--revoir-fonce);
+}
+
 .degrade {
-  stop-color: var(--propose);
+  stop-color: var(--accent);
 }
 
 .degrade stop {
   stop-color: inherit;
-}
-
-.degrade--choisi,
-.degrade--cible {
-  stop-color: var(--accent);
-}
-
-.degrade--trouve {
-  stop-color: var(--juste);
-}
-
-.degrade--montre {
-  stop-color: var(--revoir-fonce);
 }
 
 .carte .plan--mers .terres {
