@@ -36,8 +36,10 @@ test('le défi du jour : dix questions, un seul essai, et on peut jouer autre ch
 test('les kilomètres, la série et les badges se gagnent en jouant', async ({ page }) => {
   test.slow()
   await reprendre(page, { 2: ['FR', 'ES', 'IT', 'DE', 'PT'].map((c) => `drapeau:${c}`), 1: ['FR', 'ES', 'IT', 'DE', 'PT'].map((c) => `drapeau:${c}`) })
-  await expect(page.locator('.elan')).toContainText('2 jours')
-  await expect(page.locator('.elan')).toContainText(/100\skm/)
+  await page.goto('./#/stats')
+  await expect(page.locator('.totaux')).toContainText('2 jours')
+  await expect(page.locator('.totaux')).toContainText(/100\skm/)
+  await page.goto('./#/')
   await lancer(page, 'Drapeaux', 'Europe')
   await finir(page)
   await expect(page.locator('.gagne')).toContainText('3 jours d’affilée')
@@ -102,6 +104,8 @@ test('Découverte apporte du nouveau, Consolidation seulement ce qu’on a déj�
   await expect(consolidation).toContainText('6')
   await consolidation.click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('6 pays à réviser aujourd’hui')
+  // Le défi du jour est seulement en Découverte.
+  await expect(page.locator('.defi')).toHaveCount(0)
   // Rien à y revoir : la zone attend d'être découverte.
   await expect(page.locator('.zone', { hasText: 'Océanie' })).toBeDisabled()
   await page.getByRole('button', { name: /^Réviser/ }).click()

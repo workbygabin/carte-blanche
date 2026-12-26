@@ -1587,8 +1587,7 @@ a.bouton {
   box-shadow: 0 0 0 var(--bonus-fonce);
 }
 
-.defi .icone,
-.elan .icone {
+.defi .icone {
   flex: none;
 }
 
@@ -1609,37 +1608,6 @@ a.bouton {
   flex: none;
   font-style: normal;
   font-weight: 800;
-}
-
-.elan {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 10px;
-  min-height: 52px;
-  padding: 10px 12px;
-  border: 2px solid var(--trait);
-  border-radius: 18px;
-  background: var(--surface);
-  color: inherit;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.elan > * {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
-
-.elan strong {
-  font-size: 1.125rem;
-  font-weight: 800;
-}
-
-.elan .icone {
-  color: var(--accent);
 }
 
 .recompenses h2 {
@@ -1978,19 +1946,12 @@ a.bouton {
 
 @container ecran (min-width: 720px) {
   .motivation {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 16px;
     padding: 26px 40px 0;
   }
 
   .motivation > * {
     min-height: 76px;
     margin-bottom: 4px;
-  }
-
-  .motivation .elan {
-    align-items: center;
   }
 }
 

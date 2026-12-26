@@ -5,16 +5,14 @@ import { aller } from '../adresse.ts'
 import { CarteConquise } from '../carte/CarteConquise.tsx'
 import { Silhouette } from '../carte/Silhouette.tsx'
 import { nomDuTerrain } from '../carte/zones.ts'
-import { useLancer, usePalmares, useSite } from '../etat.tsx'
+import { useLancer, useSite } from '../etat.tsx'
 import { derniereSelection, nomDe, paysEnAttente, selectionDe } from '../jeux/avancee.ts'
-import { niveauxDe } from '../jeux/badges.ts'
 import { compterEtapes, conquetes } from '../jeux/conquete.ts'
 import { defiDuJour, QUESTIONS_DU_DEFI, scoreDe } from '../jeux/defi.ts'
 import { compter, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, terrainsDe, toutesLesNotions } from '../jeux/jeux.ts'
 import { XP_DU_DEFI } from '../jeux/palmares.ts'
 import { useProchaine } from '../jeux/useProchaine.ts'
 import { bilan } from '../moteur/bilan.ts'
-import { lireFaits } from '../stockage/faits.ts'
 import { Icone } from '../ui/Icone.tsx'
 import { enKm } from '../ui/km.ts'
 import { Logo } from '../ui/Logo.tsx'
@@ -85,30 +83,6 @@ function Defi({ pret }: { pret: boolean }) {
   )
 }
 
-/** Série, kilomètres et badges, d'un coup d'œil. */
-function Elan() {
-  const { stockage, etat } = useSite()
-  const palmares = usePalmares()
-  const badges = niveauxDe(palmares, lireFaits(stockage, etat.joueur?.id)).size
-  const { actuelle } = palmares.serie
-  return (
-    <a className="elan" href="#/stats">
-      <span>
-        <Icone nom="flamme" />
-        <strong>{actuelle}</strong> jour{actuelle > 1 ? 's' : ''}
-      </span>
-      <span>
-        <Icone nom="trajet" />
-        <strong>{palmares.xp.toLocaleString('fr-FR')}</strong> km
-      </span>
-      <span>
-        <Icone nom="medaille" />
-        <strong>{badges}</strong> badge{badges > 1 ? 's' : ''}
-      </span>
-    </a>
-  )
-}
-
 export function Accueil() {
   const { etat, suivis, jour, mode } = useSite()
   const { choisir, consolider } = useLancer()
@@ -163,10 +137,11 @@ export function Accueil() {
           </p>
         )}
 
-        <div className="motivation">
-          <Defi pret={pret} />
-          <Elan />
-        </div>
+        {mode === 'decouverte' && (
+          <div className="motivation">
+            <Defi pret={pret} />
+          </div>
+        )}
 
         <section className="choix" aria-labelledby="titre-choix">
           <h2 id="titre-choix">Choisis ta partie</h2>

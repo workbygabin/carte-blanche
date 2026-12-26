@@ -22,7 +22,7 @@ export const VERSIONS: readonly [Version, ...Version[]] = [
       'Un menu en bas de l’écran : Jeu, Stats, Amis et Paramètres.',
       'Stats réunit tes progrès et tes badges sur une seule page, plus courte. Les badges que tu vas bientôt gagner y sont en premier.',
       'Les mêmes stades partout : Inconnu, Découvert, Appris, Révisé. Rien n’est perdu, seuls les noms changent.',
-      'En Découverte, « Jouer » relance ta dernière partie. En Consolidation, « Réviser » reprend ce que tu rates le plus.',
+      'En Découverte, « Jouer » relance ta dernière partie. En Consolidation, « Réviser » reprend ce que tu rates le plus, et le défi du jour laisse la place.',
       'Le compte, le mode sombre, les sauvegardes, les nouveautés et les crédits sont dans Paramètres.',
     ],
   },
