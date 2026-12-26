@@ -2,6 +2,7 @@ import { select } from 'd3-selection'
 import 'd3-transition'
 import { zoom as creerZoom, type ZoomBehavior, zoomIdentity } from 'd3-zoom'
 import { type KeyboardEvent, memo, type MouseEvent, type PointerEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { majuscule } from '../../donnees/pays.ts'
 import { Icone } from '../ui/Icone.tsx'
 import { surOrdinateur } from '../ui/surOrdinateur.ts'
 import { useTaille } from '../ui/useTaille.ts'
@@ -207,9 +208,10 @@ export function CarteJouable({ terrain, rang, choisi: retenu, trouve, actif, sur
             onClick={cliquer}
             onKeyDown={clavier}
           >
-            <g ref={plan} className="plan">
+            <g ref={plan} className={`plan plan--${terrain}`}>
               <Terres scene={scene} />
               {choisi && <path className={trouve ? 'choisi trouve' : 'choisi'} d={choisi.trace} />}
+              {scene.terres && <path className="terres" d={scene.terres} />}
               {points.map(
                 ({ lieu, point }) =>
                   lieu !== choisi && <circle key={`${lieu.a3}${point[0]}`} className="point" r={rayonDesPoints(scene, k)} style={position(point)} />,
@@ -220,7 +222,7 @@ export function CarteJouable({ terrain, rang, choisi: retenu, trouve, actif, sur
                 ))}
               {trouve && choisi && ancre && (
                 <text className="etiquette etiquette--juste" style={position(ancre)} y={placeDuNom}>
-                  {choisi.nom}
+                  {majuscule(choisi.nom)}
                 </text>
               )}
             </g>

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { geoArea } from 'd3-geo'
 import { describe, expect, it } from 'vitest'
-import { lieuDeFrance, LIEUX_DE_FRANCE } from '../../donnees/france.ts'
+import { lieuDe, LIEUX } from '../../donnees/lieux.ts'
 import { formesDeFrance } from './formes-de-france.ts'
 import { bienEcartesEnFrance, cadrer, sceneDeFrance } from './france.ts'
 import { aLEcran, viser, VUE_ENTIERE } from './viser.ts'
@@ -13,14 +13,14 @@ const CADRES = [[288, 300], [336, 420], [640, 220], [1080, 560]] as const
 
 describe('les lieux', () => {
   it('compte 18 régions et 101 départements, outre-mer compris', () => {
-    expect(LIEUX_DE_FRANCE.regions).toHaveLength(18)
-    expect(LIEUX_DE_FRANCE.departements).toHaveLength(101)
-    for (const code of ['971', '972', '973', '974', '976']) expect(lieuDeFrance(`D${code}`), code).toBeDefined()
+    expect(LIEUX.regions).toHaveLength(18)
+    expect(LIEUX.departements).toHaveLength(101)
+    for (const code of ['971', '972', '973', '974', '976']) expect(lieuDe(`D${code}`), code).toBeDefined()
   })
 
   it('chaque département est dans une région du jeu, et chaque région a une forme', () => {
-    for (const { nom, region } of LIEUX_DE_FRANCE.departements) expect(lieuDeFrance(region!), nom).toBeDefined()
-    for (const type of TERRAINS_DE_FRANCE) for (const { code } of LIEUX_DE_FRANCE[type]) expect(formes[type].has(code), code).toBe(true)
+    for (const { nom, region } of LIEUX.departements) expect(lieuDe(region!), nom).toBeDefined()
+    for (const type of ['regions', 'departements', 'massifs', 'fleuves'] as const) for (const { code } of LIEUX[type]) expect(formes[type].has(code), code).toBe(true)
   })
 
   it('garde des surfaces proches de la réalité', () => {
@@ -40,7 +40,8 @@ describe('la carte de France', () => {
         for (const lieu of scene.lieux) {
           const [[x, y]] = lieu.points as [[number, number]]
           expect(x > 0 && x < largeur && y > 0 && y < hauteur, lieu.nom).toBe(true)
-          expect(scene.lieuEn([x, y])?.nom, lieu.nom).toBe(lieu.nom)
+          // Une ville et un fleuve n'ont pas de surface : on les touche de près.
+          if (type !== 'villes' && type !== 'fleuves') expect(scene.lieuEn([x, y])?.nom, lieu.nom).toBe(lieu.nom)
           // L'aller et le retour entre l'écran et le globe tombent au même endroit, même dans un cartouche.
           const retour = scene.position(scene.geographie([x, y])!)!
           expect(Math.hypot(retour[0] - x, retour[1] - y), lieu.nom).toBeLessThan(0.01)

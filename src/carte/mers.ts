@@ -1,0 +1,94 @@
+/** La carte des océans et des mers : le monde entier, où l'on touche l'eau. */
+import { type GeoProjection, geoBounds, geoContains, geoEqualEarth, geoPath } from 'd3-geo'
+import { lieuDe, LIEUX } from '../../donnees/lieux.ts'
+import { type Cadre, dansLeCadre, rassembler, REPERE, separes } from './choix.ts'
+import type { FormeDeMer } from './formes-des-mers.ts'
+import type { Fond } from './lire.ts'
+import { kmParPixel } from './projections.ts'
+import { AUTRE_MER, type Lieu, type Point, type Scene } from './scene.ts'
+import { aLEcran } from './viser.ts'
+import { ZONES } from './zones.ts'
+
+function projectionDesMers(largeur: number, hauteur: number, lettres: boolean): GeoProjection {
+  const [cotes, haut] = lettres ? [REPERE.largeur / 2 - 4, REPERE.hauteur - 4] : [6, 6]
+  // Du pôle Nord à l'Antarctique : deux océans sont tout au bord.
+  const bords = [-85, -60, -30, 0, 30, 60, 90].flatMap((lat) => [[-168.9, lat], [190.9, lat]] as Point[])
+  return geoEqualEarth()
+    .rotate([-ZONES.monde.centre[0], 0])
+    .fitExtent([[cotes, haut], [largeur - cotes, hauteur - 6]], { type: 'MultiPoint', coordinates: bords })
+}
+
+/** On voit au moins cette largeur au départ, en kilomètres : assez pour reconnaître les côtes. */
+export const TERRAIN_DES_MERS = 2600
+
+const CADRES: readonly Cadre[] = [[288, 280], [340, 200], [700, 420]]
+const projections = CADRES.map(([largeur, hauteur]) => projectionDesMers(largeur, hauteur, true))
+
+/** Vrai si les quatre lettres se touchent sans se gêner, sur un petit téléphone droit ou couché. */
+export const merBienEcartees = (codes: readonly string[]): boolean =>
+  CADRES.every(([largeur, hauteur], i) => {
+    const points = codes.map((c) => projections[i]!(lieuDe(c)!.lieu)!)
+    const vue = rassembler(points, kmParPixel(projections[i]!), largeur, hauteur, TERRAIN_DES_MERS)
+    const places = points.map((p) => aLEcran(vue, p))
+    return separes(places) && places.every((p) => dansLeCadre(p, largeur))
+  })
+
+/** Range les mers de gauche à droite : les lettres se lisent dans l'ordre. */
+export const mersDeGaucheADroite = (codes: readonly string[]): string[] => {
+  const x = (code: string) => projections[0]!(lieuDe(code)!.lieu)![0]
+  return [...codes].sort((a, b) => x(a) - x(b))
+}
+
+/** Le monde entier, avec chaque océan et chaque mer à toucher. Les terres sont posées par-dessus. */
+export function sceneDesMers(fond: Fond, formes: readonly FormeDeMer[], largeur: number, hauteur: number, lettres = false): Scene {
+  const projection = projectionDesMers(largeur, hauteur, lettres)
+  const chemin = geoPath(projection).digits(2)
+  const km = kmParPixel(projection)
+  const rangs = new Map(LIEUX.mers.map((l, i) => [l.code, i]))
+  const boites = formes.map((forme) => {
+    const { code, nom } = forme.properties
+    const mer = code === undefined ? undefined : lieuDe(code)
+    const lieu: Lieu = {
+      a3: code ?? `${AUTRE_MER}${nom}`,
+      nom: mer?.nom ?? nom!,
+      ...(code === undefined ? {} : { code }),
+      interroge: mer !== undefined,
+      points: mer ? [mer.lieu, ...(mer.aussi ? [mer.aussi] : [])].map((p) => projection(p)!) : [],
+      epaisseur: (mer?.epaisseur ?? 0) / km,
+      taille: 2 * Math.sqrt(chemin.area(forme) / Math.PI),
+      trace: chemin(forme) ?? '',
+      cadre: chemin.bounds(forme) as [Point, Point],
+    }
+    return { lieu, forme, bornes: geoBounds(forme) }
+  })
+  const lieux = boites.map((b) => b.lieu).sort((a, b) => (rangs.get(a.a3) ?? 99) - (rangs.get(b.a3) ?? 99))
+  const geographie = (point: Point) => {
+    const endroit = projection.invert?.(point)
+    // Hors du globe, l'inverse donne un point d'une autre bande : l'aller et le retour ne tombent plus au même endroit.
+    const retour = endroit && projection(endroit)
+    return retour && Math.hypot(retour[0] - point[0], retour[1] - point[1]) < 1 ? (endroit as Point) : undefined
+  }
+  return {
+    largeur,
+    hauteur,
+    km,
+    finesse: { loin: 45, pres: 8, min: 2.5 },
+    rapprochement: { max: km / 6, marge: 3 },
+    lieux,
+    pointilles: '',
+    terres: fond.pays.map((p) => chemin(p) ?? '').join(''),
+    parCode: new Map(lieux.flatMap((l) => (l.code ? [[l.code, l]] : []))),
+    geographie,
+    position: (endroit) => projection(endroit) ?? undefined,
+    lieuEn(point) {
+      const endroit = geographie(point)
+      if (!endroit) return undefined
+      const [lon, lat] = endroit
+      return boites.find(({ forme, bornes: [[ouest, sud], [est, nord]] }) => {
+        if (lat < sud - 0.01 || lat > nord + 0.01) return false
+        if (!(ouest <= est ? lon >= ouest && lon <= est : lon >= ouest || lon <= est)) return false
+        return geoContains(forme, endroit)
+      })?.lieu
+    },
+  }
+}

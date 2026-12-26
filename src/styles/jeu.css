@@ -308,6 +308,69 @@
 }
 
 /* Autour de la France : les pays voisins, puis l'outre-mer dans ses cadres. */
+.decor .socle {
+  fill: var(--terre);
+  stroke: var(--frontiere);
+}
+
+/* Une mer se colore comme un pays, mais au repos elle garde la couleur de l'eau. Les terres sont posées dessus. */
+.plan--mers .en-jeu,
+.plan--mers .hors-jeu,
+.plan--mers .autres {
+  fill: var(--mer);
+  stroke: var(--frontiere);
+}
+
+.plan--mers .hors-jeu {
+  stroke: none;
+}
+
+.carte .plan--mers .terres {
+  fill: var(--terre);
+  stroke: var(--terre);
+}
+
+.plan--massifs .en-jeu,
+.carte .plan--massifs .terres {
+  fill: var(--propose);
+  fill-opacity: 0.55;
+}
+
+.plan--fleuves .en-jeu,
+.carte .plan--fleuves .terres {
+  fill: none;
+  stroke: var(--lien);
+  stroke-width: calc(2px / var(--zoom, 1));
+  stroke-linecap: round;
+}
+
+.carte .plan--fleuves .choisi,
+.carte .plan--fleuves .cible,
+.carte .plan--fleuves .montre,
+.carte .plan--fleuves .propose {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: calc(5px / var(--zoom, 1));
+  stroke-linecap: round;
+}
+
+.carte .plan--fleuves .montre {
+  stroke: var(--revoir-fonce);
+}
+
+.carte .plan--fleuves .trouve {
+  stroke: var(--juste-fonce);
+}
+
+/* Ici, le navigateur garde déjà l'épaisseur des traits. */
+.carte--choix .plan--fleuves .terres {
+  stroke-width: 2px;
+}
+
+.carte--choix .plan--fleuves .propose {
+  stroke-width: 5px;
+}
+
 .decor .voisins {
   fill: var(--terre-loin);
   /* Un trait épais comble l'espace entre deux cartes qui ne suivent pas tout à fait la même frontière. */

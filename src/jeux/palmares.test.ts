@@ -122,9 +122,9 @@ describe('les badges', () => {
 
 describe('la France', () => {
   it('fait gagner des kilomètres, sans conquérir de pays ni donner de badge', () => {
-    const cles = notionsDe('france').map((n) => n.id)
+    const cles = [...notionsDe('france'), ...notionsDe('mers')].map((n) => n.id)
     const palmares = palmaresDe([0, 1, 2].map((n) => jouer(n, cles)), midi(2))
-    expect(palmares.xp).toBe(3 * 10 * 119)
+    expect(palmares.xp).toBe(3 * 10 * cles.length)
     expect(palmares).toMatchObject({ conquis: 0, continentsConquis: 0 })
     expect(Object.values(palmares.connus).flatMap((c) => Object.values(c)).every((n) => n === 0)).toBe(true)
   })

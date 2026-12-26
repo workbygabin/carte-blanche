@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { aller } from '../adresse.ts'
-import { typeDeLieu } from '../../donnees/france.ts'
+import { lieuDe, typeDeLieu } from '../../donnees/lieux.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
 import { chargerFond } from '../carte/fond.ts'
 import { estZone, type Terrain } from '../carte/zones.ts'
@@ -58,11 +58,12 @@ export function Partie() {
     if (!seance) return
     chargerFond('detaillee').catch(() => {})
     if (seance.questions.some((q) => lireCle(q.cle).jeu === 'france')) chargerFond('france').catch(() => {})
+    if (seance.questions.some((q) => lireCle(q.cle).jeu === 'mers')) chargerFond('mers').catch(() => {})
     preparerMascotte()
     preparerDrapeaux(
       seance.questions.slice(rang).flatMap((q) => {
         const { jeu, code } = lireCle(q.cle)
-        if (jeu === 'france') return []
+        if (lieuDe(code)) return []
         // Après une erreur, le drapeau choisi s'affiche à côté du bon.
         const choix = q.guidee && (jeu === 'drapeau' || jeu === 'capitale') ? enonceDe(q, graineDe(seance.partie)).choix : []
         return [code, ...choix.map((c) => c.code)]
@@ -119,11 +120,11 @@ export function Partie() {
     if (enonce.forme !== 'ecrit' && seraEcrite && sansPause(v) && !surOrdinateur()) relais.current?.focus({ preventScroll: true })
   }
 
-  // Un entraînement mélange les zones : la carte se cadre alors sur le continent du pays, ou sur les lieux du même type en France.
+  // Un entraînement mélange les zones : la carte se cadre alors sur le continent du pays, ou sur les lieux du même type.
   const { filtre } = seance.partie
   const { code } = enonce.cible
-  const surLaCarte = enonce.jeu === 'localisation' || enonce.jeu === 'france'
-  const terrain: Terrain = enonce.jeu === 'france' ? typeDeLieu(code) : estZone(filtre) ? filtre : (continentDe(code) ?? 'monde')
+  const surLaCarte = enonce.jeu === 'localisation' || !!lieuDe(code)
+  const terrain: Terrain = lieuDe(code) ? typeDeLieu(code) : estZone(filtre) ? filtre : (continentDe(code) ?? 'monde')
   const notion = notionDeCle(enonce.question.cle)
   const props: PropsQuestion & { surReponse: typeof repondre } = {
     enonce,

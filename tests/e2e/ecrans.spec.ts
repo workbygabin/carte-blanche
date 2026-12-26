@@ -126,6 +126,20 @@ async function visiter(page: Page) {
   await page.locator('.fin').waitFor()
   await controler(page, 'fin de partie, France')
 
+  for (const [jeu, partie, cle] of [['Océans et mers', 'Monde', 'mers:Omanche'], ['France', 'Grandes villes', 'france:V97209'], ['France', 'Massifs', 'france:Mjura'], ['France', 'Fleuves', 'france:Frhone']] as const) {
+    await page.goto('./#/')
+    await lancer(page, jeu, partie)
+    await poser(page, [cle], true)
+    await page.locator('.lettre').first().waitFor()
+    await controler(page, `quatre repères, ${partie}`)
+    await poser(page, [cle])
+    await page.locator('.plan path').first().waitFor()
+    await controler(page, `carte muette, ${partie}`)
+    await repondre(page, false)
+    await page.getByRole('button', { name: 'Continuer' }).waitFor()
+    await controler(page, `correction, ${partie}`)
+  }
+
   for (const [adresse, attendu] of [['progres', '.rates li'], ['carte', '.conquise path'], ['badges', '.badges li'], ['joueurs', '.boutons'], ['compte', '.formulaire'], ['compte/connexion', '.formulaire'], ['amis', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
     await page.goto(`./#/${adresse}`)
     await page.locator(attendu).first().waitFor()
@@ -191,14 +205,16 @@ for (const viewport of [{ width: 740, height: 360 }, { width: 667, height: 375 }
       await poser(page, ['silhouette:CF', 'silhouette:CL'])
       await enEntier('.question .contour, .champ, .question .bouton', 160)
 
-      await page.goto('./#/')
-      await lancer(page, 'France', 'Départements')
-      await poser(page, ['france:D59'], true)
-      await enEntier('.lettre')
-      await poser(page, ['france:D59'])
-      await enEntier('.carte--jouable, .commandes .bouton')
-      await repondre(page, false)
-      await enEntier('.correction .carte, .correction .bouton')
+      for (const [jeu, partie, cle] of [['France', 'Départements', 'france:D59'], ['France', 'Fleuves', 'france:Fsomme'], ['Océans et mers', 'Monde', 'mers:Oarctique']] as const) {
+        await page.goto('./#/')
+        await lancer(page, jeu, partie)
+        await poser(page, [cle], true)
+        await enEntier('.lettre')
+        await poser(page, [cle])
+        await enEntier('.carte--jouable, .commandes .bouton')
+        await repondre(page, false)
+        await enEntier('.correction .carte, .correction .bouton')
+      }
 
       await page.goto('./#/')
       await lancer(page, 'Localisation', 'Monde')

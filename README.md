@@ -2,7 +2,7 @@
   <a href="https://carteblanche.workbygabin.com/"><img src="docs/images/banniere.png" width="880" alt="Carte Blanche. Le monde à conquérir, pays par pays. Jouer."></a>
 </p>
 
-Carte Blanche est un jeu gratuit pour connaître les 195 pays du monde : leur drapeau, leur capitale et leur place sur la carte.
+Carte Blanche est un jeu gratuit pour connaître les 195 pays du monde, leur drapeau, leur capitale et leur place sur la carte, mais aussi les océans, les mers et la France.
 Une partie dure quelques minutes, sur téléphone, tablette ou ordinateur.
 
 Pas de publicité, pas de compte obligatoire, rien à installer : **[ouvre le jeu](https://carteblanche.workbygabin.com/)**, choisis un pseudo et joue.
@@ -10,7 +10,7 @@ Pas de publicité, pas de compte obligatoire, rien à installer : **[ouvre le j
 <br>
 <img src="docs/images/barre-1.png" width="260" alt="">
 
-## Trois jeux
+## Six jeux
 
 <p align="center">
   <img src="docs/images/jeux.png" width="880" alt="Trois écrans du jeu, avec le Kenya à chaque fois : son drapeau, sa capitale, puis sa place sur une carte où quatre pays sont marqués A, B, C et D">
@@ -19,8 +19,11 @@ Pas de publicité, pas de compte obligatoire, rien à installer : **[ouvre le j
 - **Drapeaux** : à quel pays appartient ce drapeau ?
 - **Capitales** : quelle est la capitale de ce pays ? Et cette ville, de quel pays est-elle la capitale ?
 - **Localisation** : où se trouve ce pays ?
+- **Silhouettes** : quel pays a cette forme ?
+- **Océans et mers** : où sont les 5 océans et 15 grandes mers ?
+- **France** : où sont les grandes villes, les régions, les départements, les massifs et les fleuves, outre-mer compris ?
 
-Chaque jeu se joue avec le monde entier, ou un seul continent.
+Les quatre premiers se jouent avec le monde entier, ou un seul continent.
 
 <br>
 <img src="docs/images/barre-2.png" width="260" alt="">
@@ -117,6 +120,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V4](https://github.com/workbygabin/carte-blanche/releases/tag/v4)** | 26/12/2026 | Trois nouveaux jeux : les silhouettes des pays, les océans et les mers, et la France avec ses villes, régions, départements, massifs et fleuves. |
 | **[V3.1](https://github.com/workbygabin/carte-blanche/releases/tag/v3.1)** | 25/12/2026 | Découverte ou Consolidation, un mode sombre, des kilomètres à la place de l’XP, et une page Amis plus courte. |
 | **[V3](https://github.com/workbygabin/carte-blanche/releases/tag/v3)** | 25/12/2026 | Une carte à conquérir, de l’XP, des badges, un défi chaque jour et un classement entre amis. |
 | **[V2.1](https://github.com/workbygabin/carte-blanche/releases/tag/v2.1)** | 25/12/2026 | Tes progrès se voient dès le premier jour, et la première page explique la différence avec ou sans compte. |

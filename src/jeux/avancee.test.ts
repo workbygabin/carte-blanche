@@ -197,9 +197,9 @@ describe('la France', () => {
     expect(selectionDe(partie([], { jeu: 'drapeau', filtre: 'regions' }))).toBeUndefined()
   })
 
-  it('après les régions viennent les départements, puis le monde', () => {
+  it('on finit la France avant de repartir dans le monde', () => {
     const regions = notionsDe('france', 'regions').map((n) => rep(n.id, 0))
-    expect(partieSuivante({ jeu: 'france', zone: 'regions' }, suivre(regions), jour(0))).toEqual({ jeu: 'france', zone: 'departements' })
+    expect(partieSuivante({ jeu: 'france', zone: 'regions' }, suivre(regions), jour(0))).toMatchObject({ jeu: 'france' })
     const tout = notionsDe('france').map((n) => rep(n.id, 0))
     expect(partieSuivante({ jeu: 'france', zone: 'regions' }, suivre(tout), jour(0)).jeu).not.toBe('france')
   })

@@ -1,4 +1,4 @@
-import type { TypeDeLieu } from '../../donnees/france.ts'
+import type { TypeDeLieu, TypeEnFrance } from '../../donnees/lieux.ts'
 import type { Continent } from '../../donnees/perimetre.ts'
 
 export type Zone = 'monde' | Continent
@@ -27,13 +27,15 @@ export const ZONES: Record<Zone, Cadrage> = {
 
 export const ORDRE_DES_ZONES = Object.keys(ZONES) as Zone[]
 
-/** Ce qu'on joue sur une carte : une zone du monde, ou un type de lieu en France. */
+/** Ce qu'on joue sur une carte : une zone du monde, les mers, ou un type de lieu en France. */
 export type Terrain = Zone | TypeDeLieu
 
-const EN_FRANCE: Record<TypeDeLieu, string> = { regions: 'Régions', departements: 'Départements' }
-export const TERRAINS_DE_FRANCE = Object.keys(EN_FRANCE) as TypeDeLieu[]
+const EN_FRANCE: Record<TypeEnFrance, string> = { villes: 'Grandes villes', regions: 'Régions', departements: 'Départements', massifs: 'Massifs', fleuves: 'Fleuves' }
+export const TERRAINS_DE_FRANCE = Object.keys(EN_FRANCE) as TypeEnFrance[]
 
-export const enFrance = (x: string | undefined): x is TypeDeLieu => x !== undefined && Object.hasOwn(EN_FRANCE, x)
-export const nomDuTerrain = (terrain: Terrain): string => (enFrance(terrain) ? EN_FRANCE[terrain] : ZONES[terrain].nom)
+export const enFrance = (x: string | undefined): x is TypeEnFrance => x !== undefined && Object.hasOwn(EN_FRANCE, x)
+/** Tout ce qui n'est pas une carte de pays : la France, ou les océans et les mers. */
+export const estTypeDeLieu = (x: string | undefined): x is TypeDeLieu => x === 'mers' || enFrance(x)
+export const nomDuTerrain = (terrain: Terrain): string => (enFrance(terrain) ? EN_FRANCE[terrain] : ZONES[terrain === 'mers' ? 'monde' : terrain].nom)
 
 export const estZone = (x: string | undefined): x is Zone => x !== undefined && Object.hasOwn(ZONES, x)

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { lieuDeFrance } from '../../donnees/france.ts'
+import { lieuDe } from '../../donnees/lieux.ts'
+import { majuscule } from '../../donnees/pays.ts'
 import { aller } from '../adresse.ts'
 import { Contour } from '../carte/Contour.tsx'
 import { useSite } from '../etat.tsx'
@@ -21,8 +22,8 @@ function Liste({ codes }: { codes: string[] }) {
     <ul className="pays">
       {codes.map((code) => (
         <li key={code}>
-          {lieuDeFrance(code) ? <Contour code={code} /> : <Drapeau code={code} />}
-          {elementDe(code).nom}
+          {lieuDe(code) ? <Contour code={code} /> : <Drapeau code={code} />}
+          {majuscule(elementDe(code).nom)}
         </li>
       ))}
     </ul>

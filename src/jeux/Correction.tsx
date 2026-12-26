@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
+import { lieuDe } from '../../donnees/lieux.ts'
 import { Contour } from '../carte/Contour.tsx'
 import { CarteSituation } from '../carte/CarteSituation.tsx'
-import { SituationDeFrance } from '../carte/SituationDeFrance.tsx'
+import { SituationDuLieu } from '../carte/SituationDuLieu.tsx'
 import type { Seance } from '../moteur/seance.ts'
 import { notionDe } from '../moteur/suivi.ts'
 import type { Verdict } from '../reponses/corriger.ts'
@@ -31,7 +32,8 @@ export function Correction({ enonce, verdict, seance: { partie, questions }, pre
   }, [pret])
   const neutre = verdict.type === 'neutre'
   const explication = expliquer(enonce, verdict)
-  const surLaCarte = jeu === 'localisation' || jeu === 'france'
+  const unLieu = !!lieuDe(cible.code)
+  const surLaCarte = jeu === 'localisation' || unLieu
   const [bonne, autre] = fiches(enonce, verdict)
   const confusion = verdict.type !== 'juste' && 'confusion' in verdict && verdict.confusion ? elementDe(verdict.confusion) : undefined
   const revient = questions.slice(partie.reponses.length).some((q) => notionDe(q.cle) === notionDe(question.cle))
@@ -64,14 +66,14 @@ export function Correction({ enonce, verdict, seance: { partie, questions }, pre
           )}
           {explication && <p className="explication">{explication}</p>}
         </div>
-        {jeu === 'france' ? (
-          <SituationDeFrance code={cible.code} {...(confusion ? { montre: confusion.code } : {})} />
+        {unLieu ? (
+          <SituationDuLieu code={cible.code} {...(confusion ? { montre: confusion.code } : {})} />
         ) : (
           <CarteSituation code={cible.code} nom={cible.nom} {...(surLaCarte && confusion ? { montre: confusion } : {})} />
         )}
       </div>
       <div className="suite">
-        <p>{partie.type === 'defi' ? 'Dans le défi, chaque question ne vient qu’une fois.' : revient ? 'Cette question revient un peu plus loin.' : jeu === 'france' ? 'Ce lieu reviendra bientôt.' : 'Ce pays reviendra bientôt.'}</p>
+        <p>{partie.type === 'defi' ? 'Dans le défi, chaque question ne vient qu’une fois.' : revient ? 'Cette question revient un peu plus loin.' : unLieu ? 'Ce lieu reviendra bientôt.' : 'Ce pays reviendra bientôt.'}</p>
         <button type="button" className="bouton" ref={bouton} disabled={!pret} onClick={surContinuer}>
           Continuer
         </button>

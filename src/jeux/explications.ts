@@ -1,6 +1,6 @@
 /** Ce qu'on dit après une réponse : jamais plus d'une phrase ou deux, et seulement si c'est sûr. */
 import { differenceEntre } from '../../donnees/drapeaux-proches.ts'
-import { lieuDeFrance } from '../../donnees/france.ts'
+import { lieuDe, typeDeLieu } from '../../donnees/lieux.ts'
 import { regionDOutreMer } from '../../donnees/outre-mer.ts'
 import { avecArticle, majuscule, nomsDesCapitales, paysDeCode } from '../../donnees/pays.ts'
 import type { Verdict } from '../reponses/corriger.ts'
@@ -32,15 +32,17 @@ export function direAussi(verdict: Verdict | undefined, precision: string | unde
 export function expliquer(enonce: Enonce, verdict: Verdict): string | undefined {
   if ('message' in verdict && verdict.message) return verdict.message
   const confusion = 'confusion' in verdict ? verdict.confusion : undefined
-  if (enonce.jeu === 'france') return [confusion && montre(confusion), situer(enonce.cible.code)].filter(Boolean).join(' ') || undefined
+  if (lieuDe(enonce.cible.code)) return [confusion && montre(confusion), situer(enonce.cible.code)].filter(Boolean).join(' ') || undefined
   if (confusion && enonce.jeu === 'localisation') return montre(confusion)
   return (confusion && enonce.jeu === 'drapeau' ? differenceEntre(enonce.cible.code, confusion) : undefined) ?? aSavoir(enonce)
 }
 
-/** « Gard : numéro 30, région Occitanie. » Rien pour une région. Outre-mer, le département et sa région ont le même nom. */
+/** « Gard : numéro 30, région Occitanie. », « Lyon : région Auvergne-Rhône-Alpes. » Rien pour une région. Outre-mer, le département et sa région ont le même nom. */
 function situer(code: string): string | undefined {
-  const { nom, region } = lieuDeFrance(code)!
-  const sienne = region && lieuDeFrance(region)!.nom
+  const { nom, region, note } = lieuDe(code)!
+  if (note) return `${majuscule(nom)} : ${note}`
+  const sienne = region && lieuDe(region)!.nom
+  if (sienne && typeDeLieu(code) === 'villes') return `${nom} : région ${sienne}.`
   return sienne && `${nom} : numéro ${code.slice(1)}${sienne === nom ? '' : `, région ${sienne}`}.`
 }
 
@@ -56,7 +58,7 @@ export function fiches({ cherche, cible }: Enonce, verdict: Verdict): Fiche[] {
     const p = elementDe(code)
     return cherche === 'capitale' && p.capitales?.length
       ? { code, titre: nomsDesCapitales(paysDeCode(code)), detail: role ? `${p.nom}, ${role}` : p.nom }
-      : { code, titre: p.nom, detail: majuscule(role) || 'Bonne réponse' }
+      : { code, titre: majuscule(p.nom), detail: majuscule(role) || 'Bonne réponse' }
   }
   const confusion = 'confusion' in verdict ? verdict.confusion : undefined
   return [fiche(cible.code, ''), ...(confusion ? [fiche(confusion, 'ta réponse')] : [])]

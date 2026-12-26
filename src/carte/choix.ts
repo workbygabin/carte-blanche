@@ -2,6 +2,7 @@
 import { type GeoProjection, geoAzimuthalEqualArea } from 'd3-geo'
 import { ANCRES } from '../../donnees/ancres.ts'
 import type { Point } from './scene.ts'
+import type { Vue } from './viser.ts'
 
 /** Un repère mesure 44 pixels de large, et sa pointe touche le pays. */
 export const REPERE = { largeur: 44, hauteur: 53 }
@@ -101,6 +102,16 @@ export function zoomsDesChoix(points: readonly Point[], km: number, largeur: num
 export function bienEcartes(codes: readonly string[]): boolean {
   const projection = projectionDesChoix(codes, ...CADRE_MINIMAL)
   return separes(codes.map((c) => projection(lieuDe(c))!))
+}
+
+/** La vue d'une carte déjà dessinée qui rassemble ces points, avec la place de leurs repères. `terrain` : ce qu'on voit au minimum, en kilomètres. */
+export function rassembler(points: readonly Point[], km: number, largeur: number, hauteur: number, terrain: number): Vue {
+  const [xs, ys] = [points.map(([x]) => x), points.map(([, y]) => y)]
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+  const [cotes, haut, bas] = [REPERE.largeur / 2 + 6, REPERE.hauteur + 6, 16]
+  const k = Math.max(1, Math.min((largeur - 2 * cotes) / Math.max(1e-6, x1 - x0), (hauteur - haut - bas) / Math.max(1e-6, y1 - y0), (km * Math.min(largeur, hauteur)) / terrain))
+  const borner = (decalage: number, taille: number) => Math.min(0, Math.max(taille * (1 - k), decalage))
+  return { k, x: borner(largeur / 2 - (k * (x0 + x1)) / 2, largeur), y: borner((hauteur + haut - bas) / 2 - (k * (y0 + y1)) / 2, hauteur) }
 }
 
 /** Range les pays de gauche à droite : les lettres se lisent dans l'ordre. */

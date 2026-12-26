@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { lieuDe } from '../../donnees/lieux.ts'
 import { TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
 import { VERSIONS } from '../../donnees/versions.ts'
 import { aller } from '../adresse.ts'
@@ -62,7 +63,8 @@ function useAnnonce(attente: ReadonlySet<string>): string {
     if (!suivis.size) return `${notionsDe('drapeau').length} pays à découvrir`
     const reste = toutesLesNotions().filter((n) => !suivis.has(n.id))
     if (!reste.length) return 'Tu as tout découvert !'
-    return reste.every((n) => lireCle(n.id).jeu === 'france') ? 'La France t’attend' : 'De nouveaux pays t’attendent'
+    if (reste.some((n) => !lieuDe(lireCle(n.id).code))) return 'De nouveaux pays t’attendent'
+    return reste.every((n) => lireCle(n.id).jeu === 'france') ? 'La France t’attend' : 'De nouveaux lieux t’attendent'
   }, [suivis, jour, mode, attente])
 }
 
@@ -193,7 +195,7 @@ export function Accueil() {
               </button>
             ))}
           </div>
-          <ul className={jeu === 'france' ? 'zones zones--france' : 'zones'}>
+          <ul className={jeu === 'france' || jeu === 'mers' ? `zones zones--${jeu}` : 'zones'}>
             {terrainsDe(jeu).map((zone) => {
               const { aGagner, enAttente, parCrans, total } = bilan(notionsDe(jeu, zone), suivis, jour)
               const consolider = mode === 'consolidation'

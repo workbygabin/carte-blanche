@@ -9,16 +9,18 @@ import { Icone } from '../ui/Icone.tsx'
 import { useTaille } from '../ui/useTaille.ts'
 import { useTouches } from '../ui/useTouches.ts'
 import { Chargement } from './Chargement.tsx'
-import { projectionDesChoix, REPERE, separes, type Zooms, zoomsDesChoix } from './choix.ts'
+import { projectionDesChoix, rassembler, REPERE, separes, type Zooms, zoomsDesChoix } from './choix.ts'
 import a3 from './codes.ts'
 import { Decor } from './Decor.tsx'
 import { useFond } from './fond.ts'
+import { TERRAIN_EN_FRANCE } from './france.ts'
+import { TERRAIN_DES_MERS } from './mers.ts'
 import { kmParPixel } from './projections.ts'
 import type { Fond } from './lire.ts'
 import type { Decor as Autour, Point, Scene } from './scene.ts'
 import { useScene } from './useScene.ts'
 import { aLEcran, type Vue, VUE_ENTIERE, zoomMaximal } from './viser.ts'
-import { enFrance, type Terrain } from './zones.ts'
+import { enFrance, estTypeDeLieu, type Terrain } from './zones.ts'
 
 interface Props {
   terrain: Terrain
@@ -36,7 +38,12 @@ const PAS = 1.7
 
 interface Dessin {
   decor?: Autour
+  /** Ce qu'on ne propose pas : les autres pays, ou les autres lieux. */
   terres: string
+  /** Les terres posées sur les mers. */
+  dessus?: string
+  /** La vue de départ, si elle n'est pas centrée. */
+  vue?: Vue
   pointilles: string
   reperes: { code: string; texte: string; point: Point; trace: string }[]
   zooms: Zooms
@@ -62,13 +69,18 @@ function dessinerLeMonde(fond: Fond, choix: readonly Choix[], largeur: number, h
   }
 }
 
-/** La France se montre toujours entière : l'outre-mer y a sa place. */
-function dessinerLaFrance(scene: Scene, choix: readonly Choix[]): Dessin {
+/** La carte entière, d'où l'on peut se rapprocher. Avec des cartouches, elle se montre d'abord entière, sinon à la distance qui sépare les lettres. */
+function dessinerLaScene(scene: Scene, choix: readonly Choix[]): Dessin {
+  const points = choix.map((c) => scene.parCode.get(c.code)!.points[0]!)
+  const terrain = scene.terres ? TERRAIN_DES_MERS : TERRAIN_EN_FRANCE
+  const vue = scene.decor?.cartouches.length ? VUE_ENTIERE : rassembler(points, scene.km, scene.largeur, scene.hauteur, terrain)
   const montres = new Set(choix.map((c) => c.code))
   return {
-    zooms: { min: 1, max: zoomMaximal(scene), depart: 1 },
+    zooms: { min: 1, max: zoomMaximal(scene), depart: vue.k },
+    vue,
     debord: 0,
     ...(scene.decor ? { decor: scene.decor } : {}),
+    ...(scene.terres ? { dessus: scene.terres } : {}),
     terres: scene.lieux.filter((l) => !montres.has(l.a3)).map((l) => l.trace).join(''),
     pointilles: '',
     reperes: choix.map(({ code, texte }) => {
@@ -79,16 +91,17 @@ function dessinerLaFrance(scene: Scene, choix: readonly Choix[]): Dessin {
 }
 
 /** Les pays ne changent pas pendant qu'on zoome : ils ne sont dessinés qu'une fois. */
-const Terres = memo(function Terres({ dessin, trouve }: { dessin: Dessin; trouve: string | undefined }) {
+const Terres = memo(function Terres({ dessin, terrain, trouve }: { dessin: Dessin; terrain: Terrain; trouve: string | undefined }) {
   return (
-    <>
+    <g className={`plan--${terrain}`}>
       {dessin.decor && <Decor decor={dessin.decor} />}
-      <path className="terres" d={dessin.terres} />
+      <path className={dessin.dessus ? 'autres' : 'terres'} d={dessin.terres} />
       {dessin.reperes.map(({ code, trace }) => (
         <path key={code} className={code === trouve ? 'propose trouve' : 'propose'} d={trace} />
       ))}
+      {dessin.dessus && <path className="terres" d={dessin.dessus} />}
       <path className="pointilles" d={dessin.pointilles} />
-    </>
+    </g>
   )
 })
 
@@ -97,21 +110,21 @@ export function CarteChoix({ terrain, quoi, choix, trouve, actif, surChoix }: Pr
   const cadre = useRef<HTMLDivElement>(null)
   const [largeur, hauteur] = useTaille(cadre)
   const fond = useFond('detaillee')
-  const france = enFrance(terrain)
+  const entiere = estTypeDeLieu(terrain)
   const [vue, setVue] = useState<Vue>(VUE_ENTIERE)
   const comportement = useRef<ZoomBehavior<HTMLDivElement, unknown>>(null)
 
   // `choix` est refait à chaque affichage : la carte ne se redessine, et le zoom ne repart, que si les pays changent.
   const pays = choix.map((c) => c.code).join()
-  const scene = useScene(france ? terrain : undefined, largeur, hauteur, true)
+  const scene = useScene(entiere ? terrain : undefined, largeur, hauteur, true)
   const dessin = useMemo(() => {
     if (!largeur || !hauteur) return undefined
-    if (france) return scene && dessinerLaFrance(scene, choix)
+    if (entiere) return scene && dessinerLaScene(scene, choix)
     return fond && dessinerLeMonde(fond, choix, largeur, hauteur)
-  }, [france ? scene : fond, pays, largeur, hauteur])
+  }, [entiere ? scene : fond, pays, largeur, hauteur])
 
   /** Le zoom de départ, autour du milieu du cadre. */
-  const depart = (k: number) => zoomIdentity.translate((largeur * (1 - k)) / 2, (hauteur * (1 - k)) / 2).scale(k)
+  const depart = ({ vue, zooms: { depart: k } }: Dessin) => (vue ? zoomIdentity.translate(vue.x, vue.y).scale(vue.k) : zoomIdentity.translate((largeur * (1 - k)) / 2, (hauteur * (1 - k)) / 2).scale(k))
   const allerA = (action: (zoom: ZoomBehavior<HTMLDivElement, unknown>, selection: ReturnType<typeof select<HTMLDivElement, unknown>>) => void) => {
     if (!cadre.current || !comportement.current) return
     action(comportement.current, select<HTMLDivElement, unknown>(cadre.current).interrupt())
@@ -132,7 +145,7 @@ export function CarteChoix({ terrain, quoi, choix, trouve, actif, surChoix }: Pr
     comportement.current = zoom
     // Un double toucher sur une lettre répond, il ne zoome pas.
     const selection = select<HTMLDivElement, unknown>(element).call(zoom).on('dblclick.zoom', null)
-    selection.call(zoom.transform, depart(zooms.depart))
+    selection.call(zoom.transform, depart(dessin))
     return () => {
       selection.interrupt().on('.zoom', null)
     }
@@ -152,7 +165,7 @@ export function CarteChoix({ terrain, quoi, choix, trouve, actif, surChoix }: Pr
           <>
             <svg viewBox={`0 0 ${largeur} ${hauteur}`} aria-hidden="true">
               <g transform={`translate(${vue.x},${vue.y}) scale(${vue.k})`} style={{ '--zoom': vue.k } as CSSProperties}>
-                <Terres dessin={dessin} trouve={trouve} />
+                <Terres dessin={dessin} terrain={terrain} trouve={trouve} />
               </g>
             </svg>
             {dessin.reperes.map(({ code, texte }, i) => {
@@ -169,7 +182,7 @@ export function CarteChoix({ terrain, quoi, choix, trouve, actif, surChoix }: Pr
                   aria-label={`${quoi} ${texte}`}
                   onClick={(e) => {
                     // Au clavier, la lettre ne prête pas à confusion.
-                    if (serrees && e.detail > 0) allerA((zoom, selection) => selection.transition().duration(duree()).call(zoom.transform, depart(dessin.zooms.depart)))
+                    if (serrees && e.detail > 0) allerA((zoom, selection) => selection.transition().duration(duree()).call(zoom.transform, depart(dessin)))
                     else surChoix(i)
                   }}
                 >
@@ -189,7 +202,7 @@ export function CarteChoix({ terrain, quoi, choix, trouve, actif, surChoix }: Pr
         <button type="button" className="bouton bouton--contour bouton--carre" aria-label="Zoomer" disabled={!dessin || vue.k >= dessin.zooms.max * 0.99} onClick={() => zoomer(PAS)}>
           <Icone nom="plus" />
         </button>
-        <p role="status">{serrees ? 'Touche une lettre pour te rapprocher.' : france ? 'Zoome si tu veux voir de plus près.' : 'Dézoome si tu veux te repérer.'}</p>
+        <p role="status">{serrees ? 'Touche une lettre pour te rapprocher.' : enFrance(terrain) ? 'Zoome si tu veux voir de plus près.' : 'Dézoome si tu veux te repérer.'}</p>
       </div>
     </>
   )

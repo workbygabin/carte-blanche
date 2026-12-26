@@ -1,8 +1,9 @@
 import { type ReactNode, useState } from 'react'
+import { lieuDe } from '../../donnees/lieux.ts'
 import { CarteChoix } from '../carte/CarteChoix.tsx'
 import { CarteJouable } from '../carte/CarteJouable.tsx'
 import { horsJeu, type Lieu, type Point } from '../carte/scene.ts'
-import { enFrance, type Terrain } from '../carte/zones.ts'
+import { estTypeDeLieu, type Terrain } from '../carte/zones.ts'
 import type { Verdict } from '../reponses/corriger.ts'
 import { useTouches } from '../ui/useTouches.ts'
 import { montre } from './explications.ts'
@@ -10,7 +11,7 @@ import { Intitule, type PropsQuestion, Suite } from './Intitule.tsx'
 
 type Props = PropsQuestion & { terrain: Terrain; surReponse: (verdict: Verdict) => void }
 
-/** Montrer un pays, une région ou un département : parmi quatre repères la première fois, sur la carte muette ensuite. */
+/** Montrer un pays, une mer ou un lieu de France : parmi quatre repères la première fois, sur la carte muette ensuite. */
 export function QuestionCarte(props: Props) {
   return (
     <div className="question question--carte">
@@ -33,10 +34,14 @@ function QuatreReperes({ terrain, enonce: { choix, cible }, pret, reussite, surR
 
 const MOTS = {
   pays: { nom: 'Pays', un: 'le pays', autre: 'un autre pays' },
+  mers: { nom: 'Mer', un: 'la mer ou l’océan', autre: 'une autre mer' },
+  villes: { nom: 'Ville', un: 'la ville', autre: 'une autre ville' },
   regions: { nom: 'Région', un: 'la région', autre: 'une autre région' },
   departements: { nom: 'Département', un: 'le département', autre: 'un autre département' },
+  massifs: { nom: 'Massif', un: 'le massif', autre: 'un autre massif' },
+  fleuves: { nom: 'Fleuve', un: 'le fleuve', autre: 'un autre fleuve' },
 }
-const motsDe = (terrain: Terrain) => (enFrance(terrain) ? MOTS[terrain] : MOTS.pays)
+const motsDe = (terrain: Terrain) => (estTypeDeLieu(terrain) ? MOTS[terrain] : MOTS.pays)
 
 const consigne = (terrain: Terrain) => (
   <>
@@ -45,7 +50,7 @@ const consigne = (terrain: Terrain) => (
   </>
 )
 
-function Muette({ enonce: { jeu, cible }, terrain, rang, pret, reussite, surReponse }: Props) {
+function Muette({ enonce: { cible }, terrain, rang, pret, reussite, surReponse }: Props) {
   const [choisi, setChoisi] = useState<{ lieu: Lieu; position: Point | undefined }>()
   const [message, setMessage] = useState<ReactNode>(() => consigne(terrain))
   const [rangAffiche, setRangAffiche] = useState(rang)
@@ -55,7 +60,7 @@ function Muette({ enonce: { jeu, cible }, terrain, rang, pret, reussite, surRepo
     setMessage(consigne(terrain))
   }
 
-  // En France, tout ce qui se touche est une réponse possible.
+  // Un pays d'un autre continent, un territoire, une mer qu'on ne demande pas : on le dit, sans compter de faute.
   const refus = choisi && horsJeu(choisi.lieu, choisi.position)
   const valider = () => {
     if (!pret) return
@@ -63,7 +68,7 @@ function Muette({ enonce: { jeu, cible }, terrain, rang, pret, reussite, surRepo
     const code = choisi?.lieu.code
     if (!choisi || !code || refus) return
     if (code === cible.code) surReponse({ type: 'juste', nom: cible.nom, faute: false })
-    else surReponse({ type: 'faux', confusion: code, ...(jeu === 'france' ? {} : { message: montre(code, choisi.position) }) })
+    else surReponse({ type: 'faux', confusion: code, ...(lieuDe(code) ? {} : { message: montre(code, choisi.position) }) })
   }
 
   return (

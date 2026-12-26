@@ -1,4 +1,5 @@
 import { type ReactNode, useMemo } from 'react'
+import { majuscule } from '../../donnees/pays.ts'
 import { ORDRE_DES_ZONES, ZONES } from '../carte/zones.ts'
 import { resumer } from '../compte/resume.ts'
 import { useLancer, useSite } from '../etat.tsx'
@@ -17,7 +18,7 @@ import { Repartition } from '../ui/Repartition.tsx'
 /** Assez pour remplir une partie, assez peu pour tenir à l'écran. */
 const NOMBRE_DE_RATES = 8
 
-const CE_QU_ON_RATE: Record<Jeu, string> = { drapeau: 'Drapeau', capitale: 'Capitale', localisation: 'Sur la carte', silhouette: 'Silhouette', france: 'Sur la carte' }
+const CE_QU_ON_RATE: Record<Jeu, string> = { drapeau: 'Drapeau', capitale: 'Capitale', localisation: 'Sur la carte', silhouette: 'Silhouette', mers: 'Sur la carte', france: 'Sur la carte' }
 
 /** Une ligne par jeu ou par continent : son nom, sa barre, ce qui est découvert, presque et connu. */
 function Lignes({ lignes }: { lignes: { nom: string; icone?: ReactNode; bilan: Bilan }[] }) {
@@ -89,7 +90,7 @@ export function Progres() {
                 </li>
               ))}
             </ul>
-            <p>Chaque couleur est une étape. « Découvert », c’est au moins une bonne réponse. « Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens. Les silhouettes et la France sont comptées à part, plus bas.</p>
+            <p>Chaque couleur est une étape. « Découvert », c’est au moins une bonne réponse. « Connu », c’est trois bonnes réponses, trois jours différents. Pour une capitale, dans les deux sens. Les silhouettes, les mers et la France sont comptées à part, plus bas.</p>
           </section>
 
           <section>
@@ -129,7 +130,7 @@ export function Progres() {
                     return (
                       <li key={id}>
                         <Icone nom={JEUX[jeu].icone} />
-                        <strong>{elementDe(code).nom}</strong>
+                        <strong>{majuscule(elementDe(code).nom)}</strong>
                         <span>
                           {CE_QU_ON_RATE[jeu]}, {fois} erreur{fois > 1 ? 's' : ''}
                         </span>

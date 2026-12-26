@@ -121,9 +121,12 @@ export function partieDeZone(zone: Zone, suivis: Suivis, jour: number): Selectio
   return choisirParmi(possibles, suivis, jour) ?? choisirParmi([{ jeu: 'silhouette', zone }], suivis, jour) ?? possibles[0]!
 }
 
-/** Pareil, mais on finit un sujet avant de passer du monde à la France, ou l'inverse. */
+/** Les pays du monde, les mers, la France. */
+const sujetDe = ({ jeu }: Selection) => (jeu === 'france' || jeu === 'mers' ? jeu : 'pays')
+
+/** Pareil, mais on finit un sujet avant de passer à un autre. */
 function choisirAutourDe(jouee: Selection, possibles: readonly Selection[], suivis: Suivis, jour: number): Selection | undefined {
-  const memeSujet = possibles.filter(({ jeu }) => (jeu === 'france') === (jouee.jeu === 'france'))
+  const memeSujet = possibles.filter((p) => sujetDe(p) === sujetDe(jouee))
   return choisirParmi(memeSujet, suivis, jour) ?? choisirParmi(possibles, suivis, jour)
 }
 

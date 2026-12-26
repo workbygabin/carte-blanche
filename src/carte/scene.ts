@@ -28,6 +28,10 @@ export interface Lieu {
   /** Diamètre du cercle de même surface : le Japon est grand, même s'il est mince. */
   taille: number
   trace: string
+  /** Un fleuve se touche tout le long de son cours. */
+  ligne?: Point[]
+  /** Le rectangle qui l'entoure, si son repère n'en donne pas une bonne idée. */
+  cadre?: [Point, Point]
 }
 
 /** Ce qu'on dessine autour des lieux à placer, sur la carte de France. */
@@ -37,6 +41,8 @@ export interface Decor {
   frontieres: string
   /** Épaisseur du trait qui comble le vide entre les voisins et la France. */
   raccord: number
+  /** Les régions, sous les villes, les massifs et les fleuves. */
+  socle?: string
   /** L'outre-mer, dans des cadres à une autre échelle. */
   cartouches: { nom: string; x: number; y: number; largeur: number; hauteur: number; voisins: string }[]
 }
@@ -60,6 +66,10 @@ export interface Scene {
   km: number
   finesse: Finesse
   decor?: Decor
+  /** Les terres, posées sur les mers : leurs côtes sont toujours celles de la carte du monde. */
+  terres?: string
+  /** Jusqu'où une correction se rapproche, et la place qu'elle laisse autour des lieux. */
+  rapprochement?: { max: number; marge: number }
   lieux: Lieu[]
   /** Frontières contestées, en pointillé. */
   pointilles: string
@@ -161,10 +171,14 @@ export function sceneDeZone(fond: Fond, zone: Zone, largeur: number, hauteur: nu
   })
 }
 
+/** Le début de l'identifiant d'une mer qu'on n'interroge pas. */
+export const AUTRE_MER = 'mer:'
+
 /** Pourquoi un lieu touché n'est pas une réponse possible. `position` : longitude et latitude du toucher. */
-export function horsJeu({ code, nom, interroge }: Lieu, position?: Point): string | undefined {
+export function horsJeu({ a3, code, nom, interroge }: Lieu, position?: Point): string | undefined {
   if (interroge) return undefined
   const continent = code && continentDe(code)
+  if (a3.startsWith(AUTRE_MER)) return `${majuscule(nom)} : ce n’est jamais la réponse dans ce jeu.`
   if (!continent) return `${nom} : jamais demandé dans ce jeu.`
   const zone = ZONES[continent].nom
   const region = code === 'FR' && position && regionDOutreMer(position)

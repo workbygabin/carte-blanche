@@ -15,6 +15,18 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '4',
+    date: '2026-12-26',
+    titre: 'Trois nouveaux jeux',
+    changements: [
+      'Silhouettes : reconnais un pays à sa seule forme.',
+      'Océans et mers : place les 5 océans et 15 grandes mers sur la carte du monde.',
+      'France : place les grandes villes, les régions, les départements, les massifs et les fleuves, outre-mer compris.',
+      'Après une erreur, une phrase t’aide à situer le lieu : le numéro et la région d’un département, le trajet d’un fleuve, les pays autour d’une mer.',
+      'Ces trois jeux font gagner des kilomètres. La carte à conquérir, elle, dépend toujours des drapeaux, des capitales et de la localisation.',
+    ],
+  },
+  {
     numero: '3.1',
     date: '2026-12-25',
     titre: 'Découvrir ou consolider',

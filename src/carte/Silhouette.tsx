@@ -12,12 +12,13 @@ const COTE = 120
 /** Forme d'une zone, en fond de son bouton. */
 export function Silhouette({ zone }: { zone: Terrain }) {
   const fond = useFond('legere')
-  const largeur = zone === 'monde' ? COTE * 2.12 : COTE
+  const largeur = zone === 'monde' || zone === 'mers' ? COTE * 2.12 : COTE
   const trace = useMemo(() => {
     if (!fond) return ''
     if (enFrance(zone)) return tracer('FR', fond.parCode.get('FRA')!)
-    const chemin = geoPath(projectionDeZone(zone, largeur, COTE, zone === 'monde' ? 6 : 10).clipExtent([[0, 0], [largeur, COTE]])).digits(1)
-    const codes = zone === 'monde' ? fond.pays.map((p) => p.properties.a3).filter((c) => c !== 'ATA') : PAYS_INTERROGES[zone].map((c) => a3[c]!)
+    const monde = zone === 'monde' || zone === 'mers'
+    const chemin = geoPath(projectionDeZone(monde ? 'monde' : zone, largeur, COTE, monde ? 6 : 10).clipExtent([[0, 0], [largeur, COTE]])).digits(1)
+    const codes = monde ? fond.pays.map((p) => p.properties.a3).filter((c) => c !== 'ATA') : PAYS_INTERROGES[zone].map((c) => a3[c]!)
     return codes.map((c) => chemin(fond.parCode.get(c)!) ?? '').join('')
   }, [fond, zone, largeur])
   return (

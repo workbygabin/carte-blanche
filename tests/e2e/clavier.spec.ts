@@ -38,9 +38,11 @@ async function viserAuClavier(page: Page, code: string, zone: Parameters<typeof 
 test('une partie entière de drapeaux se joue sans souris, dès la première visite', async ({ page }) => {
   test.slow()
   await page.goto('./')
-  for (const bouton of ['Continuer', 'Jouer sans compte']) {
+  for (const [bouton, suite] of [['Continuer', 'Avec ou sans compte ?'], ['Jouer sans compte', '']] as const) {
     await tabuler(page, bouton)
     await page.keyboard.press('Enter')
+    // Sans attendre l'écran suivant, les Tab partent encore dans l'ancien quand l'ordinateur est chargé.
+    if (suite) await page.getByRole('heading', { name: suite }).waitFor()
   }
   await tabuler(page, '')
   await page.getByLabel('Choisis un pseudo').press('Enter')

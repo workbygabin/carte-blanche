@@ -1,7 +1,7 @@
 import type { Decor as Trace } from './scene.ts'
 
 /** Autour de la France : les pays voisins, et l'outre-mer dans ses cadres. */
-export function Decor({ decor: { voisins, frontieres, raccord, cartouches } }: { decor: Trace }) {
+export function Decor({ decor: { voisins, frontieres, raccord, cartouches, socle } }: { decor: Trace }) {
   return (
     <g className="decor">
       <path className="voisins" d={voisins} strokeWidth={raccord} />
@@ -14,6 +14,7 @@ export function Decor({ decor: { voisins, frontieres, raccord, cartouches } }: {
           <text style={{ transform: `translate(${x + 7}px, ${y + 13}px) scale(calc(1 / var(--zoom, 1)))` }}>{nom}</text>
         </g>
       ))}
+      {socle && <path className="socle" d={socle} />}
     </g>
   )
 }

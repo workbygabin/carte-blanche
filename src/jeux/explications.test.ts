@@ -35,6 +35,11 @@ describe('en France', () => {
     expect(expliquerFrance('D30', 'D34')).toBe('Tu as montré l’Hérault. Gard : numéro 30, région Occitanie.')
     expect(expliquerFrance('D2A')).toBe('Corse-du-Sud : numéro 2A, région Corse.')
   })
+  it('situe une ville, un massif et un fleuve', () => {
+    expect(expliquerFrance('V69123', 'V13055')).toBe('Tu as montré Marseille. Lyon : région Auvergne-Rhône-Alpes.')
+    expect(expliquerFrance('Mjura')).toMatch(/^Massif du Jura : entre la France et la Suisse/)
+    expect(expliquerFrance('Fseine', 'Floire')).toMatch(/^Tu as montré la Loire. Seine : du plateau de Langres/)
+  })
   it('ne répète pas le nom d’une région d’outre-mer', () => {
     expect(expliquerFrance('D974')).toBe('La Réunion : numéro 974.')
     expect(expliquerFrance('R53', 'R28')).toBe('Tu as montré la Normandie.')

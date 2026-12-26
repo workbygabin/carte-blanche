@@ -1,0 +1,22 @@
+[
+  {"code":"Opacifique","nom":"océan Pacifique","article":"l’","note":"le plus vaste des océans, entre l’Asie, l’Océanie et l’Amérique.","lieu":[-135,0],"aussi":[170,25],"epaisseur":4946},
+  {"code":"Oatlantique","nom":"océan Atlantique","article":"l’","note":"entre l’Amérique, l’Europe et l’Afrique.","lieu":[-35,25],"epaisseur":2666},
+  {"code":"Oindien","nom":"océan Indien","article":"l’","note":"entre l’Afrique, l’Asie et l’Australie.","lieu":[78,-22],"epaisseur":4207},
+  {"code":"Oarctique","nom":"océan Arctique","article":"l’","note":"autour du pôle Nord.","lieu":[5,84],"epaisseur":768},
+  {"code":"Oaustral","nom":"océan Austral","article":"l’","note":"autour de l’Antarctique, au sud du 60e parallèle.","lieu":[20,-64],"epaisseur":1307},
+  {"code":"Omediterranee","nom":"mer Méditerranée","article":"la","note":"entre l’Europe, l’Afrique et l’Asie.","lieu":[18,35],"epaisseur":642},
+  {"code":"Omanche","nom":"Manche","article":"la","note":"entre la France et le Royaume-Uni.","lieu":[-2.6,49.9],"epaisseur":117},
+  {"code":"Onord","nom":"mer du Nord","article":"la","note":"entre le Royaume-Uni, la Norvège et le Danemark. La France y touche près de Dunkerque.","lieu":[3,56.3],"epaisseur":589},
+  {"code":"Onoire","nom":"mer Noire","article":"la","note":"au nord de la Turquie. Le Danube s’y jette.","lieu":[34,43.2],"epaisseur":265},
+  {"code":"Orouge","nom":"mer Rouge","article":"la","note":"entre l’Afrique et l’Arabie, reliée à la Méditerranée par le canal de Suez.","lieu":[38,20.5],"epaisseur":161},
+  {"code":"Ocaraibes","nom":"mer des Caraïbes","article":"la","note":"entre les Antilles, l’Amérique centrale et l’Amérique du Sud.","lieu":[-74,14.8],"epaisseur":707},
+  {"code":"Obaltique","nom":"mer Baltique","article":"la","note":"entre la Suède, la Finlande, les pays baltes et la Pologne.","lieu":[19.6,57.2],"epaisseur":94},
+  {"code":"Ocaspienne","nom":"mer Caspienne","article":"la","note":"fermée, entre l’Europe et l’Asie. La Volga s’y jette.","lieu":[50.6,42],"epaisseur":285},
+  {"code":"Ochinemeridionale","nom":"mer de Chine méridionale","article":"la","note":"entre la Chine, le Vietnam et les Philippines.","lieu":[114.5,14],"epaisseur":1122},
+  {"code":"Ojapon","nom":"mer du Japon","article":"la","note":"entre le Japon, la Corée et la Russie.","lieu":[134.5,40],"epaisseur":640},
+  {"code":"Oarabie","nom":"mer d’Arabie","article":"la","note":"entre l’Arabie et l’Inde. On dit aussi mer d’Oman.","lieu":[64.5,15],"epaisseur":1594},
+  {"code":"Ocorail","nom":"mer de Corail","article":"la","note":"entre l’Australie, la Nouvelle-Calédonie et le Vanuatu.","lieu":[156,-17],"epaisseur":1297},
+  {"code":"Ochineorientale","nom":"mer de Chine orientale","article":"la","note":"entre la Chine, Taïwan et le sud du Japon.","lieu":[125,29.5],"epaisseur":530},
+  {"code":"Obering","nom":"mer de Béring","article":"la","note":"entre la Russie et l’Alaska.","lieu":[178,57],"epaisseur":1059},
+  {"code":"Otasman","nom":"mer de Tasman","article":"la","note":"entre l’Australie et la Nouvelle-Zélande.","lieu":[160.5,-38],"epaisseur":1450}
+]

@@ -26,7 +26,7 @@ function reperesDe(scene: Scene): Repere[] {
     // 2 pixels sur un monde entier dans un téléphone, où l'Europe serait couverte de points. 8 sur un continent.
     const seuil = 3 * rayonDesPoints(scene, 1) - 4
     liste = scene.lieux
-      .filter((l) => l.interroge && l.taille < seuil)
+      .filter((l) => l.interroge && !l.ligne && l.taille < seuil)
       .sort((a, b) => b.taille - a.taille)
       .flatMap((lieu) => lieu.points.map((point) => ({ lieu, point })))
     reperes.set(scene, liste)
@@ -41,4 +41,4 @@ export function pointsDe(scene: Scene, k: number): Repere[] {
 }
 
 /** Un pays choisi se voit toujours : trop fin pour que sa couleur suffise, il prend un gros point. */
-export const rayonDuChoix = (lieu: Lieu, k: number): number | undefined => (lieu.epaisseur * k < 6 ? 8 : undefined)
+export const rayonDuChoix = (lieu: Lieu, k: number): number | undefined => (!lieu.ligne && lieu.epaisseur * k < 6 ? 8 : undefined)

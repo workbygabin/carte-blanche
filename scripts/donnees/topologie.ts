@@ -55,12 +55,14 @@ export interface Reglages {
   pointsMinimum: number
   /** Un objet dessiné seulement pour se repérer : ses lignes sont allégées bien davantage. */
   decor?: { objet: string; seuil: number }
+  /** Écart maximal entre deux points, en degrés. Entre deux points éloignés, d3-geo suit le plus court chemin sur le globe, pas le parallèle. */
+  pasMaximal?: number
 }
 
 const nombreDePoints = (arcs: readonly { length: number }[]) => arcs.reduce((s, a) => s + a.length, 0)
 
 /** Retire les points qui ne changent rien à l'écran, puis les îlots réduits à presque rien. Donne le nombre de points avant et après. */
-export function alleger(topo: Topology, { seuil, pointsMinimum, decor }: Reglages): [number, number] {
+export function alleger(topo: Topology, { seuil, pointsMinimum, decor, pasMaximal = Infinity }: Reglages): [number, number] {
   const { transform } = topo
   if (!transform) throw new Error('Topologie non quantifiée')
   const pesee = presimplify(topo as unknown as Parameters<typeof presimplify>[0]) as unknown as { arcs: [number, number, number][][] }
@@ -80,9 +82,14 @@ export function alleger(topo: Topology, { seuil, pointsMinimum, decor }: Reglage
       const x = Math.round((lon - transform.translate[0]) / transform.scale[0])
       const y = Math.round((lat - transform.translate[1]) / transform.scale[1])
       if (garde.length > 0 && x === x0 && y === y0) continue
-      garde.push([x - x0, y - y0])
-      x0 = x
-      y0 = y
+      const pas = garde.length ? Math.max(1, Math.ceil(Math.max(Math.abs(x - x0) * transform.scale[0], Math.abs(y - y0) * transform.scale[1]) / pasMaximal)) : 1
+      const [x1, y1] = [x0, y0]
+      for (let n = 1; n <= pas; n++) {
+        const [xn, yn] = [Math.round(x1 + ((x - x1) * n) / pas), Math.round(y1 + ((y - y1) * n) / pas)]
+        garde.push([xn - x0, yn - y0])
+        x0 = xn
+        y0 = yn
+      }
     }
     return garde.length > 1 ? garde : [...garde, [0, 0]]
   })

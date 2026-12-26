@@ -53,7 +53,7 @@ test('les quatre repères : on dézoome un peu, on zoome, et chaque lettre reste
   await lancer(page, 'Localisation', 'Europe')
   const lettres = page.locator('.lettre')
   await expect(lettres).toHaveCount(4)
-  const echelle = () => page.locator('.carte--choix g').evaluate((g: SVGGElement) => g.transform.baseVal.consolidate()!.matrix.a)
+  const echelle = () => page.locator('.carte--choix g').first().evaluate((g: SVGGElement) => g.transform.baseVal.consolidate()!.matrix.a)
   const depart = await echelle()
   await page.getByRole('button', { name: 'Zoomer', exact: true }).click()
   await expect.poll(echelle).toBeGreaterThan(depart * 1.6)

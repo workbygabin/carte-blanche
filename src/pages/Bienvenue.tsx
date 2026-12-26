@@ -21,7 +21,7 @@ const etapesUtiles = (): Etape[] => ['jeu', ...(surOrdinateur() || dejaInstalle(
 function Presentation() {
   return (
       <section className="presentation">
-        <h2>Cinq jeux</h2>
+        <h2>Six jeux</h2>
         <ul>
           <li>
             <strong>Drapeaux</strong> : à quel pays appartient ce drapeau ?
@@ -36,7 +36,10 @@ function Presentation() {
             <strong>Silhouettes</strong> : quel pays a cette forme ?
           </li>
           <li>
-            <strong>France</strong> : où sont les régions et les départements, outre-mer compris ?
+            <strong>Océans et mers</strong> : où sont-ils sur la carte du monde ?
+          </li>
+          <li>
+            <strong>France</strong> : où sont les grandes villes, les régions, les départements, les massifs et les fleuves ?
           </li>
         </ul>
         <p>Chaque partie est un quiz de quelques minutes, sur le monde entier, un seul continent ou la France. Sans publicité.</p>

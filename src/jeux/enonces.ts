@@ -2,10 +2,11 @@
 import { geoDistance } from 'd3-geo'
 import { drapeauxProches, jumeauDe, JUMEAUX } from '../../donnees/drapeaux-proches.ts'
 import { avecArticle, type Capitale, deArticle, majuscule, nomsDesCapitales, type Pays, paysDeCode } from '../../donnees/pays.ts'
-import { lieuDeFrance, LIEUX_DE_FRANCE, typeDeLieu } from '../../donnees/france.ts'
+import { lieuDe, LIEUX, typeDeLieu } from '../../donnees/lieux.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
 import { bienEcartes, deGaucheADroite } from '../carte/choix.ts'
 import { bienEcartesEnFrance, deGaucheADroiteEnFrance } from '../carte/france.ts'
+import { merBienEcartees, mersDeGaucheADroite } from '../carte/mers.ts'
 import type { Question } from '../moteur/composer.ts'
 import { hasard, melanger } from '../moteur/hasard.ts'
 import type { Forme } from '../moteur/journal.ts'
@@ -61,15 +62,15 @@ function mauvaisChoix(code: string, jeu: Jeu, tirer: () => number): string[] {
   return retenus
 }
 
-/** Les autres régions ou départements : les plus proches d'abord, avec un peu de hasard. */
-function voisinsEnFrance(code: string, tirer: () => number): string[] {
-  const { lieu } = lieuDeFrance(code)!
-  const autres = LIEUX_DE_FRANCE[typeDeLieu(code)].filter((l) => l.code !== code)
+/** Les autres lieux du même type : les plus proches d'abord, avec un peu de hasard. */
+function lieuxVoisins(code: string, tirer: () => number): string[] {
+  const { lieu } = lieuDe(code)!
+  const autres = LIEUX[typeDeLieu(code)].filter((l) => l.code !== code)
   const rangs = new Map(autres.map((l) => [l.code, geoDistance(lieu, l.lieu) * (1 + tirer())]))
   return [...rangs.keys()].sort((a, b) => rangs.get(a)! - rangs.get(b)!)
 }
 
-/** Trois de ces voisins, dont les repères ne se gênent pas sur la carte. */
+/** Trois pays voisins, dont les repères ne se gênent pas sur la carte. */
 function autresLieux(code: string, tousLesVoisins: readonly string[], ecartes: (codes: readonly string[]) => boolean): string[] {
   let voisins = tousLesVoisins
   for (;;) {
@@ -79,6 +80,17 @@ function autresLieux(code: string, tousLesVoisins: readonly string[], ecartes: (
     // Deux pays trop proches, comme les deux Corées, ne laissent de place à aucun autre : on se passe du premier.
     voisins = voisins.filter((c) => c !== (retenus[0] ?? c))
   }
+}
+
+/** Trois de ces voisins, essayés dans l'ordre jusqu'à ce que les quatre lettres aient chacune leur place. */
+function troisLieux(voisins: readonly string[], ecartes: (codes: readonly string[]) => boolean, retenus: readonly string[], rang = 0): readonly string[] | undefined {
+  if (retenus.length === 4) return retenus
+  for (let i = rang; i < voisins.length; i++) {
+    const essai = [...retenus, voisins[i]!]
+    const trouve = ecartes(essai) && troisLieux(voisins, ecartes, essai, i + 1)
+    if (trouve) return trouve
+  }
+  return undefined
 }
 
 /**
@@ -92,12 +104,15 @@ export function enonceDe(question: Question, partie: string): Enonce {
   const pluriel = cible.article === 'les'
   const base = { question, jeu, cible, choix: [] }
 
-  if (jeu === 'localisation' || jeu === 'france') {
-    const phrase = [pluriel ? 'Où sont ' : 'Où est ', avecArticle(cible), ' ?'] as const
+  const type = lieuDe(code) && typeDeLieu(code)
+  if (jeu === 'localisation' || type) {
+    const phrase = [type === 'fleuves' ? 'Où coule ' : pluriel ? 'Où sont ' : 'Où est ', avecArticle(cible), ' ?'] as const
     if (!question.guidee) return { ...base, cherche: 'lieu', phrase, forme: 'carteMuette' }
     const lieux =
-      jeu === 'france'
-        ? deGaucheADroiteEnFrance([code, ...autresLieux(code, voisinsEnFrance(code, tirer), bienEcartesEnFrance)])
+      type === 'mers'
+        ? mersDeGaucheADroite(troisLieux(lieuxVoisins(code, tirer), merBienEcartees, [code]) ?? [code])
+        : type
+        ? deGaucheADroiteEnFrance(troisLieux(lieuxVoisins(code, tirer), bienEcartesEnFrance, [code]) ?? [code])
         : deGaucheADroite([code, ...autresLieux(code, voisinsDe(code, 'localisation', tirer), bienEcartes)])
     const choix = lieux.map((c, i) => ({ code: c, texte: 'ABCD'[i]! }))
     return { ...base, cherche: 'lieu', phrase, forme: 'carte4', choix }
@@ -127,7 +142,7 @@ export function enonceDe(question: Question, partie: string): Enonce {
 /** La bonne réponse : « C’est la Côte d’Ivoire », « Ce sont Sucre et La Paz », « Le Kenya est ici ». */
 export function bonneReponse({ cherche, cible }: Pick<Enonce, 'cherche' | 'cible'>): string {
   const pluriel = cible.article === 'les'
-  if (cherche === 'lieu') return `${majuscule(avecArticle(cible))} ${pluriel ? 'sont' : 'est'} ici`
+  if (cherche === 'lieu') return `${majuscule(avecArticle(cible))} ${lieuDe(cible.code) && typeDeLieu(cible.code) === 'fleuves' ? 'coule' : pluriel ? 'sont' : 'est'} ici`
   if (cherche === 'pays') return `${pluriel ? 'Ce sont' : 'C’est'} ${avecArticle(cible)}`
   const pays = paysDeCode(cible.code)
   return pays.capitales.length > 1 ? `Ce sont ${nomsDesCapitales(pays)}` : `C’est ${nomComplet(pays.capitales[0]!)}`

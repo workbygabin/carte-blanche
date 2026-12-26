@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { typeDeLieu } from '../../donnees/france.ts'
+import { majuscule } from '../../donnees/pays.ts'
+import { typeDeLieu } from '../../donnees/lieux.ts'
 import { useTaille } from '../ui/useTaille.ts'
 import { Chargement } from './Chargement.tsx'
 import { Decor } from './Decor.tsx'
@@ -11,8 +12,8 @@ import { aLEcran } from './viser.ts'
 /** En dessous de cette taille à l'écran, un cercle aide à trouver le lieu. */
 const PETIT = 26
 
-/** Montre où se trouve une région ou un département. `montre` : celui que le joueur a choisi à tort. */
-export function SituationDeFrance({ code, montre }: { code: string; montre?: string }) {
+/** Montre où se trouve un lieu de France, un océan ou une mer. `montre` : celui que le joueur a choisi à tort. */
+export function SituationDuLieu({ code, montre }: { code: string; montre?: string }) {
   const cadre = useRef<HTMLDivElement>(null)
   const [largeur, hauteur] = useTaille(cadre)
   const scene = useScene(typeDeLieu(code), largeur, hauteur)
@@ -27,8 +28,10 @@ export function SituationDeFrance({ code, montre }: { code: string; montre?: str
     const ecart = Math.max(PETIT, taille) / 2 + 6
     // Un cartouche porte son nom au-dessus : celui du lieu s'écrit alors sur la mer, plus haut encore.
     const haut = dessus || morceauDe(lieu.a3) > 0
-    const ligne = haut ? y - ecart - (morceauDe(lieu.a3) > 0 ? 24 : 0) : y + ecart + 14
-    return { x, y, petit: taille < PETIT, milieu: Math.min(largeur - demi, Math.max(demi, x)), ligne: Math.min(hauteur - 10, Math.max(22, ligne)) }
+    // Un océan est assez grand pour porter son nom.
+    const dedans = !!scene!.terres && lieu.epaisseur * vue!.k > 2.4 * demi
+    const ligne = dedans ? y + 6 : haut ? y - ecart - (morceauDe(lieu.a3) > 0 ? 24 : 0) : y + ecart + 14
+    return { x, y, petit: !lieu.ligne && taille < PETIT, milieu: Math.min(largeur - demi, Math.max(demi, x)), ligne: Math.min(hauteur - 10, Math.max(22, ligne)) }
   }
   const auNord = !!autre && !!cible && autre.points[0]![1] <= cible.points[0]![1]
   const places = vue && cible && { cible: placer(cible, !!autre && !auNord), autre: autre && placer(autre, auNord) }
@@ -36,24 +39,25 @@ export function SituationDeFrance({ code, montre }: { code: string; montre?: str
   return (
     <div className="carte carte--france" ref={cadre}>
       {scene && cible && places ? (
-        <svg viewBox={`0 0 ${largeur} ${hauteur}`} role="img" aria-label={`Carte de France : ${cible.nom}`}>
-          <g className="plan" transform={`translate(${vue.x},${vue.y}) scale(${vue.k})`} style={{ '--zoom': vue.k } as React.CSSProperties}>
+        <svg viewBox={`0 0 ${largeur} ${hauteur}`} role="img" aria-label={`${typeDeLieu(code) === 'mers' ? 'Carte du monde' : 'Carte de France'} : ${cible.nom}`}>
+          <g className={`plan plan--${typeDeLieu(code)}`} transform={`translate(${vue.x},${vue.y}) scale(${vue.k})`} style={{ '--zoom': vue.k } as React.CSSProperties}>
             {scene.decor && <Decor decor={scene.decor} />}
             <g className="en-jeu">
               {scene.lieux.map((l) => l !== cible && l !== autre && <path key={l.a3} d={l.trace} />)}
             </g>
             {autre && <path className="montre" d={autre.trace} />}
             <path className="cible" d={cible.trace} />
+            {scene.terres && <path className="terres" d={scene.terres} />}
           </g>
           {places.autre?.petit && <circle className="repere repere--montre" cx={places.autre.x} cy={places.autre.y} r={16} />}
           {places.cible.petit && <circle className="repere" cx={places.cible.x} cy={places.cible.y} r={20} />}
           {places.autre && (
             <text className="etiquette etiquette--montre" x={places.autre.milieu} y={places.autre.ligne}>
-              {autre!.nom}
+              {majuscule(autre!.nom)}
             </text>
           )}
           <text className="etiquette" x={places.cible.milieu} y={places.cible.ligne}>
-            {cible.nom}
+            {majuscule(cible.nom)}
           </text>
         </svg>
       ) : (

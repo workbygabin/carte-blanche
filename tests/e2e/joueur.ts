@@ -2,12 +2,14 @@
 import { readFileSync } from 'node:fs'
 import { expect, type Page } from '@playwright/test'
 import { continentDe } from '../../donnees/perimetre.ts'
-import { typeDeLieu } from '../../donnees/france.ts'
+import { lieuDe, LIEUX, typeDeLieu } from '../../donnees/lieux.ts'
 import { formesDeFrance } from '../../src/carte/formes-de-france.ts'
 import { sceneDeFrance } from '../../src/carte/france.ts'
+import { formesDesMers } from '../../src/carte/formes-des-mers.ts'
+import { sceneDesMers } from '../../src/carte/mers.ts'
 import { lireFond } from '../../src/carte/lire.ts'
 import { sceneDeZone } from '../../src/carte/scene.ts'
-import { enFrance, type Terrain, type Zone, ZONES } from '../../src/carte/zones.ts'
+import { enFrance, estTypeDeLieu, type Terrain, type Zone, ZONES } from '../../src/carte/zones.ts'
 import { SITE } from '../../src/config/site.ts'
 import { graineDe } from '../../src/jeux/defi.ts'
 import { type Enonce, enonceDe } from '../../src/jeux/enonces.ts'
@@ -19,8 +21,9 @@ import { versFichier } from '../../src/stockage/fichier.ts'
 const lireCarte = (nom: string) => JSON.parse(readFileSync(new URL(`../../donnees/${nom}.json`, import.meta.url), 'utf8'))
 const fond = lireFond(lireCarte('carte-monde'))
 const france = formesDeFrance(lireCarte('carte-france'))
+const mers = formesDesMers(lireCarte('carte-mers'))
 const sceneDe = (terrain: Terrain, largeur: number, hauteur: number) =>
-  enFrance(terrain) ? sceneDeFrance(france, terrain, largeur, hauteur) : sceneDeZone(fond, terrain, largeur, hauteur)
+  enFrance(terrain) ? sceneDeFrance(france, terrain, largeur, hauteur) : terrain === 'mers' ? sceneDesMers(fond, mers, largeur, hauteur) : sceneDeZone(fond, terrain, largeur, hauteur)
 
 /** Tout ce que le site a enregistré sur l'appareil. Les parties vont de la plus ancienne à la plus récente. */
 export const lireSauvegarde = (page: Page): Promise<{ seances: Seance[]; parties: Partie[] }> =>
@@ -77,7 +80,7 @@ export async function lireQuestion(page: Page): Promise<Enonce & { zone: Terrain
     .toBe(true)
   const { reponses, filtre } = seance!.partie
   const enonce = enonceDe(seance!.questions[reponses.length]!, graineDe(seance!.partie))
-  if (enonce.jeu === 'france') return { ...enonce, zone: typeDeLieu(enonce.cible.code) }
+  if (lieuDe(enonce.cible.code)) return { ...enonce, zone: typeDeLieu(enonce.cible.code) }
   return { ...enonce, zone: filtre && filtre in ZONES ? (filtre as Zone) : (continentDe(enonce.cible.code) ?? 'monde') }
 }
 
@@ -136,7 +139,7 @@ export async function montrerPays(page: Page, code: string, zone: Terrain, ecart
 export async function repondre(page: Page, juste = true): Promise<Enonce & { zone: Terrain }> {
   await page.locator('.question').waitFor()
   const question = await lireQuestion(page)
-  const { forme, jeu, choix, cible, cherche, zone } = question
+  const { forme, choix, cible, cherche, zone } = question
   // Le site ignore les touchers trop rapprochés.
   await page.waitForTimeout(350)
   if (forme === 'ecrit') {
@@ -144,7 +147,7 @@ export async function repondre(page: Page, juste = true): Promise<Enonce & { zon
     await champ.fill(!juste ? 'zzzzzzzzzz' : cherche === 'capitale' ? cible.capitales![0]!.nom : cible.nom)
     await champ.press('Enter')
   } else if (forme === 'carteMuette') {
-    const [autre, encore] = jeu === 'france' ? (zone === 'regions' ? ['R84', 'R75'] : ['D33', 'D51']) : ['DZ', 'EG']
+    const [autre, encore] = estTypeDeLieu(zone) ? LIEUX[zone].slice(0, 2).map((l) => l.code) : ['DZ', 'EG']
     const code = juste ? cible.code : cible.code === autre ? encore! : autre!
     await montrerPays(page, code, zone)
     await page.getByRole('button', { name: 'Valider' }).click()

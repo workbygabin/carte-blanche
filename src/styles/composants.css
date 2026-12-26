@@ -223,6 +223,23 @@
   fill: var(--accent);
 }
 
+.contour .fond,
+.contour .terre {
+  fill: var(--propose);
+}
+
+.contour .eau {
+  fill: var(--mer);
+}
+
+.contour .fleuve {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .mascotte {
   height: auto;
   aspect-ratio: 1;

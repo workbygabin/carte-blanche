@@ -53,13 +53,25 @@ export function reporter(ancienne: Scene, vue: Vue, nouvelle: Scene): Vue {
 const autour = ([x, y]: Point, rayon: number): Point[] =>
   Array.from({ length: 8 }, (_, i) => [x + rayon * Math.cos((i * Math.PI) / 4), y + rayon * Math.sin((i * Math.PI) / 4)])
 
+/** Distance entre un point et une ligne brisée. */
+function loinDe([x, y]: Point, ligne: readonly Point[]): number {
+  let min = Infinity
+  for (let i = 1; i < ligne.length; i++) {
+    const [[ax, ay], [bx, by]] = [ligne[i - 1]!, ligne[i]!]
+    const [dx, dy] = [bx - ax, by - ay]
+    const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)))
+    min = Math.min(min, Math.hypot(ax + t * dx - x, ay + t * dy - y))
+  }
+  return min
+}
+
 export function viser(scene: Scene, vue: Vue, point: Point, pointeur: Pointeur): Visee {
   const { portee, ecart, petit } = REGLAGES[pointeur]
   const sous = (p: Point) => scene.lieuEn(surLaCarte(vue, p))
   const estPetit = (l: Lieu) => l.interroge && l.epaisseur * vue.k < petit
   /** Distance entre le doigt et un pays : zéro s'il est touché en son repère. */
   const distance = (l: Lieu) =>
-    Math.min(
+    l.ligne ? loinDe(surLaCarte(vue, point), l.ligne) * vue.k : Math.min(
       ...l.points.map((p) => {
         const [x, y] = aLEcran(vue, p)
         return Math.max(0, Math.hypot(x - point[0], y - point[1]) - (l.epaisseur * vue.k) / 2)
