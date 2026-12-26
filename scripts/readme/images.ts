@@ -98,7 +98,7 @@ const barre = (faites: number) => {
   )
 }
 
-/** Trois écrans du jeu côte à côte, dans des téléphones, chacun avec sa légende. */
+/** Des écrans du jeu, trois par rangée, dans des téléphones, chacun avec sa légende. */
 const trio = (ecrans: Record<string, Buffer>) =>
   page(
     `<div class="image">${Object.entries(ecrans)
@@ -153,6 +153,10 @@ const drapeau = await capturer((ecran) => arriver(ecran, 'Drapeaux', 'Monde', ['
 const capitales = await capturer((ecran) => arriver(ecran, 'Capitales', 'Monde', ['FR', 'JP', 'CA', 'KE'].map((c) => `capitale:${c}:aller`)))
 const localisation = await capturer((ecran) => arriver(ecran, 'Localisation', 'Afrique', ['EG', 'MG', 'ZA', 'MA', 'DZ', 'TN', 'KE'].map((c) => `localisation:${c}`), { rate: 4 }))
 
+const silhouette = await capturer((ecran) => arriver(ecran, 'Silhouettes', 'Afrique', ['EG', 'MG', 'ZA', 'MA', 'KE'].map((c) => `silhouette:${c}`)))
+const mer = await capturer((ecran) => arriver(ecran, 'Océans et mers', 'Monde', ['Opacifique', 'Onoire', 'Oindien'].map((c) => `mers:${c}`)))
+const france = await capturer((ecran) => arriver(ecran, 'France', 'Régions', ['R11', 'R53', 'R93', 'R84'].map((c) => `france:${c}`)))
+
 // Une erreur classique.
 const erreur = await capturer(async (ecran) => {
   await commencer(ecran, 'Zoé')
@@ -187,6 +191,6 @@ const progres = await capturer(async (ecran) => {
   await ecran.goto('./#/progres')
   await ecran.locator('.etats').waitFor()
 })
-await dessiner(trio({ Drapeaux: drapeau, Capitales: capitales, Localisation: localisation }), 'jeux')
+await dessiner(trio({ Drapeaux: drapeau, Capitales: capitales, Localisation: localisation, Silhouettes: silhouette, 'Océans et mers': mer, France: france }), 'jeux')
 await dessiner(trio({ 'Se tromper': erreur, Avancer: fin, 'Faire le point': progres }), 'parcours')
 await navigateur.close()

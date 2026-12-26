@@ -3,6 +3,7 @@
  * Rien n'est gardé à part : on relit le journal, donc deux appareils tombent toujours d'accord.
  */
 import { CONTINENTS, type Continent, continentDe } from '../../donnees/perimetre.ts'
+import { LIEUX, type TypeEnFrance, typeDeLieu } from '../../donnees/lieux.ts'
 import { DRAPEAUX_RESSEMBLANTS, GROUPES_RESSEMBLANTS } from '../../donnees/drapeaux-proches.ts'
 import { estUneLecon, type Partie, reponsesQuiComptent } from '../moteur/journal.ts'
 import { jourDe } from '../moteur/jours.ts'
@@ -21,6 +22,22 @@ export const XP_PAR_ERREUR = 5
 /** Le défi du jour fini, quel que soit le score. */
 export const XP_DU_DEFI = 20
 
+/** Les lieux qui se comptent à part : les océans, les autres mers, et chaque type de lieu en France. */
+export type GroupeDeLieux = 'oceans' | 'mers' | TypeEnFrance
+const estUnOcean = (nom: string) => nom.startsWith('océan ')
+/** Les codes de chaque groupe. */
+export const GROUPES_DE_LIEUX: Record<GroupeDeLieux, ReadonlySet<string>> = {
+  oceans: new Set(LIEUX.mers.filter((l) => estUnOcean(l.nom)).map((l) => l.code)),
+  mers: new Set(LIEUX.mers.filter((l) => !estUnOcean(l.nom)).map((l) => l.code)),
+  villes: new Set(LIEUX.villes.map((l) => l.code)),
+  regions: new Set(LIEUX.regions.map((l) => l.code)),
+  departements: new Set(LIEUX.departements.map((l) => l.code)),
+  massifs: new Set(LIEUX.massifs.map((l) => l.code)),
+  fleuves: new Set(LIEUX.fleuves.map((l) => l.code)),
+}
+const groupeDe = (code: string): GroupeDeLieux => (GROUPES_DE_LIEUX.oceans.has(code) ? 'oceans' : typeDeLieu(code))
+const parGroupe = () => Object.fromEntries(Object.keys(GROUPES_DE_LIEUX).map((g) => [g, 0])) as Record<GroupeDeLieux, number>
+
 export interface Palmares {
   xp: number
   parJour: ReadonlyMap<number, number>
@@ -32,6 +49,10 @@ export interface Palmares {
   connus: Record<Jeu, Record<Continent, number>>
   /** Pareil, pour le monde entier. */
   connusDuMonde: Record<Jeu, number>
+  /** Pareil, pour les mers et les lieux de France. */
+  lieuxConnus: Record<GroupeDeLieux, number>
+  /** Pareil, pour toute la France. */
+  franceConnue: number
   /** Le plus de pays connus entièrement en même temps. */
   conquis: number
   /** Continents où un pays a été connu entièrement. */
@@ -67,6 +88,10 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
   const actuels = parJeu(parContinent)
   const connus = parJeu(parContinent)
   const connusDuMonde = parJeu(() => 0)
+  const lieuxActuels = parGroupe()
+  const lieuxConnus = parGroupe()
+  let franceActuelle = 0
+  let franceConnue = 0
   const jeuxConnus = new Map<string, number>()
   const continents = new Set<Continent>()
   let paysConquis = 0
@@ -88,10 +113,17 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
     rapport.xp += progres ? XP_PAR_PROGRES : reponse.resultat === 'faux' ? -XP_PAR_ERREUR : 0
     parPartie.set(cle, rapport)
     const apres = cransDe(notion, suivis.get(notion.id)) === 3
-    // Les régions et les départements font gagner des kilomètres, sans rien conquérir du monde.
-    if (avant === apres || !continent) continue
+    if (avant === apres) continue
 
     const ecart = apres ? 1 : -1
+    // Les mers et la France ont leurs badges, sans rien conquérir du monde.
+    if (!continent) {
+      const groupe = groupeDe(code)
+      lieuxActuels[groupe] += ecart
+      lieuxConnus[groupe] = Math.max(lieuxConnus[groupe], lieuxActuels[groupe])
+      if (jeu === 'france') franceConnue = Math.max(franceConnue, (franceActuelle += ecart))
+      continue
+    }
     actuels[jeu][continent] += ecart
     connus[jeu][continent] = Math.max(connus[jeu][continent], actuels[jeu][continent])
     connusDuMonde[jeu] = Math.max(connusDuMonde[jeu], Object.values(actuels[jeu]).reduce((a, b) => a + b, 0))
@@ -134,6 +166,8 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
     leconsEnUnJour: Math.max(0, ...lecons.values()),
     connus,
     connusDuMonde,
+    lieuxConnus,
+    franceConnue,
     conquis,
     continentsConquis: continents.size,
     sosies,

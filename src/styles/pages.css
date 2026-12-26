@@ -1694,6 +1694,46 @@ a.bouton {
   background: var(--accent);
 }
 
+/* Une famille de badges, repliée. */
+.famille summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  border-top: 2px solid var(--trait);
+  cursor: pointer;
+  list-style: none;
+}
+
+.famille + .famille {
+  margin-top: -12px;
+}
+
+.famille summary::-webkit-details-marker {
+  display: none;
+}
+
+.famille summary h2 {
+  flex: 1;
+  margin: 0;
+}
+
+.famille summary small {
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.famille summary .icone {
+  flex: none;
+  color: var(--encre-douce);
+  transform: rotate(-90deg);
+}
+
+.famille[open] summary .icone {
+  transform: rotate(90deg);
+}
+
 /* Les badges d'un ami, sans leur mode d'emploi. */
 .vitrine {
   display: grid;

@@ -1,8 +1,8 @@
 /** Les badges. Presque tous se recalculent depuis les parties ; les autres viennent des `Faits`, gardés à part. */
 import { CONTINENTS, type Continent, TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
 import { DRAPEAUX_RESSEMBLANTS } from '../../donnees/drapeaux-proches.ts'
-import { JEUX, JEUX_DE_CONQUETE, type JeuDeConquete, notionsDe } from './jeux.ts'
-import type { Palmares } from './palmares.ts'
+import { type Jeu, JEUX, JEUX_DE_CONQUETE, type JeuDeConquete, notionsDe, ORDRE_DES_JEUX } from './jeux.ts'
+import { type GroupeDeLieux, GROUPES_DE_LIEUX, type Palmares } from './palmares.ts'
 
 /** Ce que les parties ne disent pas. Une fois vrai, c'est pour toujours : perdre un ami ne retire pas un badge. */
 export interface Faits {
@@ -14,11 +14,15 @@ export interface Faits {
 }
 export const AUCUN_FAIT: Faits = { compte: false, amis: 0, premier: false }
 
-export type Famille = 'regularite' | 'conquete' | 'amis' | JeuDeConquete
+/** Les jeux qui ont un badge par continent. Les silhouettes en sont, sans compter dans la conquête. */
+type JeuParContinent = JeuDeConquete | 'silhouette'
+const JEUX_PAR_CONTINENT: readonly JeuParContinent[] = [...JEUX_DE_CONQUETE, 'silhouette']
+
+export type Famille = 'regularite' | 'conquete' | 'amis' | Jeu
 export const FAMILLES: Record<Famille, string> = {
   regularite: 'Au fil des jours',
   conquete: 'Conquête',
-  ...(Object.fromEntries(JEUX_DE_CONQUETE.map((jeu) => [jeu, JEUX[jeu].nom])) as Record<JeuDeConquete, string>),
+  ...(Object.fromEntries(ORDRE_DES_JEUX.map((jeu) => [jeu, JEUX[jeu].nom])) as Record<Jeu, string>),
   amis: 'Entre amis',
 }
 
@@ -35,7 +39,7 @@ export interface Badge {
 
 const POURCENTS = [10, 25, 50, 75, 100]
 
-const NOMS: Record<JeuDeConquete, Record<Continent | 'monde', string>> = {
+const NOMS: Record<JeuParContinent, Record<Continent | 'monde', string>> = {
   drapeau: {
     afrique: 'Crinière au vent',
     'amerique-nord': 'Plumes et étoiles',
@@ -63,6 +67,15 @@ const NOMS: Record<JeuDeConquete, Record<Continent | 'monde', string>> = {
     oceanie: 'D’île en île',
     monde: 'Boussole vivante',
   },
+  silhouette: {
+    afrique: 'Ombres de la savane',
+    'amerique-nord': 'Grandes plaines',
+    'amerique-sud': 'Pas de jaguar',
+    asie: 'Ombre de bambou',
+    europe: 'Bois de cerf',
+    oceanie: 'Grand bond',
+    monde: 'Pièce par pièce',
+  },
 }
 
 const DANS: Record<Continent | 'monde', string> = {
@@ -78,13 +91,14 @@ const DANS: Record<Continent | 'monde', string> = {
 const enPart = (total: number) => POURCENTS.map((p) => Math.ceil((total * p) / 100))
 
 /** « 14 drapeaux d'Afrique » : un nombre se compte, un pourcentage non. */
-const buts: Record<JeuDeConquete, (n: number | string, ou: string) => string> = {
+const buts: Record<JeuParContinent, (n: number | string, ou: string) => string> = {
   drapeau: (n, ou) => `Connaître ${n} drapeau${n === 1 ? '' : 'x'} ${ou}`,
   capitale: (n, ou) => `Connaître ${n} capitale${n === 1 ? '' : 's'} ${ou}`,
   localisation: (n, ou) => `Savoir placer ${n} pays ${ou}`,
+  silhouette: (n, ou) => `Reconnaître ${n} pays ${ou} à ${n === 1 ? 'sa' : 'leur'} forme`,
 }
 
-const pays = JEUX_DE_CONQUETE.flatMap((jeu): Badge[] => [
+const pays = JEUX_PAR_CONTINENT.flatMap((jeu): Badge[] => [
   ...CONTINENTS.map(({ id }): Badge => {
     const total = notionsDe(jeu, id).length
     return {
@@ -106,6 +120,26 @@ const pays = JEUX_DE_CONQUETE.flatMap((jeu): Badge[] => [
   },
 ])
 
+/** Un badge par groupe de lieux : son nom, puis comment ils se comptent. */
+const lieux = ([
+  ['oceans', 'mers', 'Souffle du large', 'océan', 'océans'],
+  ['mers', 'mers', 'Loup de mer', 'mer', 'mers'],
+  ['villes', 'france', 'Grandes lignes', 'grande ville de France', 'grandes villes de France'],
+  ['regions', 'france', 'Plateau de fromages', 'région', 'régions'],
+  ['departements', 'france', 'Plaque par plaque', 'département', 'départements'],
+  ['massifs', 'france', 'Grand air', 'massif de France', 'massifs de France'],
+  ['fleuves', 'france', 'Vogue la péniche', 'fleuve de France', 'fleuves de France'],
+] as const satisfies readonly (readonly [GroupeDeLieux, Jeu, string, string, string])[]).map(
+  ([id, famille, nom, un, plusieurs]): Badge => ({
+    id,
+    famille,
+    nom,
+    but: (n) => `Savoir placer ${n} ${n === 1 ? un : plusieurs}`,
+    paliers: enPart(GROUPES_DE_LIEUX[id].size),
+    valeur: ({ lieuxConnus }) => lieuxConnus[id],
+  }),
+)
+
 const enChiffres = (n: number) => n.toLocaleString('fr-FR')
 const lecons = (n: number) => `${enChiffres(n)} partie${n > 1 ? 's' : ''}`
 
@@ -120,6 +154,8 @@ export const BADGES: readonly Badge[] = [
   { id: 'tout', famille: 'conquete', nom: 'Carte blanche', but: (n) => `Connaître entièrement les ${n} pays du monde`, paliers: [TOUS_LES_PAYS.length], valeur: (p) => p.conquis },
   ...pays,
   { id: 'sosies', famille: 'drapeau', nom: 'Œil de lynx', but: (n) => `Savoir départager ${n} drapeaux qui se ressemblent`, paliers: enPart(DRAPEAUX_RESSEMBLANTS.size), valeur: (p) => p.sosies },
+  ...lieux,
+  { id: 'france', famille: 'france', nom: 'Cocorico', but: (n) => `Savoir placer les ${n} lieux de France : villes, régions, départements, massifs et fleuves`, paliers: [notionsDe('france').length], valeur: (p) => p.franceConnue },
   { id: 'compte', famille: 'amis', nom: 'Passeport', but: () => 'Créer un compte', paliers: [1], valeur: (_, f) => Number(f.compte) },
   { id: 'amis', famille: 'amis', nom: 'Compagnons de route', but: (n) => `Ajouter ${n} ami${n > 1 ? 's' : ''}`, paliers: [1, 3, 5, 10], valeur: (_, f) => f.amis },
   { id: 'premier', famille: 'amis', nom: 'Tête de cordée', but: () => 'Finir une semaine premier du classement entre amis', paliers: [1], valeur: (_, f) => Number(f.premier) },

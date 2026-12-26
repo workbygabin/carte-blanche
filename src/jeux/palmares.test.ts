@@ -105,6 +105,12 @@ describe('les badges', () => {
     expect([sans.conquis, avec.conquis]).toEqual([1, 1])
     expect(avec.xp).toBe(sans.xp + 30)
   })
+  it('les silhouettes ont les leurs, par continent et pour le monde', () => {
+    const cles = notionsDe('silhouette').map((n) => n.id)
+    const obtenus = niveaux([0, 1, 2].map((n) => jouer(n, cles)), 2)
+    expect([obtenus.get('silhouette-afrique'), obtenus.get('silhouette-oceanie'), obtenus.get('silhouette-monde')]).toEqual([5, 5, 1])
+    expect(obtenus.has('pays')).toBe(false)
+  })
   it('passent par le serveur sans rien perdre, et un texte truqué est ignoré', () => {
     const gagnes = niveaux([jouer(0, CINQ)], 0, { compte: true, amis: 6, premier: true })
     expect(lireNiveaux(ecrireNiveaux(gagnes))).toEqual(gagnes)
@@ -121,12 +127,25 @@ describe('les badges', () => {
 })
 
 describe('la France', () => {
-  it('fait gagner des kilomètres, sans conquérir de pays ni donner de badge', () => {
+  it('fait gagner des kilomètres et ses badges, sans conquérir de pays', () => {
     const cles = [...notionsDe('france'), ...notionsDe('mers')].map((n) => n.id)
     const palmares = palmaresDe([0, 1, 2].map((n) => jouer(n, cles)), midi(2))
     expect(palmares.xp).toBe(3 * 10 * cles.length)
     expect(palmares).toMatchObject({ conquis: 0, continentsConquis: 0 })
     expect(Object.values(palmares.connus).flatMap((c) => Object.values(c)).every((n) => n === 0)).toBe(true)
+  })
+  it('donne tous ses badges à qui place tout, et les mers aussi', () => {
+    const cles = [...notionsDe('france'), ...notionsDe('mers')].map((n) => n.id)
+    const niveaux = niveauxDe(palmaresDe([0, 1, 2].map((n) => jouer(n, cles)), midi(2)), AUCUN_FAIT)
+    for (const id of ['oceans', 'mers', 'villes', 'regions', 'departements', 'massifs', 'fleuves']) expect(niveaux.get(id), id).toBe(5)
+    expect(niveaux.get('france')).toBe(1)
+    expect([...niveaux.keys()].some((id) => id === 'pays' || id.startsWith('localisation'))).toBe(false)
+  })
+  it('un océan ne compte pas parmi les mers, et un oubli ne retire rien', () => {
+    const cles = ['mers:Opacifique', 'mers:Oatlantique', 'mers:Onoire']
+    const parties = [0, 1, 2].map((n) => jouer(n, cles))
+    const oubli = partie([rep('mers:Opacifique', 20, 'faux')])
+    expect(palmaresDe([...parties, oubli], midi(20)).lieuxConnus).toMatchObject({ oceans: 2, mers: 1, villes: 0 })
   })
   it('un lieu qui n’existe plus ne rapporte rien', () => {
     expect(palmaresDe([jouer(0, ['france:D99', 'drapeau:XX'])], midi(0)).xp).toBe(0)

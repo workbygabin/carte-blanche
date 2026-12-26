@@ -5,7 +5,7 @@ import { estTypeDeLieu, ORDRE_DES_ZONES, type Terrain, TERRAINS_DE_FRANCE, type 
 import type { Notion } from '../moteur/suivi.ts'
 import type { NomIcone } from '../ui/Icone.tsx'
 
-/** Les jeux qui colorent un pays sur la carte, et qui font les pourcentages et les badges. */
+/** Les jeux qui colorent un pays sur la carte, et qui font les pourcentages. */
 export type JeuDeConquete = 'drapeau' | 'capitale' | 'localisation'
 export type Jeu = JeuDeConquete | 'silhouette' | 'mers' | 'france'
 

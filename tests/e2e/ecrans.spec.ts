@@ -35,6 +35,9 @@ async function controler(page: Page, ecran: string) {
   expect.soft(petits, `${ecran} : trop petit pour le pouce`).toEqual([])
 }
 
+/** Déplie toutes les familles de badges, pour contrôler aussi ce qu'elles cachent. */
+const toutOuvrir = (page: Page) => page.locator('details').evaluateAll((familles) => familles.forEach((f) => f.setAttribute('open', '')))
+
 async function visiter(page: Page) {
   test.slow()
   // Comme Safari : le conseil d'installation s'affiche sur iPhone, pas sur Mac.
@@ -140,9 +143,10 @@ async function visiter(page: Page) {
     await controler(page, `correction, ${partie}`)
   }
 
-  for (const [adresse, attendu] of [['progres', '.rates li'], ['carte', '.conquise path'], ['badges', '.badges li'], ['joueurs', '.boutons'], ['compte', '.formulaire'], ['compte/connexion', '.formulaire'], ['amis', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
+  for (const [adresse, attendu] of [['progres', '.rates li'], ['carte', '.conquise path'], ['badges', '.famille'], ['joueurs', '.boutons'], ['compte', '.formulaire'], ['compte/connexion', '.formulaire'], ['amis', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
     await page.goto(`./#/${adresse}`)
     await page.locator(attendu).first().waitFor()
+    if (adresse === 'badges') await toutOuvrir(page)
     await controler(page, adresse)
   }
 }
@@ -265,8 +269,10 @@ test('téléphone couché, rien ne passe sous l’encoche', async ({ page, conte
   await lancer(page, 'Localisation', 'Monde')
   await poser(page, ['localisation:VC'])
   await verifier('.commandes')
-  for (const [adresse, attendu] of [['progres', '.etats'], ['badges', '.badges li'], ['joueurs', '.boutons'], ['compte', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
+  for (const [adresse, attendu] of [['progres', '.etats'], ['badges', '.famille'], ['joueurs', '.boutons'], ['compte', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
     await page.goto(`./#/${adresse}`)
+    await page.locator(attendu).first().waitFor()
+    if (adresse === 'badges') await toutOuvrir(page)
     await verifier(attendu)
   }
 })

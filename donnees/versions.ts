@@ -15,6 +15,17 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '4.3',
+    date: '2026-12-26',
+    titre: 'Quinze nouveaux badges',
+    changements: [
+      'Silhouettes, océans et mers, France : les trois derniers jeux ont enfin leurs badges, tous modélisés en 3D.',
+      'Une girafe, un bison, une baleine, une péniche, un coq… Beaucoup ont cinq niveaux, du bronze au diamant.',
+      'Tes parties déjà jouées comptent.',
+      'La page des badges est rangée par famille : touche un titre pour l’ouvrir.',
+    ],
+  },
+  {
     numero: '4.2',
     date: '2026-12-26',
     titre: 'Le clavier reste ouvert',

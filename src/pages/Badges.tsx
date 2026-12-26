@@ -60,19 +60,20 @@ function Serie({ serie: { actuelle, record, joker, joueAujourdhui } }: Pick<Palm
 function Famille({ famille, palmares, faits, niveaux }: { famille: Famille; palmares: Palmares; faits: Faits; niveaux: ReadonlyMap<string, number> }) {
   const badges = BADGES.filter((b) => b.famille === famille)
   return (
-    <section>
-      <h2>
-        {FAMILLES[famille]}
+    <details className="famille">
+      <summary>
+        <h2>{FAMILLES[famille]}</h2>
         <small>
           {badges.filter((b) => niveaux.has(b.id)).length} sur {badges.length}
         </small>
-      </h2>
+        <Icone nom="retour" />
+      </summary>
       <ul className="badges">
         {badges.map((badge) => (
           <Ligne key={badge.id} badge={badge} niveau={niveaux.get(badge.id) ?? 0} valeur={badge.valeur(palmares, faits)} />
         ))}
       </ul>
-    </section>
+    </details>
   )
 }
 
@@ -122,6 +123,7 @@ export function Badges() {
           </ul>
           <p>Refaire tout de suite ce que tu viens de réussir ne rapporte rien.</p>
         </section>
+        <h2>Ta collection</h2>
         {(Object.keys(FAMILLES) as Famille[]).map((famille) => (
           <Famille key={famille} famille={famille} palmares={palmares} faits={faits} niveaux={niveaux} />
         ))}

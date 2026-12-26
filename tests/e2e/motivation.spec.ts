@@ -45,7 +45,13 @@ test('les kilomètres, la série et les badges se gagnent en jouant', async ({ p
   await expect(page.getByRole('heading', { name: 'Croix et rayures' })).toBeVisible()
   await page.goto('./#/badges')
   await expect(page.locator('.badges li', { hasText: 'Croix et rayures' })).toContainText('Niveau 1 sur 5')
-  await expect(page.locator('.badges li')).toHaveCount(32)
+  await expect(page.locator('.badges li')).toHaveCount(47)
+  // Chaque famille est repliée, et s'ouvre au toucher.
+  const badge = page.locator('.badges li', { hasText: 'Croix et rayures' })
+  await expect(badge).toBeHidden()
+  await page.locator('summary', { hasText: 'Drapeaux' }).click()
+  await expect(badge).toBeVisible()
+  await expect(page.locator('summary', { hasText: 'France' })).toContainText('0 sur 6')
 })
 
 test('les quatre repères : on dézoome un peu, on zoome, et chaque lettre reste au bon endroit', async ({ page }) => {

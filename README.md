@@ -13,7 +13,7 @@ Pas de publicité, pas de compte obligatoire, rien à installer : **[ouvre le j
 ## Six jeux
 
 <p align="center">
-  <img src="docs/images/jeux.png" width="880" alt="Trois écrans du jeu, avec le Kenya à chaque fois : son drapeau, sa capitale, puis sa place sur une carte où quatre pays sont marqués A, B, C et D">
+  <img src="docs/images/jeux.png" width="880" alt="Six écrans du jeu : le drapeau, la capitale, la place et la silhouette du Kenya, puis une mer sur la carte du monde, et une région de France">
 </p>
 
 - **Drapeaux** : à quel pays appartient ce drapeau ?
@@ -57,11 +57,11 @@ Chaque partie est composée pour toi. Elle compte 25 questions au plus, selon to
 - **Une carte à conquérir.** Elle est blanche au départ. Un pays est conquis quand tu connais son drapeau, sa capitale et sa place.
 - **Des kilomètres.** Tu en parcours quand un pays avance d’une étape, ou quand tu réussis une révision. Une erreur en retire un peu, et rejouer tout de suite ce que tu sais déjà ne rapporte rien.
 - **Une série.** Elle compte les jours joués d’affilée, et pardonne un jour manqué par semaine.
-- **Trente-deux badges modélisés en 3D**, de « Première conquête » à « Carte blanche », pour qui connaît les 195 pays. Leur matière change à chaque niveau, du bronze au diamant.
+- **Quarante-sept badges modélisés en 3D**, de « Première conquête » à « Carte blanche », pour qui connaît les 195 pays. Leur matière change à chaque niveau, du bronze au diamant.
 - **Un défi du jour.** Dix questions, les mêmes pour tout le monde, et un seul essai.
 
 <p align="center">
-  <img src="docs/images/badges.webp" width="880" alt="Les trente-deux badges en 3D, sur des écailles de bronze, d’argent, d’or, de pierres précieuses et de diamant : un lion, un aigle, un dragon, un phare, une boussole, la tortue couronnée…">
+  <img src="docs/images/badges.webp" width="880" alt="Les quarante-sept badges en 3D, sur des écailles de bronze, d’argent, d’or, de pierres précieuses et de diamant : un lion, un aigle, un dragon, un phare, une girafe, une baleine, un coq, la tortue couronnée…">
 </p>
 
 <br>
@@ -120,6 +120,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V4.3](https://github.com/workbygabin/carte-blanche/releases/tag/v4.3)** | 26/12/2026 | Quinze nouveaux badges en 3D pour les silhouettes, les mers et la France, et une page des badges rangée par famille. |
 | **[V4.2](https://github.com/workbygabin/carte-blanche/releases/tag/v4.2)** | 26/12/2026 | Sur iPhone, le clavier reste ouvert d’une réponse écrite à la suivante. |
 | **[V4.1](https://github.com/workbygabin/carte-blanche/releases/tag/v4.1)** | 26/12/2026 | Océans et mers en dégradé, sans frontières. Les lieux choisis se colorent en entier sur iPhone, le clavier s’ouvre tout seul, et le classement n’a plus de plafond. |
 | **[V4](https://github.com/workbygabin/carte-blanche/releases/tag/v4)** | 26/12/2026 | Trois nouveaux jeux : les silhouettes des pays, les océans et les mers, et la France avec ses villes, régions, départements, massifs et fleuves. |
