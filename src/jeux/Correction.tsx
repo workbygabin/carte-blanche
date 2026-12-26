@@ -49,7 +49,8 @@ export function Correction({ enonce, verdict, seance: { partie, questions }, pre
           <h1>{bonneReponse(enonce)}</h1>
         </div>
       </div>
-      <div className="corps">
+      {/* Il défile sur un petit écran : au clavier aussi. */}
+      <div className="corps" tabIndex={0}>
         <div className="details">
           {!surLaCarte && (
             <div className="comparaison">

@@ -97,3 +97,16 @@ test('la carte garde son zoom quand l’écran change de taille', async ({ page 
   await page.waitForTimeout(400)
   expect(await zoom()).toBeGreaterThan(2)
 })
+
+test('choisir un lieu fait redessiner toute la carte', async ({ page }) => {
+  await commencer(page)
+  await lancer(page, 'Océans et mers', 'Monde')
+  await poser(page, ['mers:Opacifique'])
+  await page.locator('.plan path').first().waitFor()
+  const opacite = () => page.locator('.redessin').getAttribute('fill-opacity')
+  const avant = await opacite()
+  await montrerPays(page, 'Opacifique', 'mers')
+  // Safari, sur iPhone, ne colore sinon qu'un morceau d'une grande forme.
+  expect(await opacite()).not.toBe(avant)
+  await expect(page.locator('.choisi ellipse')).toHaveCount(2)
+})

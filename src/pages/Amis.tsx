@@ -9,7 +9,7 @@ import type { Resume } from '../compte/resume.ts'
 import { SITE } from '../config/site.ts'
 import { usePalmares, useSite } from '../etat.tsx'
 import { BADGES, lireNiveaux } from '../jeux/badges.ts'
-import { XP_MAX_PAR_JOUR, xpDeLaSemaine } from '../jeux/palmares.ts'
+import { xpDeLaSemaine } from '../jeux/palmares.ts'
 import { semaineDe } from '../moteur/serie.ts'
 import { Avancement } from '../ui/Avancement.tsx'
 import { Chiffres } from '../ui/Chiffres.tsx'
@@ -55,7 +55,7 @@ function Classement({ amis }: { amis: readonly Ami[] }) {
           </li>
         ))}
       </ol>
-      <p>Il repart de zéro chaque lundi, et compte {enKm(XP_MAX_PAR_JOUR)} par jour au plus.</p>
+      <p>Il repart de zéro chaque lundi.</p>
     </section>
   )
 }

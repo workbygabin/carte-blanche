@@ -63,6 +63,17 @@ export function FinDeDefi({ partie }: { partie: Partie }) {
             <p>Défi du jour terminé. Un nouveau t’attend demain.</p>
             <Gains.Resume partie={partie} />
           </div>
+          <div className="actions">
+            <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>
+              Accueil
+            </button>
+            <button type="button" className="bouton" disabled={!pret} onClick={suite.lancer}>
+              <span>
+                {suite.nom}
+                <small>{suite.detail}</small>
+              </span>
+            </button>
+          </div>
           <div className="groupes">
             <Gains.Badges partie={partie} />
             <ScoresDesAmis jour={jourDe(partie.debut)} />
@@ -82,17 +93,6 @@ export function FinDeDefi({ partie }: { partie: Partie }) {
                   </section>
                 ),
             )}
-          </div>
-          <div className="actions">
-            <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>
-              Accueil
-            </button>
-            <button type="button" className="bouton" disabled={!pret} onClick={suite.lancer}>
-              <span>
-                {suite.nom}
-                <small>{suite.detail}</small>
-              </span>
-            </button>
           </div>
         </div>
       </main>

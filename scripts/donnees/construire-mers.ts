@@ -53,11 +53,11 @@ const texte = JSON.stringify(topo)
 writeFileSync(resolve(RACINE, 'donnees/carte-mers.json'), `${texte}\n`)
 console.log(`carte-mers : ${features.length} mers dont ${MERS.length} à placer, ${avant} → ${apres} points, ${(texte.length / 1024).toFixed(0)} Ko`)
 
-const lieux = MERS.map(({ code, nom, article, note, reperes: [repere, aussi] }): LieuAPlacer => {
+const lieux = MERS.map(({ code, nom, article, note, reperes: [repere, aussi], ovales }): LieuAPlacer => {
   const forme = features.find((f) => f.properties.code === code)!.geometry
   for (const r of [repere, aussi]) if (r && !geoContains(forme, r)) throw new Error(`Le repère ${r} n'est pas dans : ${nom}`)
   const rive = Math.min(...(forme.coordinates.flat(2) as Position[]).map((p) => geoDistance(p as [number, number], repere!)))
-  return { code, nom, article, note, lieu: repere!, ...(aussi ? { aussi } : {}), epaisseur: arrondi(2 * 6371 * rive, 0) }
+  return { code, nom, article, note, lieu: repere!, ...(aussi ? { aussi } : {}), ovales: [...ovales], epaisseur: arrondi(2 * 6371 * rive, 0) }
 })
 writeFileSync(resolve(RACINE, 'donnees/mers.json'), `[\n${lieux.map((l) => `  ${JSON.stringify(l)}`).join(',\n')}\n]\n`)
 console.log(lieux.map((l) => `${l.nom} ${l.epaisseur}`).join(', '))

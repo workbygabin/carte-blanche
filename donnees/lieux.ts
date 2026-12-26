@@ -23,6 +23,8 @@ export interface LieuAPlacer {
   lieu: [number, number]
   /** Un second point, pour une mer coupée par le bord de la carte. */
   aussi?: [number, number]
+  /** Pour une mer, ses ovales : voir `lieux-choisis.ts`. */
+  ovales?: [number, number, number, number, number][]
   /** Diamètre du plus grand cercle qui tient autour, en kilomètres. Zéro pour une ville ou un fleuve. */
   epaisseur: number
 }

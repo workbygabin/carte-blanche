@@ -15,6 +15,18 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '4.1',
+    date: '2026-12-26',
+    titre: 'Des cartes plus nettes',
+    changements: [
+      'Océans et mers : fini les frontières dans l’eau. Chaque mer est un dégradé, plein au centre et clair au bord.',
+      'Sur iPhone, un pays, une mer ou un massif choisi se colore en entier.',
+      'Le clavier s’ouvre tout seul dès que la question suivante est à écrire.',
+      'Plus de plafond dans le classement entre amis : tous les kilomètres de ta semaine comptent.',
+      'À la fin d’une partie ou du défi du jour, les boutons sont juste sous ton résultat.',
+    ],
+  },
+  {
     numero: '4',
     date: '2026-12-26',
     titre: 'Trois nouveaux jeux',

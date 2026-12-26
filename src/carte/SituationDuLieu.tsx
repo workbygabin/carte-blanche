@@ -4,6 +4,8 @@ import { typeDeLieu } from '../../donnees/lieux.ts'
 import { useTaille } from '../ui/useTaille.ts'
 import { Chargement } from './Chargement.tsx'
 import { Decor } from './Decor.tsx'
+import { Degrades, FormeDuLieu } from './FormeDuLieu.tsx'
+import { Redessin } from './Redessin.tsx'
 import { cadrer, morceauDe } from './france.ts'
 import type { Lieu } from './scene.ts'
 import { useScene } from './useScene.ts'
@@ -40,13 +42,15 @@ export function SituationDuLieu({ code, montre }: { code: string; montre?: strin
     <div className="carte carte--france" ref={cadre}>
       {scene && cible && places ? (
         <svg viewBox={`0 0 ${largeur} ${hauteur}`} role="img" aria-label={`${typeDeLieu(code) === 'mers' ? 'Carte du monde' : 'Carte de France'} : ${cible.nom}`}>
+          <Redessin pour={`${code} ${montre}`} />
+          {scene.terres && <Degrades />}
           <g className={`plan plan--${typeDeLieu(code)}`} transform={`translate(${vue.x},${vue.y}) scale(${vue.k})`} style={{ '--zoom': vue.k } as React.CSSProperties}>
             {scene.decor && <Decor decor={scene.decor} />}
             <g className="en-jeu">
-              {scene.lieux.map((l) => l !== cible && l !== autre && <path key={l.a3} d={l.trace} />)}
+              {scene.lieux.map((l) => l !== cible && l !== autre && (l.ovales || l.trace) && <FormeDuLieu key={l.a3} lieu={l} etat="en-jeu" classe={undefined} />)}
             </g>
-            {autre && <path className="montre" d={autre.trace} />}
-            <path className="cible" d={cible.trace} />
+            {autre && <FormeDuLieu lieu={autre} etat="montre" />}
+            <FormeDuLieu lieu={cible} etat="cible" />
             {scene.terres && <path className="terres" d={scene.terres} />}
           </g>
           {places.autre?.petit && <circle className="repere repere--montre" cx={places.autre.x} cy={places.autre.y} r={16} />}

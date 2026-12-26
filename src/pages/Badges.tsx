@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { usePalmares, useSite } from '../etat.tsx'
 import { type Badge, BADGES, FAMILLES, type Famille, type Faits, niveauxDe } from '../jeux/badges.ts'
-import { type Palmares, XP_DU_DEFI, XP_MAX_PAR_JOUR, XP_PAR_ERREUR, XP_PAR_PROGRES } from '../jeux/palmares.ts'
+import { type Palmares, XP_DU_DEFI, XP_PAR_ERREUR, XP_PAR_PROGRES } from '../jeux/palmares.ts'
 import { lireFaits } from '../stockage/faits.ts'
 import { Icone } from '../ui/Icone.tsx'
 import { enKm } from '../ui/km.ts'
@@ -120,7 +120,7 @@ export function Badges() {
               <strong>+{enKm(XP_DU_DEFI)}</strong> Tu finis le défi du jour, quel que soit ton score.
             </li>
           </ul>
-          <p>Refaire tout de suite ce que tu viens de réussir ne rapporte rien. Le classement entre amis compte {enKm(XP_MAX_PAR_JOUR)} par jour au plus.</p>
+          <p>Refaire tout de suite ce que tu viens de réussir ne rapporte rien.</p>
         </section>
         {(Object.keys(FAMILLES) as Famille[]).map((famille) => (
           <Famille key={famille} famille={famille} palmares={palmares} faits={faits} niveaux={niveaux} />

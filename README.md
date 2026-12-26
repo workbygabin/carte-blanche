@@ -95,7 +95,7 @@ Un compte est gratuit, et facultatif. Il demande un pseudo, une adresse e-mail e
 
 - **Ta progression te suit** sur tous tes appareils.
 - **Tu ajoutes un ami avec un lien.** Chacun voit les parties que l’autre a faites aujourd’hui, ses kilomètres de la semaine, sa série, ses badges, son score au défi du jour, et son avancée par continent. Rien d’autre : ni l’adresse e-mail, ni les erreurs.
-- **Un classement** entre amis repart de zéro chaque lundi. Il compte 150 km par jour au plus : jouer souvent y vaut mieux que jouer longtemps.
+- **Un classement** entre amis repart de zéro chaque lundi. Tous les kilomètres de la semaine comptent.
 - **Avant 15 ans**, il faut l’accord d’un parent. Il n’y a ni messagerie, ni photo, ni recherche de joueurs.
 - **Tu effaces tout quand tu veux**, depuis la page de ton compte.
 
@@ -120,6 +120,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V4.1](https://github.com/workbygabin/carte-blanche/releases/tag/v4.1)** | 26/12/2026 | Océans et mers en dégradé, sans frontières. Les lieux choisis se colorent en entier sur iPhone, le clavier s’ouvre tout seul, et le classement n’a plus de plafond. |
 | **[V4](https://github.com/workbygabin/carte-blanche/releases/tag/v4)** | 26/12/2026 | Trois nouveaux jeux : les silhouettes des pays, les océans et les mers, et la France avec ses villes, régions, départements, massifs et fleuves. |
 | **[V3.1](https://github.com/workbygabin/carte-blanche/releases/tag/v3.1)** | 25/12/2026 | Découverte ou Consolidation, un mode sombre, des kilomètres à la place de l’XP, et une page Amis plus courte. |
 | **[V3](https://github.com/workbygabin/carte-blanche/releases/tag/v3)** | 25/12/2026 | Une carte à conquérir, de l’XP, des badges, un défi chaque jour et un classement entre amis. |

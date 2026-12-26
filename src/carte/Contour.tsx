@@ -1,5 +1,5 @@
 import { geoAzimuthalEqualArea, geoOrthographic, geoPath } from 'd3-geo'
-import { useMemo } from 'react'
+import { useId, useMemo } from 'react'
 import { type LieuAPlacer, lieuDe, typeDeLieu } from '../../donnees/lieux.ts'
 import a3 from './codes.ts'
 import { COTE, tracer } from './contour.ts'
@@ -51,25 +51,40 @@ function SurLaFrance({ formes, lieu: { code, lieu } }: { formes: FormesDeFrance;
   )
 }
 
-/** Un océan ou une mer, sur le globe tourné vers elle. */
-function Globe({ code, texte, lieu: { lieu } }: Props & { lieu: LieuAPlacer }) {
+/** Les deux océans des pôles font le tour du globe : ici, un disque autour du pôle, de ce rayon en degrés. */
+const AU_POLE: Record<string, { pole: [number, number]; rayon: number }> = {
+  Oarctique: { pole: [0, 90], rayon: 28 },
+  Oaustral: { pole: [0, -90], rayon: 46 },
+}
+
+/** Un océan ou une mer, sur le globe tourné vers elle. Même dégradé que sur la carte du jeu. */
+function Globe({ code, texte, lieu: { lieu, ovales } }: Props & { lieu: LieuAPlacer }) {
+  const degrade = useId()
   const monde = useFond('legere')
-  const mers = useFond('mers')
   const dessin = useMemo(() => {
-    const mer = mers?.find((m) => m.properties.code === code)
-    if (!monde || !mer) return undefined
+    if (!monde || !ovales) return undefined
     const projection = geoOrthographic()
       .rotate([-lieu[0], -lieu[1]])
       .fitExtent([[4, 4], [COTE - 4, COTE - 4]], { type: 'Sphere' })
     const chemin = geoPath(projection).digits(1)
+    const auPole = AU_POLE[code]
+    const [lon, lat, largeur, hauteur, angle] = auPole ? [...auPole.pole, auPole.rayon, auPole.rayon, 0] : ovales[0]!
+    const [x, y] = projection([lon, lat])!
+    // La Manche ne se verrait pas sur un globe aussi petit.
+    const [rx, ry] = [Math.max(9, largeur), Math.max(7, hauteur)].map((degres) => ((COTE / 2 - 4) * Math.sin((degres * Math.PI) / 180)).toFixed(1))
     return (
       <>
         <circle className="eau" cx={COTE / 2} cy={COTE / 2} r={COTE / 2 - 4} />
-        <path d={chemin(mer) ?? ''} />
+        <radialGradient id={degrade} className="degrade degrade--cible">
+          <stop offset="0" />
+          <stop offset="0.6" stopOpacity="0.9" />
+          <stop offset="1" stopOpacity="0" />
+        </radialGradient>
+        <ellipse rx={rx} ry={ry} transform={`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${angle})`} style={{ fill: `url(#${degrade})` }} />
         <path className="terre" d={monde.pays.map((p) => chemin(p) ?? '').join('')} />
       </>
     )
-  }, [monde, mers, code])
+  }, [monde, ovales, code])
   return <Cadre texte={texte}>{dessin}</Cadre>
 }
 

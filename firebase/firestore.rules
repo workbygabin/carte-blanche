@@ -39,8 +39,8 @@ service cloud.firestore {
           && pourcent(c, 'asie') && pourcent(c, 'europe') && pourcent(c, 'oceanie');
       }
       function nombre(n) { return n is int && n >= 0 && n <= 250; }
-      // XP d'une semaine : 150 par jour au plus.
-      function xp(n) { return n is int && n >= 0 && n <= 1050; }
+      // XP d'une semaine. Le jeu n'a pas de plafond : cette limite, hors d'atteinte, écarte seulement les nombres absurdes.
+      function xp(n) { return n is int && n >= 0 && n <= 100000; }
       // « serie:2 compte:1 » : des noms de badges et leur niveau, rien d'autre.
       function badges(b) { return b is string && b.size() <= 800 && b.matches('([a-z-]+:[0-9]+( [a-z-]+:[0-9]+)*)?'); }
       // Un site resté ouvert depuis la V2 ou la V2.1 envoie encore un résumé plus court.

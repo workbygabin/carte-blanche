@@ -41,6 +41,19 @@ describe('la carte des mers', () => {
     }
   })
 
+  it('sans frontière dessinée, un toucher choisit la mer qu’on voit, et rien sur la terre', () => {
+    for (const scene of scenes) {
+      for (const { ovales, nom } of LIEUX.mers) expect(ovales?.length, nom).toBeGreaterThan(0)
+      const en = (lon: number, lat: number) => scene.lieuEn(scene.position([lon, lat])!)?.nom
+      // Entre l'Atlantique et l'Arctique, loin des ovales : la vraie limite décide.
+      expect(en(-140, 48)).toBe('océan Pacifique')
+      expect(en(100, -40)).toBe('océan Indien')
+      expect(en(0, -62)).toBe('océan Austral')
+      expect(en(-60, -10)).toBeUndefined()
+      expect(en(20, 5)).toBeUndefined()
+    }
+  })
+
   it('nomme une mer qu’on ne demande pas, sans en faire une réponse', () => {
     const scene = scenes[3]!
     const lieu = scene.lieuEn(scene.position([-90, 25])!)!

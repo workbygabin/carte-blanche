@@ -314,20 +314,36 @@
 }
 
 /* Une mer se colore comme un pays, mais au repos elle garde la couleur de l'eau. Les terres sont posées dessus. */
-.plan--mers .en-jeu,
-.plan--mers .hors-jeu,
-.plan--mers .autres {
-  fill: var(--mer);
-  stroke: var(--frontiere);
+/* Les mers n'ont pas de frontière : un dégradé, plein au centre et clair au bord. */
+.mer ellipse {
+  stroke: none;
 }
 
-.plan--mers .hors-jeu {
-  stroke: none;
+.degrade {
+  stop-color: var(--propose);
+}
+
+.degrade stop {
+  stop-color: inherit;
+}
+
+.degrade--choisi,
+.degrade--cible {
+  stop-color: var(--accent);
+}
+
+.degrade--trouve {
+  stop-color: var(--juste);
+}
+
+.degrade--montre {
+  stop-color: var(--revoir-fonce);
 }
 
 .carte .plan--mers .terres {
   fill: var(--terre);
   stroke: var(--terre);
+  stroke-width: calc(1px / var(--zoom, 1));
 }
 
 .plan--massifs .en-jeu,
@@ -595,9 +611,23 @@
 .correction .corps {
   display: grid;
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   grid-template-rows: auto minmax(190px, 1fr);
   gap: 14px;
   padding: 14px var(--marge);
+}
+
+/* La correction tient dans l'écran et son milieu défile : « Continuer » reste en bas. Rien n'est collé à la fenêtre,
+   Safari s'y trompe quand le clavier vient de se fermer. */
+@container ecran (max-width: 719.98px) {
+  .jeu:has(.correction) {
+    height: var(--hauteur);
+  }
+
+  .correction {
+    min-height: 0;
+  }
 }
 
 /* Pour un pays à montrer, la carte est la réponse : elle prend toute la place. */
@@ -646,12 +676,9 @@
 }
 
 .correction .suite {
-  position: sticky;
-  bottom: 0;
   display: grid;
   gap: 8px;
   padding: 8px var(--marge) max(12px, env(safe-area-inset-bottom));
-  background: linear-gradient(transparent, var(--fond) 14%);
 }
 
 .correction .suite p {
@@ -831,10 +858,8 @@
   }
 
   .correction .suite {
-    position: static;
     align-content: end;
     padding: 24px 0 0;
-    background: none;
   }
 
   .correction .suite p {

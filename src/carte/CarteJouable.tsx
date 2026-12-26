@@ -8,6 +8,8 @@ import { surOrdinateur } from '../ui/surOrdinateur.ts'
 import { useTaille } from '../ui/useTaille.ts'
 import { Chargement } from './Chargement.tsx'
 import { Decor } from './Decor.tsx'
+import { Degrades, FormeDuLieu } from './FormeDuLieu.tsx'
+import { Redessin } from './Redessin.tsx'
 import { pointsDe, rayonDesPoints, rayonDuChoix } from './points.ts'
 import type { Lieu, Point, Scene } from './scene.ts'
 import { useScene } from './useScene.ts'
@@ -43,12 +45,12 @@ const Terres = memo(function Terres({ scene }: { scene: Scene }) {
     <>
       {scene.decor && <Decor decor={scene.decor} />}
       <g className="hors-jeu">
-        {scene.lieux.map((l) => !l.interroge && <path key={l.a3} d={l.trace} />)}
+        {scene.lieux.map((l) => !l.interroge && l.trace && <path key={l.a3} d={l.trace} />)}
       </g>
       <g className="en-jeu">
-        {scene.lieux.map((l) => l.interroge && <path key={l.a3} d={l.trace} />)}
+        {scene.lieux.map((l) => l.interroge && <FormeDuLieu key={l.a3} lieu={l} etat="en-jeu" classe={undefined} />)}
       </g>
-      <path className="pointilles" d={scene.pointilles} />
+      {scene.pointilles && <path className="pointilles" d={scene.pointilles} />}
     </>
   )
 })
@@ -191,6 +193,11 @@ export function CarteJouable({ terrain, rang, choisi: retenu, trouve, actif, sur
   // Le nom s'écrit au milieu d'un grand pays, et sous un petit : il le cacherait.
   const placeDuNom = choisi && choisi.epaisseur * k < 40 ? Math.max(rayonChoisi ?? 0, (choisi.taille * k) / 2) + 22 : 6
 
+  // Près du bord, il se décale pour rester entier.
+  const demiNom = choisi ? choisi.nom.length * 5 + 6 : 0
+  const xDuNom = ancre ? ancre[0] * vue.current.k + vue.current.x : 0
+  const decalage = Math.min(largeur - demiNom, Math.max(demiNom, xDuNom)) - xDuNom
+
   return (
     <>
       <div className="carte carte--jouable" ref={cadre}>
@@ -208,9 +215,11 @@ export function CarteJouable({ terrain, rang, choisi: retenu, trouve, actif, sur
             onClick={cliquer}
             onKeyDown={clavier}
           >
+            <Redessin pour={`${choisi?.a3} ${trouve} ${rang}`} />
+            {scene.terres && <Degrades />}
             <g ref={plan} className={`plan plan--${terrain}`}>
               <Terres scene={scene} />
-              {choisi && <path className={trouve ? 'choisi trouve' : 'choisi'} d={choisi.trace} />}
+              {choisi && <FormeDuLieu lieu={choisi} etat={trouve ? 'trouve' : 'choisi'} classe={trouve ? 'choisi trouve' : 'choisi'} />}
               {scene.terres && <path className="terres" d={scene.terres} />}
               {points.map(
                 ({ lieu, point }) =>
@@ -221,7 +230,7 @@ export function CarteJouable({ terrain, rang, choisi: retenu, trouve, actif, sur
                   <circle key={point[0]} className={trouve ? 'point choisi trouve' : 'point choisi'} r={rayonChoisi} style={position(point)} />
                 ))}
               {trouve && choisi && ancre && (
-                <text className="etiquette etiquette--juste" style={position(ancre)} y={placeDuNom}>
+                <text className="etiquette etiquette--juste" style={position(ancre)} x={decalage} y={placeDuNom}>
                   {majuscule(choisi.nom)}
                 </text>
               )}

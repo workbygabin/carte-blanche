@@ -20,8 +20,6 @@ export const XP_PAR_PROGRES = 10
 export const XP_PAR_ERREUR = 5
 /** Le défi du jour fini, quel que soit le score. */
 export const XP_DU_DEFI = 20
-/** Ce qui compte au plus par jour dans le classement : jouer souvent y vaut mieux que jouer longtemps. */
-export const XP_MAX_PAR_JOUR = 150
 
 export interface Palmares {
   xp: number
@@ -145,6 +143,6 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
 /** L'XP d'une semaine, telle que le classement la compte. */
 export function xpDeLaSemaine({ parJour }: Pick<Palmares, 'parJour'>, semaine: number): number {
   let xp = 0
-  for (const [jour, gagnee] of parJour) if (semaineDe(jour) === semaine) xp += Math.min(XP_MAX_PAR_JOUR, gagnee)
+  for (const [jour, gagnee] of parJour) if (semaineDe(jour) === semaine) xp += gagnee
   return xp
 }

@@ -19,7 +19,7 @@ const RESUME = {
 }
 /** Celui de la V2.1. Le précédent, sans ces champs, reste accepté. */
 const V21 = { ...RESUME, presque: 4, decouverts: 30, continentsPresque: RESUME.continents, continentsDecouverts: RESUME.continents }
-const COMPLET = { ...V21, semaine: 2974, xp: 1050, xpAvant: 0, serie: 12, serieJusqua: 20_814, badges: 'serie:1 drapeau-amerique-nord:5 compte:1', defiJour: 20_812, defi: 10 }
+const COMPLET = { ...V21, semaine: 2974, xp: 100_000, xpAvant: 0, serie: 12, serieJusqua: 20_814, badges: 'serie:1 drapeau-amerique-nord:5 compte:1', defiJour: 20_812, defi: 10 }
 const CODE = 'a'.repeat(24)
 const dans = (jours: number) => Timestamp.fromMillis(Date.now() + jours * 86_400_000)
 const inviter = (uid: string, code = CODE) => setDoc(doc(de(uid), 'invitations', code), { de: uid, pseudo: uid, expire: dans(7) })
@@ -86,7 +86,7 @@ describe('les amis', () => {
     await assertSucceeds(setDoc(doc(de('zoe'), 'resumes/zoe'), V21))
     await assertSucceeds(setDoc(doc(de('zoe'), 'resumes/zoe'), { ...COMPLET, badges: '' }))
     await assertSucceeds(setDoc(doc(de('zoe'), 'resumes/zoe'), COMPLET))
-    for (const faux of [{ xp: 1051 }, { xpAvant: -1 }, { serie: -1 }, { defi: 11 }, { defiJour: 'hier' }, { badges: 'Appelle-moi au 06' }, { badges: 'serie:1 '.repeat(120) }])
+    for (const faux of [{ xp: 100_001 }, { xpAvant: 100_001 }, { xpAvant: -1 }, { serie: -1 }, { defi: 11 }, { defiJour: 'hier' }, { badges: 'Appelle-moi au 06' }, { badges: 'serie:1 '.repeat(120) }])
       await assertFails(setDoc(doc(de('zoe'), 'resumes/zoe'), { ...COMPLET, ...faux }))
     await assertFails(setDoc(doc(de('zoe'), 'resumes/zoe'), { ...COMPLET, decouverts: 999 }))
     await assertFails(setDoc(doc(de('zoe'), 'resumes/zoe'), { ...COMPLET, presque: 'beaucoup' }))

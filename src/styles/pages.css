@@ -624,7 +624,7 @@
 .fin .groupes {
   display: grid;
   gap: 18px;
-  padding: 20px var(--marge) 8px;
+  padding: 20px var(--marge) max(20px, env(safe-area-inset-bottom));
 }
 
 .fin .groupe h2 {
@@ -663,14 +663,12 @@
   padding-inline: 3px;
 }
 
+/* Juste sous l'affiche, et non collés en bas de la fenêtre : Safari s'y trompe quand le clavier vient de se fermer. */
 .fin .actions {
-  position: sticky;
-  bottom: 0;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 10px;
-  padding: 18px var(--marge) max(12px, env(safe-area-inset-bottom));
-  background: linear-gradient(transparent, var(--fond) 20%);
+  padding: 18px var(--marge) 4px;
 }
 
 .fin .demain {
@@ -1228,6 +1226,8 @@
   }
 
   .fin .groupes {
+    grid-row: 1;
+    grid-column: 2;
     align-content: center;
     gap: 28px;
     padding: 40px 48px 8px;
@@ -1252,6 +1252,8 @@
   }
 
   .fin .actions {
+    grid-row: 2;
+    grid-column: 2;
     padding: 16px 48px 36px;
   }
 

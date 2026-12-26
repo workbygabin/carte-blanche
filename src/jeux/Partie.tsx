@@ -79,7 +79,9 @@ export function Partie() {
   const aCorriger = !!verdict && verdict.type !== 'juste'
   // Chaque question et chaque correction s'ouvrent en haut de la page. Entre deux réponses écrites, le clavier reste
   // ouvert et Safari a déjà placé le champ : on n'y touche pas.
+  const ecran = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
+    ecran.current?.style.removeProperty('--hauteur')
     if (!document.activeElement?.matches('.champ')) scrollTo(0, 0)
   }, [rang, aCorriger])
 
@@ -102,8 +104,8 @@ export function Partie() {
   useTouches(retour ? { Enter: () => pret && continuer() } : {})
 
   /**
-   * Un champ invisible, sans clavier. L'iPhone n'ouvre le clavier que pendant un toucher, ou si un champ avait déjà
-   * le focus : celui-ci le prend au toucher, puis le passe à la question écrite qui arrive toute seule.
+   * Un champ invisible. L'iPhone n'ouvre le clavier que pendant un toucher : quand la question suivante est à écrire,
+   * ce champ l'ouvre dès la bonne réponse, puis le passe à la question, qui arrive toute seule une seconde après.
    */
   const relais = useRef<HTMLInputElement>(null)
 
@@ -117,7 +119,11 @@ export function Partie() {
     setRetour({ seance: apres, verdict: v })
     const suivante = questionCourante(apres)
     const seraEcrite = suivante && enonceDe(suivante, graineDe(apres.partie)).forme === 'ecrit'
-    if (enonce.forme !== 'ecrit' && seraEcrite && sansPause(v) && !surOrdinateur()) relais.current?.focus({ preventScroll: true })
+    if (enonce.forme !== 'ecrit' && seraEcrite && sansPause(v) && !surOrdinateur()) {
+      // Le clavier réduit la page : sans cela, la carte rétrécirait sous les yeux du joueur.
+      ecran.current?.style.setProperty('--hauteur', `${ecran.current.clientHeight}px`)
+      relais.current?.focus({ preventScroll: true })
+    }
   }
 
   // Un entraînement mélange les zones : la carte se cadre alors sur le continent du pays, ou sur les lieux du même type.
@@ -152,10 +158,10 @@ export function Partie() {
   }
 
   return (
-    <div className="ecran">
+    <div className="ecran" ref={ecran}>
       <main className="jeu">
         <Barre seance={seance} surQuitter={() => aller('')} />
-        <input ref={relais} className="relais" inputMode="none" tabIndex={-1} aria-hidden="true" autoComplete="off" />
+        <input ref={relais} className="relais" tabIndex={-1} aria-hidden="true" autoComplete="off" autoCapitalize="words" autoCorrect="off" spellCheck={false} enterKeyHint="done" />
         {aCorriger ? (
           <Correction enonce={enonce} verdict={verdict} seance={seance} pret={pret} surContinuer={continuer} />
         ) : surLaCarte ? (

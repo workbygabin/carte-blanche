@@ -76,6 +76,17 @@ function Bilan({ partie }: { partie: Partie }) {
             </p>
             <Gains.Resume partie={partie} />
           </div>
+          <div className="actions">
+            <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>
+              Accueil
+            </button>
+            <button type="button" className="bouton" disabled={!pret} onClick={suite.lancer}>
+              <span>
+                {suite.nom === 'Jouer' ? 'Encore une partie' : suite.nom}
+                <small>{suite.detail}</small>
+              </span>
+            </button>
+          </div>
           <div className="groupes">
             <Gains.Badges partie={partie} />
             {([3, 2, 1] as const).map(
@@ -114,17 +125,6 @@ function Bilan({ partie }: { partie: Partie }) {
                 {debutant && ' On est « Connu » après trois bonnes réponses, trois jours différents.'}
               </p>
             )}
-          </div>
-          <div className="actions">
-            <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>
-              Accueil
-            </button>
-            <button type="button" className="bouton" disabled={!pret} onClick={suite.lancer}>
-              <span>
-                {suite.nom === 'Jouer' ? 'Encore une partie' : suite.nom}
-                <small>{suite.detail}</small>
-              </span>
-            </button>
           </div>
         </div>
       </main>

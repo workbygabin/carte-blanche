@@ -6,6 +6,7 @@ import { paysDe } from '../jeux/conquete.ts'
 import a3 from './codes.ts'
 import { useFond } from './fond.ts'
 import { kmParPixel, projectionDeZone } from './projections.ts'
+import { Redessin } from './Redessin.tsx'
 import type { Zone } from './zones.ts'
 
 const LARGEUR = 1000
@@ -47,6 +48,7 @@ export function CarteConquise({ carte, zone = 'monde', titre }: Props) {
     <svg className="conquise" viewBox={`0 0 ${LARGEUR} ${hauteur}`} role="img" aria-label={titre}>
       {dessin && (
         <>
+          <Redessin pour={dessin.reste} />
           <path className={zone === 'monde' ? 'pays-0' : 'voisins'} d={dessin.reste} />
           {ETAPES.map((n) => (
             <path key={n} className={`pays-${n}`} d={[...dessin.traces].filter(([code]) => carte.get(code)!.etape === n).map(([, d]) => d).join('')} />

@@ -41,11 +41,11 @@ describe('l’XP', () => {
     expect(palmaresDe([defi(0), defi(0)], midi(0)).xp).toBe(20)
     expect(palmaresDe([defi(0, 6)], midi(0)).xp).toBe(0)
   })
-  it('le classement compte au plus 150 par jour, et repart le lundi', () => {
+  it('le classement compte tout ce qui est gagné, et repart le lundi', () => {
     const vingt = notionsDe('drapeau').slice(0, 20).map((n) => n.id)
     const p = palmaresDe([jouer(5, vingt), jouer(6, CINQ), jouer(7, CINQ)], midi(7))
     expect(p.xp).toBe(300)
-    expect(xpDeLaSemaine(p, semaineDe(jour(0)))).toBe(200)
+    expect(xpDeLaSemaine(p, semaineDe(jour(0)))).toBe(250)
     expect(xpDeLaSemaine(p, semaineDe(jour(7)))).toBe(50)
   })
 })
