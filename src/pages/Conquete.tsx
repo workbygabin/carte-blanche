@@ -6,19 +6,14 @@ import { useLancer, useSite } from '../etat.tsx'
 import { nomDe, partieDeZone } from '../jeux/avancee.ts'
 import { compterEtapes, type Conquete as Etat, conquetes, paysDe, presqueConquis } from '../jeux/conquete.ts'
 import { JEUX, JEUX_DE_CONQUETE } from '../jeux/jeux.ts'
-import { Crans } from '../ui/Crans.tsx'
+import { Crans, ETATS_AU_PLURIEL } from '../ui/Crans.tsx'
 import { Drapeau } from '../ui/Drapeau.tsx'
-import { Icone } from '../ui/Icone.tsx'
+import { Retour } from '../ui/Retour.tsx'
 
 /** Assez pour donner un but, assez peu pour tenir à l'écran. */
 const PROCHAINS = 5
 
-const ETAPES = [
-  [3, 'Conquis'],
-  [2, 'Presque'],
-  [1, 'Découverts'],
-  [0, 'À découvrir'],
-] as const
+const ETAPES = ([3, 2, 1, 0] as const).map((n) => [n, ETATS_AU_PLURIEL[n]] as const)
 
 /** L'avancée d'un pays, jeu par jeu. Sans drapeau ni capitale : la réponse ne se lit pas juste avant de jouer. */
 function Prochain({ code, jeux }: { code: string; jeux: Etat['jeux'] }) {
@@ -50,9 +45,7 @@ export function Conquete() {
   return (
     <div className="ecran">
       <main className="page conquete">
-        <a className="bouton-rond" href="#/" aria-label="Accueil">
-          <Icone nom="retour" />
-        </a>
+        <Retour vers="stats" nom="Stats" />
         <h1>Ta carte</h1>
         <div className="continents" role="group" aria-label="Partie du monde">
           {ORDRE_DES_ZONES.map((z) => (
@@ -71,7 +64,7 @@ export function Conquete() {
             </li>
           ))}
         </ul>
-        <p>Un pays est conquis quand tu connais son drapeau, sa capitale et sa place sur la carte. Si tu reconnais aussi sa silhouette, son contour devient doré.</p>
+        <p>Un pays est révisé quand son drapeau, sa capitale et sa place sur la carte le sont tous les trois. Avec sa silhouette en plus, son contour devient doré.</p>
         <button type="button" className="bouton" onClick={() => choisir(suite, 'decouverte')}>
           <span>
             Jouer
@@ -81,7 +74,7 @@ export function Conquete() {
 
         {prochains.length > 0 && (
           <section>
-            <h2>Bientôt conquis</h2>
+            <h2>Bientôt révisés</h2>
             <ul className="prochains">
               {prochains.map((code) => (
                 <Prochain key={code} code={code} jeux={carte.get(code)!.jeux} />
@@ -91,7 +84,7 @@ export function Conquete() {
         )}
         {conquis.length > 0 && (
           <section className="groupe">
-            <h2>Conquis</h2>
+            <h2>Révisés</h2>
             <ul className="pays">
               {conquis.map((code) => (
                 <li key={code}>

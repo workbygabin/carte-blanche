@@ -1,10 +1,10 @@
 /**
  * Ce que le joueur sait, calculé à partir de ses réponses.
  *
- * - Trois bonnes réponses, sur trois jours différents, mènent à « Connu ».
+ * - Trois bonnes réponses, sur trois jours différents, mènent à « Révisé ».
  * - Seule la première réponse du jour compte pour une notion. Un rappel ne compte jamais, même après minuit.
  * - Quatre choix proposés ne donnent que le premier cran.
- * - Une erreur retire un cran, sans jamais revenir à « Nouveau ».
+ * - Une erreur retire un cran, sans jamais revenir à « Inconnu ».
  */
 import { jourDe } from './jours.ts'
 import { type Partie, type Reponse, reponsesQuiComptent } from './journal.ts'
@@ -28,7 +28,7 @@ export interface Sens {
   crans: Crans
   /** Position dans INTERVALLES ; -1 tant que la prochaine réussite vaut 7 jours. */
   palier: number
-  /** Jour de la prochaine révision, une fois « Connu ». */
+  /** Jour de la prochaine révision, une fois « Révisé ». */
   echeance: number
   /** Dernier jour où une réponse a compté. */
   jour: number
@@ -109,8 +109,8 @@ export function rejouer(parties: Iterable<Partie>, maintenant: number): Suivis {
 }
 
 /**
- * Crans d'une notion entière. Dès qu'un sens est réussi elle est « En cours »,
- * mais « Presque » et « Connu » demandent tous les sens.
+ * Crans d'une notion entière. Dès qu'un sens est réussi elle est « Découvert »,
+ * mais « Appris » et « Révisé » demandent tous les sens.
  */
 export function cransDe(notion: Notion, suivi: Suivi | undefined): Crans {
   const crans = notion.cles.map((cle) => suivi?.sens.get(cle)?.crans ?? 0)

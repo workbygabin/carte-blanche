@@ -24,7 +24,20 @@ export function useAdresse(): string[] {
  * apparaît pendant le toucher lui-même. `remplacer` : le bouton Retour saute la page quittée.
  */
 export function aller(page: string, { remplacer = false } = {}) {
-  history[remplacer ? 'replaceState' : 'pushState'](null, '', `#/${page}`)
+  // Retoucher l'onglet où l'on est remonte en haut, sans ajouter d'étape au bouton Retour.
+  const surPlace = location.hash === `#/${page}`
+  history[remplacer || surPlace ? 'replaceState' : 'pushState'](null, '', `#/${page}`)
   scrollTo(0, 0)
   for (const rappel of [...abonnes]) rappel()
+}
+
+/** Un lien du site ouvre la page en haut. Sans cela, elle garderait le défilement de la page quittée. */
+export function suivreLesLiens() {
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    const adresse = (e.target as Element).closest?.('a')?.getAttribute('href')
+    if (!adresse?.startsWith('#/')) return
+    e.preventDefault()
+    aller(adresse.slice(2))
+  })
 }

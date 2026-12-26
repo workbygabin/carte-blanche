@@ -4,7 +4,7 @@ import { majuscule } from '../../donnees/pays.ts'
 import { aller } from '../adresse.ts'
 import { Contour } from '../carte/Contour.tsx'
 import { useSite } from '../etat.tsx'
-import { paysEnAttente, resultatsDe, selectionDe } from '../jeux/avancee.ts'
+import { paysEnAttente, resultatsDe } from '../jeux/avancee.ts'
 import { compter, elementDe } from '../jeux/jeux.ts'
 import { useProchaine } from '../jeux/useProchaine.ts'
 import type { Partie } from '../moteur/journal.ts'
@@ -55,7 +55,7 @@ function Bilan({ partie }: { partie: Partie }) {
   const demain = paysEnAttente(suivis, jour + 1)
   // La règle s'explique tant qu'aucun pays n'est arrivé au bout.
   const debutant = ![...suivis.values()].some(({ sens }) => [...sens.values()].some(({ crans }) => crans === 3))
-  const suite = useProchaine(selectionDe(partie))
+  const suite = useProchaine()
   const titre =
     avancees.length > 0
       ? `${compter(avancees)} ${avancees.length > 1 ? 'ont' : 'a'} avancé`
@@ -80,12 +80,14 @@ function Bilan({ partie }: { partie: Partie }) {
             <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>
               Accueil
             </button>
-            <button type="button" className="bouton" disabled={!pret} onClick={suite.lancer}>
-              <span>
-                {suite.nom === 'Jouer' ? 'Encore une partie' : suite.nom}
-                <small>{suite.detail}</small>
-              </span>
-            </button>
+            {suite && (
+              <button type="button" className="bouton" disabled={!pret} onClick={suite.lancer}>
+                <span>
+                  {suite.nom === 'Jouer' ? 'Encore une partie' : suite.nom}
+                  <small>{suite.detail}</small>
+                </span>
+              </button>
+            )}
           </div>
           <div className="groupes">
             <Gains.Badges partie={partie} />
@@ -104,7 +106,7 @@ function Bilan({ partie }: { partie: Partie }) {
             {retenus.length > 0 && (
               <section className="groupe">
                 <h2>
-                  Toujours connu{retenus.length > 1 ? 's' : ''}
+                  Toujours révisé{retenus.length > 1 ? 's' : ''}
                   <Crans crans={3} />
                 </h2>
                 <Liste codes={retenus} />
@@ -122,7 +124,7 @@ function Bilan({ partie }: { partie: Partie }) {
             {demain.size > 0 && (
               <p className="demain">
                 Demain, {compter(demain)} {demain.size > 1 ? 'pourront' : 'pourra'} encore avancer.
-                {debutant && ' On est « Connu » après trois bonnes réponses, trois jours différents.'}
+                {debutant && ' « Révisé », c’est trois bonnes réponses, trois jours différents.'}
               </p>
             )}
           </div>

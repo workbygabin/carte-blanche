@@ -67,12 +67,14 @@ export function FinDeDefi({ partie }: { partie: Partie }) {
             <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>
               Accueil
             </button>
-            <button type="button" className="bouton" disabled={!pret} onClick={suite.lancer}>
-              <span>
-                {suite.nom}
-                <small>{suite.detail}</small>
-              </span>
-            </button>
+            {suite && (
+              <button type="button" className="bouton" disabled={!pret} onClick={suite.lancer}>
+                <span>
+                  {suite.nom}
+                  <small>{suite.detail}</small>
+                </span>
+              </button>
+            )}
           </div>
           <div className="groupes">
             <Gains.Badges partie={partie} />

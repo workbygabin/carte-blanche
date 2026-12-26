@@ -14,9 +14,6 @@ export const SITE = {
   /** Adresse publique. L'aperçu d'un lien partagé demande des adresses complètes. */
   adresse: 'https://carteblanche.workbygabin.com/',
 
-  /** Page restée à l'ancienne adresse, qui rapporte la progression ici. Son code est dans `transfert/`. */
-  transfert: 'https://workbygabin.github.io/carte-blanche-transfert/',
-
   /**
    * Nom technique de la sauvegarde sur l'appareil. À ne JAMAIS changer, même si
    * le site change de nom : la progression déjà enregistrée deviendrait

@@ -22,7 +22,7 @@ test('les plus petits départements et l’outre-mer se choisissent en quatre to
   expect(erreurs).toEqual([])
 })
 
-test('une partie de régions se joue jusqu’au bout, et se retrouve dans Progrès', async ({ page }) => {
+test('une partie de régions se joue jusqu’au bout, et se retrouve dans Stats', async ({ page }) => {
   test.slow()
   const erreurs = surveillerErreurs(page)
   await commencer(page)
@@ -30,7 +30,7 @@ test('une partie de régions se joue jusqu’au bout, et se retrouve dans Progr�
   await finir(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('5 lieux ont avancé')
   await expect(page.locator('.groupe .contour path')).toHaveCount(5)
-  await page.goto('./#/progres')
+  await page.goto('./#/stats')
   await expect(page.locator('.lignes li', { hasText: 'France' }).first()).toContainText('3 %')
   // Le monde, lui, n'a pas bougé.
   await expect(page.locator('.chiffre')).toContainText('0 %')
@@ -67,7 +67,7 @@ test('une partie d’océans et de mers se joue jusqu’au bout, sans rien conqu
   await lancer(page, 'Océans et mers', 'Monde')
   await finir(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('5 lieux ont avancé')
-  await page.goto('./#/progres')
+  await page.goto('./#/stats')
   await expect(page.locator('.lignes li', { hasText: 'Océans et mers' }).first()).toContainText('25 %')
   await expect(page.locator('.chiffre')).toContainText('0 %')
 })

@@ -42,12 +42,12 @@ function Classement({ amis }: { amis: readonly Ami[] }) {
       <ol>
         {places.map(({ uid, pseudo, xp, rang }) => (
           <li key={uid} aria-current={uid === MOI || undefined}>
-            <a href={uid === MOI ? '#/progres' : `#/amis/${uid}`}>
+            <a href={uid === MOI ? '#/stats' : `#/amis/${uid}`}>
               <span className={`rang${rang === 1 && xp > 0 ? ' rang--1' : ''}`}>{rang}</span>
               <span className="nom">
                 {pseudo}
                 {uid === MOI && ' (toi)'}
-                <small>{uid === MOI ? 'Voir tes progrès' : aujourdhui(uid)}</small>
+                <small>{uid === MOI ? 'Voir tes stats' : aujourdhui(uid)}</small>
               </span>
               <strong>{enKm(xp)}</strong>
               <Icone nom="suite" />
@@ -60,7 +60,7 @@ function Classement({ amis }: { amis: readonly Ami[] }) {
   )
 }
 
-/** Une barre par continent, avec les mêmes couleurs que la page Progrès. */
+/** Une barre par continent, avec les mêmes couleurs que la page Stats. */
 function Continents({ resume }: { resume: Resume }) {
   return (
     <section>
@@ -231,9 +231,6 @@ export function Amis() {
   return (
     <div className="ecran">
       <main className="page amis">
-        <a className="bouton-rond" href="#/" aria-label="Accueil">
-          <Icone nom="retour" />
-        </a>
         <h1>Amis</h1>
         {connecte ? (
           <>

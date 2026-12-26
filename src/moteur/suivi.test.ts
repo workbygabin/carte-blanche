@@ -8,7 +8,7 @@ const KE = drapeau('KE')
 const cle = 'drapeau:KE'
 const suivre = (reponses: Reponse[], maintenant = midi(1000)) => rejouer([partie(reponses)], maintenant)
 const crans = (reponses: Reponse[], notion: Notion = KE) => cransDe(notion, suivre(reponses).get(notion.id))
-/** Amène le drapeau du Kenya à « Connu » le jour 2. */
+/** Amène le drapeau du Kenya à « Révisé » le jour 2. */
 const CONNU = [rep(cle, 0, 'juste', 'qcm'), rep(cle, 1), rep(cle, 2)]
 
 describe('monter', () => {
@@ -16,7 +16,7 @@ describe('monter', () => {
     expect(crans([rep(cle, 0, 'juste', 'qcm'), rep(cle, 0, 'juste', 'ecrit', 1), rep(cle, 0, 'juste', 'ecrit', 2)])).toBe(1)
   })
 
-  it('trois bonnes réponses sur trois jours, dont deux écrites, donnent « Connu »', () => {
+  it('trois bonnes réponses sur trois jours, dont deux écrites, donnent « Révisé »', () => {
     expect(crans(CONNU.slice(0, 1))).toBe(1)
     expect(crans(CONNU.slice(0, 2))).toBe(2)
     expect(crans(CONNU)).toBe(3)
@@ -49,12 +49,12 @@ describe('monter', () => {
 })
 
 describe('descendre', () => {
-  it('une erreur retire un cran, sans revenir à « Nouveau »', () => {
+  it('une erreur retire un cran, sans revenir à « Inconnu »', () => {
     expect(crans([rep(cle, 0), rep(cle, 1), rep(cle, 2, 'faux')])).toBe(1)
     expect(crans([rep(cle, 0), rep(cle, 1), rep(cle, 2, 'faux'), rep(cle, 3, 'faux'), rep(cle, 4, 'faux')])).toBe(1)
   })
 
-  it('une nouveauté ratée reste « Nouveau » et peut se rattraper dès le lendemain', () => {
+  it('une nouveauté ratée reste « Inconnu » et peut se rattraper dès le lendemain', () => {
     const rate = [rep(cle, 0, 'faux', 'qcm')]
     expect(crans(rate)).toBe(0)
     expect(crans([...rate, rep(cle, 0, 'juste', 'qcm', 1)])).toBe(0)
@@ -96,13 +96,13 @@ describe('réviser', () => {
     }
   })
 
-  it('en retard, reste « Connu », et l’intervalle suivant part du jour réel', () => {
+  it('en retard, reste « Révisé », et l’intervalle suivant part du jour réel', () => {
     const reponses = [...CONNU, rep(cle, 30)]
     expect(crans(CONNU)).toBe(3)
     expect(echeance(reponses)).toBe(30 + 16)
   })
 
-  it('ratée, elle repasse à « Presque » ; regagnée, elle repart à 7 jours', () => {
+  it('ratée, elle repasse à « Appris » ; regagnée, elle repart à 7 jours', () => {
     const rate = [...CONNU, rep(cle, 9), rep(cle, 25, 'faux')]
     expect(crans(rate)).toBe(2)
     expect(etat(rate, 26)).toBe('encours')
@@ -114,7 +114,7 @@ describe('réviser', () => {
     expect(echeance([...CONNU, rep(cle, 5)])).toBe(9)
   })
 
-  it('ratée hors révision, reste « Connu » mais se vérifie dès le lendemain', () => {
+  it('ratée hors révision, reste « Révisé » mais se vérifie dès le lendemain', () => {
     const doute = [...CONNU, rep(cle, 5, 'faux')]
     expect(crans(doute)).toBe(3)
     expect(etat(doute, 5)).toBe('fini')
@@ -132,7 +132,7 @@ describe('capitales, dans les deux sens', () => {
   const CAP = capitale('KE')
   const [aller, retour] = CAP.cles as [string, string]
 
-  it('demande un sens par jour, en alternance, et six jours pour « Connu »', () => {
+  it('demande un sens par jour, en alternance, et six jours pour « Révisé »', () => {
     const suivis: Suivis = new Map()
     const vus: string[] = []
     const etats: number[] = []
@@ -245,7 +245,7 @@ describe('cent mille journaux au hasard', () => {
     let connus = 0
 
     for (let essai = 0; essai < 100_000; essai++) {
-      // Beaucoup de réponses justes et d'écarts d'un jour, sinon « Connu » serait trop rare.
+      // Beaucoup de réponses justes et d'écarts d'un jour, sinon « Révisé » serait trop rare.
       let t = debut + alea() * 9e8
       const reponses: Reponse[] = []
       for (let i = 0, n = 3 + Math.floor(alea() * 22); i < n; i++) {
@@ -282,11 +282,11 @@ describe('cent mille journaux au hasard', () => {
         }
       }
     }
-    // Le hasard doit vraiment mener jusqu'à « Connu » pour que la comparaison ait un sens.
+    // Le hasard doit vraiment mener jusqu'à « Révisé » pour que la comparaison ait un sens.
     expect(connus).toBeGreaterThan(20_000)
   })
 
-  it('ne donnent jamais « Connu » sans trois jours différents ni deux réponses sans aide', () => {
+  it('ne donnent jamais « Révisé » sans trois jours différents ni deux réponses sans aide', () => {
     const alea = hasard(7)
     for (let essai = 0; essai < 20_000; essai++) {
       const suivis: Suivis = new Map()

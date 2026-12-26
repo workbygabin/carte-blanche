@@ -43,7 +43,10 @@ test('les kilomètres, la série et les badges se gagnent en jouant', async ({ p
   await expect(page.locator('.gagne')).toContainText('3 jours d’affilée')
   await expect(page.locator('.gagne')).toContainText(/\d+\skm/)
   await expect(page.getByRole('heading', { name: 'Croix et rayures' })).toBeVisible()
-  await page.goto('./#/badges')
+  await page.goto('./#/stats')
+  // Seulement les plus proches ; le reste est dans la collection.
+  await expect(page.locator('.badges li')).toHaveCount(3)
+  await page.getByRole('link', { name: 'Toute la collection' }).click()
   await expect(page.locator('.badges li', { hasText: 'Croix et rayures' })).toContainText('Niveau 1 sur 5')
   await expect(page.locator('.badges li')).toHaveCount(47)
   // Chaque famille est repliée, et s'ouvre au toucher.
@@ -98,16 +101,19 @@ test('Découverte apporte du nouveau, Consolidation seulement ce qu’on a déj�
   const consolidation = page.getByRole('button', { name: /^Consolidation/ })
   await expect(consolidation).toContainText('6')
   await consolidation.click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('6 pays à consolider aujourd’hui')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('6 pays à réviser aujourd’hui')
   // Rien à y revoir : la zone attend d'être découverte.
   await expect(page.locator('.zone', { hasText: 'Océanie' })).toBeDisabled()
-  await page.getByRole('button', { name: /^Consolider/ }).click()
+  await page.getByRole('button', { name: /^Réviser/ }).click()
   expect(new Set((await finir(page)).map((q) => q.question.cle))).toEqual(new Set(vus))
 
-  // Tout est consolidé : le jeu propose de découvrir, et l'interrupteur suit.
-  await page.getByRole('button', { name: /^Découvrir/ }).click()
+  // Tout est à jour : plus rien à lancer en Consolidation, on repasse en Découverte.
+  await expect(page.locator('.fin .actions .bouton')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Accueil' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Rien à réviser aujourd’hui')
+  await expect(page.locator('.appel .bouton')).toBeDisabled()
+  await page.getByRole('button', { name: 'Découverte', exact: true }).click()
+  await page.getByRole('button', { name: /^Jouer/ }).click()
   const cles = new Set((await finir(page)).map((q) => q.question.cle))
   expect([...cles].filter((cle) => !vus.includes(cle))).toHaveLength(5)
-  await page.goto('./#/')
-  await expect(page.getByRole('button', { name: 'Découverte' })).toHaveAttribute('aria-pressed', 'true')
 })

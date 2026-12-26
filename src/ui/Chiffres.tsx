@@ -11,15 +11,15 @@ import { enKm } from './km.ts'
 
 const pluriel = (n: number) => (n > 1 ? 's' : '')
 
-/** Les chiffres d'un joueur, les mêmes pour soi et pour ses amis. Un vieux résumé en a moins. */
-export function Chiffres({ resume, moi = false }: { resume: Resume; moi?: boolean }) {
+/** Les chiffres d'un ami. Un vieux résumé en a moins. */
+export function Chiffres({ resume }: { resume: Resume }) {
   const { etat, jour } = useSite()
   // Le résumé d'un ami date de sa dernière partie : hier, il n'a encore rien fait aujourd'hui.
   const parties = resume.jour === jour ? resume.parties : 0
   const serie = (resume.serieJusqua ?? 0) >= jour ? (resume.serie ?? 0) : 0
   const defiFait = resume.defiJour === jour && resume.defi !== undefined
   // Son score ne se voit qu'après avoir fait le sien.
-  const scoreVisible = moi || defiDuJour(etat.parties, jour)?.close
+  const scoreVisible = defiDuJour(etat.parties, jour)?.close
   const chiffres: [NomIcone, ReactNode, string][] = [
     ['progres', parties, `partie${pluriel(parties)} aujourd’hui`],
     ...(resume.badges === undefined

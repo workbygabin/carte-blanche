@@ -13,20 +13,20 @@ function apprendre(codes: readonly string[], jours: number): Record<number, stri
 
 test('la carte part du blanc', async ({ page }) => {
   await commencer(page)
-  await expect(page.getByRole('img', { name: 'Ta carte : 0 pays découverts, dont 0 conquis' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Ta carte : 0 pays découverts, dont 0 révisés' })).toBeVisible()
 })
 
 test('les pays connus colorent la carte, sur l’accueil et par continent', async ({ page }) => {
   const passe = apprendre(['FR', 'MC', 'BR'], 3)
   passe[1] = [...passe[1]!, 'drapeau:JP', 'drapeau:CA']
   await reprendre(page, passe)
-  await page.getByRole('link', { name: 'Ta carte : 5 pays découverts, dont 3 conquis' }).click()
+  await page.getByRole('link', { name: 'Ta carte : 5 pays découverts, dont 3 révisés' }).click()
 
-  await expect(page.getByRole('img', { name: 'Monde : conquis 3, presque 0, découverts 2, à découvrir 190' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Monde : révisés 3, appris 0, découverts 2, inconnus 190' })).toBeVisible()
   await expect(page.locator('.prochains > li > strong')).toHaveText(['Canada', 'Japon'])
 
   await page.getByRole('button', { name: 'Europe' }).click()
-  await expect(page.getByRole('img', { name: 'Europe : conquis 2, presque 0, découverts 0, à découvrir 42' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Europe : révisés 2, appris 0, découverts 0, inconnus 42' })).toBeVisible()
   // Monaco ne se verrait pas sans son point.
   await expect(page.locator('.conquise circle.pays-3')).toHaveCount(1)
   await expect(page.locator('.groupe .pays li')).toHaveText(['France', 'Monaco'])

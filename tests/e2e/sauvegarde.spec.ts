@@ -12,7 +12,7 @@ test('une copie se garde, puis se retrouve sur un autre appareil sans rien compt
     await repondre(page, juste)
     await continuer(page)
   }
-  await page.goto('./#/joueurs')
+  await page.goto('./#/parametres')
   const [telechargement] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Garder une copie' }).click()])
   const copie = readFileSync(await telechargement.path(), 'utf8')
   const avant = await lireSauvegarde(page)
@@ -30,14 +30,14 @@ test('une copie se garde, puis se retrouve sur un autre appareil sans rien compt
   await ouvrir(autre, copie)
   await expect(autre.locator('.copie li')).toHaveText(['Zoé rien de nouveau'])
   await expect(autre.locator('.copie .bouton')).toBeInViewport({ ratio: 1 })
-  await autre.goto('./#/progres')
-  await expect(autre.locator('.rates li')).toHaveCount(1)
+  await autre.goto('./#/stats')
+  await expect(autre.locator('.etats li', { hasText: 'Découvert' }).locator('strong')).toHaveText('1')
   await autreAppareil.close()
 })
 
 test('une copie avec plusieurs joueurs demande qui joue, au lieu de créer un joueur de plus', async ({ page }) => {
   const profils = ['Zoé', 'Max'].map((pseudo, i) => ({ id: `j${i}`, pseudo, cree: Date.now() + i, v: 1 as const }))
-  await page.goto('./#/joueurs')
+  await page.goto('./#/parametres')
   await ouvrir(page, versFichier({ profils, parties: [] }))
   await expect(page.locator('.copie li')).toHaveText(['Zoé à ajouter', 'Max à ajouter'])
   await page.getByRole('button', { name: 'Ajouter', exact: true }).click()
@@ -52,7 +52,7 @@ test('une copie avec plusieurs joueurs demande qui joue, au lieu de créer un jo
 
 test('un fichier qui n’est pas une sauvegarde est refusé avec un message clair', async ({ page }) => {
   await commencer(page)
-  await page.goto('./#/joueurs')
+  await page.goto('./#/parametres')
   await ouvrir(page, 'bonjour')
   await expect(page.locator('.aide--alerte')).toBeVisible()
   await expect(page.locator('.copie')).toHaveCount(0)
@@ -63,27 +63,29 @@ test('chaque joueur d’un appareil garde sa propre progression', async ({ page 
   await page.getByRole('button', { name: /^Jouer/ }).click()
   await repondre(page)
   const { cible } = await lireQuestion(page)
-  await page.goto('./#/joueurs')
+  await page.goto('./#/parametres')
   await ouvrir(page, versFichier({ profils: [{ id: 'max', pseudo: 'Max', cree: Date.now(), v: 1 }], parties: [] }))
   await page.getByRole('button', { name: 'Ajouter', exact: true }).click()
   await page.getByRole('button', { name: 'Max' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('195 pays à découvrir')
 
-  await page.goto('./#/joueurs')
+  await page.goto('./#/parametres')
   await page.getByRole('button', { name: 'Zoé' }).click()
   await page.getByRole('button', { name: /^Reprendre/ }).click()
   await page.locator('.question').waitFor()
   expect((await lireQuestion(page)).cible.code).toBe(cible.code)
 })
 
-test('ce qui attend se consolide depuis Progrès', async ({ page }) => {
+test('ce qui attend se révise depuis l’accueil', async ({ page }) => {
   // Trois jours de bonnes réponses, il y a trois semaines : la révision des 7 jours est due.
   const deux = ['drapeau:FR', 'drapeau:JP']
   await reprendre(page, { 21: deux, 20: deux, 19: deux })
-  await page.goto('./#/progres')
-  await expect(page.locator('.etats li', { hasText: 'Connu' }).locator('strong')).toHaveText('2')
-  await expect(page.getByText('2 pays à revoir aujourd’hui')).toBeVisible()
-  await page.getByRole('button', { name: 'Consolider' }).click()
+  await page.goto('./#/stats')
+  await expect(page.locator('.etats li', { hasText: 'Révisé' }).locator('strong')).toHaveText('2')
+  await page.getByRole('link', { name: 'Jeu', exact: true }).click()
+  await page.getByRole('button', { name: /^Consolidation/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('2 pays à réviser aujourd’hui')
+  await page.getByRole('button', { name: /^Réviser/ }).click()
   const question = await lireQuestion(page)
   expect(['FR', 'JP']).toContain(question.cible.code)
   expect(question.forme).toBe('ecrit')

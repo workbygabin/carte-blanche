@@ -63,6 +63,12 @@
   /* Hauteur d'un écran de jeu : celle de la fenêtre, moins le clavier du téléphone. */
   --hauteur: 100dvh;
   --sous-l-heure: 0px;
+  /* Hauteur du menu, s'il y en a un. */
+  --menu: 0px;
+}
+
+:root:has(.menu) {
+  --menu: calc(60px + env(safe-area-inset-bottom));
 }
 
 /* Le mode sombre : seules les couleurs changent. `data-theme` est posé par src/ui/theme.ts. */
@@ -190,9 +196,15 @@ input {
   color: inherit;
 }
 
+button,
+summary,
+a {
+  /* Sans attendre un éventuel double toucher : deux appuis rapides comptent tous les deux. */
+  touch-action: manipulation;
+}
+
 button {
   cursor: pointer;
-  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -221,6 +233,7 @@ button {
   position: relative;
   min-height: var(--hauteur);
   padding-inline: var(--encoche-gauche) var(--encoche-droite);
+  padding-bottom: var(--menu);
   background: var(--fond);
 }
 

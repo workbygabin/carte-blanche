@@ -48,8 +48,8 @@ test('un compte suit le joueur, deux amis se voient, puis tout s’efface', asyn
   const tablette = await autreAppareil(browser, contextOptions)
   await seConnecter(tablette, zoe)
   await aJour(tablette)
-  await tablette.goto('./#/progres')
-  await expect(tablette.locator('.etats')).toContainText('En cours')
+  await tablette.goto('./#/stats')
+  await expect(tablette.locator('.etats')).toContainText('Découvert')
   await expect(tablette.locator('.etats li').nth(2).locator('strong')).not.toHaveText('0')
 
   await page.goto('./#/amis')

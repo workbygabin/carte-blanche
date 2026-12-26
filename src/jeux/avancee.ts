@@ -4,7 +4,7 @@ import { type Bilan, bilan } from '../moteur/bilan.ts'
 import { NOUVEAUX_MAX } from '../moteur/composer.ts'
 import type { Partie } from '../moteur/journal.ts'
 import { cransDe, type Notion, notionDe, rejouer, type Sens, sensDe, situer, type Suivis } from '../moteur/suivi.ts'
-import { estJeu, type Jeu, JEUX, JEUX_DE_CONQUETE, lireCle, notionsDe, ORDRE_DES_JEUX, terrainsDe, toutesLesNotions } from './jeux.ts'
+import { estJeu, type Jeu, JEUX, JEUX_DE_CONQUETE, lireCle, notionsDe, terrainsDe, toutesLesNotions } from './jeux.ts'
 
 export interface Resultats {
   justes: number
@@ -12,7 +12,7 @@ export interface Resultats {
   total: number
   /** Pays qui ont gagné un cran, rangés par nouvel état. */
   avances: Record<1 | 2 | 3, string[]>
-  /** Déjà « Connus », et toujours sus. */
+  /** Déjà « Révisés », et toujours sus. */
   retenus: string[]
   /** Ratés : ils reviennent demain. */
   aRevoir: string[]
@@ -54,7 +54,7 @@ export function paysEnAttente(suivis: Suivis, jour: number): Set<string> {
 export const pourcentage = (nombre: number, total: number): number =>
   nombre === 0 ? 0 : Math.min(nombre < total ? 99 : 100, Math.max(1, Math.round((100 * nombre) / total)))
 
-/** Ce qui a eu au moins une bonne réponse, dont ce qui est « Presque » et ce qui est « Connu ». */
+/** Ce qui a eu au moins une bonne réponse, dont ce qui est « Appris » et ce qui est « Révisé ». */
 export interface Avancement {
   decouvert: number
   presque: number
@@ -107,40 +107,11 @@ function choisirParmi(possibles: readonly Selection[], suivis: Suivis, jour: num
   return rang === undefined ? undefined : possibles[rang]
 }
 
-/** Toutes les parties, en partant de celle-ci : les autres jeux sur la même zone, puis elle, puis les autres zones. */
-function autourDe({ jeu, zone }: Selection): Selection[] {
-  const rang = ORDRE_DES_JEUX.indexOf(jeu) + 1
-  const jeux = [...ORDRE_DES_JEUX.slice(rang), ...ORDRE_DES_JEUX.slice(0, rang)]
-  const terrains = [zone, ...[...jeux].reverse().flatMap(terrainsDe).filter((t) => t !== zone)]
-  return [...new Set(terrains)].flatMap((z) => jeux.filter((j) => terrainsDe(j).includes(z)).map((j) => ({ jeu: j, zone: z })))
-}
-
 /** La partie la plus utile pour conquérir une zone. Les silhouettes n'arrivent que s'il ne reste rien d'autre à y gagner. */
 export function partieDeZone(zone: Zone, suivis: Suivis, jour: number): Selection {
   const possibles = JEUX_DE_CONQUETE.map((jeu) => ({ jeu, zone }))
   return choisirParmi(possibles, suivis, jour) ?? choisirParmi([{ jeu: 'silhouette', zone }], suivis, jour) ?? possibles[0]!
 }
 
-/** Les pays du monde, les mers, la France. */
-const sujetDe = ({ jeu }: Selection) => (jeu === 'france' || jeu === 'mers' ? jeu : 'pays')
-
-/** Pareil, mais on finit un sujet avant de passer à un autre. */
-function choisirAutourDe(jouee: Selection, possibles: readonly Selection[], suivis: Suivis, jour: number): Selection | undefined {
-  const memeSujet = possibles.filter((p) => sujetDe(p) === sujetDe(jouee))
-  return choisirParmi(memeSujet, suivis, jour) ?? choisirParmi(possibles, suivis, jour)
-}
-
-/** La partie à proposer après celle-ci. */
-export const partieSuivante = (jouee: Selection, suivis: Suivis, jour: number): Selection =>
-  choisirAutourDe(jouee, autourDe(jouee), suivis, jour) ?? jouee
-
-/**
- * Ce que lance le gros bouton de l'accueil : le dernier choix du joueur, sinon sa dernière partie, sinon une autre.
- * Sans ce choix, les parties proposées par le site prendraient sa place, et il ne retrouverait plus son jeu.
- */
-export function partieARelancer(parties: readonly Partie[], suivis: Suivis, jour: number): Selection {
-  const normales = parties.filter((p) => p.type === 'normale' && selectionDe(p))
-  const derniere = selectionDe(normales.at(-1)) ?? PREMIERE
-  const choix = selectionDe(normales.findLast((p) => p.choisie)) ?? derniere
-  return choisirAutourDe(choix, [choix, derniere, ...autourDe(derniere)], suivis, jour) ?? choix
-}
+/** Le jeu et la zone de la dernière partie : ce que relance le gros bouton. Un défi ou une révision, qui mélangent les jeux, n'y changent rien. */
+export const derniereSelection = (parties: readonly Partie[]): Selection => selectionDe(parties.findLast((p) => p.type === 'normale' && selectionDe(p))) ?? PREMIERE

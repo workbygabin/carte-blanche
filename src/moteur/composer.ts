@@ -59,7 +59,7 @@ export function composer(notions: readonly Notion[], suivis: Suivis, jour: numbe
     melanger(liste, hasard).sort((a, b) => ordre.map((f) => f(a) - f(b)).find((ecart) => ecart) ?? 0)
 
   const revisions = trier(revision, (s) => s.sens.echeance)
-  // D'abord les nouveautés ratées, puis les plus anciennes, puis les plus proches de « Connu ».
+  // D'abord les nouveautés ratées, puis les plus anciennes, puis les plus proches de « Révisé ».
   const enCours = trier(encours, (s) => Math.min(s.sens.crans, 1), (s) => s.sens.jour, (s) => -s.sens.crans)
 
   // Leur place est réservée : même avec beaucoup de révisions en retard, Découverte fait découvrir.

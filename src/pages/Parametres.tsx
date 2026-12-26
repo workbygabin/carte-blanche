@@ -1,12 +1,14 @@
 import { type ChangeEvent, useEffect, useRef, useState } from 'react'
+import { VERSIONS } from '../../donnees/versions.ts'
 import { aller } from '../adresse.ts'
 import { useCompte } from '../compte/contexte.tsx'
 import { SITE } from '../config/site.ts'
 import { useSite } from '../etat.tsx'
 import type { Import } from '../stockage/stockage.ts'
-import { lireTransfert } from '../stockage/transfert.ts'
 import { Icone } from '../ui/Icone.tsx'
+import { Retour } from '../ui/Retour.tsx'
 import { choisirTheme, type Theme, themeChoisi, THEMES } from '../ui/theme.ts'
+import { CompteConnecte } from './Compte.tsx'
 
 const parties = (n: number) => `${n} partie${n > 1 ? 's' : ''}`
 
@@ -29,7 +31,7 @@ async function donner(texte: string) {
   setTimeout(() => URL.revokeObjectURL(lien.href), 60_000)
 }
 
-function Sauvegarde({ transfert }: { transfert?: string | undefined }) {
+function Sauvegarde() {
   const { stockage, etat } = useSite()
   const [copie, setCopie] = useState<{ texte: string; contenu: Import }>()
   const [message, setMessage] = useState<{ texte: string; erreur?: boolean }>()
@@ -40,19 +42,6 @@ function Sauvegarde({ transfert }: { transfert?: string | undefined }) {
   useEffect(() => {
     apercu.current?.scrollIntoView({ block: 'nearest' })
   }, [copie])
-
-  // Montré comme un fichier, jamais ajouté d'office : n'importe qui peut fabriquer un lien.
-  useEffect(() => {
-    if (transfert === undefined) return
-    setCopie(undefined)
-    setMessage(undefined)
-    try {
-      const texte = lireTransfert(transfert)
-      setCopie({ texte, contenu: stockage.apercu(texte) })
-    } catch (e) {
-      setMessage({ texte: (e as Error).message, erreur: true })
-    }
-  }, [transfert, stockage])
 
   const lire = async (e: ChangeEvent<HTMLInputElement>) => {
     const fichier = e.target.files?.[0]
@@ -71,7 +60,6 @@ function Sauvegarde({ transfert }: { transfert?: string | undefined }) {
   const ajouter = () => {
     if (!copie) return
     const { joueurs } = stockage.importer(copie.texte)
-    if (transfert !== undefined) aller('joueurs', { remplacer: true })
     const total = joueurs.reduce((n, j) => n + j.parties, 0)
     setCopie(undefined)
     setMessage({ texte: total ? `C’est fait : ${parties(total)} en plus.` : joueurs.some((j) => j.nouveau) ? 'C’est fait.' : 'C’est fait : tout était déjà là.' })
@@ -146,59 +134,107 @@ function Apparence() {
   )
 }
 
-/** Qui joue, et où est gardée sa progression. `transfert` : celle rapportée de l'ancienne adresse. */
-export function Joueurs({ transfert }: { transfert?: string }) {
+function QuiJoue() {
   const { stockage, etat } = useSite()
   const { profils, joueur } = etat
+  return (
+    <ul className="liste">
+      {profils.map(({ id, pseudo }) => (
+        <li key={id}>
+          <button
+            type="button"
+            aria-current={id === joueur?.id ? true : undefined}
+            onClick={() => {
+              stockage.choisirJoueur(id)
+              aller('')
+            }}
+          >
+            <Icone nom="profil" />
+            {pseudo}
+            {id === joueur?.id && (
+              <span>
+                <Icone nom="valide" />
+                Joue en ce moment
+              </span>
+            )}
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function MonCompte() {
   const { statut } = useCompte().etat
-  const connecte = statut === 'connecte' || statut === 'ouverture'
+  return (
+    <section>
+      <h2>Compte</h2>
+      {statut === 'connecte' || statut === 'ouverture' ? (
+        <CompteConnecte />
+      ) : (
+        <>
+          <p>Avec un compte, ta progression te suit sur tous tes appareils, et tu peux ajouter des amis.</p>
+          <div className="boutons">
+            <a className="bouton bouton--contour" href="#/compte">
+              Créer un compte ou me connecter
+            </a>
+          </div>
+        </>
+      )}
+    </section>
+  )
+}
+
+function APropos() {
+  return (
+    <section>
+      <h2>À propos</h2>
+      <ul className="renvois">
+        <li>
+          <a href="#/nouveautes">
+            Nouveautés de la V{VERSIONS[0].numero}
+            <Icone nom="suite" />
+          </a>
+        </li>
+        <li>
+          <a href="#/credits">
+            Crédits et mentions légales
+            <Icone nom="suite" />
+          </a>
+        </li>
+      </ul>
+    </section>
+  )
+}
+
+/**
+ * Le compte, l'apparence et la sauvegarde. Sans joueur choisi : seulement qui joue, et la sauvegarde à ouvrir.
+ * Une copie peut faire apparaître un joueur : « Sauvegarde » garde alors sa place, et son message.
+ */
+export function Parametres() {
+  const { profils, joueur } = useSite().etat
+  const titre = joueur ? 'Paramètres' : profils.length ? 'Qui joue ?' : 'Ta sauvegarde'
   return (
     <div className="ecran">
-      <main className="page joueurs">
-        {(joueur || !profils.length) && (
-          <a className="bouton-rond" href="#/" aria-label="Accueil">
-            <Icone nom="retour" />
-          </a>
-        )}
-        <h1>{!profils.length ? 'Ta sauvegarde' : joueur && profils.length === 1 ? joueur.pseudo : 'Qui joue ?'}</h1>
-        {(profils.length > 1 || (profils.length > 0 && !joueur)) && (
-          <ul className="liste">
-            {profils.map(({ id, pseudo }) => (
-              <li key={id}>
-                <button
-                  type="button"
-                  aria-current={id === joueur?.id ? true : undefined}
-                  onClick={() => {
-                    stockage.choisirJoueur(id)
-                    aller('')
-                  }}
-                >
-                  <Icone nom="profil" />
-                  {pseudo}
-                  {id === joueur?.id && (
-                    <span>
-                      <Icone nom="valide" />
-                      Joue en ce moment
-                    </span>
-                  )}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+      <main className="page parametres">
+        {!profils.length && <Retour vers="" nom="Accueil" />}
+        <h1>{titre}</h1>
         {joueur && (
+          <p className="qui">
+            <Icone nom="profil" />
+            {joueur.pseudo}
+          </p>
+        )}
+        {(profils.length > 1 || (profils.length > 0 && !joueur)) && (
           <section>
-            <h2>Compte</h2>
-            <p>{connecte ? 'Ta progression te suit sur tous tes appareils.' : 'Avec un compte, ta progression te suit sur tous tes appareils, et tu peux ajouter des amis.'}</p>
-            <div className="boutons">
-              <a className="bouton bouton--contour" href="#/compte">
-                {connecte ? 'Voir mon compte' : 'Créer un compte ou me connecter'}
-              </a>
-            </div>
+            {joueur && <h2>Qui joue ?</h2>}
+            <QuiJoue />
           </section>
         )}
+        {joueur && <MonCompte />}
         {joueur && <Apparence />}
-        <Sauvegarde transfert={transfert} />
+        <Sauvegarde />
+        {joueur && <APropos />}
       </main>
     </div>
   )

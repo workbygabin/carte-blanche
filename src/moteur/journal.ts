@@ -27,8 +27,6 @@ export interface Partie {
   type: 'normale' | 'entrainement' | 'defi'
   jeu?: string
   filtre?: string
-  /** Jeu et zone choisis par le joueur, et non proposés par le site : « Jouer » repart de là. */
-  choisie?: true
   debut: number
   /** Une partie close ne change plus jamais. */
   close: boolean

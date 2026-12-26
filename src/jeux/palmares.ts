@@ -45,7 +45,7 @@ export interface Palmares {
   lecons: number
   /** Le plus de leçons faites en une journée. */
   leconsEnUnJour: number
-  /** Le plus d'éléments « Connus » en même temps, par jeu et par continent. Un oubli ne retire pas un badge. */
+  /** Le plus d'éléments « Révisés » en même temps, par jeu et par continent. Un oubli ne retire pas un badge. */
   connus: Record<Jeu, Record<Continent, number>>
   /** Pareil, pour le monde entier. */
   connusDuMonde: Record<Jeu, number>

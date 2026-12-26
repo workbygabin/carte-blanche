@@ -156,7 +156,7 @@ test('une précision à lire amène « Continuer » à l’écran, et la questio
   expect(await page.evaluate(() => scrollY)).toBe(0)
 })
 
-test('la question annonce le même état que Progrès, et dit si le pays revient dans la partie', async ({ page }) => {
+test('la question annonce le même stade que Stats, et dit si le pays revient dans la partie', async ({ page }) => {
   // Le drapeau de la France est connu depuis deux jours. La capitale du Kenya ne l'est que dans un sens.
   await reprendre(page, { 4: ['drapeau:FR', 'capitale:KE:aller'], 3: ['drapeau:FR', 'capitale:KE:aller'], 2: ['drapeau:FR', 'capitale:KE:aller'] })
   const raterDeuxFois = async () => {
@@ -168,7 +168,7 @@ test('la question annonce le même état que Progrès, et dit si le pays revient
   }
   await lancer(page, 'Capitales', 'Afrique')
   await poser(page, ['capitale:KE:aller'])
-  await expect(page.locator('.enjeu')).toHaveText('En cours')
+  await expect(page.locator('.enjeu')).toHaveText('Découvert')
   await raterDeuxFois()
   await expect(page.getByText('Ce pays reviendra bientôt.')).toBeVisible()
 
@@ -207,7 +207,7 @@ test('un double toucher sur le dernier « Continuer » laisse voir le bilan', as
 
 test('un double toucher sur un joueur ne lance pas de partie', async ({ page }) => {
   await commencer(page)
-  await page.goto('./#/joueurs')
+  await page.goto('./#/parametres')
   await ouvrirCopie(page, versFichier({ profils: [{ id: 'max', pseudo: 'Max', cree: 1, v: 1 }], parties: [] }))
   await page.getByRole('button', { name: 'Ajouter', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Qui joue ?' })).toBeVisible()
@@ -228,17 +228,15 @@ test('un double toucher sur « Accueil », en fin de partie, ne lance pas une au
   expect((await lireSauvegarde(page)).seances).toEqual([])
 })
 
-test('« Jouer » revient au jeu choisi, même après une partie proposée par le site', async ({ page }) => {
+test('« Jouer » relance le même jeu et la même zone que la dernière partie', async ({ page }) => {
   await commencer(page)
   await lancer(page, 'Localisation', 'Afrique')
   await poser(page, ['localisation:KE'], true)
   await finir(page)
-  await page.getByRole('button', { name: /^Encore une partie/ }).click()
-  await page.locator('.question').waitFor()
-  await poser(page, ['drapeau:KE'], true)
-  await finir(page)
+  await expect(page.getByRole('button', { name: /^Encore une partie/ })).toContainText('Localisation, Afrique')
   await page.getByRole('button', { name: 'Accueil' }).click()
-  await expect(page.getByRole('button', { name: /^Jouer/ })).toContainText('Localisation, Afrique')
+  await page.getByRole('button', { name: /^Jouer/ }).click()
+  expect((await lireQuestion(page)).jeu).toBe('localisation')
 })
 
 test('une partie interrompue reprend à la même question', async ({ page }) => {
@@ -260,7 +258,7 @@ test('une partie interrompue reprend à la même question', async ({ page }) => 
   expect((await lireQuestion(page)).cible.code).toBe(cible.code)
 })
 
-test('« Connu » demande trois jours et des réponses écrites', async ({ page }) => {
+test('« Révisé » demande trois jours et des réponses écrites', async ({ page }) => {
   test.slow()
   for (const [jour, forme, connus] of [['04', 'qcm', '0'], ['05', 'ecrit', '0'], ['06', 'ecrit', '1']] as const) {
     await page.clock.setSystemTime(new Date(`2027-01-${jour}T18:00:00+01:00`))
@@ -276,20 +274,25 @@ test('« Connu » demande trois jours et des réponses écrites', async ({ page 
     const question = await repondre(page)
     expect([question.cible.code, question.forme]).toEqual(['FR', forme])
     await expect.poll(async () => (await lireSauvegarde(page)).parties.at(-1)?.reponses.length).toBe(1)
-    await page.goto('./#/progres')
-    await expect(page.locator('.etats li', { hasText: 'Connu' }).locator('strong')).toHaveText(connus)
+    await page.goto('./#/stats')
+    await expect(page.locator('.etats li', { hasText: 'Révisé' }).locator('strong')).toHaveText(connus)
   }
   const { parties } = await lireSauvegarde(page)
   expect(parties.filter((p) => p.close)).toHaveLength(2)
 })
 
-test('ce qui a été raté se retrouve dans Progrès, avec une partie pour s’y entraîner', async ({ page }) => {
+test('en Consolidation, le gros bouton reprend les plus ratés, ou la partie commencée', async ({ page }) => {
   await commencer(page)
   await jouer(page)
   const { cible } = await repondre(page, false)
-  await page.goto('./#/progres')
-  await expect(page.locator('.rates li')).toHaveText([`${cible.nom}Drapeau, 1 erreur`])
-  await page.getByRole('button', { name: 'M’entraîner dessus' }).click()
+  await continuer(page)
+  await page.goto('./#/')
+  await page.getByRole('button', { name: 'Consolidation' }).click()
+  await expect(page.getByRole('button', { name: /^Reprendre/ })).toBeVisible()
+  await page.getByRole('button', { name: /^Reprendre/ }).click()
+  await finir(page)
+  await page.getByRole('button', { name: /^Réviser.*Ce que tu as raté/ }).click()
+  await page.locator('.question').waitFor()
   expect((await lireQuestion(page)).cible.code).toBe(cible.code)
 })
 

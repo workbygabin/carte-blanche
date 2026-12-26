@@ -1,15 +1,13 @@
 import { EDITEUR } from '../config/editeur.ts'
 import { SITE } from '../config/site.ts'
 import { CREDITS } from '../../donnees/credits.ts'
-import { Icone } from '../ui/Icone.tsx'
+import { RetourAuxParametres } from '../ui/Retour.tsx'
 
 export function Credits() {
   return (
     <div className="ecran">
       <main className="credits">
-        <a className="bouton-rond" href="#/" aria-label="Accueil">
-          <Icone nom="retour" />
-        </a>
+        <RetourAuxParametres />
         <h1>Crédits</h1>
         <p>{SITE.nom} est un jeu gratuit, sans publicité. Ses données viennent de sources libres, copiées dans le site.</p>
         <section>
@@ -25,7 +23,7 @@ export function Credits() {
             problème, et ne les donne ni ne les vend à personne. <a href="https://firebase.google.com/support/privacy">Les règles de Firebase</a>
           </p>
           <p>
-            Tu peux tout effacer quand tu veux : ouvre <a href="#/compte">ton compte</a>, puis « Supprimer mon compte ». Un parent peut le faire aussi, avec le mot de passe. Pour une question sur tes données, écris à{' '}
+            Tu peux tout effacer quand tu veux : ouvre <a href="#/parametres">les paramètres</a>, puis « Supprimer mon compte ». Un parent peut le faire aussi, avec le mot de passe. Pour une question sur tes données, écris à{' '}
             <a href={`mailto:${EDITEUR.email}`}>{EDITEUR.email}</a>. En cas de problème, tu peux aussi prévenir la{' '}
             <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.
           </p>

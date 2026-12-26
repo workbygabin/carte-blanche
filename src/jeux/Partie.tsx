@@ -154,7 +154,7 @@ export function Partie() {
   const props: PropsQuestion & { surReponse: typeof repondre } = {
     enonce,
     rang,
-    // Les crans du pays, comme partout ailleurs : une capitale sue dans un seul sens n'est pas encore « Connue ».
+    // Les crans du pays, comme partout ailleurs : une capitale sue dans un seul sens n'est pas encore « Révisée ».
     crans: cransDe(notion, suivis.get(notion.id)),
     pret,
     surReponse: repondre,

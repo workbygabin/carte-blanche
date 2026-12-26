@@ -5,6 +5,7 @@ import './styles/base.css'
 import './styles/composants.css'
 import './styles/pages.css'
 import './styles/jeu.css'
+import { suivreLesLiens } from './adresse.ts'
 import { App } from './App.tsx'
 import { creerCompte } from './compte/compte.ts'
 import { FournirCompte } from './compte/contexte.tsx'
@@ -14,6 +15,7 @@ import { ouvrirStockage } from './stockage/stockage.ts'
 import { demarrerTheme } from './ui/theme.ts'
 
 demarrerTheme()
+suivreLesLiens()
 
 const racine = document.getElementById('racine')
 if (!racine) throw new Error('Élément #racine introuvable dans index.html')

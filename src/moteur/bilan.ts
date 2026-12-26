@@ -2,7 +2,7 @@ import { cransDe, type Notion, situer, type Suivis } from './suivi.ts'
 
 export interface Bilan {
   total: number
-  /** Nombre de notions Nouveau, En cours, Presque et Connu. */
+  /** Nombre de notions Inconnu, Découvert, Appris et Révisé. */
   parCrans: [number, number, number, number]
   /** Révisions à faire aujourd'hui. */
   aReviser: number
@@ -25,16 +25,19 @@ export function bilan(notions: readonly Notion[], suivis: Suivis, jour: number):
   return b
 }
 
-/** Notions les plus souvent ratées et pas encore « Connues », de la plus ratée à la moins ratée. */
-export function plusRatees(notions: readonly Notion[], suivis: Suivis, nombre: number): { notion: Notion; rates: number }[] {
+/**
+ * Notions les plus souvent ratées et pas encore « Révisées », de la plus ratée à la moins ratée.
+ * Celles déjà jouées aujourd'hui passent après : elles ne peuvent plus avancer avant demain.
+ */
+export function plusRatees(notions: readonly Notion[], suivis: Suivis, jour: number, nombre: number): Notion[] {
   return notions
     .map((notion) => {
       const suivi = suivis.get(notion.id)
       const rates = [...(suivi?.sens.values() ?? [])].reduce((somme, s) => somme + s.rates, 0)
-      return { notion, rates, connu: cransDe(notion, suivi) === 3 }
+      return { notion, rates, revise: cransDe(notion, suivi) === 3, faite: Number(situer(notion, suivi, jour).etat === 'fini') }
     })
-    .filter(({ rates, connu }) => rates > 0 && !connu)
-    .sort((a, b) => b.rates - a.rates)
+    .filter(({ rates, revise }) => rates > 0 && !revise)
+    .sort((a, b) => a.faite - b.faite || b.rates - a.rates)
     .slice(0, nombre)
-    .map(({ notion, rates }) => ({ notion, rates }))
+    .map(({ notion }) => notion)
 }

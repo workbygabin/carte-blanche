@@ -9,7 +9,7 @@ import { appliquer, notionDe, rejouer, situer, type Suivis } from './suivi.ts'
 const codes = (n: number, prefixe = 'A') => Array.from({ length: n }, (_, i) => `${prefixe}${i}`)
 const suivre = (reponses: Reponse[]) => rejouer([partie(reponses)], midi(10_000))
 const roles = (questions: Question[]) => questions.reduce<Record<string, number>>((n, q) => ({ ...n, [q.role]: (n[q.role] ?? 0) + 1 }), {})
-/** Des drapeaux « Connus » le jour 2, donc à réviser le jour 9. */
+/** Des drapeaux « Révisés » le jour 2, donc à réviser le jour 9. */
 const connus = (liste: string[], decalage = 0) =>
   liste.flatMap((c) => [0, 1, 2].map((n) => rep(`drapeau:${c}`, n + decalage)))
 

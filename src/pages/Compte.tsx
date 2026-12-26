@@ -2,7 +2,7 @@ import { type FormEvent, useId, useState } from 'react'
 import { useCompte } from '../compte/contexte.tsx'
 import { useSite } from '../etat.tsx'
 import { nettoyerPseudo } from '../stockage/fichier.ts'
-import { Icone } from '../ui/Icone.tsx'
+import { RetourAuxParametres } from '../ui/Retour.tsx'
 import { useDemande } from '../ui/useDemande.ts'
 
 const MOT_DE_PASSE_MIN = 8
@@ -204,37 +204,37 @@ function Suppression() {
   )
 }
 
-export function Compte({ connexion = false }: { connexion?: boolean }) {
+/** Un joueur connecté : où en est sa sauvegarde en ligne, se déconnecter, tout supprimer. */
+export function CompteConnecte() {
   const { compte, etat } = useCompte()
-  const { joueur } = useSite().etat
   const { occupe, erreur, lancer } = useDemande()
+  return (
+    <>
+      {etat.email && <p>Connecté avec {etat.email}</p>}
+      <p role="status">{SYNCHRO[etat.synchro ?? 'encours']}</p>
+      <div className="boutons">
+        <button type="button" className="bouton bouton--contour" disabled={occupe} onClick={() => void lancer(() => compte.deconnecter())}>
+          Me déconnecter
+        </button>
+      </div>
+      <p className="aide aide--alerte" role="alert">
+        {erreur}
+      </p>
+      <Suppression />
+    </>
+  )
+}
+
+export function Compte({ connexion = false }: { connexion?: boolean }) {
+  const { etat } = useCompte()
   const connecte = etat.statut === 'connecte' || etat.statut === 'ouverture'
   return (
     <div className="ecran">
       <main className="page compte">
-        <a className="bouton-rond" href="#/" aria-label="Accueil">
-          <Icone nom="retour" />
-        </a>
-        <h1>{connecte ? joueur?.pseudo : 'Ton compte'}</h1>
+        <RetourAuxParametres />
+        <h1>Ton compte</h1>
         {connecte ? (
-          <>
-            {etat.email && <p>Connecté avec {etat.email}</p>}
-            <p role="status">{SYNCHRO[etat.synchro ?? 'encours']}</p>
-            <div className="boutons">
-              <a className="bouton" href="#/amis">
-                Mes amis
-              </a>
-              <button type="button" className="bouton bouton--contour" disabled={occupe} onClick={() => void lancer(() => compte.deconnecter())}>
-                Me déconnecter
-              </button>
-            </div>
-            <p className="aide aide--alerte" role="alert">
-              {erreur}
-            </p>
-            <section>
-              <Suppression />
-            </section>
-          </>
+          <CompteConnecte />
         ) : (
           <>
             <p>

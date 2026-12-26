@@ -17,17 +17,16 @@ const suivis = rejouer(
 )
 
 it('compte les états, les révisions et ce qui reste à gagner', () => {
-  // A : connu. B : 2 crans. C : 1 cran. D : ratée, donc toujours nouvelle. E : jamais vue.
+  // A : révisée. B : 2 crans. C : 1 cran. D : ratée, donc toujours inconnue. E : jamais vue.
   expect(bilan(notions, suivis, jour(3))).toEqual({ total: 5, parCrans: [2, 1, 1, 1], aReviser: 0, enAttente: 3, aGagner: 4 })
   expect(bilan(notions, suivis, jour(9))).toMatchObject({ aReviser: 1, enAttente: 4, aGagner: 5 })
   expect(bilan(notions, suivis, jour(2))).toMatchObject({ aGagner: 3 })
 })
 
-it('liste les notions les plus ratées, sauf celles qui sont connues', () => {
+it('liste les notions les plus ratées, sauf celles qui sont révisées', () => {
   const r = rejouer([partie([rep('drapeau:A', 0, 'faux'), ...[1, 2, 3].map((n) => rep('drapeau:A', n)), rep('drapeau:B', 0, 'faux'), ...[0, 1].map((n) => rep('drapeau:C', n, 'faux'))])], midi(100))
-  expect(plusRatees(notions, r, 10).map((x) => [x.notion.id, x.rates])).toEqual([
-    ['drapeau:C', 2],
-    ['drapeau:B', 1],
-  ])
-  expect(plusRatees(notions, r, 1)).toHaveLength(1)
+  expect(plusRatees(notions, r, jour(4), 10).map((n) => n.id)).toEqual(['drapeau:C', 'drapeau:B'])
+  expect(plusRatees(notions, r, jour(4), 1)).toHaveLength(1)
+  // C a déjà été jouée ce jour-là : elle ne peut plus avancer, B passe devant.
+  expect(plusRatees(notions, r, jour(1), 10).map((n) => n.id)).toEqual(['drapeau:B', 'drapeau:C'])
 })

@@ -1,7 +1,7 @@
 import type { Bilan } from '../moteur/bilan.ts'
 import { NOMS_DES_ETATS } from './Crans.tsx'
 
-/** Une barre partagée entre « Connu », « Presque » et « En cours ». Le reste est encore nouveau. */
+/** Une barre partagée entre « Révisé », « Appris » et « Découvert ». Le reste est inconnu. */
 export function Repartition({ bilan: { parCrans, total } }: { bilan: Bilan }) {
   const etats = [3, 2, 1, 0] as const
   return (

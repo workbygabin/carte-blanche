@@ -28,36 +28,36 @@ Les quatre premiers se jouent avec le monde entier, ou un seul continent.
 <br>
 <img src="docs/images/barre-2.png" width="260" alt="">
 
-## Connaître pour de bon
+## Apprendre pour de bon
 
-Un pays devient « Connu » après trois bonnes réponses, **trois jours différents**.
+Tout ce que tu apprends passe par quatre stades. « Révisé » demande trois bonnes réponses, **trois jours différents**.
 
 <p align="center">
-  <img src="docs/images/etapes.png" width="720" alt="Les quatre étapes : Nouveau, En cours le premier jour, Presque le deuxième, Connu le troisième">
+  <img src="docs/images/etapes.png" width="720" alt="Les quatre stades : Inconnu, Découvert le premier jour, Appris le deuxième, Révisé le troisième">
 </p>
 
 - **Découvrir.** La première fois, tu choisis entre quatre réponses.
 - **Retrouver sans aide.** Ensuite, tu écris la réponse, ou tu montres le pays sur une carte sans aucun nom. Pour une capitale, il faut réussir dans les deux sens.
-- **Réviser.** Un pays connu revient au bout d’une semaine, puis de plus en plus rarement. Si tu l’as oublié, il recule d’une étape.
+- **Réviser.** Un pays révisé revient au bout d’une semaine, puis de plus en plus rarement. Si tu l’as oublié, il recule d’un stade.
 - **Se tromper.** Le jeu montre la bonne réponse et le pays sur la carte, puis repose la question un peu plus loin.
 
 Deux modes, et un interrupteur pour passer de l’un à l’autre :
 
 - **Découverte** apporte du nouveau, peu à la fois : cinq nouveautés au plus par partie, mêlées à ce que tu es en train d’apprendre.
-- **Consolidation** ne pose que des questions sur ce que tu as déjà vu, et commence par ce qu’il est temps de réviser.
+- **Consolidation** ne pose que des questions sur ce que tu as déjà vu, et te propose d’abord ce que tu rates le plus.
 
 Chaque partie est composée pour toi. Elle compte 25 questions au plus, selon ton rythme et ce qu’il y a à revoir.
 
 <p align="center">
-  <img src="docs/images/parcours.png" width="880" alt="Trois écrans du jeu. Se tromper : la capitale de l’Australie est Canberra, pas Sydney. Avancer : en fin de partie, neuf pays ont avancé, dont trois sont connus. Faire le point : la page Progrès, avec la part du monde découverte et une couleur par étape.">
+  <img src="docs/images/parcours.png" width="880" alt="Trois écrans du jeu. Se tromper : la capitale de l’Australie est Canberra, pas Sydney. Avancer : en fin de partie, neuf pays ont avancé, dont trois sont révisés. Faire le point : la page Stats, avec la part du monde découverte et une couleur par stade.">
 </p>
 
 ## De quoi revenir demain
 
-- **Une carte à conquérir.** Elle est blanche au départ. Un pays est conquis quand tu connais son drapeau, sa capitale et sa place.
-- **Des kilomètres.** Tu en parcours quand un pays avance d’une étape, ou quand tu réussis une révision. Une erreur en retire un peu, et rejouer tout de suite ce que tu sais déjà ne rapporte rien.
+- **Une carte à conquérir.** Elle est blanche au départ. Un pays y est révisé quand son drapeau, sa capitale et sa place le sont tous les trois.
+- **Des kilomètres.** Tu en parcours quand un pays avance d’un stade, ou quand tu réussis une révision. Une erreur en retire un peu, et rejouer tout de suite ce que tu sais déjà ne rapporte rien.
 - **Une série.** Elle compte les jours joués d’affilée, et pardonne un jour manqué par semaine.
-- **Quarante-sept badges modélisés en 3D**, de « Première conquête » à « Carte blanche », pour qui connaît les 195 pays. Leur matière change à chaque niveau, du bronze au diamant.
+- **Quarante-sept badges modélisés en 3D**, de « Première conquête » à « Carte blanche », pour qui a révisé les 195 pays. Leur matière change à chaque niveau, du bronze au diamant.
 - **Un défi du jour.** Dix questions, les mêmes pour tout le monde, et un seul essai.
 
 <p align="center">
@@ -97,7 +97,7 @@ Un compte est gratuit, et facultatif. Il demande un pseudo, une adresse e-mail e
 - **Tu ajoutes un ami avec un lien.** Chacun voit les parties que l’autre a faites aujourd’hui, ses kilomètres de la semaine, sa série, ses badges, son score au défi du jour, et son avancée par continent. Rien d’autre : ni l’adresse e-mail, ni les erreurs.
 - **Un classement** entre amis repart de zéro chaque lundi. Tous les kilomètres de la semaine comptent.
 - **Avant 15 ans**, il faut l’accord d’un parent. Il n’y a ni messagerie, ni photo, ni recherche de joueurs.
-- **Tu effaces tout quand tu veux**, depuis la page de ton compte.
+- **Tu effaces tout quand tu veux**, depuis les paramètres.
 
 Il n’y a ni publicité ni suivi, avec ou sans compte.
 
@@ -120,6 +120,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V4.4](https://github.com/workbygabin/carte-blanche/releases/tag/v4.4)** | 26/12/2026 | Un menu en bas de l’écran, une page Stats qui réunit progrès et badges, et les mêmes quatre stades partout. |
 | **[V4.3](https://github.com/workbygabin/carte-blanche/releases/tag/v4.3)** | 26/12/2026 | Quinze nouveaux badges en 3D pour les silhouettes, les mers et la France, et une page des badges rangée par famille. |
 | **[V4.2](https://github.com/workbygabin/carte-blanche/releases/tag/v4.2)** | 26/12/2026 | Sur iPhone, le clavier reste ouvert d’une réponse écrite à la suivante. |
 | **[V4.1](https://github.com/workbygabin/carte-blanche/releases/tag/v4.1)** | 26/12/2026 | Océans et mers en dégradé, sans frontières. Les lieux choisis se colorent en entier sur iPhone, le clavier s’ouvre tout seul, et le classement n’a plus de plafond. |

@@ -203,7 +203,7 @@ export async function reprendre(page: Page, passe: Record<number, readonly strin
     const reponses = cles.map((cle) => ({ cle, forme: 'ecrit' as const, resultat: 'juste' as const, heure: debut }))
     return { id: `il-y-a-${jours}`, joueur: 'zoe', type: 'normale', jeu: 'drapeau', filtre: 'monde', debut, close: true, reponses, v: 1 }
   })
-  await page.goto('./#/joueurs')
+  await page.goto('./#/parametres')
   await ouvrirCopie(page, versFichier({ profils: [{ id: 'zoe', pseudo: 'Zoé', cree: Math.min(...parties.map((p) => p.debut)), v: 1 }], parties }))
   await page.getByRole('button', { name: 'Ajouter', exact: true }).click()
   await page.goto('./#/')

@@ -5,7 +5,7 @@ import type { Zone } from '../carte/zones.ts'
 import { type Jeu, JEUX_DE_CONQUETE, lireCle, notionsDe } from './jeux.ts'
 
 export interface Conquete {
-  /** 0 : à découvrir. 1 : au moins une bonne réponse. 2 : tout est au moins « Presque ». 3 : tout est « Connu ». */
+  /** 0 : à découvrir. 1 : au moins une bonne réponse. 2 : tout est au moins « Appris ». 3 : tout est « Révisé ». */
   etape: Crans
   /** L'étape de chaque jeu qui existe pour ce pays. */
   jeux: Partial<Record<Jeu, Crans>>

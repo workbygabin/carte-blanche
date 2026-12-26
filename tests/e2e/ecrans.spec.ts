@@ -29,7 +29,7 @@ async function controler(page: Page, ecran: string) {
   })
   expect.soft(seuls, `${ecran} : ponctuation qui peut se détacher`).toEqual([])
 
-  const petits = await page.locator('main button:visible, main a.pastille:visible, main a.bouton-rond:visible').evaluateAll((boutons) =>
+  const petits = await page.locator('main button:visible, main a.bouton-rond:visible, .menu a:visible').evaluateAll((boutons) =>
     boutons.filter((b) => b.getBoundingClientRect().height < 40 || b.getBoundingClientRect().width < 40).map((b) => b.getAttribute('aria-label') ?? b.textContent),
   )
   expect.soft(petits, `${ecran} : trop petit pour le pouce`).toEqual([])
@@ -56,8 +56,8 @@ async function visiter(page: Page) {
   await page.locator('.accueil').waitFor()
   await controler(page, 'accueil')
   await page.getByRole('button', { name: 'Consolidation' }).click()
-  await controler(page, 'accueil, rien à consolider')
-  await page.getByRole('button', { name: 'Découverte' }).click()
+  await controler(page, 'accueil, rien à réviser')
+  await page.getByRole('button', { name: 'Découverte', exact: true }).click()
 
   // Les noms les plus longs du jeu, et un drapeau hors format.
   await lancer(page, 'Drapeaux', 'Monde')
@@ -143,10 +143,10 @@ async function visiter(page: Page) {
     await controler(page, `correction, ${partie}`)
   }
 
-  for (const [adresse, attendu] of [['progres', '.rates li'], ['carte', '.conquise path'], ['badges', '.famille'], ['joueurs', '.boutons'], ['compte', '.formulaire'], ['compte/connexion', '.formulaire'], ['amis', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
+  for (const [adresse, attendu] of [['stats', '.etats'], ['carte', '.conquise path'], ['stats/badges', '.famille'], ['parametres', '.renvois'], ['compte', '.formulaire'], ['compte/connexion', '.formulaire'], ['amis', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
     await page.goto(`./#/${adresse}`)
     await page.locator(attendu).first().waitFor()
-    if (adresse === 'badges') await toutOuvrir(page)
+    if (adresse === 'stats/badges') await toutOuvrir(page)
     await controler(page, adresse)
   }
 }
@@ -163,7 +163,7 @@ test.describe('mode sombre', () => {
 
 test('clair ou sombre : le choix du joueur passe avant celui du téléphone, et reste', async ({ page }) => {
   await commencer(page)
-  await page.goto('./#/joueurs')
+  await page.goto('./#/parametres')
   await page.getByRole('button', { name: 'Sombre' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'sombre')
   await page.reload()
@@ -269,10 +269,10 @@ test('téléphone couché, rien ne passe sous l’encoche', async ({ page, conte
   await lancer(page, 'Localisation', 'Monde')
   await poser(page, ['localisation:VC'])
   await verifier('.commandes')
-  for (const [adresse, attendu] of [['progres', '.etats'], ['badges', '.famille'], ['joueurs', '.boutons'], ['compte', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
+  for (const [adresse, attendu] of [['stats', '.etats'], ['stats/badges', '.famille'], ['parametres', '.boutons'], ['compte', '.formulaire'], ['nouveautes', '.nouveautes li'], ['credits', 'h1']] as const) {
     await page.goto(`./#/${adresse}`)
     await page.locator(attendu).first().waitFor()
-    if (adresse === 'badges') await toutOuvrir(page)
+    if (adresse === 'stats/badges') await toutOuvrir(page)
     await verifier(attendu)
   }
 })
@@ -288,10 +288,10 @@ test('avec un texte deux fois plus grand, rien ne se recouvre ni ne dépasse', a
       return cadres.flatMap((a, i) => cadres.slice(i + 1).filter((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1).map((b) => `${a.nom} et ${b.nom}`))
     })
   await controler(page, 'accueil')
-  expect.soft(await melanges('.entete > *')).toEqual([])
+  expect.soft(await melanges('.menu a')).toEqual([])
   expect.soft(await melanges('.jeux button')).toEqual([])
-  await page.getByRole('link', { name: 'Progrès' }).click()
+  await page.getByRole('link', { name: 'Stats', exact: true }).click()
   await page.locator('.etats').waitFor()
-  await controler(page, 'progrès')
+  await controler(page, 'stats')
   expect.soft(await melanges('.etats li > *')).toEqual([])
 })

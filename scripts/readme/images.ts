@@ -67,13 +67,13 @@ const crans = (n: number, couleur: string) =>
     })
     .join('')}</svg>`
 const ETAPES = [
-  ['Nouveau', '', 'var(--nouveau)'],
-  ['En cours', '1<sup>er</sup> jour', 'var(--encours)'],
-  ['Presque', '2<sup>e</sup> jour', 'var(--presque)'],
-  ['Connu', '3<sup>e</sup> jour', 'var(--connu)'],
+  ['Inconnu', '', 'var(--nouveau)'],
+  ['Découvert', '1<sup>er</sup> jour', 'var(--encours)'],
+  ['Appris', '2<sup>e</sup> jour', 'var(--presque)'],
+  ['Révisé', '3<sup>e</sup> jour', 'var(--connu)'],
 ] as const
 const etapes = page(
-  `<div class="image">${ETAPES.map(([nom, jour, couleur], n) => `<div>${crans(n, couleur)}<strong>${nom}</strong><span>${jour || 'Pas encore vu'}</span></div>`).join('')}</div>`,
+  `<div class="image">${ETAPES.map(([nom, jour, couleur], n) => `<div>${crans(n, couleur)}<strong>${nom}</strong><span>${jour || 'Pas encore trouvé'}</span></div>`).join('')}</div>`,
   `.image { display: grid; grid-template-columns: repeat(4, 1fr); width: 880px; padding: 34px 20px 30px; border-radius: 32px; background: var(--fond) }
    .image > div { display: grid; justify-items: center; gap: 4px; position: relative }
    .image > div + div::before { content: ''; position: absolute; top: 26px; left: -11px; width: 18px; height: 22px; background: var(--trait); clip-path: polygon(0 0, 100% 50%, 0 100%) }
@@ -177,7 +177,7 @@ const fin = await capturer(async (ecran) => {
   await poser(ecran, drapeaux(0, 9), drapeaux(0, 9).map((_, i) => i > 4))
   await finir(ecran)
 })
-const progres = await capturer(async (ecran) => {
+const stats = await capturer(async (ecran) => {
   const villes = (sens: string, a: number) => connus.slice(0, a).filter((c) => !['IL', 'PS'].includes(c)).map((c) => `capitale:${c}:${sens}`)
   const lieux = (a: number) => connus.slice(0, a).map((c) => `localisation:${c}`)
   await reprendre(ecran, {
@@ -188,9 +188,9 @@ const progres = await capturer(async (ecran) => {
     2: [...drapeaux(74, 112), ...villes('aller', 62), ...lieux(74)],
     1: [...drapeaux(112, 146), ...villes('retour', 38), ...lieux(96)],
   })
-  await ecran.goto('./#/progres')
+  await ecran.goto('./#/stats')
   await ecran.locator('.etats').waitFor()
 })
 await dessiner(trio({ Drapeaux: drapeau, Capitales: capitales, Localisation: localisation, Silhouettes: silhouette, 'Océans et mers': mer, France: france }), 'jeux')
-await dessiner(trio({ 'Se tromper': erreur, Avancer: fin, 'Faire le point': progres }), 'parcours')
+await dessiner(trio({ 'Se tromper': erreur, Avancer: fin, 'Faire le point': stats }), 'parcours')
 await navigateur.close()

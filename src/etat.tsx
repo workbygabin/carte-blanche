@@ -68,7 +68,7 @@ export function usePalmares(): Palmares {
 /** Compose une partie, la commence et ouvre l'écran de jeu. */
 export function useLancer() {
   const { stockage, etat, suivis, mode } = useSite()
-  const commencer = (notions: readonly Notion[], infos: Pick<Partie, 'type' | 'jeu' | 'filtre' | 'choisie'>, avec = mode) => {
+  const commencer = (notions: readonly Notion[], infos: Pick<Partie, 'type' | 'jeu' | 'filtre'>, avec = mode) => {
     const questions = composer(notions, suivis, jourDe(Date.now()), Math.random, tailleDePartie(etat.parties, infos.jeu), avec)
     if (!questions.length) return
     stockage.commencer(questions, infos)
@@ -79,15 +79,10 @@ export function useLancer() {
   }
   return {
     changerDeMode,
-    /** Une partie proposée par le site, avec des nouveautés. */
-    decouvrir: ({ jeu, zone }: Selection) => {
-      changerDeMode('decouverte')
-      commencer(notionsDe(jeu, zone), { type: 'normale', jeu, filtre: zone }, 'decouverte')
-    },
-    /** Une partie choisie par le joueur. */
+    /** Une partie sur un jeu et une zone. */
     choisir: ({ jeu, zone }: Selection, avec = mode) => {
       changerDeMode(avec)
-      commencer(notionsDe(jeu, zone), { type: 'normale', jeu, filtre: zone, choisie: true }, avec)
+      commencer(notionsDe(jeu, zone), { type: 'normale', jeu, filtre: zone }, avec)
     },
     /** Une partie sur quelques notions choisies, tous jeux mélangés. */
     entrainer: (notions: readonly Notion[]) => commencer(notions, { type: 'entrainement' }, 'consolidation'),

@@ -92,10 +92,10 @@ const enPart = (total: number) => POURCENTS.map((p) => Math.ceil((total * p) / 1
 
 /** « 14 drapeaux d'Afrique » : un nombre se compte, un pourcentage non. */
 const buts: Record<JeuParContinent, (n: number | string, ou: string) => string> = {
-  drapeau: (n, ou) => `Connaître ${n} drapeau${n === 1 ? '' : 'x'} ${ou}`,
-  capitale: (n, ou) => `Connaître ${n} capitale${n === 1 ? '' : 's'} ${ou}`,
-  localisation: (n, ou) => `Savoir placer ${n} pays ${ou}`,
-  silhouette: (n, ou) => `Reconnaître ${n} pays ${ou} à ${n === 1 ? 'sa' : 'leur'} forme`,
+  drapeau: (n, ou) => `Amener ${n} drapeau${n === 1 ? '' : 'x'} ${ou} à « Révisé »`,
+  capitale: (n, ou) => `Amener ${n} capitale${n === 1 ? '' : 's'} ${ou} à « Révisé »`,
+  localisation: (n, ou) => `Amener la place de ${n} pays ${ou} à « Révisé »`,
+  silhouette: (n, ou) => `Amener la silhouette de ${n} pays ${ou} à « Révisé »`,
 }
 
 const pays = JEUX_PAR_CONTINENT.flatMap((jeu): Badge[] => [
@@ -114,7 +114,7 @@ const pays = JEUX_PAR_CONTINENT.flatMap((jeu): Badge[] => [
     id: `${jeu}-monde`,
     famille: jeu,
     nom: NOMS[jeu].monde,
-    but: (n) => buts[jeu](`les ${n}`, DANS.monde),
+    but: (n) => buts[jeu](jeu === 'localisation' || jeu === 'silhouette' ? `${n}` : `les ${n}`, DANS.monde),
     paliers: [notionsDe(jeu).length],
     valeur: ({ connusDuMonde }) => connusDuMonde[jeu],
   },
@@ -134,7 +134,7 @@ const lieux = ([
     id,
     famille,
     nom,
-    but: (n) => `Savoir placer ${n} ${n === 1 ? un : plusieurs}`,
+    but: (n) => `Amener ${n} ${n === 1 ? un : plusieurs} à « Révisé »`,
     paliers: enPart(GROUPES_DE_LIEUX[id].size),
     valeur: ({ lieuxConnus }) => lieuxConnus[id],
   }),
@@ -149,13 +149,13 @@ export const BADGES: readonly Badge[] = [
   { id: 'journee', famille: 'regularite', nom: 'Grande étape', but: (n) => `Faire ${lecons(n)} en une journée`, paliers: [1, 3, 5, 10, 25, 50], valeur: (p) => p.leconsEnUnJour },
   { id: 'lecons', famille: 'regularite', nom: 'Globe-trotteur', but: (n) => `Faire ${lecons(n)} en tout`, paliers: [1, 10, 100, 1000], valeur: (p) => p.lecons },
   { id: 'xp', famille: 'regularite', nom: 'Soif d’horizons', but: (n) => `Parcourir ${enChiffres(n)} km en tout`, paliers: [10, 100, 1000, 10_000, 100_000, 1_000_000], valeur: (p) => p.xp },
-  { id: 'pays', famille: 'conquete', nom: 'Première conquête', but: () => 'Connaître un pays entièrement : drapeau, capitale et place', paliers: [1], valeur: (p) => p.conquis },
-  { id: 'continents', famille: 'conquete', nom: 'Un pied partout', but: () => 'Connaître entièrement un pays dans chaque continent', paliers: [CONTINENTS.length], valeur: (p) => p.continentsConquis },
-  { id: 'tout', famille: 'conquete', nom: 'Carte blanche', but: (n) => `Connaître entièrement les ${n} pays du monde`, paliers: [TOUS_LES_PAYS.length], valeur: (p) => p.conquis },
+  { id: 'pays', famille: 'conquete', nom: 'Première conquête', but: () => 'Amener un pays entier à « Révisé » : drapeau, capitale et place', paliers: [1], valeur: (p) => p.conquis },
+  { id: 'continents', famille: 'conquete', nom: 'Un pied partout', but: () => 'Amener un pays entier à « Révisé » dans chaque continent', paliers: [CONTINENTS.length], valeur: (p) => p.continentsConquis },
+  { id: 'tout', famille: 'conquete', nom: 'Carte blanche', but: (n) => `Amener les ${n} pays du monde entiers à « Révisé »`, paliers: [TOUS_LES_PAYS.length], valeur: (p) => p.conquis },
   ...pays,
-  { id: 'sosies', famille: 'drapeau', nom: 'Œil de lynx', but: (n) => `Savoir départager ${n} drapeaux qui se ressemblent`, paliers: enPart(DRAPEAUX_RESSEMBLANTS.size), valeur: (p) => p.sosies },
+  { id: 'sosies', famille: 'drapeau', nom: 'Œil de lynx', but: (n) => `Amener à « Révisé » ${n} drapeaux qui se ressemblent`, paliers: enPart(DRAPEAUX_RESSEMBLANTS.size), valeur: (p) => p.sosies },
   ...lieux,
-  { id: 'france', famille: 'france', nom: 'Cocorico', but: (n) => `Savoir placer les ${n} lieux de France : villes, régions, départements, massifs et fleuves`, paliers: [notionsDe('france').length], valeur: (p) => p.franceConnue },
+  { id: 'france', famille: 'france', nom: 'Cocorico', but: (n) => `Amener les ${n} lieux de France à « Révisé » : villes, régions, départements, massifs et fleuves`, paliers: [notionsDe('france').length], valeur: (p) => p.franceConnue },
   { id: 'compte', famille: 'amis', nom: 'Passeport', but: () => 'Créer un compte', paliers: [1], valeur: (_, f) => Number(f.compte) },
   { id: 'amis', famille: 'amis', nom: 'Compagnons de route', but: (n) => `Ajouter ${n} ami${n > 1 ? 's' : ''}`, paliers: [1, 3, 5, 10], valeur: (_, f) => f.amis },
   { id: 'premier', famille: 'amis', nom: 'Tête de cordée', but: () => 'Finir une semaine premier du classement entre amis', paliers: [1], valeur: (_, f) => Number(f.premier) },

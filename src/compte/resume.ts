@@ -16,13 +16,13 @@ type ParContinent = Record<Continent, number>
 
 export interface Resume {
   pseudo: string
-  /** Pays dont tout est « Connu » : drapeau, capitale et place sur la carte. */
+  /** Pays dont tout est « Révisé » : drapeau, capitale et place sur la carte. */
   connus: number
-  /** Pays dont tout est au moins « Presque », sans être « Connu ». Absent des résumés envoyés avant la V2.1, comme les trois suivants. */
+  /** Pays dont tout est au moins « Appris », sans être « Révisé ». Absent des résumés envoyés avant la V2.1, comme les trois suivants. */
   presque?: number
   /** Pays avec au moins une bonne réponse, dans n'importe quel jeu. */
   decouverts?: number
-  /** Part de ce qui est « Connu » dans chaque continent, de 0 à 100. */
+  /** Part de ce qui est « Révisé » dans chaque continent, de 0 à 100. */
   continents: ParContinent
   continentsPresque?: ParContinent
   continentsDecouverts?: ParContinent
