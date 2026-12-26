@@ -4,9 +4,11 @@ import { aller } from '../adresse.ts'
 import { useCompte } from '../compte/contexte.tsx'
 import { SITE } from '../config/site.ts'
 import { useSite } from '../etat.tsx'
+import { toutTelecharger, useHorsLigne } from '../hors-ligne/horsLigne.ts'
 import type { Import } from '../stockage/stockage.ts'
 import { Icone } from '../ui/Icone.tsx'
 import { Retour } from '../ui/Retour.tsx'
+import { choisirLesSons, ilYADesSons, sonsActifs } from '../ui/sons.ts'
 import { choisirTheme, type Theme, themeChoisi, THEMES } from '../ui/theme.ts'
 import { CompteConnecte } from './Compte.tsx'
 
@@ -134,6 +136,57 @@ function Apparence() {
   )
 }
 
+function Sons() {
+  const [actifs, setActifs] = useState(sonsActifs)
+  const choisir = (oui: boolean) => {
+    choisirLesSons(oui)
+    setActifs(oui)
+  }
+  if (!ilYADesSons) return null
+  return (
+    <section>
+      <h2>Sons</h2>
+      <div className="onglets" role="group" aria-label="Sons">
+        <button type="button" aria-pressed={actifs} onClick={() => choisir(true)}>
+          Avec
+        </button>
+        <button type="button" aria-pressed={!actifs} onClick={() => choisir(false)}>
+          Sans
+        </button>
+      </div>
+      <p className="aide">Sur cet appareil seulement.</p>
+    </section>
+  )
+}
+
+/** Où en est la copie du jeu sur l'appareil. */
+function HorsLigne() {
+  const suivi = useHorsLigne()
+  if (suivi.etat === 'impossible') return null
+  return (
+    <section>
+      <h2>Sans Internet</h2>
+      <p role="status">
+        {suivi.etat === 'pret'
+          ? 'Le jeu est sur cet appareil : tu peux jouer partout, même sans connexion.'
+          : suivi.etat === 'encours'
+            ? 'Le jeu se télécharge, pour marcher même sans connexion…'
+            : suivi.etat === 'coupe'
+              ? 'Le téléchargement s’est arrêté. Il reprendra avec la connexion.'
+              : 'Ton téléphone économise les données : le jeu n’est pas encore entièrement téléchargé.'}
+      </p>
+      {suivi.etat === 'encours' && <progress value={suivi.part} aria-label="Téléchargement du jeu" />}
+      {(suivi.etat === 'attente' || suivi.etat === 'coupe') && (
+        <div className="boutons">
+          <button type="button" className="bouton bouton--contour" onClick={() => void toutTelecharger()}>
+            {suivi.etat === 'attente' ? 'Télécharger, environ 4 Mo' : 'Réessayer'}
+          </button>
+        </div>
+      )}
+    </section>
+  )
+}
+
 function QuiJoue() {
   const { stockage, etat } = useSite()
   const { profils, joueur } = etat
@@ -233,6 +286,8 @@ export function Parametres() {
         )}
         {joueur && <MonCompte />}
         {joueur && <Apparence />}
+        {joueur && <Sons />}
+        {joueur && <HorsLigne />}
         <Sauvegarde />
         {joueur && <APropos />}
       </main>

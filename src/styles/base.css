@@ -213,6 +213,11 @@ button {
   outline-offset: 3px;
 }
 
+/* Un titre ne reçoit le focus que pour être lu à voix haute, en arrivant sur sa page. */
+h1:focus-visible {
+  outline: none;
+}
+
 /* Lu par les lecteurs d'écran, invisible à l'écran. */
 .discret {
   position: absolute;
@@ -267,5 +272,41 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* « Augmenter le contraste », dans les réglages du téléphone : textes et contours plus francs. */
+@media (prefers-contrast: more) {
+  :root {
+    --encre: #120c30;
+    --encre-douce: #2f2856;
+    --encre-pale: #3d3663;
+    --trait: #7d74ad;
+    --frontiere: #6f64b0;
+    --frontiere-nette: #54498f;
+  }
+
+  :root[data-theme='sombre'] {
+    --encre: #ffffff;
+    --encre-douce: #e4dfff;
+    --encre-pale: #dcd6fa;
+    --trait: #8f85d8;
+    --frontiere: #b7adf5;
+    --frontiere-nette: #d6cfff;
+  }
+}
+
+/* Les couleurs imposées par Windows effacent nos aplats : le choix fait se voit à son contour, et les cartes gardent leurs couleurs. */
+@media (forced-colors: active) {
+  svg,
+  .repartition,
+  .medaille {
+    forced-color-adjust: none;
+  }
+
+  [aria-pressed='true'],
+  [aria-current] {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
   }
 }

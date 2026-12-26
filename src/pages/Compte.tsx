@@ -3,6 +3,7 @@ import { useCompte } from '../compte/contexte.tsx'
 import { useSite } from '../etat.tsx'
 import { nettoyerPseudo } from '../stockage/fichier.ts'
 import { RetourAuxParametres } from '../ui/Retour.tsx'
+import { jouer } from '../ui/sons.ts'
 import { useDemande } from '../ui/useDemande.ts'
 
 const MOT_DE_PASSE_MIN = 8
@@ -48,16 +49,19 @@ function Inscription() {
   const [motDePasse, setMotDePasse] = useState('')
   const [age, setAge] = useState<'moins' | 'plus'>()
   const [parent, setParent] = useState(false)
-  const { occupe, erreur, setErreur, lancer } = useDemande()
+  const { occupe, erreur, refuser, lancer } = useDemande()
 
   const envoyer = (e: FormEvent) => {
     e.preventDefault()
     const propre = nettoyerPseudo(pseudo)
-    if (!propre) return setErreur('Écris un pseudo.')
-    if (motDePasse.length < MOT_DE_PASSE_MIN) return setErreur(`Il faut au moins ${MOT_DE_PASSE_MIN} caractères dans le mot de passe.`)
-    if (!age) return setErreur('Dis si tu as 15 ans ou plus.')
-    if (age === 'moins' && !parent) return setErreur('Avant 15 ans, il faut l’accord d’un parent.')
-    void lancer(() => compte.inscrire(email.trim(), motDePasse, propre, age === 'moins'))
+    if (!propre) return refuser('Écris un pseudo.')
+    if (motDePasse.length < MOT_DE_PASSE_MIN) return refuser(`Il faut au moins ${MOT_DE_PASSE_MIN} caractères dans le mot de passe.`)
+    if (!age) return refuser('Dis si tu as 15 ans ou plus.')
+    if (age === 'moins' && !parent) return refuser('Avant 15 ans, il faut l’accord d’un parent.')
+    void lancer(async () => {
+      await compte.inscrire(email.trim(), motDePasse, propre, age === 'moins')
+      jouer('bienvenue')
+    })
   }
 
   return (
@@ -105,7 +109,7 @@ function Connexion() {
   const [motDePasse, setMotDePasse] = useState('')
   const [garder, setGarder] = useState(true)
   const [message, setMessage] = useState<string>()
-  const { occupe, erreur, setErreur, lancer } = useDemande()
+  const { occupe, erreur, refuser, lancer } = useDemande()
 
   const envoyer = (e: FormEvent) => {
     e.preventDefault()
@@ -114,7 +118,7 @@ function Connexion() {
   }
   const oublier = () => {
     setMessage(undefined)
-    if (!email.trim()) return setErreur('Écris d’abord ton adresse e-mail.')
+    if (!email.trim()) return refuser('Écris d’abord ton adresse e-mail.')
     void lancer(async () => {
       await compte.oublier(email.trim())
       setMessage('Si un compte existe avec cette adresse, un e-mail vient de partir. Regarde aussi dans les indésirables.')

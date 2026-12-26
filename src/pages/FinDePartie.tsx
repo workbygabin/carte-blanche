@@ -56,6 +56,7 @@ function Bilan({ partie }: { partie: Partie }) {
   // La règle s'explique tant qu'aucun pays n'est arrivé au bout.
   const debutant = ![...suivis.values()].some(({ sens }) => [...sens.values()].some(({ crans }) => crans === 3))
   const suite = useProchaine()
+  const fete = avances[3].length > 0
   const titre =
     avancees.length > 0
       ? `${compter(avancees)} ${avancees.length > 1 ? 'ont' : 'a'} avancé`
@@ -67,14 +68,14 @@ function Bilan({ partie }: { partie: Partie }) {
       <main className="fin">
         <div className="cadre">
           <div className="affiche bilan">
-            <Mascotte humeur={avances[3].length > 0 ? 'fete' : 'contente'} />
+            <Mascotte humeur={fete ? 'fete' : 'contente'} />
             <h1 ref={annonce} tabIndex={-1}>
               {titre}
             </h1>
             <p>
               {justes} bonne{justes > 1 ? 's' : ''} réponse{justes > 1 ? 's' : ''} sur {total}
             </p>
-            <Gains.Resume partie={partie} />
+            <Gains.Resume partie={partie} fete={fete} />
           </div>
           <div className="actions">
             <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>

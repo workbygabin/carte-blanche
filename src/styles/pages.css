@@ -1662,7 +1662,7 @@ a.bouton {
   color: var(--lien);
 }
 
-.badges progress {
+:is(.badges, .parametres) progress {
   width: 84px;
   height: 10px;
   overflow: hidden;
@@ -1672,15 +1672,15 @@ a.bouton {
   background: var(--nouveau);
 }
 
-.badges progress::-webkit-progress-bar {
+:is(.badges, .parametres) progress::-webkit-progress-bar {
   background: var(--nouveau);
 }
 
-.badges progress::-webkit-progress-value {
+:is(.badges, .parametres) progress::-webkit-progress-value {
   background: var(--accent);
 }
 
-.badges progress::-moz-progress-bar {
+:is(.badges, .parametres) progress::-moz-progress-bar {
   background: var(--accent);
 }
 

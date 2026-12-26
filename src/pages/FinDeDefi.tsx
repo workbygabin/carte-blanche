@@ -47,6 +47,7 @@ export function FinDeDefi({ partie }: { partie: Partie }) {
   }, [])
   const score = scoreDe(partie)
   const suite = useProchaine()
+  const fete = score >= 8
   const groupes = [
     ['Trouvés', partie.reponses.filter((r) => r.resultat === 'juste')],
     ['À revoir', partie.reponses.filter((r) => r.resultat !== 'juste')],
@@ -56,12 +57,12 @@ export function FinDeDefi({ partie }: { partie: Partie }) {
       <main className="fin">
         <div className="cadre">
           <div className="affiche bilan">
-            <Mascotte humeur={score >= 8 ? 'fete' : 'contente'} />
+            <Mascotte humeur={fete ? 'fete' : 'contente'} />
             <h1 ref={annonce} tabIndex={-1}>
               {score} sur {QUESTIONS_DU_DEFI}
             </h1>
             <p>Défi du jour terminé. Un nouveau t’attend demain.</p>
-            <Gains.Resume partie={partie} />
+            <Gains.Resume partie={partie} fete={fete} />
           </div>
           <div className="actions">
             <button type="button" className="bouton bouton--contour" disabled={!pret} onClick={() => aller('')}>

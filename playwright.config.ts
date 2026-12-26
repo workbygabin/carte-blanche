@@ -16,6 +16,8 @@ export default defineConfig({
     baseURL: `http://localhost:${port}/`,
     locale: 'fr-FR',
     timezoneId: 'Europe/Paris',
+    // La copie du jeu sur l'appareil a ses propres essais : ailleurs, elle cacherait les coupures qu'on simule.
+    serviceWorkers: 'block',
   },
   projects: [
     {

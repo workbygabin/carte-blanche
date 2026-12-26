@@ -5,6 +5,7 @@ import { CarteJouable } from '../carte/CarteJouable.tsx'
 import { horsJeu, type Lieu, type Point } from '../carte/scene.ts'
 import { estTypeDeLieu, type Terrain } from '../carte/zones.ts'
 import type { Verdict } from '../reponses/corriger.ts'
+import { jouer } from '../ui/sons.ts'
 import { useTouches } from '../ui/useTouches.ts'
 import { montre } from './explications.ts'
 import { Intitule, type PropsQuestion, Suite } from './Intitule.tsx'
@@ -80,8 +81,10 @@ function Muette({ enonce: { cible }, terrain, rang, pret, reussite, surReponse }
         trouve={!!reussite}
         actif={pret && !reussite}
         surChoix={(lieu, position) => {
+          const refuse = horsJeu(lieu, position)
+          jouer(refuse ? 'refus' : 'choisir')
           setChoisi({ lieu, position })
-          setMessage(horsJeu(lieu, position) ?? `Valide, ou choisis ${motsDe(terrain).autre}.`)
+          setMessage(refuse ?? `Valide, ou choisis ${motsDe(terrain).autre}.`)
         }}
         surZoom={() => {
           setChoisi(undefined)

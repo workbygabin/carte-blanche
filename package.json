@@ -1,7 +1,7 @@
 {
   "name": "carte-blanche",
   "private": true,
-  "version": "4.4.0",
+  "version": "5.0.0",
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -18,6 +18,7 @@
     "donnees": "node scripts/donnees/verifier.ts",
     "icones": "node scripts/icones/dessiner.ts",
     "images": "node scripts/readme/images.ts",
+    "sons": "node scripts/sons.ts",
     "version:publier": "node scripts/versions/publier.ts",
     "test:e2e": "playwright test",
     "test:comptes": "vite build --mode emulateur --outDir dist-emulateur && firebase emulators:exec --project carte-blanche-workbygabin \"vitest run --config vitest.regles.config.ts && playwright test --config playwright.comptes.config.ts\"",

@@ -8,7 +8,7 @@ import { DRAPEAUX_RESSEMBLANTS, GROUPES_RESSEMBLANTS } from '../../donnees/drape
 import { estUneLecon, type Partie, reponsesQuiComptent } from '../moteur/journal.ts'
 import { jourDe } from '../moteur/jours.ts'
 import { semaineDe, type Serie, serieDe } from '../moteur/serie.ts'
-import { appliquer, cransDe, notionDe, type Suivis } from '../moteur/suivi.ts'
+import { appliquer, cransDe, type Suivis } from '../moteur/suivi.ts'
 import { defiDuJour, defiFini } from './defi.ts'
 import { type Jeu, JEUX_DE_CONQUETE, lireCle, notionDeCle, notionsDe, ORDRE_DES_JEUX, toutesLesNotions } from './jeux.ts'
 
@@ -100,12 +100,10 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
   let sosies = 0
 
   for (const reponse of reponsesQuiComptent(parties, maintenant)) {
-    const { jeu, code } = lireCle(reponse.cle)
-    const continent = continentDe(code)
-    // Un élément ou un jeu retiré depuis : ses réponses ne rapportent plus rien.
-    if (!existantes.has(notionDe(reponse.cle))) continue
     const notion = notionDeCle(reponse.cle)
-    const avant = cransDe(notion, suivis.get(notionDe(reponse.cle))) === 3
+    // Un élément ou un jeu retiré depuis : ses réponses ne rapportent plus rien.
+    if (!existantes.has(notion.id)) continue
+    const avant = cransDe(notion, suivis.get(notion.id)) === 3
     const progres = appliquer(suivis, reponse)
     const jour = jourDe(reponse.heure)
     const cle = `${partieDe.get(reponse)}:${jour}`
@@ -115,6 +113,8 @@ export function palmaresDe(parties: readonly Partie[], maintenant: number): Palm
     const apres = cransDe(notion, suivis.get(notion.id)) === 3
     if (avant === apres) continue
 
+    const { jeu, code } = lireCle(reponse.cle)
+    const continent = continentDe(code)
     const ecart = apres ? 1 : -1
     // Les mers et la France ont leurs badges, sans rien conquérir du monde.
     if (!continent) {

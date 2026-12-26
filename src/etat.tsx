@@ -9,6 +9,7 @@ import type { Partie } from './moteur/journal.ts'
 import { jourDe } from './moteur/jours.ts'
 import { tailleDePartie } from './moteur/rythme.ts'
 import { type Notion, rejouer, type Suivis } from './moteur/suivi.ts'
+import { jouer } from './ui/sons.ts'
 import type { Etat, Stockage } from './stockage/stockage.ts'
 
 interface Site {
@@ -72,6 +73,7 @@ export function useLancer() {
     const questions = composer(notions, suivis, jourDe(Date.now()), Math.random, tailleDePartie(etat.parties, infos.jeu), avec)
     if (!questions.length) return
     stockage.commencer(questions, infos)
+    jouer('depart')
     aller('partie')
   }
   const changerDeMode = (nouveau: Mode) => {
@@ -98,6 +100,7 @@ export function useLancer() {
       if (commence?.close) return aller(`fin/${commence.id}`)
       if (commence) stockage.reprendre(commence, questionsDuDefi(jour))
       else if (etat.seance?.partie.type !== 'defi') stockage.commencer(questionsDuDefi(jour), { type: 'defi' })
+      jouer('depart')
       aller('partie')
     },
   }

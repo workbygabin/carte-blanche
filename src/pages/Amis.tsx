@@ -16,6 +16,7 @@ import { Chiffres } from '../ui/Chiffres.tsx'
 import { Icone } from '../ui/Icone.tsx'
 import { enKm } from '../ui/km.ts'
 import { Medaille, niveauDit } from '../ui/Medaille.tsx'
+import { jouer } from '../ui/sons.ts'
 import { useDemande } from '../ui/useDemande.ts'
 import { Entrer } from './Compte.tsx'
 
@@ -142,7 +143,7 @@ export function FicheAmi({ uid }: { uid: string }) {
   const connecte = etat.statut === 'connecte'
   const amis = connecte ? etat.amis : undefined
   useEffect(() => {
-    if (connecte && !amis) void lancer(() => compte.chargerAmis())
+    if (connecte && !amis) void lancer(() => compte.chargerAmis(), { seule: true })
   }, [connecte, compte])
   const ami = amis?.find((a) => a.uid === uid)
   const resume = ami?.resume
@@ -225,7 +226,7 @@ export function Amis() {
   const { erreur, lancer } = useDemande()
   const connecte = etat.statut === 'connecte'
   useEffect(() => {
-    if (connecte) void lancer(() => compte.chargerAmis())
+    if (connecte) void lancer(() => compte.chargerAmis(), { seule: true })
   }, [connecte, compte])
 
   return (
@@ -262,12 +263,13 @@ export function Invitation({ code }: { code: string }) {
   const { occupe, erreur, lancer } = useDemande()
   const connecte = etat.statut === 'connecte'
   useEffect(() => {
-    if (connecte) void lancer(async () => setInvitation((await compte.lireInvitation(code)) ?? 'perimee'))
+    if (connecte) void lancer(async () => setInvitation((await compte.lireInvitation(code)) ?? 'perimee'), { seule: true })
   }, [connecte, code, compte])
 
   const accepter = (de: string) =>
     lancer(async () => {
       await compte.accepter(code, de)
+      jouer('ami')
       aller('amis', { remplacer: true })
     })
 

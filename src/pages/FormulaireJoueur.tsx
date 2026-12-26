@@ -1,5 +1,6 @@
 import { type FormEvent, useId, useState } from 'react'
 import { useSite } from '../etat.tsx'
+import { jouer } from '../ui/sons.ts'
 
 interface Props {
   question: string
@@ -18,6 +19,7 @@ export function FormulaireJoueur({ question, bouton, surFait }: Props) {
     e.preventDefault()
     const refus = stockage.creerJoueur(pseudo)
     setErreur(refus)
+    jouer(refus ? 'refus' : 'bienvenue')
     if (refus) return
     setPseudo('')
     surFait()

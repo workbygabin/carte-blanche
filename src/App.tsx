@@ -1,5 +1,8 @@
+import { useEffect, useRef } from 'react'
 import { useAdresse } from './adresse.ts'
 import { useSite } from './etat.tsx'
+import { SITE } from './config/site.ts'
+import { preparerHorsLigne } from './hors-ligne/horsLigne.ts'
 import { Partie } from './jeux/Partie.tsx'
 import { Accueil } from './pages/Accueil.tsx'
 import { Amis, FicheAmi, Invitation } from './pages/Amis.tsx'
@@ -13,6 +16,7 @@ import { Nouveautes } from './pages/Nouveautes.tsx'
 import { Parametres } from './pages/Parametres.tsx'
 import { Stats } from './pages/Stats.tsx'
 import { Menu } from './ui/Menu.tsx'
+import { prendreLeFocus } from './ui/prendreLeFocus.ts'
 
 function Page({ page, id }: { page: string; id: string }) {
   const { joueur, profils } = useSite().etat
@@ -33,9 +37,31 @@ function Page({ page, id }: { page: string; id: string }) {
   return <Accueil />
 }
 
+/**
+ * Changer de page ne recharge rien : sans cela, un lecteur d'écran ne dirait pas qu'on est ailleurs, et la touche Tab
+ * repartirait de l'ancienne page. Une partie, son bilan et la première visite placent le focus eux-mêmes.
+ */
+function useAnnonce(page: string, id: string, accueilli: boolean) {
+  const premiere = useRef(true)
+  useEffect(() => {
+    const titre = document.querySelector<HTMLHeadingElement>('main h1')
+    const nom = page === 'partie' ? 'Partie en cours' : titre?.textContent
+    document.title = accueilli && nom ? `${nom} · ${SITE.nom}` : SITE.titre
+    if (premiere.current) return void (premiere.current = false)
+    if (!accueilli || !titre || page === 'partie' || page === 'fin' || document.querySelector('main')?.contains(document.activeElement)) return
+    titre.tabIndex = -1
+    prendreLeFocus(titre)
+  }, [page, id, accueilli])
+}
+
 export function App() {
   const [page = '', id = ''] = useAdresse()
   const { joueur } = useSite().etat
+  useAnnonce(page, id, !!joueur)
+  // Un simple visiteur ne télécharge rien : on attend qu'il y ait un joueur.
+  useEffect(() => {
+    if (joueur) void preparerHorsLigne()
+  }, [!!joueur])
   return (
     <>
       <Page page={page} id={id} />

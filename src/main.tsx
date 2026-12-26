@@ -12,9 +12,11 @@ import { FournirCompte } from './compte/contexte.tsx'
 import { FournirEtat } from './etat.tsx'
 import { Secours } from './Secours.tsx'
 import { ouvrirStockage } from './stockage/stockage.ts'
+import { demarrerSons } from './ui/sons.ts'
 import { demarrerTheme } from './ui/theme.ts'
 
 demarrerTheme()
+demarrerSons()
 suivreLesLiens()
 
 const racine = document.getElementById('racine')

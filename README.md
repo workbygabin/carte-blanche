@@ -74,6 +74,7 @@ Chaque partie est composée pour toi. Elle compte 25 questions au plus, selon to
 - **Deux pays ne se confondent pas.** « Nigeria » n’est pas « Niger ».
 - **Même Monaco se touche du doigt.** Un point marque les plus petits pays. Si plusieurs pays sont sous ton doigt, la carte s’approche au lieu de choisir à ta place.
 - **Au clavier aussi.** Sur ordinateur, tout se joue sans souris, même la carte.
+- **Sans Internet.** Après une première visite, le jeu s’ouvre et se joue sans connexion.
 
 Les 195 pays sont les 193 membres de l’ONU, le Vatican et la Palestine. Les autres territoires sont sur la carte, mais ne sont jamais demandés. Quand un pays a plusieurs capitales, elles sont toutes acceptées. Quand une capitale est disputée, elle n’est pas demandée.
 
@@ -120,6 +121,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V5](https://github.com/workbygabin/carte-blanche/releases/tag/v5)** | 26/12/2026 | Le jeu marche sans Internet, le bilan d’une partie s’affiche plus vite, et les pages s’annoncent aux lecteurs d’écran. |
 | **[V4.4](https://github.com/workbygabin/carte-blanche/releases/tag/v4.4)** | 26/12/2026 | Un menu en bas de l’écran, une page Stats qui réunit progrès et badges, et les mêmes quatre stades partout. |
 | **[V4.3](https://github.com/workbygabin/carte-blanche/releases/tag/v4.3)** | 26/12/2026 | Quinze nouveaux badges en 3D pour les silhouettes, les mers et la France, et une page des badges rangée par famille. |
 | **[V4.2](https://github.com/workbygabin/carte-blanche/releases/tag/v4.2)** | 26/12/2026 | Sur iPhone, le clavier reste ouvert d’une réponse écrite à la suivante. |

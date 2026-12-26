@@ -58,9 +58,15 @@ const notion = (jeu: Jeu, code: string): Notion => {
 
 /** Ce que travaille une question : pour une capitale, les deux sens. */
 export function notionDeCle(cle: string): Notion {
-  const { jeu, code } = lireCle(cle)
-  return notion(jeu, code)
+  let trouvee = parCle.get(cle)
+  if (!trouvee) {
+    const { jeu, code } = lireCle(cle)
+    parCle.set(cle, (trouvee = notion(jeu, code)))
+  }
+  return trouvee
 }
+/** Le palmarès relit des milliers de réponses, toujours sur les mêmes éléments. */
+const parCle = new Map<string, Notion>()
 
 const catalogue = new Map<string, readonly Notion[]>()
 

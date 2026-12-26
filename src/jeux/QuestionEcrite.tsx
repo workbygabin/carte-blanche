@@ -2,6 +2,7 @@ import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
 import { corriger, corrigerDrapeau, type Verdict } from '../reponses/corriger.ts'
 import { normaliser } from '../reponses/ecriture.ts'
 import { Icone } from '../ui/Icone.tsx'
+import { jouer } from '../ui/sons.ts'
 import { Intitule, type PropsQuestion, Suite } from './Intitule.tsx'
 import { enImage, Sujet } from './Sujet.tsx'
 
@@ -35,6 +36,7 @@ export function QuestionEcrite({ surReponse, ...props }: PropsQuestion & { surRe
     if (reussite) return pret ? reussite.continuer() : undefined
     const verdict = jeu === 'drapeau' ? corrigerDrapeau(saisie, cible.code) : corriger(saisie, { nature: cherche === 'capitale' ? 'capitale' : 'pays', code: cible.code })
     if (verdict.type === 'vide') return
+    if (verdict.type === 'preciser' || verdict.type === 'presque') jouer('presque')
     if (verdict.type === 'preciser') setAide(verdict.message)
     else if (verdict.type === 'presque' && (premier === undefined || premier === normaliser(saisie))) {
       setPremier(normaliser(saisie))

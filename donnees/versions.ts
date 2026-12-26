@@ -15,6 +15,17 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '5',
+    date: '2026-12-26',
+    titre: 'Même sans Internet',
+    changements: [
+      'Le jeu se télécharge tout seul, environ 4 Mo : il s’ouvre et se joue ensuite sans connexion, dans le train ou en avion. Paramètres dit quand il est prêt.',
+      'Avec un compte, les parties jouées hors ligne s’envoient au retour de la connexion.',
+      'Le bilan d’une partie s’affiche plus vite, surtout après des mois de jeu.',
+      'Pour ceux qui jouent avec un lecteur d’écran ou au clavier : chaque page s’annonce en s’ouvrant. Le jeu suit aussi le réglage « Augmenter le contraste » du téléphone.',
+    ],
+  },
+  {
     numero: '4.4',
     date: '2026-12-26',
     titre: 'Une nouvelle organisation',

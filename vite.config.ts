@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
+import { horsLigne } from './scripts/hors-ligne.ts'
 import { SITE } from './src/config/site.ts'
 
 /** N'autorise que les fichiers du site, et Firebase pour les comptes. */
@@ -73,9 +74,14 @@ export default defineConfig({
   // Chemins relatifs : renommer le repo ne demande aucun changement ici.
   base: './',
   // Le JSX passe par src/ui/francais, qui rend insécables les espaces de la ponctuation française.
-  plugins: [react({ jsxImportSource: '#francais' }), identiteDuSite()],
+  plugins: [react({ jsxImportSource: '#francais' }), identiteDuSite(), horsLigne()],
   // La liste des licences des logiciels embarqués est citée dans la page Crédits.
-  build: { target: 'es2022', license: { fileName: 'licences/logiciels.md' } },
+  build: {
+    target: 'es2022',
+    license: { fileName: 'licences/logiciels.md' },
+    // Un son reste un fichier : la politique de contenu refuse de lire une adresse « data: ».
+    assetsInlineLimit: (fichier) => (fichier.endsWith('.mp3') ? false : undefined),
+  },
   test: {
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts', 'donnees/**/*.test.ts'],

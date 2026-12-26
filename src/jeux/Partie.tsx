@@ -10,6 +10,7 @@ import { cransDe } from '../moteur/suivi.ts'
 import type { Verdict } from '../reponses/corriger.ts'
 import { preparerDrapeaux } from '../ui/Drapeau.tsx'
 import { preparerMascotte } from '../ui/Mascotte.tsx'
+import { jouer, sonDeReponse } from '../ui/sons.ts'
 import { surOrdinateur } from '../ui/surOrdinateur.ts'
 import { usePret } from '../ui/usePret.ts'
 import { useTouches } from '../ui/useTouches.ts'
@@ -127,6 +128,7 @@ export function Partie() {
     const resultat = v.type === 'juste' || v.type === 'neutre' ? v.type : 'faux'
     const apres = stockage.repondre(enonce.forme, resultat)
     if (!apres) return
+    jouer(sonDeReponse(apres.partie.reponses.map((r) => r.resultat)))
     setRetour({ seance: apres, verdict: v })
     if (estAEcrire(apres) && sansPause(v) && !surOrdinateur()) {
       // Le clavier réduit la page : sans cela, la carte rétrécirait sous les yeux du joueur.
