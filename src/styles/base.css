@@ -298,10 +298,15 @@ h1:focus-visible {
 
 /* Les couleurs imposées par Windows effacent nos aplats : le choix fait se voit à son contour, et les cartes gardent leurs couleurs. */
 @media (forced-colors: active) {
-  svg,
+  svg:not(.icone),
   .repartition,
   .medaille {
     forced-color-adjust: none;
+  }
+
+  button,
+  .bouton {
+    outline: 1px solid ButtonText;
   }
 
   [aria-pressed='true'],
