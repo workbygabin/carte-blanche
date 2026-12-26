@@ -72,3 +72,16 @@ jobs:
     steps:
       - id: publication
         uses: actions/deploy-pages@v5
+      # IndexNow : Bing et d'autres moteurs apprennent aussitôt qu'il y a du nouveau. La clé est publique, elle prouve seulement que le site est à nous.
+      - name: Prévenir les moteurs de recherche
+        continue-on-error: true
+        env:
+          SITE: https://carteblanche.workbygabin.com
+          CLE: 11e1f879515c1bbda64dad7d67de8bde
+        run: |
+          # Seulement les pages modifiées depuis trois jours : le reste, ils le connaissent.
+          curl -fsS --retry 5 --retry-all-errors "$SITE/sitemap.xml" \
+            | awk -F'[<>]' -v depuis="$(date -u -d '3 days ago' +%F)" '/<loc>/ && $9 >= depuis { print $5 }' > adresses.txt
+          [ -s adresses.txt ] || exit 0
+          jq -Rn --arg cle "$CLE" --arg site "$SITE" '{host: ($site | sub("https://"; "")), key: $cle, keyLocation: "\($site)/\($cle).txt", urlList: [inputs]}' adresses.txt \
+            | curl -fsS -H 'Content-Type: application/json; charset=utf-8' --data-binary @- https://api.indexnow.org/indexnow

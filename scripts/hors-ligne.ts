@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path'
 import type { Plugin } from 'vite'
 
 /** Lus par le téléphone, les moteurs de recherche ou les curieux, mais jamais par le jeu. */
-const HORS_DU_JEU = /^(sw\.js|partage\.png|site\.webmanifest|CNAME|icones\/|icone\.svg|licences\/|\.)/
+const HORS_DU_JEU = /^(sw\.js|partage\.png|site\.webmanifest|CNAME|icones\/|icone\.svg|licences\/|pages\/|cartes\/|silhouettes\/|404\.html|sitemap\.xml|\w+\.txt|[\w-]+\/index\.html|\.)/
 /** Tout le reste suit, une fois le jeu ouvert. */
 const IMAGES = /^(drapeaux|badges)\//
 

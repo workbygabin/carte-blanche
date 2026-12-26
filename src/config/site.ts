@@ -8,8 +8,8 @@ export const SITE = {
   accroche: 'Le monde à conquérir, pays par pays.',
 
   /** Ce qu'on lit dans un moteur de recherche, et sous l'image d'un lien partagé. */
-  titre: 'Carte Blanche : jeu de géographie, drapeaux et capitales',
-  presentation: 'Jeu de géographie gratuit : apprends les drapeaux, les capitales et la place des 195 pays du monde. Quelques minutes par jour, sans pub, et sans compte obligatoire.',
+  titre: 'Carte Blanche : jeux de géographie, drapeaux et capitales',
+  presentation: 'Jeux de géographie gratuits en ligne : drapeaux, capitales, carte du monde et départements français. Quelques minutes par jour, sans pub ni compte obligatoire.',
 
   /** Adresse publique. L'aperçu d'un lien partagé demande des adresses complètes. */
   adresse: 'https://carteblanche.workbygabin.com/',

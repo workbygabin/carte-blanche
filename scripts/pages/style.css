@@ -1,0 +1,315 @@
+/* Les pages à lire. Les couleurs sont celles du jeu (src/styles/base.css), avec le mode sombre de l'appareil. */
+@font-face {
+  font-family: Gabarito;
+  src: url('gabarito.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --fond: #f7f6ff;
+  --surface: #fff;
+  --encre: #231c47;
+  --encre-douce: #5a5380;
+  --trait: #d9d3f8;
+  --principal: #5546e0;
+  --principal-fonce: #382aa8;
+  --lien: #382aa8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #15112b;
+    --surface: #211b40;
+    --encre: #f1eefe;
+    --encre-douce: #bdb4dd;
+    --trait: #3b3366;
+    --lien: #bdb4f7;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 1.0625rem/1.5 Gabarito, 'Trebuchet MS', system-ui, sans-serif;
+}
+
+a {
+  color: var(--lien);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lien);
+  outline-offset: 3px;
+}
+
+header,
+main,
+footer {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--lien);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo svg {
+  width: 39px;
+}
+
+.jouer,
+.bouton {
+  display: inline-block;
+  padding: 10px 22px 12px;
+  border-radius: 18px;
+  background: var(--principal);
+  box-shadow: 0 4px 0 var(--principal-fonce);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.bouton {
+  padding: 14px 28px 16px;
+  font-size: 1.1875rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 12px 0;
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+}
+
+h2 {
+  margin: 44px 0 12px;
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin: 24px 0 8px;
+  font-size: 1.1875rem;
+}
+
+.intro {
+  max-width: 62ch;
+  font-size: 1.1875rem;
+}
+
+.fil,
+footer {
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+}
+
+main ul,
+main ol {
+  padding-left: 1.4em;
+}
+
+main li {
+  margin: 6px 0;
+}
+
+.sommaire ul,
+.autres ul,
+.drapeaux,
+.silhouettes {
+  padding: 0;
+  list-style: none;
+}
+
+.sommaire ul,
+.autres ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sommaire li,
+.autres li {
+  margin: 0;
+}
+
+.sommaire a,
+.autres a {
+  display: block;
+  padding: 10px 14px;
+  border: 2px solid var(--trait);
+  border-radius: 14px;
+  background: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.autres {
+  margin-top: 56px;
+}
+
+.drapeaux {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  gap: 12px;
+}
+
+.drapeaux li,
+.silhouettes li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: var(--surface);
+  font-weight: 600;
+  text-align: center;
+}
+
+.drapeaux img {
+  width: 96px;
+  height: 64px;
+}
+
+.silhouettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .silhouettes img {
+    filter: brightness(1.7);
+  }
+}
+
+/* Les drapeaux n'ont pas tous la même forme : on les montre entiers. */
+img[src*='drapeaux'] {
+  object-fit: contain;
+}
+
+.groupe {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.groupe h3 {
+  margin: 0 0 10px;
+}
+
+.groupe p {
+  margin: 10px 0 0;
+}
+
+.rangee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rangee img {
+  width: 90px;
+  height: 60px;
+}
+
+.defile {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--trait);
+  text-align: left;
+}
+
+tbody th {
+  font-weight: 700;
+}
+
+tbody th img {
+  width: 36px;
+  height: 24px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.colonnes {
+  columns: 220px;
+}
+
+.carte {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--trait);
+  border-radius: 16px;
+  background: #fff;
+}
+
+footer {
+  margin-top: 40px;
+  border-top: 2px solid var(--trait);
+}
+
+/* Sur un téléphone, le drapeau passe toujours au-dessus du nom. */
+@media (max-width: 520px) {
+  tbody th img {
+    display: block;
+    margin-bottom: 4px;
+  }
+}
+
+@media print {
+  header .jouer,
+  .bouton,
+  .autres,
+  .sommaire {
+    display: none;
+  }
+}

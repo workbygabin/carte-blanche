@@ -532,8 +532,28 @@
   gap: 10px;
 }
 
-.presentation h2 {
+.presentation h2,
+.a-lire h2 {
   font-size: 1.25rem;
+}
+
+.a-lire {
+  padding-top: 18px;
+  border-top: 2px solid var(--trait);
+}
+
+.a-lire ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 4px;
+}
+
+.a-lire a {
+  display: inline-block;
+  padding: 7px 0;
+  color: var(--lien);
+  font-weight: 600;
 }
 
 /* Deux façons de jouer, l'une sous l'autre : chacune se lit d'un coup d'œil. */

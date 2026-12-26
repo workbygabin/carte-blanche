@@ -19,6 +19,7 @@ npm run dev
 | `npm run donnees` | Compare noms et capitales avec les sources officielles gardées dans `donnees/sources/` |
 | `npm run icones` | Redessine les icônes de l'écran d'accueil |
 | `npm run images` | Refait les images du README, avec `npm run preview` lancé dans un autre terminal |
+| `npm run cartes` | Refait les cartes vierges en PDF de `public/cartes/` |
 | `npm run sons -- ../sons` | Transforme des sons WAV en MP3 pour le jeu |
 | `npm run controle:installer` | Active le contrôle avant chaque commit |
 
@@ -51,6 +52,7 @@ Chaque envoi sur `main` relance les tests, puis met le site en ligne s'ils passe
 | Les images des badges | `public/badges/` (mode d'emploi : `outils/badges/LISEZMOI.md`) |
 | Les sons | `src/sons/` (mode d'emploi : `src/sons/LISEZMOI.md`) |
 | Ce qui est gardé pour jouer sans Internet | `scripts/hors-ligne.ts` pour la liste, `src/hors-ligne/service.js` pour le reste |
+| Les pages à lire, le plan du site, `robots.txt` et `llms.txt` | `scripts/pages/` pour le texte et les cartes (changer `revue` avec le texte), `src/config/fiches.ts` pour les adresses |
 | Les questions du défi du jour | `src/jeux/defi.ts` |
 
 Après un changement dans `donnees/`, lancer `npm test` : les contrôles signalent un pays sans nom, sans drapeau,

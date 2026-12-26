@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { aller } from '../adresse.ts'
+import { FICHES } from '../config/fiches.ts'
 import { SITE } from '../config/site.ts'
 import { Icone } from '../ui/Icone.tsx'
 import { Logo } from '../ui/Logo.tsx'
@@ -21,7 +22,7 @@ const etapesUtiles = (): Etape[] => ['jeu', ...(surOrdinateur() || dejaInstalle(
 function Presentation() {
   return (
       <section className="presentation">
-        <h2>Six jeux</h2>
+        <h2>Six jeux de géographie</h2>
         <ul>
           <li>
             <strong>Drapeaux</strong> : à quel pays appartient ce drapeau ?
@@ -44,6 +45,22 @@ function Presentation() {
         </ul>
         <p>Chaque partie est un quiz de quelques minutes, sur le monde entier, un seul continent ou la France. Sans publicité.</p>
       </section>
+  )
+}
+
+/** Les pages qui se lisent sans jouer. Ces liens les font aussi connaître aux moteurs de recherche. */
+function ALire() {
+  return (
+    <nav className="a-lire" aria-labelledby="a-lire">
+      <h2 id="a-lire">Pour réviser en lisant</h2>
+      <ul>
+        {Object.values(FICHES).map(({ adresse, nom }) => (
+          <li key={adresse}>
+            <a href={adresse}>{nom}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }
 
@@ -174,6 +191,7 @@ export function Bienvenue({ etape: demandee }: { etape: string }) {
               <a href="#/credits">Crédits et mentions légales</a>
             </p>
           )}
+          {etape === 'jeu' && <ALire />}
         </div>
       </main>
     </div>

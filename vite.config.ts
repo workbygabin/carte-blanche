@@ -2,7 +2,9 @@ import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import { horsLigne } from './scripts/hors-ligne.ts'
+import { IDENTITE, pagesALire, SANS_JAVASCRIPT } from './scripts/pages/index.ts'
 import { SITE } from './src/config/site.ts'
+import { ponctuer } from './src/ui/francais/ponctuer.ts'
 
 /** N'autorise que les fichiers du site, et Firebase pour les comptes. */
 const POLITIQUE_DE_CONTENU = [
@@ -64,6 +66,8 @@ function identiteDuSite(): Plugin {
         .replaceAll('%TITRE%', SITE.titre)
         .replaceAll('%PRESENTATION%', SITE.presentation)
         .replaceAll('%ADRESSE%', SITE.adresse)
+        .replace('<!-- identite -->', IDENTITE)
+        .replace('%SANS_JAVASCRIPT%', ponctuer(SANS_JAVASCRIPT))
         .replace('<!-- politique-de-contenu -->', politique)
         .replace('<!-- manifeste -->', '<link rel="manifest" href="./site.webmanifest" />')
     },
@@ -74,7 +78,7 @@ export default defineConfig({
   // Chemins relatifs : renommer le repo ne demande aucun changement ici.
   base: './',
   // Le JSX passe par src/ui/francais, qui rend insécables les espaces de la ponctuation française.
-  plugins: [react({ jsxImportSource: '#francais' }), identiteDuSite(), horsLigne()],
+  plugins: [react({ jsxImportSource: '#francais' }), identiteDuSite(), pagesALire(POLITIQUE_DE_CONTENU), horsLigne()],
   // La liste des licences des logiciels embarqués est citée dans la page Crédits.
   build: {
     target: 'es2022',

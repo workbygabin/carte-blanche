@@ -29,13 +29,14 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="La tortue de %NOM_DU_SITE% devant une carte du monde blanche" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- identite -->
   </head>
   <body>
     <div id="racine">
       <!-- Remplacé dès que le jeu démarre. Le message n'apparaît que si ça tarde, ou si le navigateur est trop ancien. -->
       <p class="demarrage">Le jeu met du temps à s’ouvrir. Recharge la page. Si ça ne suffit pas, mets ton navigateur à jour.</p>
     </div>
-    <noscript>%PRESENTATION% Il a besoin de JavaScript pour fonctionner.</noscript>
+    <noscript>%SANS_JAVASCRIPT%</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

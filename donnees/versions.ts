@@ -22,6 +22,7 @@ export const VERSIONS: readonly [Version, ...Version[]] = [
       'Le jeu se télécharge tout seul, environ 4 Mo : il s’ouvre et se joue ensuite sans connexion, dans le train ou en avion. Paramètres dit quand il est prêt.',
       'Avec un compte, les parties jouées hors ligne s’envoient au retour de la connexion.',
       'Le bilan d’une partie s’affiche plus vite, surtout après des mois de jeu.',
+      'Quatorze pages à lire, sans jouer : les drapeaux qui se ressemblent, les capitales, les départements… et neuf cartes vierges à imprimer.',
       'Pour ceux qui jouent avec un lecteur d’écran ou au clavier : chaque page s’annonce en s’ouvrant. Le jeu suit aussi le réglage « Augmenter le contraste » du téléphone.',
     ],
   },

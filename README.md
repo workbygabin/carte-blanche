@@ -81,6 +81,11 @@ Les 195 pays sont les 193 membres de l’ONU, le Vatican et la Palestine. Les au
 <br>
 <img src="docs/images/barre-4.png" width="260" alt="">
 
+## Pour réviser en lisant
+
+- **Des listes illustrées** : [les drapeaux du monde](https://carteblanche.workbygabin.com/drapeaux-du-monde/), [ceux qui se ressemblent](https://carteblanche.workbygabin.com/drapeaux-qui-se-ressemblent/), [les capitales](https://carteblanche.workbygabin.com/capitales-du-monde/), [les départements](https://carteblanche.workbygabin.com/departements-et-regions-de-france/)…
+- **[Neuf cartes vierges à imprimer](https://carteblanche.workbygabin.com/cartes-vierges-a-imprimer/)** : le monde, les continents, les régions et les départements.
+
 ## Sur ton téléphone
 
 Ajouté à l’écran d’accueil, le jeu s’ouvre comme une application. Il a aussi un mode sombre.
