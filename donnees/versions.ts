@@ -19,7 +19,7 @@ export const VERSIONS: readonly [Version, ...Version[]] = [
     date: '2026-12-26',
     titre: 'Des cartes plus nettes',
     changements: [
-      'Océans et mers : fini les frontières dans l’eau. Chaque mer est un dégradé, plein au centre et clair au bord.',
+      'Océans et mers : fini les frontières dans l’eau. Chaque mer est un dégradé arrondi, qui suit les côtes de loin.',
       'Sur iPhone, un pays, une mer ou un massif choisi se colore en entier.',
       'Le clavier s’ouvre tout seul dès que la question suivante est à écrire.',
       'Plus de plafond dans le classement entre amis : tous les kilomètres de ta semaine comptent.',
