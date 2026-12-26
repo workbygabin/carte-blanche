@@ -15,6 +15,15 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '4.2',
+    date: '2026-12-26',
+    titre: 'Le clavier reste ouvert',
+    changements: [
+      'Sur iPhone, le clavier reste ouvert d’une réponse écrite à la suivante, même quand tu touches « Valider ».',
+      'S’il s’est fermé, touche n’importe où sur la question pour le rouvrir.',
+    ],
+  },
+  {
     numero: '4.1',
     date: '2026-12-26',
     titre: 'Des cartes plus nettes',

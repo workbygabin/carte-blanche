@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { aller } from '../adresse.ts'
 import { lieuDe, typeDeLieu } from '../../donnees/lieux.ts'
 import { continentDe } from '../../donnees/perimetre.ts'
@@ -28,6 +28,12 @@ import { QuestionEcrite } from './QuestionEcrite.tsx'
 const DUREE_BRAVO = 1000
 /** Le temps de lire « On dit aussi : Pékin. » Entrée ou un toucher passe tout de suite à la suite. */
 const DUREE_AUTRE_NOM = 2000
+
+/** La question où en est la partie est-elle à écrire ? */
+const estAEcrire = (seance: Seance) => {
+  const question = questionCourante(seance)
+  return !!question && enonceDe(question, graineDe(seance.partie)).forme === 'ecrit'
+}
 
 /** Ce qui s'affiche après une réponse. La réponse, elle, est déjà enregistrée. */
 interface Retour {
@@ -106,8 +112,13 @@ export function Partie() {
   /**
    * Un champ invisible. L'iPhone n'ouvre le clavier que pendant un toucher : quand la question suivante est à écrire,
    * ce champ l'ouvre dès la bonne réponse, puis le passe à la question, qui arrive toute seule une seconde après.
+   * Entre deux réponses écrites, c'est le champ de la question qui le garde, ou le rouvre si le joueur l'avait fermé.
    */
   const relais = useRef<HTMLInputElement>(null)
+  const ouvrirClavier = () => {
+    const champ = ecran.current?.querySelector<HTMLInputElement>('.champ') ?? relais.current
+    champ?.focus({ preventScroll: true })
+  }
 
   if (!seance || !enonce) return null
 
@@ -117,13 +128,21 @@ export function Partie() {
     const apres = stockage.repondre(enonce.forme, resultat)
     if (!apres) return
     setRetour({ seance: apres, verdict: v })
-    const suivante = questionCourante(apres)
-    const seraEcrite = suivante && enonceDe(suivante, graineDe(apres.partie)).forme === 'ecrit'
-    if (enonce.forme !== 'ecrit' && seraEcrite && sansPause(v) && !surOrdinateur()) {
+    if (estAEcrire(apres) && sansPause(v) && !surOrdinateur()) {
       // Le clavier réduit la page : sans cela, la carte rétrécirait sous les yeux du joueur.
-      ecran.current?.style.setProperty('--hauteur', `${ecran.current.clientHeight}px`)
-      relais.current?.focus({ preventScroll: true })
+      if (enonce.forme !== 'ecrit') ecran.current?.style.setProperty('--hauteur', `${ecran.current.clientHeight}px`)
+      ouvrirClavier()
     }
+  }
+
+  /** Si le clavier s'est fermé, ou n'a pas pu s'ouvrir, un toucher sur la question suffit : pas besoin de viser le champ. */
+  const surToucher = (e: MouseEvent) => {
+    const attendu = retour ? enchainer && estAEcrire(retour.seance) : enonce.forme === 'ecrit'
+    if (!attendu || surOrdinateur()) return
+    if ((e.target as Element).closest(retour ? 'a, input, .barre' : 'a, input, label, button')) return
+    // Un champ peut être sélectionné sans clavier : l'iPhone ne l'ouvre que si la sélection change.
+    if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur()
+    ouvrirClavier()
   }
 
   // Un entraînement mélange les zones : la carte se cadre alors sur le continent du pays, ou sur les lieux du même type.
@@ -158,7 +177,7 @@ export function Partie() {
   }
 
   return (
-    <div className="ecran" ref={ecran}>
+    <div className="ecran" ref={ecran} onClick={surToucher}>
       <main className="jeu">
         <Barre seance={seance} surQuitter={() => aller('')} />
         <input ref={relais} className="relais" tabIndex={-1} aria-hidden="true" autoComplete="off" autoCapitalize="words" autoCorrect="off" spellCheck={false} enterKeyHint="done" />

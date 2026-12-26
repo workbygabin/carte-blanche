@@ -120,6 +120,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V4.2](https://github.com/workbygabin/carte-blanche/releases/tag/v4.2)** | 26/12/2026 | Sur iPhone, le clavier reste ouvert d’une réponse écrite à la suivante. |
 | **[V4.1](https://github.com/workbygabin/carte-blanche/releases/tag/v4.1)** | 26/12/2026 | Océans et mers en dégradé, sans frontières. Les lieux choisis se colorent en entier sur iPhone, le clavier s’ouvre tout seul, et le classement n’a plus de plafond. |
 | **[V4](https://github.com/workbygabin/carte-blanche/releases/tag/v4)** | 26/12/2026 | Trois nouveaux jeux : les silhouettes des pays, les océans et les mers, et la France avec ses villes, régions, départements, massifs et fleuves. |
 | **[V3.1](https://github.com/workbygabin/carte-blanche/releases/tag/v3.1)** | 25/12/2026 | Découverte ou Consolidation, un mode sombre, des kilomètres à la place de l’XP, et une page Amis plus courte. |

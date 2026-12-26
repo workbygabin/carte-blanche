@@ -114,6 +114,26 @@ test('au doigt, le clavier s’ouvre seul pour une réponse à écrire', async (
   await expect(page.locator('.champ')).toBeFocused()
 })
 
+test('au doigt, le clavier reste ouvert entre deux réponses écrites, et un toucher à côté le rouvre', async ({ page, hasTouch }) => {
+  test.skip(!hasTouch, 'Un ordinateur a déjà son clavier')
+  await commencer(page)
+  await lancer(page, 'Capitales', 'Monde')
+  await poser(page, ['capitale:BE:retour', 'capitale:ES:retour', 'capitale:IT:retour'])
+  const champ = page.locator('.champ')
+  const titre = page.getByRole('heading', { level: 1 })
+  await champ.fill('belgique')
+  // Toucher « Valider » enlève le clavier au champ : il doit le reprendre aussitôt, sans attendre la question suivante.
+  await page.getByRole('button', { name: 'Valider' }).tap()
+  await expect(page.locator('.saisie--juste')).toBeVisible()
+  await expect(champ).toBeFocused({ timeout: 500 })
+  await expect(titre).toContainText('Bruxelles')
+  await expect(titre).toContainText('Madrid')
+  await expect(champ).toBeFocused()
+  await champ.blur()
+  await titre.tap()
+  await expect(champ).toBeFocused()
+})
+
 test('une précision à lire amène « Continuer » à l’écran, et la question suivante s’ouvre en haut', async ({ page, hasTouch }) => {
   if (hasTouch) await page.setViewportSize({ width: 360, height: 560 })
   await commencer(page)
