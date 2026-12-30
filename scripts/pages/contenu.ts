@@ -168,10 +168,10 @@ const departements: PageALire = {
   h1: 'Départements et régions de France',
   intro: `La France compte ${LIEUX.departements.length} départements, répartis dans ${LIEUX.regions.length} régions : 13 en métropole, Corse comprise, et 5 outre-mer. Voici chaque département avec son numéro et sa région.`,
   bouton: 'Jouer à placer les départements',
-  revue: '2026-12-26',
+  revue: '2026-12-30',
   corps: `<h2>La carte des départements avec leurs numéros</h2>
 ${image(CARTE_DES_NUMEROS, true)}
-<p>Autour de Paris (75), les trois plus petits sont les Hauts-de-Seine (92) à l’ouest, la Seine-Saint-Denis (93) au nord-est et le Val-de-Marne (94) au sud-est.</p>
+<p>Les traits épais délimitent les régions. Autour de Paris (75), les trois plus petits sont les Hauts-de-Seine (92) à l’ouest, la Seine-Saint-Denis (93) au nord-est et le Val-de-Marne (94) au sud-est.</p>
 <p>Pour t’entraîner sur papier : ${franceVierges.map(telecharger).join(' ou ')}.</p>
 <h2>Les départements, région par région</h2>
 ${REGIONS.map((r) => `<h3>${r.nom}</h3><ul class="colonnes">${departementsDe(r.code).map((d) => `<li>${numeroDe(d)} · ${d.nom}</li>`).join('')}</ul>`).join('\n')}

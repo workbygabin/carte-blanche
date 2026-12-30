@@ -32,7 +32,7 @@ describe('en France', () => {
     expliquer(enonceDe({ cle: `france:${code}`, guidee: false, role: 'encours' }, 'g'), { type: 'faux', ...(confusion ? { confusion } : {}) })
 
   it('dit ce qui a été montré, puis le numéro et la région du bon département', () => {
-    expect(expliquerFrance('D30', 'D34')).toBe('Tu as montré l’Hérault. Gard : numéro 30, région Occitanie.')
+    expect(expliquerFrance('D30', 'D34')).toBe('Tu as montré l’Hérault (34). Gard : numéro 30, région Occitanie.')
     expect(expliquerFrance('D2A')).toBe('Corse-du-Sud : numéro 2A, région Corse.')
   })
   it('situe une ville, un massif et un fleuve', () => {

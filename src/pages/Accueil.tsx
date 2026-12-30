@@ -6,10 +6,10 @@ import { CarteConquise } from '../carte/CarteConquise.tsx'
 import { Silhouette } from '../carte/Silhouette.tsx'
 import { nomDuTerrain } from '../carte/zones.ts'
 import { useLancer, useSite } from '../etat.tsx'
-import { derniereSelection, nomDe, paysEnAttente, selectionDe } from '../jeux/avancee.ts'
+import { jeuDeLaDerniereLecon, nomDe, paysEnAttente, selectionDe } from '../jeux/avancee.ts'
 import { compterEtapes, conquetes } from '../jeux/conquete.ts'
 import { defiDuJour, QUESTIONS_DU_DEFI, scoreDe } from '../jeux/defi.ts'
-import { compter, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, terrainsDe, toutesLesNotions } from '../jeux/jeux.ts'
+import { compter, type Jeu, JEUX, lireCle, notionsDe, ORDRE_DES_JEUX, terrainsDe, toutesLesNotions } from '../jeux/jeux.ts'
 import { XP_DU_DEFI } from '../jeux/palmares.ts'
 import { useProchaine } from '../jeux/useProchaine.ts'
 import { bilan } from '../moteur/bilan.ts'
@@ -87,7 +87,9 @@ export function Accueil() {
   const { etat, suivis, jour, mode } = useSite()
   const { choisir, consolider } = useLancer()
   const { parties, seance, enregistre } = etat
-  const [jeu, setJeu] = useState(() => derniereSelection(parties).jeu)
+  // Tant que rien n'est touché, il suit la dernière leçon, même quand elle arrive d'un autre appareil après l'ouverture de la page.
+  const [touche, setTouche] = useState<Jeu>()
+  const jeu = touche ?? jeuDeLaDerniereLecon(parties)
   const attente = useMemo(() => paysEnAttente(suivis, jour), [suivis, jour])
   const prochaine = useProchaine()
   const annonce = useAnnonce(attente, !!prochaine?.rates)
@@ -147,7 +149,7 @@ export function Accueil() {
           <h2 id="titre-choix">Choisis ta partie</h2>
           <div className="jeux" role="group" aria-label="Jeu">
             {ORDRE_DES_JEUX.map((j) => (
-              <button key={j} type="button" aria-pressed={j === jeu} onClick={() => setJeu(j)}>
+              <button key={j} type="button" aria-pressed={j === jeu} onClick={() => setTouche(j)}>
                 <Icone nom={JEUX[j].icone} />
                 {JEUX[j].nom}
               </button>

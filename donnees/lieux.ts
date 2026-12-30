@@ -38,3 +38,6 @@ const parCode = new Map(TOUS.map((l) => [l.code, l]))
 export const LIEUX = Object.fromEntries(Object.values(TYPES).map((type) => [type, TOUS.filter((l) => typeDeLieu(l.code) === type)])) as unknown as Record<TypeDeLieu, readonly LieuAPlacer[]>
 
 export const lieuDe = (code: string): LieuAPlacer | undefined => parCode.get(code)
+
+/** « Var (83) » : un département s'apprend avec son numéro. Les autres lieux n'en ont pas. */
+export const nomAvecNumero = ({ code, nom }: Pick<LieuAPlacer, 'code' | 'nom'>): string => (typeDeLieu(code) === 'departements' ? `${nom} (${code.slice(1)})` : nom)

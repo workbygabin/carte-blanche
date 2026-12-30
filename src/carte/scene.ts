@@ -51,6 +51,8 @@ export interface Decor {
   raccord: number
   /** Les régions, sous les villes, les massifs et les fleuves. */
   socle?: string
+  /** Les limites des régions, par-dessus les départements. */
+  regions?: string
   /** L'outre-mer, dans des cadres à une autre échelle. */
   cartouches: { nom: string; x: number; y: number; largeur: number; hauteur: number; voisins: string }[]
 }

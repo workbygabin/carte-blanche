@@ -50,6 +50,7 @@ const Terres = memo(function Terres({ scene, sans }: { scene: Scene; sans?: stri
       <g className="en-jeu">
         {scene.lieux.map((l) => l.interroge && l.a3 !== sans && <FormeDuLieu key={l.a3} lieu={l} etat="en-jeu" classe={undefined} />)}
       </g>
+      {scene.decor?.regions && <path className="limites" d={scene.decor.regions} />}
       {scene.pointilles && <path className="pointilles" d={scene.pointilles} />}
     </>
   )

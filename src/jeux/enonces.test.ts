@@ -132,15 +132,15 @@ describe('la France et les mers', () => {
   it('demande où se trouve une région ou un département, avec le bon article', () => {
     expect(phrase('france:R53')).toBe('Où est la Bretagne ?')
     expect(phrase('france:R52')).toBe('Où sont les Pays de la Loire ?')
-    expect(phrase('france:D30')).toBe('Où est le Gard ?')
-    expect(phrase('france:D974')).toBe('Où est La Réunion ?')
-    expect(phrase('france:D75')).toBe('Où est Paris ?')
+    expect(phrase('france:D30')).toBe('Où est le Gard (30) ?')
+    expect(phrase('france:D974')).toBe('Où est La Réunion (974) ?')
+    expect(phrase('france:D75')).toBe('Où est Paris (75) ?')
     expect(phrase('france:Floire')).toBe('Où coule la Loire ?')
     expect(phrase('france:Mjura')).toBe('Où est le massif du Jura ?')
     expect(phrase('france:V76351')).toBe('Où est Le Havre ?')
     expect(phrase('mers:Oindien')).toBe('Où est l’océan Indien ?')
     expect(bonneReponse(enonceDe(q('france:Frhin'), 'g'))).toBe('Le Rhin coule ici')
-    expect(bonneReponse(enonceDe(q('france:D13'), 'g'))).toBe('Les Bouches-du-Rhône sont ici')
+    expect(bonneReponse(enonceDe(q('france:D13'), 'g'))).toBe('Les Bouches-du-Rhône (13) sont ici')
   })
 
   it('propose quatre lieux du même type, dont le bon, sans que les lettres se gênent', () => {

@@ -3,7 +3,7 @@ import { PAYS_INTERROGES } from '../../donnees/perimetre.ts'
 import type { Reponse } from '../moteur/journal.ts'
 import { jour, midi, partie, rep } from '../moteur/outils-de-test.ts'
 import { rejouer } from '../moteur/suivi.ts'
-import { avancement, derniereSelection, partieDeZone, paysEnAttente, resultatsDe, selectionDe } from './avancee.ts'
+import { avancement, derniereSelection, jeuDeLaDerniereLecon, partieDeZone, paysEnAttente, resultatsDe, selectionDe } from './avancee.ts'
 
 const suivre = (reponses: Reponse[]) => rejouer([partie(reponses)], midi(10_000))
 /** Résultats de la partie du jour `n`, après des parties plus anciennes. */
@@ -89,6 +89,18 @@ it('« Jouer » relance le jeu et la zone de la dernière partie, même s’il n
   expect(derniereSelection([jouee('capitale', 'asie'), jouee('localisation', 'afrique')])).toEqual({ jeu: 'localisation', zone: 'afrique' })
   // Une révision et un défi mélangent les jeux : ils ne comptent pas.
   expect(derniereSelection([jouee('france', 'regions'), partie([], { type: 'entrainement' }), partie([], { type: 'defi' })])).toEqual({ jeu: 'france', zone: 'regions' })
+})
+
+it('l’accueil s’ouvre sur le jeu de la dernière leçon, sinon sur les drapeaux', () => {
+  const cinq = Array.from({ length: 5 }, () => rep('drapeau:FR', 0))
+  const mers = partie(cinq, { jeu: 'mers', filtre: 'mers', close: true })
+  const capitales = partie(cinq, { jeu: 'capitale', filtre: 'asie', close: true })
+  expect(jeuDeLaDerniereLecon([])).toBe('drapeau')
+  expect(jeuDeLaDerniereLecon([capitales, mers])).toBe('mers')
+  // Quittée presque tout de suite, une partie n'est pas une leçon.
+  expect(jeuDeLaDerniereLecon([capitales, { ...mers, reponses: cinq.slice(0, 2) }])).toBe('capitale')
+  // Une révision et un défi mélangent les jeux : on ne reste pas bloqué sur le précédent.
+  for (const type of ['entrainement', 'defi'] as const) expect(jeuDeLaDerniereLecon([mers, partie(cinq, { type, close: true })])).toBe('drapeau')
 })
 
 it('ignore un jeu ou une zone inventés dans une copie', () => {

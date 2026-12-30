@@ -2,7 +2,7 @@
 import { nomDuTerrain, type Terrain, type Zone } from '../carte/zones.ts'
 import { type Bilan, bilan } from '../moteur/bilan.ts'
 import { NOUVEAUX_MAX } from '../moteur/composer.ts'
-import type { Partie } from '../moteur/journal.ts'
+import { estUneLecon, type Partie } from '../moteur/journal.ts'
 import { cransDe, type Notion, notionDe, rejouer, type Sens, sensDe, situer, type Suivis } from '../moteur/suivi.ts'
 import { estJeu, type Jeu, JEUX, JEUX_DE_CONQUETE, lireCle, notionsDe, terrainsDe, toutesLesNotions } from './jeux.ts'
 
@@ -115,3 +115,6 @@ export function partieDeZone(zone: Zone, suivis: Suivis, jour: number): Selectio
 
 /** Le jeu et la zone de la dernière partie : ce que relance le gros bouton. Un défi ou une révision, qui mélangent les jeux, n'y changent rien. */
 export const derniereSelection = (parties: readonly Partie[]): Selection => selectionDe(parties.findLast((p) => p.type === 'normale' && selectionDe(p))) ?? PREMIERE
+
+/** Le jeu montré en premier sur l'accueil : celui de la dernière leçon. Les drapeaux s'il n'y en a pas, ou si elle mélangeait les jeux. */
+export const jeuDeLaDerniereLecon = (parties: readonly Partie[]): Jeu => (selectionDe(parties.findLast(estUneLecon)) ?? PREMIERE).jeu

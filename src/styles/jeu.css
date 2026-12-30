@@ -287,6 +287,14 @@
   stroke: var(--frontiere-nette);
 }
 
+/* Les régions, par-dessus les départements : un trait plus fort suffit à les distinguer. */
+.limites {
+  fill: none;
+  stroke: var(--encre-pale);
+  stroke-width: calc(2.2px / var(--zoom, 1));
+  stroke-linejoin: round;
+}
+
 .hors-jeu {
   fill: var(--terre-loin);
   stroke: var(--frontiere-loin);

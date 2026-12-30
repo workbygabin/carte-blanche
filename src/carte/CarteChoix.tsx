@@ -101,6 +101,7 @@ const Terres = memo(function Terres({ dessin, terrain, trouve }: { dessin: Dessi
       {dessin.reperes.map(({ code, trace, degrade }) => (
         <FormeDuLieu key={code} lieu={{ trace, ...(degrade ? { degrade } : {}) }} etat={code === trouve ? 'trouve' : 'propose'} classe={code === trouve ? 'propose trouve' : 'propose'} />
       ))}
+      {dessin.decor?.regions && <path className="limites" d={dessin.decor.regions} />}
       {dessin.dessus && <path className="terres" d={dessin.dessus} />}
       <path className="pointilles" d={dessin.pointilles} />
     </g>

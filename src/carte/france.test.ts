@@ -87,3 +87,11 @@ describe('la carte de France', () => {
     expect(bienEcartesEnFrance(['D29', 'D13', 'D67', 'D974'])).toBe(true)
   })
 })
+
+it('seule la carte des départements délimite les régions, et chaque département y porte son numéro', () => {
+  const scene = sceneDeFrance(formes, 'departements', 336, 300)
+  expect(scene.decor!.regions).toMatch(/^M/)
+  expect(scene.parCode.get('D83')!.nom).toBe('Var (83)')
+  expect(scene.parCode.get('D2A')!.nom).toBe('Corse-du-Sud (2A)')
+  for (const type of ['regions', 'villes', 'massifs', 'fleuves'] as const) expect(sceneDeFrance(formes, type, 336, 300).decor!.regions, type).toBeUndefined()
+})

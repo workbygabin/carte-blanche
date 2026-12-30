@@ -50,6 +50,7 @@ export function SituationDuLieu({ code, montre }: { code: string; montre?: strin
             </g>
             {autre && <FormeDuLieu lieu={autre} etat="montre" />}
             <FormeDuLieu lieu={cible} etat="cible" />
+            {scene.decor?.regions && <path className="limites" d={scene.decor.regions} />}
             {scene.terres && <path className="terres" d={scene.terres} />}
           </g>
           {places.autre?.petit && <circle className="repere repere--montre" cx={places.autre.x} cy={places.autre.y} r={16} />}

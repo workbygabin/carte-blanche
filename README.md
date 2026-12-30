@@ -126,6 +126,7 @@ Pour lancer le site chez toi ou corriger une donnée, tout est dans [DEVELOPPEME
 
 | Version | Date | En bref |
 |---|---|---|
+| **[V5.1](https://github.com/workbygabin/carte-blanche/releases/tag/v5.1)** | 30/12/2026 | Les départements s’apprennent avec leur numéro, sur une carte où l’on voit les régions. |
 | **[V5](https://github.com/workbygabin/carte-blanche/releases/tag/v5)** | 26/12/2026 | Le jeu marche sans Internet, le bilan d’une partie s’affiche plus vite, et les pages s’annoncent aux lecteurs d’écran. |
 | **[V4.4](https://github.com/workbygabin/carte-blanche/releases/tag/v4.4)** | 26/12/2026 | Un menu en bas de l’écran, une page Stats qui réunit progrès et badges, et les mêmes quatre stades partout. |
 | **[V4.3](https://github.com/workbygabin/carte-blanche/releases/tag/v4.3)** | 26/12/2026 | Quinze nouveaux badges en 3D pour les silhouettes, les mers et la France, et une page des badges rangée par famille. |

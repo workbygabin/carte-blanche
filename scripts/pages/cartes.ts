@@ -79,6 +79,7 @@ function carteDeFrance(type: TypeEnFrance, nom: string, titre: string, numeros =
   const ligne = type === 'fleuves'
   const cartouches = decor!.cartouches.map((c) => `<rect x="${c.x}" y="${c.y}" width="${c.largeur}" height="${c.hauteur}" rx="8" fill="none" stroke="#c3bbf0"/><text x="${c.x + 8}" y="${c.y + 14}" font-family="sans-serif" font-size="11" fill="${TRAIT}">${c.nom}</text>`)
   const socle = decor!.socle ? `<path d="${alleger(decor!.socle)}" fill="#f1eefe" stroke="#c3bbf0" stroke-width=".8"/>` : ''
+  const limites = numeros ? `<path d="${alleger(decor!.regions!)}" fill="none" stroke="${TRAIT}" stroke-width="2.4" stroke-linejoin="round"/>` : ''
   const traces = lieux.map((l) => `<path d="${alleger(l.trace)}"/>`).join('')
   const etiquettes = numeros
     ? `<g font-family="sans-serif" font-size="13" font-weight="700" fill="#382aa8" text-anchor="middle">${lieux.map((l) => {
@@ -88,7 +89,7 @@ function carteDeFrance(type: TypeEnFrance, nom: string, titre: string, numeros =
       }).join('')}</g>`
     : ''
   const style = ligne ? 'fill="none" stroke="#5546e0" stroke-width="2.5" stroke-linecap="round"' : `fill="#fff" stroke="${TRAIT}" stroke-width=".9"`
-  return { nom, titre, largeur: LARGEUR, hauteur: hauteur + 22, dessin: svg(LARGEUR, hauteur + 22, `${socle}<g ${style} stroke-linejoin="round">${traces}</g>${cartouches.join('')}${etiquettes}`, ligne ? `${IGN}, Sandre` : IGN) }
+  return { nom, titre, largeur: LARGEUR, hauteur: hauteur + 22, dessin: svg(LARGEUR, hauteur + 22, `${socle}<g ${style} stroke-linejoin="round">${traces}</g>${limites}${cartouches.join('')}${etiquettes}`, ligne ? `${IGN}, Sandre` : IGN) }
 }
 
 export const CARTES_VIERGES: readonly Carte[] = [

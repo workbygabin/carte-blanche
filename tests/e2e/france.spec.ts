@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { lieuDe, LIEUX } from '../../donnees/lieux.ts'
+import { lieuDe, LIEUX, nomAvecNumero } from '../../donnees/lieux.ts'
 import { majuscule } from '../../donnees/pays.ts'
 import { commencer, continuer, finir, lancer, lireSauvegarde, montrerPays, poser } from './joueur.ts'
 import { surveillerErreurs } from './outils.ts'
@@ -15,7 +15,7 @@ test('les plus petits départements et l’outre-mer se choisissent en quatre to
     await page.locator('.question').waitFor()
     expect(await montrerPays(page, code, 'departements', hasTouch ? [3, -3] : [1, 1]), code).toBeLessThanOrEqual(4)
     await page.getByRole('button', { name: 'Valider' }).click()
-    await expect(page.locator('.etiquette--juste')).toHaveText(lieuDe(code)!.nom)
+    await expect(page.locator('.etiquette--juste')).toHaveText(nomAvecNumero(lieuDe(code)!))
     await continuer(page)
   }
   expect((await lireSauvegarde(page)).parties[0]!.reponses.map((r) => r.resultat)).toEqual(codes.map(() => 'juste'))
@@ -54,7 +54,7 @@ for (const { jeu, partie, type } of [
       await page.locator('.question').waitFor()
       expect(await montrerPays(page, code, type, hasTouch ? [3, -3] : [1, 1]), code).toBeLessThanOrEqual(4)
       await page.getByRole('button', { name: 'Valider' }).click()
-      await expect(page.locator('.etiquette--juste')).toHaveText(majuscule(lieuDe(code)!.nom))
+      await expect(page.locator('.etiquette--juste')).toHaveText(majuscule(nomAvecNumero(lieuDe(code)!)))
       await continuer(page)
     }
     expect((await lireSauvegarde(page)).parties[0]!.reponses.map((r) => r.resultat)).toEqual(codes.map(() => 'juste'))
@@ -78,7 +78,7 @@ test('après une erreur, la carte montre les deux départements, le numéro et l
   await poser(page, ['france:D30', 'france:D31'])
   await montrerPays(page, 'D33', 'departements')
   await page.getByRole('button', { name: 'Valider' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Le Gard est ici')
-  await expect(page.getByText('Tu as montré la Gironde. Gard : numéro 30, région Occitanie.')).toBeVisible()
-  await expect(page.locator('.correction .etiquette')).toHaveText(['Gironde', 'Gard'])
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Le Gard (30) est ici')
+  await expect(page.getByText('Tu as montré la Gironde (33). Gard : numéro 30, région Occitanie.')).toBeVisible()
+  await expect(page.locator('.correction .etiquette')).toHaveText(['Gironde (33)', 'Gard (30)'])
 })

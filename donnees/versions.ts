@@ -15,6 +15,16 @@ export interface Version {
 
 export const VERSIONS: readonly [Version, ...Version[]] = [
   {
+    numero: '5.1',
+    date: '2026-12-30',
+    titre: 'Les départements et leurs numéros',
+    changements: [
+      'Chaque département se présente avec son numéro : « Où est le Var (83) ? ». Le numéro reste sur la carte et dans le bilan.',
+      'Sur la carte des départements, un trait plus épais délimite les régions.',
+      'La page Jeu s’ouvre sur le jeu de ta dernière leçon, ou sur Drapeaux.',
+    ],
+  },
+  {
     numero: '5',
     date: '2026-12-26',
     titre: 'Même sans Internet',

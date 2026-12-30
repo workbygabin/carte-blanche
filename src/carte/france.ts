@@ -1,6 +1,6 @@
 /** La carte de France : la métropole à sa place, l'outre-mer dans des cartouches, à une autre échelle. */
 import { type GeoProjection, geoAzimuthalEqualArea, geoContains, geoPath } from 'd3-geo'
-import { type LieuAPlacer, lieuDe, LIEUX, type TypeEnFrance, typeDeLieu } from '../../donnees/lieux.ts'
+import { type LieuAPlacer, lieuDe, LIEUX, nomAvecNumero, type TypeEnFrance, typeDeLieu } from '../../donnees/lieux.ts'
 import { type Cadre, dansLeCadre, rassembler, REPERE, separes } from './choix.ts'
 import type { FormesDeFrance } from './formes-de-france.ts'
 import { kmParPixel } from './projections.ts'
@@ -130,7 +130,7 @@ export function sceneDeFrance(formes: FormesDeFrance, type: TypeEnFrance, largeu
   const lieux = LIEUX[type].map((l): Lieu => {
     const rang = morceauDe(l.code)
     const { projection } = morceaux[rang]!
-    const base = { a3: l.code, code: l.code, nom: l.nom, interroge: true, points: [positionDe(l, morceaux)], epaisseur: l.epaisseur / kmParPixel(projection), taille: 0, trace: '' }
+    const base = { a3: l.code, code: l.code, nom: nomAvecNumero(l), interroge: true, points: [positionDe(l, morceaux)], epaisseur: l.epaisseur / kmParPixel(projection), taille: 0, trace: '' }
     const forme = surfaces?.get(l.code)
     if (forme) return { ...base, taille: 2 * Math.sqrt(chemins[rang]!.area(forme) / Math.PI), trace: chemins[rang]!(forme) ?? '' }
     const cours = formes.fleuves.get(l.code)
@@ -143,7 +143,7 @@ export function sceneDeFrance(formes: FormesDeFrance, type: TypeEnFrance, largeu
     const rang = morceauDe(lieu.a3)
     return forme ? [{ lieu, rang, forme, cadre: chemins[rang]!.bounds(forme) }] : []
   })
-  const socle = () => [...formes.regions].map(([code, forme]) => chemins[morceaux.length > 1 ? morceauDe(code) : morceauDe(code) ? -1 : 0]?.(forme) ?? '').join('')
+  const toutesLesRegions = () => [...formes.regions].map(([code, forme]) => chemins[morceaux.length > 1 ? morceauDe(code) : morceauDe(code) ? -1 : 0]?.(forme) ?? '').join('')
 
   /** Les cartouches sont posés sur la carte : ils passent d'abord. */
   const rangDuPoint = (point: Point) => cartouches.findIndex(({ partie }) => dansLaPartie(partie, point)) + 1
@@ -168,7 +168,8 @@ export function sceneDeFrance(formes: FormesDeFrance, type: TypeEnFrance, largeu
       ...decor({ ...metropole, partie: { ...metropole.partie, x: 0, y: 0, largeur, hauteur } }, 40),
       // De quoi combler l'espace entre deux cartes qui ne suivent pas exactement la même frontière.
       raccord: 6 / km,
-      ...(type === 'regions' || type === 'departements' ? {} : { socle: socle() }),
+      ...(type === 'regions' || type === 'departements' ? {} : { socle: toutesLesRegions() }),
+      ...(type === 'departements' ? { regions: toutesLesRegions() } : {}),
       cartouches: cartouches.map((c) => ({ ...c.partie, voisins: decor(c).voisins })),
     },
     parCode,

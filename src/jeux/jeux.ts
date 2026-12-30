@@ -1,5 +1,5 @@
 import { EXCLUS_PAR_JEU, PAYS_INTERROGES, TOUS_LES_PAYS } from '../../donnees/perimetre.ts'
-import { lieuDe, LIEUX } from '../../donnees/lieux.ts'
+import { lieuDe, LIEUX, nomAvecNumero } from '../../donnees/lieux.ts'
 import { PAYS, type Pays, paysDeCode } from '../../donnees/pays.ts'
 import { estTypeDeLieu, ORDRE_DES_ZONES, type Terrain, TERRAINS_DE_FRANCE, type Zone } from '../carte/zones.ts'
 import type { Notion } from '../moteur/suivi.ts'
@@ -36,7 +36,7 @@ export type Element = Pick<Pays, 'code' | 'nom' | 'article'> & Partial<Pays>
 
 export function elementDe(code: string): Element {
   const lieu = lieuDe(code)
-  return lieu ? { code, nom: lieu.nom, article: lieu.article } : paysDeCode(code)
+  return lieu ? { code, nom: nomAvecNumero(lieu), article: lieu.article } : paysDeCode(code)
 }
 
 /** « 3 pays », ou « 3 lieux » dès qu'il y a autre chose que des pays. */
